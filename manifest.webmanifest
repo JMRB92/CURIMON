@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "CURIMON · Aprender es crecer",
+  "short_name": "CURIMON",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff8f2",
+  "theme_color": "#eff8f2",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
