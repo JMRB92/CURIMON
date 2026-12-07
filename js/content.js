@@ -1,3 +1,4 @@
+import {expansion} from './expansion-content.js';
 import {bachillerato} from './bachillerato-content.js';
 import {schoolContent} from './school-content.js';
 import {curriculumSources} from './evolution.js';
@@ -42,4 +43,4 @@ content.push(...expanded);
 import {rcContent} from './rc-content.js';
 content.push(...rcContent);
 
-content.push(...schoolContent);const prompts=new Set(content.map(q=>q.course+'|'+q.prompt));for(const q of bachillerato){const key=q.course+'|'+q.prompt;if(!prompts.has(key)){content.push(q);prompts.add(key);}}for(const q of content){q.stage??=q.course.includes('Bach')?'Bachillerato':q.course.includes('ESO')?'ESO':q.course.includes('Primaria')?'Primaria':q.course==='Infantil'?'Infantil':'Complementario';q.area??=q.subject;q.curricularReference=curriculumSources[q.stage]||[];q.review??='pending';}
+content.push(...schoolContent);const prompts=new Set(content.map(q=>q.course+'|'+q.prompt));for(const q of [...bachillerato,...expansion]){const key=q.course+'|'+q.prompt;if(!prompts.has(key)){content.push(q);prompts.add(key);}}for(const q of content){q.stage??=q.course.includes('Bach')?'Bachillerato':q.course.includes('ESO')?'ESO':q.course.includes('Primaria')?'Primaria':q.course==='Infantil'?'Infantil':'Complementario';q.area??=q.subject;q.curricularReference=curriculumSources[q.stage]||[];q.review??='pending';}
