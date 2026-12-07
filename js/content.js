@@ -1,3 +1,5 @@
+import {schoolContent} from './school-content.js';
+import {curriculumSources} from './evolution.js';
 import {expanded} from './expanded-content.js';
 import {curriculum} from './curriculum.js';
 // Contenido inicial ilustrativo. Ampliar por lotes, con revisión académica y referencias.
@@ -38,3 +40,5 @@ content.push(...expanded);
 
 import {rcContent} from './rc-content.js';
 content.push(...rcContent);
+
+content.push(...schoolContent);for(const q of content){q.stage??=q.course.includes('Bach')?'Bachillerato':q.course.includes('ESO')?'ESO':q.course.includes('Primaria')?'Primaria':q.course==='Infantil'?'Infantil':'Complementario';q.area??=q.subject;q.curricularReference=curriculumSources[q.stage]||[];q.review??='pending';}
