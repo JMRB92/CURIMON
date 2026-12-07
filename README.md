@@ -1,15 +1,13 @@
-# CURIMON · 1.0 RC 1
+# CURIMON 1.1 — EVOLUTION
 
-Aprender es crecer. Juego educativo de mascotas virtuales basado en la RC 1 de CURIOMON. PWA individual, gratuita, sin registro, sin Firebase ni publicidad. 60 especies, 4.303 actividades, 30 minijuegos, 12 mundos, 144 expediciones, 69 misiones y 109 objetos. Los contenidos requieren revisión académica independiente.
+PWA local, sin Firebase. Nueva clave de guardado y esquema 2: las partidas anteriores no se cargan automáticamente. No se eliminan sus bytes.
 
-## Ejecutar
-Publicar la raíz de main en GitHub Pages o servir la carpeta con `python -m http.server 8000`. Abrir `index.html` desde HTTP/HTTPS. El archivo `CURIMON-JUGAR.html` es una copia autónoma para jugar localmente; no registra service worker. El icono de instalación web usa SVG.
+## Reglas
+- Huevo: 3 actividades de Infantil. Niveles 1–20 Primaria, 21–40 ESO inicial, 41–60 ESO superior, 61–80 y 81–100 Bachillerato. Misiones evolutivas en 20,40,60,80,99. XP creciente. Selección estricta por curso, sin acumular XP más allá de la puerta.
+- Días activos: diario, lunes a viernes o fin de semana. Cambios el siguiente lunes. Vacaciones congelan cuidados y recompensas. Visitas de descanso permiten aprender sin premio. Sin castigo por entrar en día de descanso.
+- Alimentación -20, agua -25 y felicidad -15 por día activo. Vida baja cuando las necesidades son críticas. Hibernación a cero y recuperación parcial tras 3 actividades distintas. Descanso de energía gratis una vez por día; explorar cuesta 10. Cuidar no da XP extra.
+- CURICOINS: retos 1/2/4, XP 5/10/20, solo una recompensa por actividad en 24h. Cuidado gana recursos tras 1–5 retos, sin moneda extra. Minijuegos: hasta 3 distintos premiados por día activo. Huevos adicionales 500/1500/4000/10000. Reserva sin consumo.
+- Banco inicial de Infantil y Primaria añadido. Referencias RD 95/2022, 157/2022, 217/2022, 243/2022 y decretos extremeños 98/2022, 107/2022, 110/2022, 109/2022. Etiquetas preliminares, no certificación de cobertura de todos los saberes o modificaciones. Contenido pendiente de auditoría didáctica.
 
-## Partidas
-IndexedDB y alternativa localStorage; se mantienen la clave histórica `curiomon_alpha01`, esquema 1 y formatos docentes históricos para no invalidar copias. Si se cambia de origen, exportar la partida JSON e importarla en el nuevo juego. No hay sincronización entre dispositivos.
-
-## Próxima etapa
-Consulta [el diseño de la fase online](docs/FASE-ONLINE.md). No está implementada ni requiere configuración de Firebase ahora.
-
-## Comprobaciones
-`npm test` ejecuta la prueba de inventario y motor incluida en este repositorio. La RC 1 original y el paquete modular renombrado superaron 15 pruebas locales; la prueba en navegador real y la instalación PWA quedan pendientes. No declarar publicación efectiva hasta verificar GitHub Pages.
+## Pruebas
+npm test. GitHub Pages desde main / root. Sin sincronización ni combates por ahora.
