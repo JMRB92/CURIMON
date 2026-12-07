@@ -1,6 +1,6 @@
-# CURIMON 1.1 — EVOLUTION
+# CURIMON 1.2 — EXPANSION
 
-PWA local, sin Firebase. Nueva clave de guardado y esquema 2: las partidas anteriores no se cargan automáticamente. No se eliminan sus bytes.
+PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
 ## Reglas
 - Huevo: 3 actividades de Infantil. Niveles 1–20 Primaria, 21–40 ESO inicial, 41–60 ESO superior, 61–80 y 81–100 Bachillerato. Misiones evolutivas en 20,40,60,80,99. XP creciente. Selección estricta por curso, sin acumular XP más allá de la puerta.
@@ -11,3 +11,9 @@ PWA local, sin Firebase. Nueva clave de guardado y esquema 2: las partidas anter
 
 ## Pruebas
 npm test. GitHub Pages desde main / root. Sin sincronización ni combates por ahora.
+
+## Ampliación 1.2 (en desarrollo)
+- 662246 XP totales, nivel 99: 40000 XP. Puertas: 5/10/15/20/30 retos. Pendiente equilibrar con misiones de mayor valor educativo.
+- 5750 actividades, 1250 de Bachillerato (649 de primero, 601 de segundo). 979 actividades nuevas tras deduplicar enunciados por curso, 43 de tipo conceptual. Las plantillas son variantes, no saberes distintos. Etiquetas preliminares, pendientes de auditoría curricular.
+- Marco estatal RD 243/2022; marco autonómico Decreto 109/2022 y su modificación Decreto 73/2025. Pendiente extracción exhaustiva de anexos y revisión de optativas/modalidades.
+- Sin cambios en main; prueba real móvil pendiente.
