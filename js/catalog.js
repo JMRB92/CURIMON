@@ -2,7 +2,7 @@ import {schoolYears,careRules} from './evolution.js';
 import {extraGames} from './extra-games.js';
 import {furniture,clothing} from './customization.js';
 // Catálogos de arranque. IDs estables: no renombrar al ampliar contenidos.
-export const VERSION='1.2.0-expansion';
+export const VERSION='1.2.1-adventure';
 export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Cultura general'];
 export const courses=[...schoolYears,'Cultura general'];
 export const families=[
@@ -43,3 +43,10 @@ items.push(...[
 for(const [kind,label,targets] of [['discoveries','Descubrimientos',[15,30,75,150,300,500,750,1000,1500,2000,3000,4000]],['cares','Cuidados',[15,30,75,150,300,500,750,1000]],['games','Minijuegos',[15,30,75,150,300,500,750,1000]],['hatched','Nacimientos',[5,15,30,60]],['worldVisits','Mundos visitados',[3,4,5,6,7,8,9,10,11,12]]])for(const target of targets)missions.push({id:`rc-${kind}-${target}`,name:`${target} ${label.toLowerCase()}`,kind,target,coins:Math.min(200,10+target)});
 
 items.push({id:'glasswater',name:'Vaso de agua',icon:'💧',type:'care',need:'water'},{id:'potion',name:'Poción',icon:'🧪',type:'care',need:'health'});for(let i=items.length-1;i>=0;i--)if(items[i].type==='care'&&!careRules[items[i].id])items.splice(i,1);for(const i of items){if(careRules[i.id]){[i.value,i.price,i.tasks]=careRules[i.id];}else i.price=Math.max(i.type==='clothes'?50:150,i.price*3);}for(const m of missions)m.coins=Math.min(100,Math.max(5,Math.round(m.coins/3)));
+worlds.push(...[
+['orchard','Huerto de los saberes','🍎','Biología',5],['words','Valle de las palabras','✍️','Lengua',8],['rhythm','Isla de los ritmos','🎵','Música',12],['geometry','Templo de las formas','📐','Matemáticas',18],
+['maps','Archipiélago de los mapas','🗺️','Geografía',25],['library','Biblioteca perdida','📚','Lengua',30],['energy','Central de energía','⚡','Física',36],['ecosystem','Reserva de los ecosistemas','🌱','Biología',40],
+['citadel','Ciudadela histórica','🏰','Historia',45],['logicworld','Laberinto lógico','🧩','Filosofía',50],['chemworld','Cavernas moleculares','🧬','Química',55],['finance','Mercado de las ideas','📈','Economía',60],
+['academy','Academia de ingeniería','🛠️','Tecnología',65],['artworld','Galería de las vanguardias','🎨','Educación Plástica',70],['philosophy','Ágora de filósofos','🏛️','Filosofía',75],['cosmos','Observatorio del cosmos','🔭','Física',82],['matworld','Dimensión matemática','♾️','Matemáticas',90],['finalworld','Santuario del conocimiento','👑','Cultura general',99]
+].map(([id,name,icon,subject,level])=>({id,name,icon,subject,level})));
+missions.push(...[1,3,5,10,15,21].map(target=>({id:'boss-win-'+target,name:'Vence a '+target+' guardianes distintos',kind:'bossWins',target,coins:target*12})));
