@@ -1,4 +1,4 @@
-# CURIMON 1.2 — EXPANSION
+# CURIMON 1.2.1 — ADVENTURE
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -14,6 +14,9 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates por ah
 
 ## Ampliación 1.2 (en desarrollo)
 - 662246 XP totales, nivel 99: 40000 XP. Puertas: 5/10/15/20/30 retos. Pendiente equilibrar con misiones de mayor valor educativo.
-- 5750 actividades, 1250 de Bachillerato (649 de primero, 601 de segundo). 979 actividades nuevas tras deduplicar enunciados por curso, 43 de tipo conceptual. Las plantillas son variantes, no saberes distintos. Etiquetas preliminares, pendientes de auditoría curricular.
+- 6640 actividades, 1704 de Bachillerato (833 de primero, 871 de segundo), 636 de Primaria. 1869 actividades añadidas desde 1.1, incluidas 133 fichas conceptuales nuevas. Las plantillas son variantes, no saberes distintos. Etiquetas preliminares, pendientes de auditoría curricular.
 - Marco estatal RD 243/2022; marco autonómico Decreto 109/2022 y su modificación Decreto 73/2025. Pendiente extracción exhaustiva de anexos y revisión de optativas/modalidades.
-- Sin cambios en main; prueba real móvil pendiente.
+- Prueba real móvil pendiente.
+
+## Adventure
+30 mundos, 360 expediciones, 21 guardianes en arena local, 75 misiones. Ataque, defensa y cura mediante retos sin pistas; premio único por guardián. Sin daño en la vida real de la criatura ni Firebase. Selección de preguntas prioriza pendientes y errores. La cobertura curricular completa, la variedad de contenidos, el equilibrio a largo plazo y el multijugador siguen pendientes.
