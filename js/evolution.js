@@ -8,14 +8,16 @@ export const curriculumSources={Infantil:['RD 95/2022','Decreto 98/2022 Extremad
 export const infantAreas=['Crecimiento en Armonía','Descubrimiento y Exploración del Entorno','Comunicación y Representación de la Realidad'];
 export const primaryAreas=['Conocimiento del Medio Natural, Social y Cultural','Educación Artística','Educación Física','Lengua Castellana y Literatura','Lengua Extranjera','Matemáticas','Educación en Valores Cívicos y Éticos'];
 export const routes={'Matemáticas':'Ciencia','Física':'Ciencia','Química':'Ciencia','Biología':'Ciencia','Geología':'Ciencia','Tecnología':'Tecnología','Digitalización':'Tecnología','Inteligencia artificial':'Tecnología','Lengua':'Humanidades','Inglés':'Humanidades','Historia':'Humanidades','Geografía':'Humanidades','Filosofía':'Humanidades','Economía':'Humanidades','Música':'Arte','Educación Plástica':'Arte','Educación Física':'Deporte','Cultura general':'Generalista'};
-export const anchors=[[1,25],[5,40],[10,70],[20,150],[30,250],[40,400],[50,600],[60,900],[70,1400],[80,2200],[90,3500],[99,6000]];
-export function xpCost(l){if(l>=100)return 0;for(let i=1;i<anchors.length;i++){let [a,x]=anchors[i-1],[b,y]=anchors[i];if(l<=b)return Math.round(x+(y-x)*(l-a)/(b-a));}return 6000;}
+export const oldAnchors=[[1,25],[5,40],[10,70],[20,150],[30,250],[40,400],[50,600],[60,900],[70,1400],[80,2200],[90,3500],[99,6000]];
+export const anchors=[[1,30],[5,60],[10,120],[20,300],[30,600],[40,1000],[50,1800],[60,3000],[70,6500],[80,12000],[90,22000],[99,40000]];
+function costFor(l,curve){if(l>=100)return 0;for(let i=1;i<curve.length;i++){let [a,x]=curve[i-1],[b,y]=curve[i];if(l<=b)return Math.round(x+(y-x)*(l-a)/(b-a));}return curve.at(-1)[1];}
+export const xpCost=l=>costFor(l,anchors);
 export const thresholds=[0,0];for(let n=1;n<100;n++)thresholds[n+1]=thresholds[n]+xpCost(n);
 export const gates=[20,40,60,80,99];
 export function rawLevel(xp){let l=1;while(l<100&&xp>=thresholds[l+1])l++;return l;}
 export function cappedLevel(p){if(!p||p.egg)return 0;let l=rawLevel(p.xp||0);for(const g of gates)if(l>g&&!p.evolutions?.includes(g))return g;return l;}
 export const gateReady=p=>!!p&&!p.egg&&gates.includes(cappedLevel(p))&&rawLevel(p.xp)>=cappedLevel(p)+1&&!p.evolutions?.includes(cappedLevel(p));
-export const gateCount=l=>l===99?10:l>=60?7:l>=40?5:3;
+export const gateCount=l=>l===99?30:l>=80?20:l>=60?15:l>=40?10:5;
 export const clampStat=v=>Math.min(100,Math.max(0,Number(v)||0));
 export const dayKey=t=>{let d=new Date(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 export function nextMonday(t){let d=new Date(t);d.setDate(d.getDate()+((8-d.getDay())%7||7));return dayKey(d);}
@@ -28,3 +30,6 @@ export const rewardFor=q=>({xp:[0,5,10,20][Math.max(1,Math.min(3,q.difficulty||1
 export function consumeDay(p){if(p.egg||p.reserve||p.hibernating)return;let n=p.needs;n.food=clampStat(n.food-20);n.water=clampStat(n.water-25);n.joy=clampStat(n.joy-15);n.energy=100;let loss=(n.food===0?10:n.food<25?5:0)+(n.water===0?15:n.water<25?10:0)+(n.joy<25?5:0);n.health=clampStat(n.health+(loss?-loss:n.food>50&&n.water>50&&n.joy>50?5:0));if(!n.health){p.hibernating=true;p.sleep=false;}}
 export function advanceCalendar(s,now){let d=new Date(s.last);if(!Number.isFinite(d.getTime())||d.getTime()>now)return;d.setHours(0,0,0,0);let end=dayKey(now),steps=0;while(dayKey(d)<end&&steps++<3660){d.setDate(d.getDate()+1);let k=dayKey(d);if(s.settings.pending&&k>=s.settings.pending.at){s.settings.mode=s.settings.pending.mode;s.settings.pending=null;}if(dayActive(s.settings,d))for(let p of s.pets)consumeDay(p);}s.day=dayKey(now);s.last=now;}
 export function specialization(p){let entries=Object.entries(p.knowledge||{}).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));let totals={};for(const [k,v] of entries){let r=routes[k]||'Generalista';totals[r]=(totals[r]||0)+v;}return {route:Object.entries(totals).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Generalista',subject:entries[0]?.[0]||'Cultura general'};}
+
+export const previousThresholds=[0,0];for(let n=1;n<100;n++)previousThresholds[n+1]=previousThresholds[n]+costFor(n,oldAnchors);
+export function migrateProgress(p){if(p.egg)return;let xp=Math.max(0,Number(p.xp)||0),l=1;while(l<100&&xp>=previousThresholds[l+1])l++;if(l===100){p.xp=thresholds[100];return;}let fraction=(xp-previousThresholds[l])/(previousThresholds[l+1]-previousThresholds[l]);p.xp=thresholds[l]+Math.floor(xpCost(l)*fraction);}
