@@ -6,7 +6,7 @@ function add(y,s,a,t,type,p,values,explanation){
  const options=type==='order'?order.map(i=>values[i]):values.map(v=>v[0]);
  const pairs=type==='match'?order.map(i=>values[i][1]):undefined;
  const answer=values.map((_,i)=>order.indexOf(i));
- workshop17.push({id:'workshop17-'+(n+1),course:courses[y],subject:s,area:a,topic:t,type,prompt:p,options,...(pairs?{pairs}:{}),answer,fact:'Utiliza las relaciones entre los elementos y razona antes de responder.',explanation,difficulty:y<2?2:3,source:'Elaboración propia · taller de razonamiento',review:'pending'});
+ workshop17.push({id:'workshop17-'+(n+1),course:courses[y],subject:s,area:a,topic:t,type,prompt:p,template:'workshop17-'+(n+1),options,...(pairs?{pairs}:{}),answer,fact:'Utiliza las relaciones entre los elementos y razona antes de responder.',explanation,difficulty:y<2?2:3,source:'Elaboración propia · taller de razonamiento',review:'pending'});
 }
 const o=(y,s,a,t,p,v,e)=>add(y,s,a,t,'order',p,v,e);
 const m=(y,s,a,t,p,v,e)=>add(y,s,a,t,'match',p,v,e);
