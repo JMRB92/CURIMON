@@ -3,7 +3,7 @@ import {schoolYears,careRules} from './evolution.js';
 import {extraGames} from './extra-games.js';
 import {furniture,clothing} from './customization.js';
 // Catálogos de arranque. IDs estables: no renombrar al ampliar contenidos.
-export const VERSION='1.5.0-knowledge';
+export const VERSION='1.6.0-discovery';
 export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Latín','Griego','Artes escénicas','Cultura general'];
 export const courses=[...schoolYears,'Cultura general'];
 export const families=[
@@ -59,3 +59,5 @@ games.push(...advancedGames);
 for(const [kind,label,targets] of [['captures','Huevos salvajes encontrados',[1,3,5,10,15,20,25,30]],['raidWins','Guardianes vencidos por equipos',[1,3,5,10,20,30,50]]])for(const target of targets)missions.push({id:'mastery-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(250,10*target)});
 
 for(const target of [1,3,5,10,20,50,100])missions.push({id:'trial15-'+target,name:target+' pruebas de dominio superadas',kind:'trials',target,coins:Math.min(50,target*2)});
+
+for(const target of [3,10,25,50,100,200,400])missions.push({id:'challenge16-'+target,name:target+' conceptos demostrados sin pistas',kind:'challengeConcepts',target,coins:Math.min(60,target*2)});
