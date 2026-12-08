@@ -14,3 +14,5 @@ export function collect(s,p,e){if(!p||p.egg||p.reserve||p.hibernating||!R.dayAct
 export function collectAll(s,p){let rewards=[];for(const e of expeditions)if(s.expeditions?.[e.id]&&collect(s,p,e))rewards.push(e);return rewards;}
 
 for(const w of worlds)for(let n=13;n<=16;n++)expeditions.push({id:'exp-'+w.id+'-'+n,world:w.id,subject:w.subject,name:['Archivo avanzado','Travesía de expertos','Reto de síntesis','Guardia del mundo'][n-13]+' · '+w.name,intro:'Demuestra lo aprendido con retos distintos. El premio se abona al completar la ruta.',target:n+2,coins:10*n,xp:Math.round((20+Math.pow(w.level,1.3))*n),previous:'exp-'+w.id+'-'+(n-1)});
+
+for(let i=0;i<20;i++){const w=worlds[i];expeditions.push({id:'exp-'+w.id+'-17',world:w.id,subject:w.subject,name:'Último desafío · '+w.name,intro:'Demuestra lo aprendido en la región con preguntas variadas.',target:20,coins:170,xp:Math.round((20+Math.pow(w.level,1.3))*17),previous:'exp-'+w.id+'-16'});}
