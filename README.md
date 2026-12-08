@@ -1,4 +1,4 @@
-# CURIMON 1.5 — KNOWLEDGE
+# CURIMON 1.6 — DISCOVERY
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -48,3 +48,10 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates online
 - Guardado mantiene clave y esquema anteriores, sin Firebase ni cambios de curva. HTML autónomo actualizado.
 - CI anterior: 26/26 pruebas Node y sintaxis superadas en ejecución 48141593713. Primera prueba Chromium bloqueada por incompatibilidad de Ubuntu 26.04 con Playwright fijado; se cambia a Ubuntu 24.04. El flujo final se comprueba por commit, no se presupone aprobado.
 - Pendiente: ampliar contenidos y variedad hasta objetivo, verificar currículo y respuestas conceptuales, prueba con alumnado, diseño gráfico y equilibrio a largo plazo. main permanece intacta.
+
+## Discovery 1.6
+- 11348 actividades totales, 10678 activas, 5243 de Bachillerato (2206 y 3037), 393 de 6.º Primaria. 148 preguntas nuevas no generadas por variación masiva: 126 de razonamiento y 22 con tablas de datos ficticios. El banco activo tiene 856 claves conceptuales según la agrupación actual; no equivalen a 856 saberes oficiales ni certifican cobertura curricular.
+- 421 misiones, 289 académicas. Reto opcional sin pistas, con bonus de 10/20/30/60/80 XP según nivel, una sola vez por clave conceptual y partida, si se acierta a la primera y el reto tiene derecho al premio normal. Las evoluciones conservan sus requisitos; expediciones y guardianes priorizan conceptos distintos, con alternativas cuando no hay suficientes. No cambia la curva de 662246 XP ni la energía.
+- Práctica por tema, tablas accesibles, arena visual con sprites existentes y símbolos, rutas compactas, cuidado directo con existencias que caben en la necesidad restante, minijuegos bloqueados agrupados. No son ilustraciones individuales nuevas.
+- Simulación determinista, respuestas siempre correctas, máximo 40 por día activo, cuidando una criatura y sin expediciones, combates ni pruebas de dominio: juego normal diario 936 días activos / 37439 respuestas; con retos sin pistas 876 días activos / 35021 respuestas. Calendario escolar: 1226 días naturales; fines de semana: 3066 días naturales, en ambos casos 876 activos. Salud mínima 100 en este escenario, cinco puertas superadas y 699 bonus únicos. No es una estimación de duración real con alumnado; sigue pendiente ajustar economía y duración con pruebas reales.
+- Guardado compatible con esquema y clave previos, HTML autónomo actualizado, sin Firebase ni cambios de main. CI de cambios iniciales de Discovery superada (48144837605); comprobar el commit final antes de publicar. Pendientes: ampliación curricular exhaustiva, revisión humana de preguntas y prueba con alumnado real, mayor diversidad de ilustraciones y diseño, equilibrio final.
