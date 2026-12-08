@@ -3,7 +3,7 @@ import {schoolYears,careRules} from './evolution.js';
 import {extraGames} from './extra-games.js';
 import {furniture,clothing} from './customization.js';
 // Catálogos de arranque. IDs estables: no renombrar al ampliar contenidos.
-export const VERSION='1.3.0-academy';
+export const VERSION='1.4.0-mastery';
 export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Latín','Griego','Artes escénicas','Cultura general'];
 export const courses=[...schoolYears,'Cultura general'];
 export const families=[
@@ -55,3 +55,5 @@ missions.push(...[1,3,5,10,15,21].map(target=>({id:'boss-win-'+target,name:'Venc
 for(const [kind,label,targets] of [['correct','Respuestas correctas',[25,50,100,250,500,1000,2500,5000,10000]],['concepts','Conceptos aprendidos',[5,10,25,50,100,200,500]],['bossWins','Guardianes vencidos',[25,30,40,50]],['expeditions','Expediciones completadas',[5,15,30,60,100,200,300,500]]])for(const target of targets)missions.push({id:'academy-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(250,Math.max(5,Math.round(target/4)))});
 
 games.push(...advancedGames);
+
+for(const [kind,label,targets] of [['captures','Huevos salvajes encontrados',[1,3,5,10,15,20,25,30]],['raidWins','Guardianes vencidos por equipos',[1,3,5,10,20,30,50]]])for(const target of targets)missions.push({id:'mastery-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(250,10*target)});
