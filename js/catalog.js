@@ -2,8 +2,8 @@ import {schoolYears,careRules} from './evolution.js';
 import {extraGames} from './extra-games.js';
 import {furniture,clothing} from './customization.js';
 // Catálogos de arranque. IDs estables: no renombrar al ampliar contenidos.
-export const VERSION='1.2.2-learning';
-export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Cultura general'];
+export const VERSION='1.3.0-academy';
+export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Latín','Griego','Artes escénicas','Cultura general'];
 export const courses=[...schoolYears,'Cultura general'];
 export const families=[
 {id:'nature',name:'Natural',emoji:'🌿',color:'#83c69b',accent:'#438e61',pet:'Brotín',rarity:'Común',subject:'Biología'},
@@ -50,3 +50,5 @@ worlds.push(...[
 ['academy','Academia de ingeniería','🛠️','Tecnología',65],['artworld','Galería de las vanguardias','🎨','Educación Plástica',70],['philosophy','Ágora de filósofos','🏛️','Filosofía',75],['cosmos','Observatorio del cosmos','🔭','Física',82],['matworld','Dimensión matemática','♾️','Matemáticas',90],['finalworld','Santuario del conocimiento','👑','Cultura general',99]
 ].map(([id,name,icon,subject,level])=>({id,name,icon,subject,level})));
 missions.push(...[1,3,5,10,15,21].map(target=>({id:'boss-win-'+target,name:'Vence a '+target+' guardianes distintos',kind:'bossWins',target,coins:target*12})));
+
+for(const [kind,label,targets] of [['correct','Respuestas correctas',[25,50,100,250,500,1000,2500,5000,10000]],['concepts','Conceptos aprendidos',[5,10,25,50,100,200,500]],['bossWins','Guardianes vencidos',[25,30,40,50]],['expeditions','Expediciones completadas',[5,15,30,60,100,200,300,500]]])for(const target of targets)missions.push({id:'academy-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(250,Math.max(5,Math.round(target/4)))});
