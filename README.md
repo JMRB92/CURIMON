@@ -1,4 +1,4 @@
-# CURIMON 1.4 — MASTERY
+# CURIMON 1.5 — KNOWLEDGE
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -40,3 +40,11 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates online
 - 2460 combinaciones SVG distintas comprobadas (formas procedurales por especie, etapa y afinidad, no ilustraciones individuales). Mejora de siluetas y crestas.
 - Misma clave de guardado y esquema 2. Carga la copia válida más reciente; si ambas fallan, se bloquea escritura y permite exportar datos de recuperación. No cambia la curva de 662246 XP ni los niveles educativos. No se modificó main.
 - Pruebas ejecutadas: 24 escenarios de integración inicial, 29 finales (incluyen cinco puertas, 50 guardianes, 60 minijuegos, 84 días de calendario y DOM simulado), y 1520 problemas verificados con oráculo independiente. Scripts Node actualizados. La interfaz real, instalación offline y accesibilidad móvil requieren pruebas de navegador; pendiente cobertura íntegra de saberes y competencias, ampliar biblioteca sin duplicación conceptual, equilibrio con alumnado, más misiones e identidad gráfica.
+
+## Knowledge 1.5
+- 11200 actividades totales, 10530 activas; 5144 en Bachillerato (2164 y 2980), 382 de 6.º Primaria. 1419 actividades añadidas tras deduplicar por curso/enunciado; incluye 1320 variantes numéricas generadas y comprobadas antes de deduplicar, y 162 fichas conceptuales o lingüísticas generadas. No son 1419 saberes distintos.
+- Todas las entradas del catálogo actual tienen al menos una actividad; 13 entradas de ESO previamente vacías cubiertas. Esto no certifica el currículo completo ni todas las competencias/optativas.
+- 370 misiones (245 académicas nuevas, más siete de pruebas de dominio): objetivos por materia, curso y conceptos distintos, cobro automático y lista paginada. Prueba opcional de cinco conceptos, sin pistas, con feedback inmediato, premio adicional máximo una vez por curso y día activo. Selección de preguntas por conceptos, no por cantidad de variantes.
+- Guardado mantiene clave y esquema anteriores, sin Firebase ni cambios de curva. HTML autónomo actualizado.
+- CI anterior: 26/26 pruebas Node y sintaxis superadas en ejecución 48141593713. Primera prueba Chromium bloqueada por incompatibilidad de Ubuntu 26.04 con Playwright fijado; se cambia a Ubuntu 24.04. El flujo final se comprueba por commit, no se presupone aprobado.
+- Pendiente: ampliar contenidos y variedad hasta objetivo, verificar currículo y respuestas conceptuales, prueba con alumnado, diseño gráfico y equilibrio a largo plazo. main permanece intacta.
