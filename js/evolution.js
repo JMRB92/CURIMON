@@ -1,9 +1,9 @@
 // CURIMON 1.1: configuración y reglas de juego.
 export const MODES=[['daily','Todos los días'],['school','De lunes a viernes'],['weekend','Fines de semana']];
-export const bands=[{min:0,max:0,name:'Infantil',courses:['Infantil']},{min:1,max:7,name:'Primaria · primer ciclo',courses:['1.º Primaria','2.º Primaria']},{min:8,max:14,name:'Primaria · segundo ciclo',courses:['3.º Primaria','4.º Primaria']},{min:15,max:20,name:'Primaria · tercer ciclo',courses:['5.º Primaria','6.º Primaria']},{min:21,max:30,name:'1.º ESO',courses:['1.º ESO']},{min:31,max:40,name:'2.º ESO',courses:['2.º ESO']},{min:41,max:50,name:'3.º ESO',courses:['3.º ESO']},{min:51,max:60,name:'4.º ESO',courses:['4.º ESO']},{min:61,max:80,name:'1.º Bachillerato',courses:['1.º Bachillerato']},{min:81,max:100,name:'2.º Bachillerato',courses:['2.º Bachillerato']}];
+export const bands=[{min:0,max:15,name:'6.º de Primaria',courses:['6.º Primaria']},{min:16,max:30,name:'1.º ESO',courses:['1.º ESO']},{min:31,max:40,name:'2.º ESO',courses:['2.º ESO']},{min:41,max:50,name:'3.º ESO',courses:['3.º ESO']},{min:51,max:60,name:'4.º ESO',courses:['4.º ESO']},{min:61,max:80,name:'1.º Bachillerato',courses:['1.º Bachillerato']},{min:81,max:100,name:'2.º Bachillerato',courses:['2.º Bachillerato']}];
 export const band=l=>bands.find(x=>l>=x.min&&l<=x.max)||bands[0];
 export const schoolYears=bands.flatMap(b=>b.courses);
-export const allowed=(q,l)=>band(l).courses.includes(q.course);
+export const allowed=(q,l)=>!q.retiredForProgression&&band(l).courses.includes(q.course);
 export const curriculumSources={Infantil:['RD 95/2022','Decreto 98/2022 Extremadura'],Primaria:['RD 157/2022','Decreto 107/2022 Extremadura'],ESO:['RD 217/2022','Decreto 110/2022 Extremadura'],Bachillerato:['RD 243/2022','Decreto 109/2022 Extremadura']};
 export const infantAreas=['Crecimiento en Armonía','Descubrimiento y Exploración del Entorno','Comunicación y Representación de la Realidad'];
 export const primaryAreas=['Conocimiento del Medio Natural, Social y Cultural','Educación Artística','Educación Física','Lengua Castellana y Literatura','Lengua Extranjera','Matemáticas','Educación en Valores Cívicos y Éticos'];
