@@ -35,7 +35,7 @@ const speciesMotifs={
  legend:['M0-11Q9-4 6 4Q3 11-3 8Q-11 2 0-11Z','M0-10Q11-10 11 0Q11 10 0 10Q-11 10-11 0Q-11-10 0-10M0-5Q5-5 5 0Q5 5 0 5Q-5 5-5 0Q-5-5 0-5','M-12 6Q-4-10 8-9Q13 2 0 9Q-7 11-12 6M-7 5L7-5','M0-11L9-4L6 9H-6L-9-4Z M0-11V9M-9-4H9','M-11 5L-8-8L0-2L8-8L11 5Z M-11 8H11']
 };
 export function motifPath(p){return speciesMotifs[p.family]?.[speciesFor(p)?.shape||0]||'';}
-function individualMark(p,c,e,l){const d=motifPath(p);if(!d)return '';return '<g data-species-mark="'+speciesFor(p).id+'" transform="translate(100 '+(l>=21?139:130)+') scale('+(l>=21?.72:1.04)+')"><circle r="14" fill="'+c+'" stroke="'+e+'" stroke-width="1.5"/><path d="'+d+'" stroke="'+e+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>';}
+function individualMark(p,c,e,l){const d=motifPath(p);if(!d)return '';return '<g data-species-mark="'+speciesFor(p).id+'" transform="translate('+(l>=21?'130 132':'100 130')+') scale('+(l>=21?.72:1.04)+')"><circle r="14" fill="'+c+'" stroke="'+e+'" stroke-width="1.5"/><path d="'+d+'" stroke="'+e+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>';}
 function familyFace(id,e){const details={
 nature:'M50 110l-6-6m8 10-8-1m106-3 6-6m-8 10 8-1',
 tech:'M52 82h11m74 0h11M49 116h9m84 0h9',
