@@ -1,3 +1,4 @@
+import {academyContent} from './academy-content.js';
 import {sixth} from './sixth-content.js';
 import {expansion} from './expansion-content.js';
 import {bachillerato} from './bachillerato-content.js';
@@ -46,3 +47,5 @@ content.push(...rcContent);
 
 content.push(...schoolContent);const prompts=new Set(content.map(q=>q.course+'|'+q.prompt));for(const q of [...bachillerato,...expansion]){const key=q.course+'|'+q.prompt;if(!prompts.has(key)){content.push(q);prompts.add(key);}}for(const q of content){q.stage??=q.course.includes('Bach')?'Bachillerato':q.course.includes('ESO')?'ESO':q.course.includes('Primaria')?'Primaria':q.course==='Infantil'?'Infantil':'Complementario';q.area??=q.subject;q.curricularReference=curriculumSources[q.stage]||[];q.review??='pending';}
 for(const q of content)if(q.course==='6.º Primaria')q.retiredForProgression=true;content.push(...sixth);
+
+{const keys=new Set(content.map(q=>q.course+'|'+q.prompt));for(const q of academyContent){const key=q.course+'|'+q.prompt;if(!keys.has(key)){content.push(q);keys.add(key);}}}
