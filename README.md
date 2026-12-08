@@ -1,4 +1,4 @@
-# CURIMON 1.3 — ACADEMY
+# CURIMON 1.4 — MASTERY
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -32,3 +32,11 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates online
 - Guardado mantiene clave curimon_evolution_v2 y esquema 2. Selecciona la copia más reciente entre IndexedDB y localStorage.
 - Comprobaciones ejecutadas en JavaScript y DOM simulado: 31 integración + 12 de minijuegos (incluidas 1200 partidas). No se ha verificado navegador real, PWA offline ni el despliegue. Pruebas Node incluidas para reproducir.
 - Sin Firebase, sin costes ni modificación de main. Objetivos 100000 actividades, cobertura legal completa, diseño, equilibrio integral y profundidad de aventuras pendientes.
+
+## Mastery 1.4 (desarrollo)
+- 9781 actividades totales, 9111 activas; 3986 de Bachillerato (1700 de 1.º, 2286 de 2.º). 1536 actividades nuevas respecto a Academy, tras deduplicar por curso/enunciado. Incluyen 19 nuevos modelos numéricos y 51 fichas conceptuales nuevas. El banco no equivale a cobertura curricular completa.
+- 59 entradas del catálogo de ESO (comunes, opciones y optativas, organizadas por curso), actualización normativa Decreto 155/2026 de 28 de julio, aplicable 2026–2027; 21 fichas iniciales de optativas. La clasificación de actividades sigue siendo preliminar. Fuentes: https://doe.juntaex.es/otrosFormatos/html.php?anio=2022&doe=1640o&xml=2022040165 y https://doe.juntaex.es/eli/es-ex/d/2026/07/28/155.
+- 500 expediciones, 30 recompensas de huevos salvajes deterministas tras completar cuarta ruta de cada mundo; sin coste, recogida automática y reserva. 118 misiones, 60 minijuegos, 50 guardianes. Combates locales con equipos de 2–3 criaturas, 24 habilidades de afinidad, relevos, cargas del rival y premios únicos por modalidad. Sin Firebase.
+- 2460 combinaciones SVG distintas comprobadas (formas procedurales por especie, etapa y afinidad, no ilustraciones individuales). Mejora de siluetas y crestas.
+- Misma clave de guardado y esquema 2. Carga la copia válida más reciente; si ambas fallan, se bloquea escritura y permite exportar datos de recuperación. No cambia la curva de 662246 XP ni los niveles educativos. No se modificó main.
+- Pruebas ejecutadas: 24 escenarios de integración inicial, 29 finales (incluyen cinco puertas, 50 guardianes, 60 minijuegos, 84 días de calendario y DOM simulado), y 1520 problemas verificados con oráculo independiente. Scripts Node actualizados. La interfaz real, instalación offline y accesibilidad móvil requieren pruebas de navegador; pendiente cobertura íntegra de saberes y competencias, ampliar biblioteca sin duplicación conceptual, equilibrio con alumnado, más misiones e identidad gráfica.
