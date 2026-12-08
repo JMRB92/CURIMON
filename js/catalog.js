@@ -2,7 +2,7 @@ import {schoolYears,careRules} from './evolution.js';
 import {extraGames} from './extra-games.js';
 import {furniture,clothing} from './customization.js';
 // Catálogos de arranque. IDs estables: no renombrar al ampliar contenidos.
-export const VERSION='1.2.1-adventure';
+export const VERSION='1.2.2-learning';
 export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Cultura general'];
 export const courses=[...schoolYears,'Cultura general'];
 export const families=[
