@@ -1,4 +1,4 @@
-# CURIMON 1.6 — DISCOVERY
+# CURIMON 1.7 — WORKSHOP
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -55,3 +55,11 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates online
 - Práctica por tema, tablas accesibles, arena visual con sprites existentes y símbolos, rutas compactas, cuidado directo con existencias que caben en la necesidad restante, minijuegos bloqueados agrupados. No son ilustraciones individuales nuevas.
 - Simulación determinista, respuestas siempre correctas, máximo 40 por día activo, cuidando una criatura y sin expediciones, combates ni pruebas de dominio: juego normal diario 936 días activos / 37439 respuestas; con retos sin pistas 876 días activos / 35021 respuestas. Calendario escolar: 1226 días naturales; fines de semana: 3066 días naturales, en ambos casos 876 activos. Salud mínima 100 en este escenario, cinco puertas superadas y 699 bonus únicos. No es una estimación de duración real con alumnado; sigue pendiente ajustar economía y duración con pruebas reales.
 - Guardado compatible con esquema y clave previos, HTML autónomo actualizado, sin Firebase ni cambios de main. CI de cambios iniciales de Discovery superada (48144837605); comprobar el commit final antes de publicar. Pendientes: ampliación curricular exhaustiva, revisión humana de preguntas y prueba con alumnado real, mayor diversidad de ilustraciones y diseño, equilibrio final.
+
+## Workshop 1.7
+- 11428 actividades totales, 10758 activas, 5287 de Bachillerato (2224 y 3063), 401 de 6.º Primaria. 80 talleres originales: 54 de relación de conceptos y 26 de secuencias, 44 de Bachillerato. 936 claves conceptuales activas según agrupación actual, 439 misiones (307 académicas). No equivale a cobertura curricular íntegra.
+- Talleres disponibles en pruebas sin pistas y guardianes, con orden de opciones aleatorio por sesión y corrección detallada al responder. Pruebas de dominio equilibradas por tipo, materia y concepto en lugar de número de variantes. Talleres nuevos otorgan 5 XP adicionales; se mantienen reglas contra recompensas repetidas.
+- 12 siluetas de familia diferenciadas y cinco marcas de especie. Ficha por criatura, vista previa de seis formas y estadísticas. 360 SVG distintos comprobados para una afinidad fija; son gráficos procedurales, no 360 ilustraciones individuales. Previsualizaciones no desbloquean evoluciones.
+- Reanudar la ruta del mundo actual ya visitado cuesta 0 energía; cambiar de mundo mantiene 10 de energía y sus requisitos. Se conservan XP, calendario, inventario, criaturas y esquema/clave de guardado, sin Firebase ni cambios de main.
+- Simulación determinista, máximo 40 aciertos por día activo, una criatura y cuidado de necesidades, sin aventuras, combates ni pruebas de dominio: 869 días y 34756 respuestas hasta nivel 100, 80 respuestas de evolución, salud mínima 100. No es duración real garantizada. Comparación 1.6: 876 días con el mismo escenario.
+- Verificación: 160 pruebas de dominio simuladas, 360 formas comprobadas, viaje entre mundos y retroalimentación en DOM simulado; CI del commit f2dbe276e182a63775c70806faf2a1f03e99d332 superada, incluida Chromium. Revisar la ejecución del commit final. Queda revisión académica humana, ampliación de variedad curricular, ilustración artística individual y validación de equilibrio con alumnado real.
