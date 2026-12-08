@@ -4,6 +4,7 @@ export const bands=[{min:0,max:15,name:'6.º de Primaria',courses:['6.º Primari
 export const band=l=>bands.find(x=>l>=x.min&&l<=x.max)||bands[0];
 export const schoolYears=bands.flatMap(b=>b.courses);
 export const allowed=(q,l)=>!q.retiredForProgression&&band(l).courses.includes(q.course);
+export const canReview=(q,l)=>!q.retiredForProgression&&schoolYears.includes(q.course)&&schoolYears.indexOf(q.course)<=schoolYears.indexOf(band(l).courses[0]);
 export const curriculumSources={Infantil:['RD 95/2022','Decreto 98/2022 Extremadura'],Primaria:['RD 157/2022','Decreto 107/2022 Extremadura'],ESO:['RD 217/2022','Decreto 110/2022 Extremadura','Decreto 155/2026 Extremadura'],Bachillerato:['RD 243/2022','Decreto 109/2022 Extremadura']};
 export const infantAreas=['Crecimiento en Armonía','Descubrimiento y Exploración del Entorno','Comunicación y Representación de la Realidad'];
 export const primaryAreas=['Conocimiento del Medio Natural, Social y Cultural','Educación Artística','Educación Física','Lengua Castellana y Literatura','Lengua Extranjera','Matemáticas','Educación en Valores Cívicos y Éticos'];
@@ -26,7 +27,7 @@ export const activeLimit=l=>Math.min(6,1+Math.floor(l/20));
 export const prices={Común:500,Rara:1500,Épica:4000,Legendaria:10000};
 export const rarityLevels={Común:0,Rara:20,Épica:40,Legendaria:80};
 export const careRules={apple:[15,3,1],sandwich:[30,6,2],meal:[60,12,4],glasswater:[15,3,1],water:[40,6,2],toy:[20,6,2],medicine:[25,15,3],potion:[50,30,5]};
-export const rewardFor=q=>({xp:[0,5,10,20][Math.max(1,Math.min(3,q.difficulty||1))]+(q.id.startsWith('workshop17-')?5:0),coins:[0,1,2,4][Math.max(1,Math.min(3,q.difficulty||1))]});
+export const rewardFor=q=>({xp:[0,5,10,20][Math.max(1,Math.min(3,q.difficulty||1))]+(/^(workshop17-|cases18-)/.test(q.id)?5:0),coins:[0,1,2,4][Math.max(1,Math.min(3,q.difficulty||1))]});
 export function consumeDay(p){if(p.egg||p.reserve||p.hibernating)return;let n=p.needs;n.food=clampStat(n.food-20);n.water=clampStat(n.water-25);n.joy=clampStat(n.joy-15);n.energy=100;let loss=(n.food===0?10:n.food<25?5:0)+(n.water===0?15:n.water<25?10:0)+(n.joy<25?5:0);n.health=clampStat(n.health+(loss?-loss:n.food>50&&n.water>50&&n.joy>50?5:0));if(!n.health){p.hibernating=true;p.sleep=false;}}
 export function advanceCalendar(s,now){let d=new Date(s.last);if(!Number.isFinite(d.getTime())||d.getTime()>now)return;d.setHours(0,0,0,0);let end=dayKey(now),steps=0;while(dayKey(d)<end&&steps++<3660){d.setDate(d.getDate()+1);let k=dayKey(d);if(s.settings.pending&&k>=s.settings.pending.at){s.settings.mode=s.settings.pending.mode;s.settings.pending=null;}if(dayActive(s.settings,d))for(let p of s.pets)consumeDay(p);}s.day=dayKey(now);s.last=now;}
 export function specialization(p){let entries=Object.entries(p.knowledge||{}).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));let totals={};for(const [k,v] of entries){let r=routes[k]||'Generalista';totals[r]=(totals[r]||0)+v;}return {route:Object.entries(totals).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Generalista',subject:entries[0]?.[0]||'Cultura general'};}
