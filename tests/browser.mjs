@@ -20,12 +20,15 @@ await act('speciesMenu','nature');await act('speciesEgg','nature-0');
 async function answer(){const prompt=await page.locator('#modal-body h3').textContent();const q=content.find(q=>q.prompt===prompt&&q.course==='6.º Primaria'&&!q.retiredForProgression);assert.ok(q,prompt);if(q.type==='number'||q.type==='text'){await page.locator('#response').fill(String(q.answer));await page.locator('#answer-form button[type=submit]').click();}else await act('answer',String(q.answer));}
 for(let i=0;i<3;i++){await act('hatch');await answer();await act('finish');}
 await page.locator('#app .stats').waitFor();assert.match(await page.locator('#app').textContent(),/Nivel 1/);
-await act('nav','discover');await act('nav','academy');await act('trialBegin');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);
+await act('challenge');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);await answer();assert.match(await page.locator('#modal-body').textContent(),/XP extra/);await act('finish');
+await act('nav','discover');await act('nav','academy');assert.ok(await page.locator('summary').getByText('Elegir tema',{exact:true}).count()>0);await act('trialBegin');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);
 for(let i=0;i<5;i++){await answer();await act('trialNext');}assert.match(await page.locator('#modal-body').textContent(),/5\/5 aciertos/);
 await act('trialExit');assert.match(await page.locator('#app').textContent(),/5\/5/);
-await page.locator('#nav button[data-id="home"]').click();await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:20000});await page.waitForFunction(()=>{try{const s=JSON.parse(localStorage.getItem('curimon_evolution_v2'));return s?.trialBest?.['6.º Primaria']===5;}catch{return false;}});
+await page.locator('#nav button[data-id="home"]').click();await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:20000});await page.waitForFunction(()=>{try{const s=JSON.parse(localStorage.getItem('curimon_evolution_v2'));return s?.trialBest?.['6.º Primaria']===5&&Object.keys(s.challengeBonuses||{}).length===1;}catch{return false;}});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento horizontal móvil');
 await context.setOffline(true);await page.reload();await page.locator('#app .stats').waitFor();assert.match(await page.locator('#app').textContent(),/Brotín/);await act('nav','discover');await act('nav','academy');assert.match(await page.locator('#app').textContent(),/5\/5/);
 assert.deepEqual(errors,[]);console.log('Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados.');
+
+await context.setOffline(false);await page.setViewportSize({width:320,height:640});await act('nav','home');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento 320 px');
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
