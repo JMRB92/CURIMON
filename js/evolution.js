@@ -4,7 +4,7 @@ export const bands=[{min:0,max:15,name:'6.º de Primaria',courses:['6.º Primari
 export const band=l=>bands.find(x=>l>=x.min&&l<=x.max)||bands[0];
 export const schoolYears=bands.flatMap(b=>b.courses);
 export const allowed=(q,l)=>!q.retiredForProgression&&band(l).courses.includes(q.course);
-export const curriculumSources={Infantil:['RD 95/2022','Decreto 98/2022 Extremadura'],Primaria:['RD 157/2022','Decreto 107/2022 Extremadura'],ESO:['RD 217/2022','Decreto 110/2022 Extremadura'],Bachillerato:['RD 243/2022','Decreto 109/2022 Extremadura']};
+export const curriculumSources={Infantil:['RD 95/2022','Decreto 98/2022 Extremadura'],Primaria:['RD 157/2022','Decreto 107/2022 Extremadura'],ESO:['RD 217/2022','Decreto 110/2022 Extremadura','Decreto 155/2026 Extremadura'],Bachillerato:['RD 243/2022','Decreto 109/2022 Extremadura']};
 export const infantAreas=['Crecimiento en Armonía','Descubrimiento y Exploración del Entorno','Comunicación y Representación de la Realidad'];
 export const primaryAreas=['Conocimiento del Medio Natural, Social y Cultural','Educación Artística','Educación Física','Lengua Castellana y Literatura','Lengua Extranjera','Matemáticas','Educación en Valores Cívicos y Éticos'];
 export const routes={'Matemáticas':'Ciencia','Física':'Ciencia','Química':'Ciencia','Biología':'Ciencia','Geología':'Ciencia','Tecnología':'Tecnología','Digitalización':'Tecnología','Inteligencia artificial':'Tecnología','Lengua':'Humanidades','Inglés':'Humanidades','Historia':'Humanidades','Geografía':'Humanidades','Filosofía':'Humanidades','Economía':'Humanidades','Música':'Arte','Educación Plástica':'Arte','Educación Física':'Deporte','Cultura general':'Generalista','Latín':'Humanidades','Griego':'Humanidades','Artes escénicas':'Arte'};
