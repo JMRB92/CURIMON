@@ -1,4 +1,4 @@
-# CURIMON 1.7 — WORKSHOP
+# CURIMON 1.8 — JOURNEY
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -63,3 +63,11 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates online
 - Reanudar la ruta del mundo actual ya visitado cuesta 0 energía; cambiar de mundo mantiene 10 de energía y sus requisitos. Se conservan XP, calendario, inventario, criaturas y esquema/clave de guardado, sin Firebase ni cambios de main.
 - Simulación determinista, máximo 40 aciertos por día activo, una criatura y cuidado de necesidades, sin aventuras, combates ni pruebas de dominio: 869 días y 34756 respuestas hasta nivel 100, 80 respuestas de evolución, salud mínima 100. No es duración real garantizada. Comparación 1.6: 876 días con el mismo escenario.
 - Verificación: 160 pruebas de dominio simuladas, 360 formas comprobadas, viaje entre mundos y retroalimentación en DOM simulado; CI del commit f2dbe276e182a63775c70806faf2a1f03e99d332 superada, incluida Chromium. Revisar la ejecución del commit final. Queda revisión académica humana, ampliación de variedad curricular, ilustración artística individual y validación de equilibrio con alumnado real.
+
+## Journey 1.8
+- 11480 actividades totales, 10810 activas; 5318 de Bachillerato (2237 y 3081). 406 de 6.º Primaria. 52 casos originales de selección múltiple (31 de Bachillerato), 988 claves conceptuales activas, 447 misiones.
+- Selección múltiple integrada en aprendizaje, pruebas y combates. Comprobación por conjunto exacto, explicación y soluciones después de responder. Los casos nuevos reciben 5 XP extra sobre la recompensa de dificultad.
+- Repaso sin pistas de contenidos previos: registra consolidación en días distintos, sin XP ni monedas por cursos anteriores. Agrupación de repasos por concepto; excluye cursos futuros.
+- Cinco roles de combate según especie: equilibrada, resistente (+1 vitalidad), atacante (+1 ataque desde nivel 21), sanadora (+1 cura) y táctica (empieza con una carga especial). Reserva voluntaria manteniendo al menos una criatura activa.
+- Conserva claves de almacenamiento, XP, niveles, criaturas, objetos e historial. Sin Firebase ni publicación en main. HTML autónomo actualizado.
+- 15 comprobaciones de integración, incluidas 80 pruebas de dominio simuladas. Pruebas reproducibles añadidas. Verificar CI del commit final. Pendiente: revisión curricular exhaustiva y humana, ilustraciones originales individuales y equilibrio con jugadores reales.
