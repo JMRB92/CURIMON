@@ -1,3 +1,4 @@
+import {workshop17} from './workshop17.js';
 import {reasoning16} from './reasoning16.js';
 import {data16} from './data16.js';
 import {coverage15} from './coverage15.js';
@@ -66,3 +67,5 @@ for(const q of content)if(q.course==='6.º Primaria')q.retiredForProgression=tru
 {const keys=new Set(content.map(q=>q.course+'|'+q.prompt));for(const q of coverage15){const key=q.course+'|'+q.prompt;if(!keys.has(key)){q.stage=q.course.includes('Bach')?'Bachillerato':q.course.includes('ESO')?'ESO':'Primaria';q.area=assignArea(q);q.curricularReference=curriculumSources[q.stage]||[];content.push(q);keys.add(key);}}}
 
 {const keys=new Set(content.map(q=>q.course+'|'+q.prompt));for(const q of [...reasoning16,...data16]){const key=q.course+'|'+q.prompt;if(!keys.has(key)){q.stage=q.course.includes('Bach')?'Bachillerato':q.course.includes('ESO')?'ESO':'Primaria';q.area=assignArea(q);q.curricularReference=curriculumSources[q.stage]||[];content.push(q);keys.add(key);}}}
+
+{const keys=new Set(content.map(q=>q.course+'|'+q.prompt));for(const q of workshop17){const key=q.course+'|'+q.prompt;if(!keys.has(key)){q.stage=q.course.includes('Bach')?'Bachillerato':q.course.includes('ESO')?'ESO':'Primaria';q.area=assignArea(q);q.curricularReference=curriculumSources[q.stage]||[];content.push(q);keys.add(key);}}}
