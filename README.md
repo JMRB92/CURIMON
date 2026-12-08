@@ -1,9 +1,9 @@
-# CURIMON 1.2.1 — ADVENTURE
+# CURIMON 1.2.2 — LEARNING
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
 ## Reglas
-- Huevo: 3 actividades de Infantil. Niveles 1–20 Primaria, 21–40 ESO inicial, 41–60 ESO superior, 61–80 y 81–100 Bachillerato. Misiones evolutivas en 20,40,60,80,99. XP creciente. Selección estricta por curso, sin acumular XP más allá de la puerta.
+- Huevo: 3 actividades de 6.º Primaria. Niveles 1–15 6.º Primaria, 16–40 ESO inicial, 41–60 ESO superior, 61–80 y 81–100 Bachillerato. Misiones evolutivas en 20,40,60,80,99. XP creciente. Selección estricta por curso, sin acumular XP más allá de la puerta.
 - Días activos: diario, lunes a viernes o fin de semana. Cambios el siguiente lunes. Vacaciones congelan cuidados y recompensas. Visitas de descanso permiten aprender sin premio. Sin castigo por entrar en día de descanso.
 - Alimentación -20, agua -25 y felicidad -15 por día activo. Vida baja cuando las necesidades son críticas. Hibernación a cero y recuperación parcial tras 3 actividades distintas. Descanso de energía gratis una vez por día; explorar cuesta 10. Cuidar no da XP extra.
 - CURICOINS: retos 1/2/4, XP 5/10/20, solo una recompensa por actividad en 24h. Cuidado gana recursos tras 1–5 retos, sin moneda extra. Minijuegos: hasta 3 distintos premiados por día activo. Huevos adicionales 500/1500/4000/10000. Reserva sin consumo.
@@ -20,3 +20,6 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates por ah
 
 ## Adventure
 30 mundos, 360 expediciones, 21 guardianes en arena local, 75 misiones. Ataque, defensa y cura mediante retos sin pistas; premio único por guardián. Sin daño en la vida real de la criatura ni Firebase. Selección de preguntas prioriza pendientes y errores. La cobertura curricular completa, la variedad de contenidos, el equilibrio a largo plazo y el multijugador siguen pendientes.
+
+## Learning 1.2.2
+6.º Primaria desde el huevo hasta nivel 15; 1.º ESO del 16 al 30. Contenido antiguo de Infantil y Primaria se conserva para el historial, no para progresión. 271 actividades nuevas de 6.º Primaria. Recompensas de misiones y expediciones automáticas; recursos de cuidado ganados se aplican si son necesarios o se guardan en la mochila. Energía: 100, explorar −10, arena −15, descanso diario gratuito y reinicio en día activo. Sin coste energético para aprender.
