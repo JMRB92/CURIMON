@@ -1,4 +1,4 @@
-# CURIMON 1.8 — JOURNEY
+# CURIMON 1.9 — POLISH
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -71,3 +71,10 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates online
 - Cinco roles de combate según especie: equilibrada, resistente (+1 vitalidad), atacante (+1 ataque desde nivel 21), sanadora (+1 cura) y táctica (empieza con una carga especial). Reserva voluntaria manteniendo al menos una criatura activa.
 - Conserva claves de almacenamiento, XP, niveles, criaturas, objetos e historial. Sin Firebase ni publicación en main. HTML autónomo actualizado.
 - 15 comprobaciones de integración, incluidas 80 pruebas de dominio simuladas. Pruebas reproducibles añadidas. Verificar CI del commit final. Pendiente: revisión curricular exhaustiva y humana, ilustraciones originales individuales y equilibrio con jugadores reales.
+
+## Polish 1.9
+- 11590 actividades totales, 10920 activas, 5329 de Bachillerato (2244 y 3085), 407 de 6.º Primaria. 1098 claves conceptuales activas, 490 misiones (358 académicas).
+- Refuerzo de 110 preguntas originales para las 46 entradas con menos de cinco claves conceptuales. Las 121 entradas curso/materia del catálogo existente tienen ahora al menos cinco. No constituye una verificación exhaustiva del currículo oficial ni una revisión docente independiente. Contenidos con revisión académica pendiente.
+- 60 emblemas vectoriales individuales dibujados en código, rasgos faciales por familia y conservación de la paleta elegida en las vistas evolutivas. 360 combinaciones de forma verificadas. No son 360 ilustraciones artísticas independientes.
+- Sin cambios en curva, energía, reglas de combate, claves o esquema de guardado, Firebase o main. HTML autónomo actualizado. Comprobadas 8 condiciones de integración y añadidas dos pruebas Node y una ampliación de Chromium. El commit de partida 97273d1f4e5955181bc4ad3e6330889ce7f0efdb pasó CI (48150195067); consultar resultado del nuevo commit.
+- Pendientes de validación externa: revisión completa de saberes y competencias oficiales y respuestas conceptuales, prueba con alumnado real y equilibrio a largo plazo. No se declaran cerrados esos aspectos mediante pruebas técnicas.
