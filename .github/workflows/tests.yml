@@ -1,0 +1,20 @@
+name: CURIMON tests
+on:
+  push:
+    branches:
+      - academy-1.3
+      - main
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: find js -name '*.js' -print0 | xargs -0 -n 1 node --check
+      - run: node --check sw.js
