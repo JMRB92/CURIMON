@@ -1,4 +1,4 @@
-# CURIMON 1.2.2 — LEARNING
+# CURIMON 1.3 — ACADEMY
 
 PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
 
@@ -10,7 +10,7 @@ PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia pres
 - Banco inicial de Infantil y Primaria añadido. Referencias RD 95/2022, 157/2022, 217/2022, 243/2022 y decretos extremeños 98/2022, 107/2022, 110/2022, 109/2022. Etiquetas preliminares, no certificación de cobertura de todos los saberes o modificaciones. Contenido pendiente de auditoría didáctica.
 
 ## Pruebas
-npm test. GitHub Pages desde main / root. Sin sincronización ni combates por ahora.
+npm test. GitHub Pages desde main / root. Sin sincronización ni combates online.
 
 ## Ampliación 1.2 (en desarrollo)
 - 662246 XP totales, nivel 99: 40000 XP. Puertas: 5/10/15/20/30 retos. Pendiente equilibrar con misiones de mayor valor educativo.
@@ -23,3 +23,12 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates por ah
 
 ## Learning 1.2.2
 6.º Primaria desde el huevo hasta nivel 15; 1.º ESO del 16 al 30. Contenido antiguo de Infantil y Primaria se conserva para el historial, no para progresión. 271 actividades nuevas de 6.º Primaria. Recompensas de misiones y expediciones automáticas; recursos de cuidado ganados se aplican si son necesarios o se guardan en la mochila. Energía: 100, explorar −10, arena −15, descanso diario gratuito y reinicio en día activo. Sin coste energético para aprender.
+
+## Academy 1.3 (rama de desarrollo)
+- 8245 actividades totales, 7575 activas; 2476 de Bachillerato (1129 y 1347). 1334 actividades nuevas tras deduplicar, 64 fichas conceptuales nuevas y variantes numéricas. No equivale a cobertura curricular completa.
+- Catálogo estatal de materias comunes y modalidades de Bachillerato, incluyendo ambas vías de Artes. Fuentes consolidadas: RD 157/2022, RD 217/2022, RD 243/2022 (actualización 02/07/2026); modificación extremeña Decreto 73/2025. Academia muestra cobertura por materia; quedan saberes, competencias, optativas y verificación académica.
+- Adaptación por desempeño, seguimiento de conceptos, repaso, requisitos de diversidad en las cinco evoluciones; progreso de partidas existente conservado. Las nuevas evoluciones tienen marcas gráficas de afinidad, no ilustraciones individuales.
+- 30 mundos, 480 expediciones, 50 guardianes, 103 misiones y 60 minijuegos. Habilidad especial según afinidad, defensa y cura. No hay todavía captura salvaje ni equipos avanzados.
+- Guardado mantiene clave curimon_evolution_v2 y esquema 2. Selecciona la copia más reciente entre IndexedDB y localStorage.
+- Comprobaciones ejecutadas en JavaScript y DOM simulado: 31 integración + 12 de minijuegos (incluidas 1200 partidas). No se ha verificado navegador real, PWA offline ni el despliegue. Pruebas Node incluidas para reproducir.
+- Sin Firebase, sin costes ni modificación de main. Objetivos 100000 actividades, cobertura legal completa, diseño, equilibrio integral y profundidad de aventuras pendientes.
