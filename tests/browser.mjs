@@ -1,0 +1,31 @@
+// Real Chromium smoke test. Run with npm install --no-save playwright and npx playwright install chromium.
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import assert from 'node:assert/strict';
+import {content} from '../js/content.js';
+const root=resolve(import.meta.dirname,'..');
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{try{let pathname=new URL(req.url,'http://localhost').pathname;let path=resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!path.startsWith(root+sep)){res.writeHead(403);res.end();return;}const body=await readFile(path);res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(body);}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
+let browser;
+try{
+browser=await chromium.launch({headless:true});
+const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,locale:'es-ES'});
+const page=await context.newPage();let errors=[];page.on('pageerror',e=>errors.push(String(e)));
+const act=(a,id)=>page.locator('button[data-act="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')).first().click();
+await page.goto(url);await page.locator('#settings-form').waitFor();await page.selectOption('#settings-form select','daily');await page.locator('#settings-form button[type=submit]').click();
+await act('speciesMenu','nature');await act('speciesEgg','nature-0');
+async function answer(){const prompt=await page.locator('#modal-body h3').textContent();const q=content.find(q=>q.prompt===prompt&&q.course==='6.º Primaria'&&!q.retiredForProgression);assert.ok(q,prompt);if(q.type==='number'||q.type==='text'){await page.locator('#response').fill(String(q.answer));await page.locator('#answer-form button[type=submit]').click();}else await act('answer',String(q.answer));}
+for(let i=0;i<3;i++){await act('hatch');await answer();await act('finish');}
+await page.locator('#app .stats').waitFor();assert.match(await page.locator('#app').textContent(),/Nivel 1/);
+await act('nav','discover');await act('nav','academy');await act('trialBegin');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);
+for(let i=0;i<5;i++){await answer();await act('trialNext');}assert.match(await page.locator('#modal-body').textContent(),/5\/5 aciertos/);
+await act('trialExit');assert.match(await page.locator('#app').textContent(),/5\/5/);
+await page.locator('#nav button[data-id="home"]').click();await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:20000});await page.waitForFunction(()=>{try{const s=JSON.parse(localStorage.getItem('curimon_evolution_v2'));return s?.trialBest?.['6.º Primaria']===5;}catch{return false;}});
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento horizontal móvil');
+await context.setOffline(true);await page.reload();await page.locator('#app .stats').waitFor();assert.match(await page.locator('#app').textContent(),/Brotín/);await act('nav','discover');await act('nav','academy');assert.match(await page.locator('#app').textContent(),/5\/5/);
+assert.deepEqual(errors,[]);console.log('Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados.');
+await context.close();
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
