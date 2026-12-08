@@ -1,3 +1,4 @@
+import {advancedGames} from './advanced-games.js';
 import {schoolYears,careRules} from './evolution.js';
 import {extraGames} from './extra-games.js';
 import {furniture,clothing} from './customization.js';
@@ -52,3 +53,5 @@ worlds.push(...[
 missions.push(...[1,3,5,10,15,21].map(target=>({id:'boss-win-'+target,name:'Vence a '+target+' guardianes distintos',kind:'bossWins',target,coins:target*12})));
 
 for(const [kind,label,targets] of [['correct','Respuestas correctas',[25,50,100,250,500,1000,2500,5000,10000]],['concepts','Conceptos aprendidos',[5,10,25,50,100,200,500]],['bossWins','Guardianes vencidos',[25,30,40,50]],['expeditions','Expediciones completadas',[5,15,30,60,100,200,300,500]]])for(const target of targets)missions.push({id:'academy-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(250,Math.max(5,Math.round(target/4)))});
+
+games.push(...advancedGames);
