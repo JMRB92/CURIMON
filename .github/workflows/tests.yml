@@ -5,6 +5,7 @@ on:
       - academy-1.3
       - hotfix-1.9.1
       - pwa-icons-1.9.1
+      - welcome-1.9.2
       - main
   pull_request:
 permissions:

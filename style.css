@@ -34,3 +34,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .answer-details{padding:9px 10px;margin:9px 0;border:1px solid #cbded2;border-radius:9px;background:#f8fbf8;color:#23483b;text-align:left}.answer-details dl{margin:8px 0}.answer-details dt{font-weight:700;margin-top:8px}.answer-details dd{margin:3px 0 0 12px}.answer-details ol{margin:8px 0;padding-left:1.6rem}.answer-details li{padding:3px 0}
 
 .multi-choice[aria-pressed=true]{background:#d9f3e3;border-color:#22865a;color:#173b2a;font-weight:700}.multi-choice{text-align:left;overflow-wrap:anywhere;white-space:normal}.answer-details ul{padding-left:1.6rem}
+
+/* Welcome screen: official artwork unchanged; accessible, no timed gate. */
+[hidden]{display:none!important}
+body.welcome-screen{background:linear-gradient(180deg,#e0f6f0,#cce8d7)}
+body.welcome-screen #app{max-width:none;padding:0;min-height:100vh;min-height:100dvh}
+.welcome{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:radial-gradient(circle at 82% 15%,#fff3b8 0 5%,transparent 5.3%),linear-gradient(160deg,#dff5f8,#f3f9dd 65%,#c4e7ca)}
+.welcome-landscape{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.welcome-landscape i{position:absolute;border-radius:50% 50% 0 0;width:130%;height:34%;bottom:-15%;background:#a2d5a8;left:-42%;transform:rotate(12deg)}
+.welcome-landscape i:nth-child(2){left:32%;bottom:-10%;background:#79bb91;transform:rotate(-13deg)}
+.welcome-landscape i:nth-child(3){left:-12%;bottom:-26%;height:43%;background:#4f9b74;transform:rotate(-4deg)}
+.welcome-content{width:min(100%,400px);display:grid;justify-items:center;gap:8px;text-align:center;padding:clamp(16px,4vw,28px);border:1px solid #fff9;border-radius:28px;background:#ffffffd9;box-shadow:0 12px 40px #275e4824;animation:welcome-enter .45s ease-out}
+.welcome-logo{display:block;width:clamp(96px,25vw,160px);height:auto;aspect-ratio:1;border-radius:24%;object-fit:contain;filter:drop-shadow(0 6px 12px #245a4730)}
+.welcome h1{font-size:clamp(2rem,8vw,3rem);line-height:1.04;letter-spacing:.045em;font-weight:900;color:#205d43;margin:6px 0 0}
+.welcome-tagline{font-size:1.15rem;font-weight:750;color:#28664b;margin:0}
+.welcome-intro{font-size:.95rem;line-height:1.4;margin:0;color:#3e6253}
+.welcome-resume{width:100%;display:flex;align-items:center;text-align:left;gap:10px;padding:8px 12px;border:1px solid #cfe3d5;border-radius:14px;background:#e8f4eb}
+.welcome-resume .pet{flex:0 0 58px;height:58px;width:58px;margin:0}
+.welcome-resume strong,.welcome-resume small{display:block;overflow-wrap:anywhere}
+.welcome-actions{width:100%;display:grid;gap:9px;margin-top:8px}
+.welcome-actions button{min-height:49px;font-size:1rem}
+.welcome-footer{font-size:.76rem;margin-top:5px;color:#456357}
+@keyframes welcome-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:650px){.welcome{padding:10px 16px}.welcome-content{gap:5px;padding:15px}.welcome-logo{width:92px}.welcome-resume .pet{width:44px;height:44px;flex-basis:44px}.welcome h1{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.welcome-content{animation:none}}

@@ -78,3 +78,6 @@ npm test. GitHub Pages desde main / root. Sin sincronización ni combates online
 - 60 emblemas vectoriales individuales dibujados en código, rasgos faciales por familia y conservación de la paleta elegida en las vistas evolutivas. 360 combinaciones de forma verificadas. No son 360 ilustraciones artísticas independientes.
 - Sin cambios en curva, energía, reglas de combate, claves o esquema de guardado, Firebase o main. HTML autónomo actualizado. Comprobadas 8 condiciones de integración y añadidas dos pruebas Node y una ampliación de Chromium. El commit de partida 97273d1f4e5955181bc4ad3e6330889ce7f0efdb pasó CI (48150195067); consultar resultado del nuevo commit.
 - Pendientes de validación externa: revisión completa de saberes y competencias oficiales y respuestas conceptuales, prueba con alumnado real y equilibrio a largo plazo. No se declaran cerrados esos aspectos mediante pruebas técnicas.
+
+## 1.9.2 — Bienvenida
+Pantalla inicial con icono oficial intacto, animación breve y respeto a movimiento reducido, nueva/continuar aventura y acceso a ajustes y copias. No se reinicia ninguna partida ni se modifica el almacenamiento. La bienvenida aparece al abrir o recargar, no al navegar entre apartados. Sin música añadida ni nuevas dependencias. Se actualiza la caché y el HTML autónomo.
