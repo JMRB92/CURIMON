@@ -30,5 +30,16 @@ export function assignArea(q){const rows=catalog.filter(m=>m.course===q.course);
 
 export function coverage(bank,course){return catalog.filter(m=>m.course===course).map(m=>{const questions=bank.filter(q=>!q.retiredForProgression&&q.course===m.course&&displayArea(q)===m.name);return {...m,count:questions.length,topics:new Set(questions.map(q=>q.topic).filter(Boolean)).size};});}
 
-// Display aliases only: preserve original question objects and learning keys.
-export function displayArea(q){const a=q.area||q.subject;const aliases={'4.º ESO':{'Física':'Física y Química','Química':'Física y Química','Biología':'Biología y Geología','Geología':'Biología y Geología','Economía':'Economía y Emprendimiento'},'1.º Bachillerato':{'Inteligencia artificial':'Inteligencia Artificial'},'2.º Bachillerato':{'Matemáticas Aplicadas a las CCSS II':'Matemáticas Aplicadas a las Ciencias Sociales II'}};return aliases[q.course]?.[a]||a;}
+// Display aliases leave stored questions and historical mastery keys intact.
+const displayAliases={
+  '1.º ESO':{'Digitalización':'Digitalización Básica'},
+  '4.º ESO':{'Física':'Física y Química','Química':'Física y Química','Biología':'Biología y Geología','Geología':'Biología y Geología','Economía':'Economía y Emprendimiento'},
+  '1.º Bachillerato':{'Inteligencia artificial':'Inteligencia Artificial'},
+  '2.º Bachillerato':{'Matemáticas Aplicadas a las CCSS II':'Matemáticas Aplicadas a las Ciencias Sociales II'}
+};
+
+export function displayArea(q){
+  const area=q.area||q.subject;
+  const aliases=displayAliases[q.course];
+  return aliases&&Object.hasOwn(aliases,area)?aliases[area]:area;
+}

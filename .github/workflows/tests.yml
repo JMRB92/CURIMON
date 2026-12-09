@@ -8,6 +8,7 @@ on:
       - welcome-1.9.2
       - main
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
