@@ -1,0 +1,35 @@
+// Incubación: preguntas de Primaria sencillas, independientes del banco de 6.º.
+export const INCUBATION_TARGET=5;
+const rows=[
+['Matemáticas','¿Cuánto es 7 + 5?','12','11','13','7 + 5 = 12.'],
+['Matemáticas','¿Cuánto es 15 − 6?','9','8','10','15 − 6 = 9.'],
+['Matemáticas','¿Cuánto es 4 × 3?','12','7','16','Cuatro grupos de tres son doce.'],
+['Matemáticas','¿Cuánto es la mitad de 20?','10','5','15','20 dividido entre 2 es 10.'],
+['Matemáticas','¿Cuántos lados tiene un triángulo?','3','4','5','Un triángulo tiene tres lados.'],
+['Matemáticas','¿Cuántos centímetros hay en un metro?','100','10','1000','Un metro tiene 100 centímetros.'],
+['Matemáticas','¿Cuántos minutos tiene una hora?','60','30','100','Una hora tiene 60 minutos.'],
+['Matemáticas','Si tienes 3 bolsas con 5 canicas cada una, ¿cuántas canicas tienes?','15','8','20','3 × 5 = 15.'],
+['Lengua','¿Cuál de estas palabras es un animal?','Perro','Mesa','Lápiz','Perro es el nombre de un animal.'],
+['Lengua','¿Cuál es el plural de flor?','Flores','Flors','Flora','El plural de flor es flores.'],
+['Lengua','¿Cuál es el contrario de frío?','Caliente','Oscuro','Pequeño','Caliente y frío expresan temperaturas opuestas.'],
+['Lengua','¿Cuál de estas palabras es un verbo?','Correr','Casa','Rojo','Correr expresa una acción.'],
+['Lengua','¿Con qué signo acaba una pregunta en español?','?','!',';','El signo de cierre de interrogación es ?.'],
+['Lengua','¿Cuál es la primera letra de la palabra árbol?','A','B','L','Árbol empieza por la letra a, con tilde.'],
+['Inglés','¿Qué significa dog en inglés?','Perro','Gato','Pájaro','Dog significa perro.'],
+['Inglés','¿Qué color es blue?','Azul','Rojo','Verde','Blue significa azul.'],
+['Inglés','¿Cómo se dice gracias en inglés?','Thank you','Good night','Hello','Thank you significa gracias.'],
+['Inglés','¿Qué número es five?','Cinco','Tres','Diez','Five significa cinco.'],
+['Biología','¿Qué órgano usamos principalmente para ver?','Ojos','Orejas','Manos','Los ojos permiten captar la luz y ver.'],
+['Biología','¿Qué necesitan las plantas para hacer la fotosíntesis?','Luz','Plástico','Sal de cocina','Las plantas usan la energía de la luz para la fotosíntesis.'],
+['Biología','¿Cuál de estos animales tiene plumas?','Gorrión','Perro','Pez','El gorrión es un ave.'],
+['Biología','¿Qué órgano bombea la sangre?','Corazón','Estómago','Pulmón','El corazón impulsa la sangre por el cuerpo.'],
+['Geografía','¿En qué planeta vivimos?','Tierra','Marte','Júpiter','Vivimos en el planeta Tierra.'],
+['Geografía','¿Qué encontramos en un mapa?','Lugares representados','Recetas de cocina','Notas musicales','Un mapa representa lugares y sus relaciones espaciales.'],
+['Geografía','¿Qué océano está al oeste de la península ibérica?','Atlántico','Pacífico','Índico','El océano Atlántico se encuentra al oeste de la península ibérica.'],
+['Física','¿En qué estado está normalmente el hielo?','Sólido','Líquido','Gaseoso','El hielo es agua en estado sólido.'],
+['Física','¿Qué ilumina la Tierra durante el día?','El Sol','Una linterna gigante','Las nubes','El Sol proporciona la luz que ilumina la Tierra.'],
+['Educación Física','¿Qué conviene hacer antes de practicar deporte?','Calentar','Dormir en la pista','Correr al máximo desde el principio','Un calentamiento progresivo prepara el cuerpo.'],
+['Música','¿Cuál de estos instrumentos tiene cuerdas?','Guitarra','Tambor','Flauta','La guitarra produce sonido con cuerdas.'],
+['Tecnología','¿Qué usamos para cortar papel con cuidado?','Tijeras','Regla','Goma','Las tijeras permiten cortar papel.']
+];
+export const incubationQuestions=rows.map(([subject,prompt,correct,b,c,explanation],i)=>{const options=[correct,b,c],answer=i%3;[options[0],options[answer]]=[options[answer],options[0]];return {id:'incubation191-'+(i+1),subject,course:'Primaria',stage:'Primaria',type:'choice',difficulty:1,options,answer,prompt,fact:'Elige la respuesta correcta.',explanation,source:'Elaboración propia · Primaria'};});
