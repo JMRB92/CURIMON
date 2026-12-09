@@ -17,17 +17,17 @@ jobs:
       - name: Count real questions and compare baseline
         shell: bash
         run: |
-          git worktree add --detach /tmp/curimon-before 9587b5d89584c77a60a8bc94e2a130e5de16441a
+          git worktree add --detach /tmp/curimon-before 417e12e3a7c50c966046afc8a5c5eb97abef5119
           node --input-type=module <<'JS'
           import {content as before} from '/tmp/curimon-before/js/content.js';
           import {content as after} from './js/content.js';
-          import {catalog} from './js/academy.js';
+          import {catalog,displayArea} from './js/academy.js';
           import {incubationQuestions} from './js/incubation.js';
           import {incubationQuestions as oldIncubation} from '/tmp/curimon-before/js/incubation.js';
           import assert from 'node:assert/strict';
           const keys = new Map(catalog.map(m=>[m.course+'|'+m.name,[m.course,m.name]]));
-          for(const q of [...before,...after]) if(!q.retiredForProgression) keys.set(q.course+'|'+(q.area||q.subject),[q.course,q.area||q.subject]);
-          const count=(b,c,a)=>b.filter(q=>!q.retiredForProgression&&q.course===c&&(q.area||q.subject)===a).length;
+          for(const q of [...before,...after]) if(!q.retiredForProgression) keys.set(q.course+'|'+displayArea(q),[q.course,displayArea(q)]);
+          const count=(b,c,a)=>b.filter(q=>!q.retiredForProgression&&q.course===c&&displayArea(q)===a).length;
           for(const [c,a] of [...keys.values()].sort((a,b)=>a.join('|').localeCompare(b.join('|'),'es'))) console.log('INVENTORY|'+[c,a,count(before,c,a),count(after,c,a)].join('|'));
           console.log('INCUBATION|'+oldIncubation.length+'|'+incubationQuestions.length);
           console.log('TOTAL|'+before.filter(q=>!q.retiredForProgression).length+'|'+after.filter(q=>!q.retiredForProgression).length);
