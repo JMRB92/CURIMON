@@ -1,0 +1,50 @@
+name: Question inventory
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Count real questions and compare baseline
+        shell: bash
+        run: |
+          git worktree add --detach /tmp/curimon-before 9587b5d89584c77a60a8bc94e2a130e5de16441a
+          node --input-type=module <<'JS'
+          import {content as before} from '/tmp/curimon-before/js/content.js';
+          import {content as after} from './js/content.js';
+          import {catalog} from './js/academy.js';
+          import {incubationQuestions} from './js/incubation.js';
+          import {incubationQuestions as oldIncubation} from '/tmp/curimon-before/js/incubation.js';
+          import assert from 'node:assert/strict';
+          const keys = new Map(catalog.map(m=>[m.course+'|'+m.name,[m.course,m.name]]));
+          for(const q of [...before,...after]) if(!q.retiredForProgression) keys.set(q.course+'|'+(q.area||q.subject),[q.course,q.area||q.subject]);
+          const count=(b,c,a)=>b.filter(q=>!q.retiredForProgression&&q.course===c&&(q.area||q.subject)===a).length;
+          for(const [c,a] of [...keys.values()].sort((a,b)=>a.join('|').localeCompare(b.join('|'),'es'))) console.log('INVENTORY|'+[c,a,count(before,c,a),count(after,c,a)].join('|'));
+          console.log('INCUBATION|'+oldIncubation.length+'|'+incubationQuestions.length);
+          console.log('TOTAL|'+before.filter(q=>!q.retiredForProgression).length+'|'+after.filter(q=>!q.retiredForProgression).length);
+          const index=new Map(after.map(q=>[q.id,q]));
+          for(const q of before) assert.deepEqual(index.get(q.id),q,'Original question changed: '+q.id);
+          const oldIds=new Set(before.map(q=>q.id));
+          const newQuestions=after.filter(q=>!oldIds.has(q.id));
+          const newIds=new Set();
+          const prompts=new Set(before.map(q=>q.course+'|'+q.prompt));
+          for(const q of newQuestions){
+            assert(!newIds.has(q.id));newIds.add(q.id);
+            assert(!prompts.has(q.course+'|'+q.prompt));prompts.add(q.course+'|'+q.prompt);
+            assert(q.explanation&&q.prompt&&q.area);
+            if(q.type==='choice') {assert(Number.isInteger(q.answer));assert(q.answer>=0&&q.answer<q.options.length);assert.equal(new Set(q.options).size,q.options.length);}
+            if(q.type==='number') assert(Number.isFinite(q.answer));
+          }
+          console.log('VERIFIED_NEW|'+newQuestions.length);
+          JS
+      - name: Existing regression suite
+        run: npm test
