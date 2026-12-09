@@ -17,7 +17,7 @@ jobs:
       - name: Count real questions and compare baseline
         shell: bash
         run: |
-          git worktree add --detach /tmp/curimon-before 417e12e3a7c50c966046afc8a5c5eb97abef5119
+          git worktree add --detach /tmp/curimon-before 7085ec45ebe109a17e8b99e28408b3072258aa7b
           node --input-type=module <<'JS'
           import {content as before} from '/tmp/curimon-before/js/content.js';
           import {content as after} from './js/content.js';
