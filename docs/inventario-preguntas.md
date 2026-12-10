@@ -23,16 +23,16 @@ El recuento inicial corresponde a `04d3d32f3289204efe485cac5daeb4efd10588d5`. Se
 | 1.º ESO | Refuerzo Sociolingüístico | 13 | 187 | 200 | 200 | 0 |
 | 1.º ESO | Refuerzo Científico-Tecnológico | 10 | 190 | 200 | 200 | 0 |
 | 1.º ESO | Digitalización Básica | 12 | 185 | 200 | 200 | 0 |
-| 2.º ESO | Educación Física | 30 | 0 | 30 | 200 | 170 |
+| 2.º ESO | Educación Física | 30 | 170 | 200 | 200 | 0 |
 | 2.º ESO | Geografía e Historia | 19 | 0 | 19 | 200 | 181 |
-| 2.º ESO | Lengua Castellana y Literatura | 11 | 25 | 36 | 200 | 164 |
-| 2.º ESO | Lengua Extranjera | 10 | 20 | 30 | 200 | 170 |
+| 2.º ESO | Lengua Castellana y Literatura | 11 | 189 | 200 | 200 | 0 |
+| 2.º ESO | Lengua Extranjera | 10 | 190 | 200 | 200 | 0 |
 | 2.º ESO | Matemáticas | 711 | 0 | 711 | 200 | 0 |
 | 2.º ESO | Física y Química | 409 | 0 | 409 | 200 | 0 |
-| 2.º ESO | Música | 12 | 0 | 12 | 200 | 188 |
-| 2.º ESO | Tecnología y Digitalización | 14 | 0 | 14 | 200 | 186 |
+| 2.º ESO | Música | 12 | 188 | 200 | 200 | 0 |
+| 2.º ESO | Tecnología y Digitalización | 14 | 186 | 200 | 200 | 0 |
 | 2.º ESO | Educación en Valores Cívicos y Éticos | 14 | 0 | 14 | 200 | 186 |
-| 2.º ESO | Segunda Lengua Extranjera | 10 | 0 | 10 | 200 | 190 |
+| 2.º ESO | Segunda Lengua Extranjera | 10 | 190 | 200 | 200 | 0 |
 | 2.º ESO | Refuerzo Sociolingüístico | 10 | 0 | 10 | 200 | 190 |
 | 2.º ESO | Refuerzo Científico-Tecnológico | 10 | 0 | 10 | 200 | 190 |
 | 2.º ESO | Emprendimiento Social y Sostenibilidad | 14 | 0 | 14 | 200 | 186 |
@@ -174,6 +174,6 @@ El recuento inicial corresponde a `04d3d32f3289204efe485cac5daeb4efd10588d5`. Se
 | 4.º ESO | Educación en Valores Cívicos y Éticos | 1 | 0 | 1 | — | — |
 | 4.º ESO | Matemáticas A/B · sin clasificar | 120 | 0 | 120 | — | — |
 | Incubación | Nivel básico | 100 | 0 | 100 | 100 | 0 |
-| **Total activo** | **Educación e incubación** | 12063 | 2982 | 15045 | — | 20947 |
+| **Total activo** | **Educación e incubación** | 12063 | 4050 | 16113 | — | 19879 |
 
 Se mantienen en el banco las 120 preguntas históricas retiradas de la progresión.
