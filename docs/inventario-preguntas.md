@@ -11,18 +11,18 @@ El recuento inicial corresponde a `04d3d32f3289204efe485cac5daeb4efd10588d5`. Se
 | 6.º Primaria | Lengua Extranjera | 21 | 179 | 200 | 200 | 0 |
 | 6.º Primaria | Matemáticas | 343 | 0 | 343 | 200 | 0 |
 | 6.º Primaria | Educación en Valores Cívicos y Éticos | 15 | 185 | 200 | 200 | 0 |
-| 1.º ESO | Educación Física | 13 | 120 | 133 | 200 | 67 |
+| 1.º ESO | Educación Física | 13 | 187 | 200 | 200 | 0 |
 | 1.º ESO | Geografía e Historia | 212 | 0 | 212 | 200 | 0 |
 | 1.º ESO | Lengua Castellana y Literatura | 17 | 183 | 200 | 200 | 0 |
 | 1.º ESO | Lengua Extranjera | 50 | 150 | 200 | 200 | 0 |
 | 1.º ESO | Matemáticas | 454 | 0 | 454 | 200 | 0 |
 | 1.º ESO | Biología y Geología | 50 | 150 | 200 | 200 | 0 |
-| 1.º ESO | Educación Plástica, Visual y Audiovisual | 16 | 120 | 136 | 200 | 64 |
-| 1.º ESO | Música | 18 | 108 | 126 | 200 | 74 |
-| 1.º ESO | Segunda Lengua Extranjera | 15 | 0 | 15 | 200 | 185 |
-| 1.º ESO | Refuerzo Sociolingüístico | 13 | 0 | 13 | 200 | 187 |
-| 1.º ESO | Refuerzo Científico-Tecnológico | 10 | 0 | 10 | 200 | 190 |
-| 1.º ESO | Digitalización Básica | 12 | 0 | 15 | 200 | 185 |
+| 1.º ESO | Educación Plástica, Visual y Audiovisual | 16 | 184 | 200 | 200 | 0 |
+| 1.º ESO | Música | 18 | 182 | 200 | 200 | 0 |
+| 1.º ESO | Segunda Lengua Extranjera | 15 | 185 | 200 | 200 | 0 |
+| 1.º ESO | Refuerzo Sociolingüístico | 13 | 187 | 200 | 200 | 0 |
+| 1.º ESO | Refuerzo Científico-Tecnológico | 10 | 190 | 200 | 200 | 0 |
+| 1.º ESO | Digitalización Básica | 12 | 185 | 200 | 200 | 0 |
 | 2.º ESO | Educación Física | 30 | 0 | 30 | 200 | 170 |
 | 2.º ESO | Geografía e Historia | 19 | 0 | 19 | 200 | 181 |
 | 2.º ESO | Lengua Castellana y Literatura | 11 | 25 | 36 | 200 | 164 |
@@ -174,6 +174,6 @@ El recuento inicial corresponde a `04d3d32f3289204efe485cac5daeb4efd10588d5`. Se
 | 4.º ESO | Educación en Valores Cívicos y Éticos | 1 | 0 | 1 | — | — |
 | 4.º ESO | Matemáticas A/B · sin clasificar | 120 | 0 | 120 | — | — |
 | Incubación | Nivel básico | 100 | 0 | 100 | 100 | 0 |
-| **Total activo** | **Educación e incubación** | 12063 | 2030 | 14093 | — | 21899 |
+| **Total activo** | **Educación e incubación** | 12063 | 2982 | 15045 | — | 20947 |
 
 Se mantienen en el banco las 120 preguntas históricas retiradas de la progresión.

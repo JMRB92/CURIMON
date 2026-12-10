@@ -157,4 +157,144 @@ inicio-libre|3|Una introducción sin pulso marcado da paso a un compás regular.
 duo|2|En un dúo se producen dos comienzos ligeramente separados. ¿Qué rutina puede evitarlo?|Respirar juntos y mirar la señal inmediatamente antes del ataque.|Cerrar los ojos para depender de cada reloj interno.|Acortar la nota final para compensar el retraso inicial.|Una preparación visible y compartida coordina el instante del ataque.
 `);
 
+
+choices('Música y patrimonio', `
+archivo-local|2|Una biblioteca quiere documentar una canción que aún recuerdan personas del pueblo. ¿Qué material aporta información musical directa?|Una grabación autorizada que incluya la interpretación completa.|Un listado de los préstamos del último año.|Una fotografía exterior de la biblioteca.|Una grabación conserva aspectos como la melodía, el ritmo y la manera de interpretar.
+transmision-oral|2|Dos familias aprenden de oído la misma canción y conservan estrofas algo distintas. ¿Qué lo explica?|La transmisión oral puede producir variantes.|Cada variante obliga a descartar la otra.|El ritmo de una canción impide cambiar una palabra.|Al transmitir una canción de oído pueden aparecer cambios que acaban formando versiones diferentes.
+flamenco-palmas|2|En un fragmento flamenco, unas personas marcan con palmas un patrón que vuelve mientras se oye el cante. ¿Qué función cumplen esas palmas?|Sostienen un acompañamiento rítmico.|Reemplazan la letra del cante.|Indican la altura exacta de cada sílaba.|Las palmas articulan el ritmo y pueden subrayar puntos concretos del ciclo.
+carnaval-texto|2|En una agrupación de carnaval se usa una melodía conocida para cantar sobre noticias locales. ¿Qué elemento se adapta de forma más evidente?|El texto.|La velocidad de propagación del sonido.|La familia instrumental de las voces.|Colocar palabras nuevas sobre una melodía permite comentar hechos recientes usando una referencia reconocible.
+recogida-datos|3|¿Qué datos conviene guardar junto a una grabación de una canción tradicional para poder situarla en el tiempo y el espacio?|El lugar, la fecha y quién la interpretó.|El tamaño de la mochila que llevaba quien grabó.|El número de borradores del cartel del concierto.|Lugar, fecha e intérpretes son datos básicos para contextualizar una interpretación.
+ronda-contexto|2|Lees que cierta música de ronda se tocaba al recorrer las calles. ¿Qué explica ese dato?|Una función social ligada a salir y tocar en grupo.|La altura individual de cada nota.|La tonalidad de todas las versiones conservadas.|El recorrido ayuda a conocer cuándo, dónde y con quién se interpretaba la música.
+voces-minoritarias|3|De un festival antiguo solo quedan las reseñas de un periódico. ¿Qué otra fuente puede ampliar la perspectiva de quien investiga?|Entrevistas a participantes de distintas agrupaciones.|Otra impresión de las mismas reseñas.|Un listado de calles actuales sin relación con el festival.|Testimonios diversos ayudan a recuperar experiencias que el periódico pudo pasar por alto.
+cancion-cuna|1|¿En qué situación encaja la función de una nana?|Acompañar el momento de dormir a un bebé.|Dar la señal de salida en una competición.|Avisar de una parada de tren.|La nana acompaña el descanso infantil con un repertorio habitualmente tranquilo.
+escena-folclore|3|Un baile tradicional pasa de una fiesta al aire libre a un escenario frontal. ¿Qué ajuste puede facilitar que el público vea sus figuras?|Reorientar las formaciones hacia el público y conservar sus pasos principales.|Suprimir los pasos y conservar únicamente el nombre.|Acelerar todas las figuras sin cambiar las formaciones.|Adaptar las formaciones al espacio puede mejorar la visibilidad y mantener rasgos de la danza.
+documentar-versos|2|Una persona no recuerda cómo acaba una estrofa de un canto antiguo. ¿Cómo registras ese fragmento con fidelidad?|Transcribir lo recordado e indicar el tramo incompleto.|Inventar los versos finales y presentarlos como originales.|Omitir todas las estrofas que se han entendido.|Señalar las lagunas permite distinguir lo recogido de cualquier reconstrucción.
+`);
+
+choices('Música, imagen y escena', `
+leit-escena|2|Siempre que aparece cierta exploradora se oye la misma frase musical. ¿Qué función cumple su repetición?|Asociar un motivo sonoro con el personaje.|Ajustar el brillo de la imagen.|Anunciar que el diálogo acaba en ese instante.|Un motivo recurrente puede ayudar a identificar un personaje aunque no se le mencione.
+musica-en-escena|3|Los personajes escuchan y apagan la radio que suena en una escena. ¿Qué indica eso sobre esa música?|Forma parte del mundo que viven los personajes.|Solo existe para quienes ven la película.|Es un efecto sin fuente dentro de la historia.|La radio proporciona una fuente audible para los personajes, propia de la música diegética.
+accion-sin-ver|2|En una animación, una puerta queda fuera de plano y se oye un chirrido seguido de pasos. ¿Qué aporta el sonido?|Sugiere acciones que la imagen no muestra.|Hace que los pasos sean visibles en todos los planos.|Determina el color de la puerta.|Los sonidos fuera de campo pueden sugerir acciones sin necesidad de mostrarlas.
+sincronizar-caida|2|Un golpe musical debe coincidir con una pelota que toca el suelo en el vídeo. ¿Qué referencia sirve para sincronizarlo?|El fotograma del contacto.|El nombre de la carpeta de exportación.|La duración del vídeo completo sin ver la acción.|Situar el inicio del golpe en el instante del contacto sincroniza sonido e imagen.
+mezcla-escena|2|Una banda sonora oculta una frase imprescindible del diálogo. ¿Qué ajuste se puede probar?|Bajar la música durante esa frase.|Reducir la voz todavía más en ese instante.|Cambiar la letra de los créditos.|Ajustar niveles permite que la voz quede en primer plano cuando contiene información relevante.
+misma-imagen|3|Dos versiones de una escena muestran la misma imagen, pero una usa música inquietante y otra alegre. ¿Qué comparación puedes hacer?|Si la música cambia la interpretación emocional de la escena.|Si la música ha cambiado los píxeles de la grabación.|Si una de las pistas añade diálogo necesariamente.|La música puede orientar cómo se entiende una situación incluso con imágenes idénticas.
+silencio-corte|2|Después de un fragmento sonoro continuo queda silencio justo antes del desenlace. ¿Qué recurso se usa?|Contraste entre presencia y ausencia de sonido.|Repetición de una melodía en otra altura.|Aumento de volumen con reproducción continua.|Interrumpir un sonido esperado crea contraste y puede atraer la atención.
+ambiente-montaje|3|Al unir dos tomas de una misma conversación se oye un salto en el ruido de fondo. ¿Qué ayuda a disimularlo?|Colocar ambiente continuo compatible a través del corte.|Subir la música antes de cada palabra.|Alternar entre izquierda y derecha en cada frase.|Un fondo estable puede evitar que el corte de imagen produzca un salto sonoro involuntario.
+gesto-coreografia|2|¿Qué se ensaya para que un giro de danza caiga en el momento acordado?|La relación entre la cuenta musical y el inicio del giro.|El número de cámaras que filmarán la sala.|El tamaño de la portada del programa.|Situar el giro en una cuenta conocida permite repetirlo en el mismo punto de la música.
+ensayo-mimo|2|En una escena muda, la música cambia de sección cuando entra otra figura. ¿Cómo puede coordinarse el reparto?|Acordar qué señal sonora coincide con esa entrada.|Elegir que cada figura entre al escuchar cualquier instrumento.|Definir la entrada solo mediante el color del vestuario.|Una señal sonora específica sirve de referencia común durante la función.
+`);
+
+choices('Audio y creación digital', `
+onda-pico|2|Una forma de onda presenta un único pico cuando cae un objeto durante la grabación. ¿Dónde buscarías ese fallo al editar?|En el instante que corresponde al pico.|En el menú de nombres de pistas.|En el tamaño del dibujo de portada.|La línea temporal relaciona cada pico de la forma de onda con un instante de la grabación.
+saturacion-prueba|3|Una grabación de percusión suena deformada cuando sus ondas alcanzan el límite del equipo. ¿Qué cambio probarías al repetirla?|Reducir la ganancia de entrada y comprobar los picos.|Aumentar la ganancia de entrada al máximo.|Subir únicamente el volumen de reproducción.|Una ganancia de entrada menor deja margen para los sonidos fuertes antes de la saturación.
+pista-guia|2|Quieres superponer una melodía nueva a un ritmo ya grabado. ¿Qué facilita tocar en sincronía?|Oír la pista de ritmo como referencia durante la grabación.|Escuchar la pista cuando ya se ha apagado el grabador.|Cambiar el formato del nombre de la melodía.|La referencia sonora permite ajustar las entradas y la velocidad a la pista anterior.
+bucle-borde|3|Al repetir una muestra aparece un salto entre el final y el comienzo. ¿Qué ajuste debería ensayarse?|Elegir límites que enlacen limpiamente con el patrón.|Mover el volumen general sin escuchar el empalme.|Cambiar el nombre de la muestra entre repeticiones.|Un bucle se repite desde sus límites; ajustarlos puede evitar un corte audible o rítmico.
+panorama-mezcla|2|En unos auriculares, una campana se oye un poco más por la derecha. ¿Qué ajuste del programa permite crear esa colocación?|El panorama estéreo.|El contador de compases.|La resolución de la imagen de portada.|El panorama modifica la distribución de señal entre los canales izquierdo y derecho.
+solo-pista|2|Quieres detectar una nota accidental de la flauta en una grabación multipista. ¿Qué control permite escuchar esa pista aislada?|Activar solo en la pista de flauta.|Enmudecer todas las pistas, incluida la flauta.|Aumentar el número de canales de salida.|El control solo conserva audible la pista elegida para revisarla por separado.
+archivo-edicion|3|El equipo necesitará mover la voz y la percusión por separado más adelante. ¿Qué material debe guardar?|El proyecto editable con las pistas independientes.|Solo una captura de pantalla del mezclador.|Únicamente la mezcla final ya unida.|Las pistas independientes permiten retocar cada elemento sin reconstruir el proyecto.
+micro-viento|2|Una toma exterior tiene rachas que tapan las palabras. ¿Qué cambio es pertinente al volver a grabarla?|Proteger el micrófono del viento y buscar un lugar resguardado.|Tapar con viento el oído de quien revisa.|Alejar al máximo el micrófono de la voz.|Disminuir el aire que golpea el micrófono ayuda a reducir ese ruido en origen.
+exportacion-volumen|3|Una mezcla parece más potente que otra solo porque una se escucha más alta. ¿Qué facilita comparar el timbre de ambas?|Escucharlas con niveles similares.|Comparar solo el tamaño de los nombres.|Subir la más fuerte y bajar la más suave.|Igualar el nivel reduce el efecto que el volumen tiene en la impresión de escucha.
+marcas-edicion|1|En una sesión larga quieres volver enseguida al comienzo del estribillo. ¿Qué herramienta resulta útil?|Una marca en la línea temporal.|Un cambio de color de toda la pantalla.|Un borrado de la primera pista.|Una marca permite localizar un momento concreto sin buscarlo desde el principio cada vez.
+`);
+
+choices('Composición y representación', `
+consigna-repetir|2|Un grupo crea un motivo de cuatro notas y quiere que se reconozca durante la pieza. ¿Qué decisión lo consigue directamente?|Hacer que vuelva en varios momentos.|Cambiar las cuatro notas cada vez sin conservar relaciones.|Tocar el motivo una vez fuera del ensayo.|La repetición de rasgos reconocibles ayuda a identificar un motivo.
+cambiar-final-frase|2|Quieres que una frase recordada conserve su inicio y termine de otra manera. ¿Qué operación aplicarías?|Repetir las primeras notas y variar el cierre.|Cambiar todas las primeras notas y dejar el cierre igual.|Repetir la frase completa sin ningún cambio.|La variación parcial conserva parte de la identidad de la frase.
+mapa-texturas|3|En un esquema, cuatro líneas muestran cuándo suena cada voz. ¿Qué representación indica que coinciden tres voces durante un pasaje?|Tres barras superpuestas en el mismo tramo temporal.|Tres barras sucesivas sin solaparse.|Una barra repetida en la esquina del título.|El solapamiento temporal de barras representa sonidos simultáneos de las voces.
+compas-suma|2|En un compás de 4/4 ya están escritas una blanca y una negra. ¿Qué figura completa la duración disponible?|Una negra.|Una blanca.|Una redonda.|La blanca ocupa dos pulsos y la negra uno; falta un pulso de negra.
+lar-atado|2|Una ligadura de prolongación une dos notas consecutivas de igual altura. ¿Cómo se toca el resultado?|Con un solo ataque y la suma de las duraciones.|Con dos ataques y la segunda nota más aguda.|Con un silencio entre dos ataques breves.|La ligadura de prolongación suma los valores sin volver a iniciar el sonido.
+signo-dinamica|1|En la partitura ves piano al principio de un pasaje. ¿Qué indica esa palabra cuando actúa como signo dinámico?|Tocar suave.|Cambiar de instrumento a teclado.|Tocar obligatoriamente más despacio.|Como indicación dinámica, piano pide menor intensidad.
+compas-tres-corcheas|3|En un compás de 3/8, ¿qué combinación ocupa la duración completa?|Una negra y una corchea.|Una blanca y una corchea.|Una negra y dos corcheas.|La negra equivale a dos corcheas, así que negra y corchea suman tres.
+contorno-letra|2|En un borrador de melodía, la nota más alta coincide con la palabra central de un verso. ¿Qué puede conseguir esa decisión?|Dar relieve a esa palabra con un ascenso melódico.|Quitar la palabra del texto cantado.|Alargar siempre la duración de todas las palabras.|Un punto alto puede atraer la atención hacia una sílaba o palabra sin cambiar el texto.
+intercambiar-timbres|2|Dos versiones mantienen las notas, pero una se toca con metalófono y otra con flauta. ¿Qué cambia en primer lugar?|El timbre.|El orden de alturas escrito.|La cantidad de notas.|Cambiar el instrumento modifica la producción y el color del sonido aunque se lea la misma melodía.
+acorde-repartir|3|Tres instrumentos deben comenzar juntos un acorde de tres notas distintas. ¿Cómo se reparte el trabajo de forma directa?|Una nota diferente para cada instrumento y un mismo instante de entrada.|Tres notas seguidas para cada instrumento entrando por turnos.|La nota más aguda para todos y una pausa antes de cada entrada.|Un acorde reparte alturas simultáneas; la señal compartida favorece el inicio conjunto.
+`);
+
+choices('Escucha crítica y convivencia', `
+valoracion-criterio|3|Un compañero dice que una pieza «está bien» y el grupo quiere saber qué funcionó. ¿Qué valoración aporta más información?|«Las entradas de las dos voces coincidieron después del silencio».|«Fue buena porque la escuché sentado».|«Le doy una puntuación sin decir qué he oído».|Una valoración basada en un hecho audible permite al grupo repetir o mejorar la decisión interpretativa.
+prestamo-instrumento|1|Un instrumento compartido queda en una zona de paso al terminar el ensayo. ¿Qué decisión facilita que lo use el siguiente grupo?|Devolverlo a su lugar de guardado y avisar si se observó algún daño.|Moverlo hasta un lugar distinto sin informar a nadie.|Dejarlo preparado en mitad del paso.|El cuidado del material incluye guardarlo en el sitio acordado y comunicar problemas.
+audicion-volumen|2|Los grupos de trabajo reproducen sus piezas al mismo tiempo y cuesta atender al propio audio. ¿Qué organización mejora la escucha?|Reproducir por turnos o usar escucha individual a un nivel cómodo.|Aumentar cada grupo el volumen para tapar al resto.|Cambiar de sitio los carteles sin tocar la reproducción.|Reducir la interferencia entre fuentes permite atender mejor a una pista.
+pulso-accesible|2|Un compañero percibe mejor el pulso con señales visuales que con un metrónomo sonoro. ¿Qué ajuste favorece la práctica en común?|Acompañar el pulso con un gesto regular y visible.|Cambiar el pulso de manera imprevisible.|Pedirle que se dé la vuelta para que no vea las manos.|Una referencia visual regular ofrece otra vía para seguir la misma organización temporal.
+cuerpo-partitura|2|El grupo prepara una partitura corporal para compartirla con otra clase. ¿Qué información debe añadir a sus símbolos inventados?|Una leyenda que explique qué movimiento corresponde a cada símbolo.|El color favorito de cada intérprete.|El precio de las fotocopias del aula.|La leyenda permite convertir los símbolos en acciones sin conocer previamente el código del grupo.
+credito-arreglo|2|Una interpretación usa una letra propia y un arreglo hecho por otra clase. ¿Cómo presentar la autoría?|Identificando a quien escribió la letra y al grupo autor del arreglo.|Asignando el arreglo a quien tocó más alto en el concierto.|Atribuyendo toda la música al público porque la ha escuchado.|Distinguir las aportaciones reconoce a quienes hicieron las distintas partes del trabajo.
+permiso-grabar|2|Un grupo ha ensayado una pieza y quiere compartir el vídeo público. ¿Qué debe comprobar antes?|El permiso para compartir las imágenes y el audio de las personas que aparecen.|Que todas las personas tengan el mismo instrumento.|Que el vídeo dura menos de un minuto para no pedir permiso.|La participación en un ensayo no implica permiso automático para difundir la grabación.
+instrumentos-roles|2|Una persona quiere aprender acompañamiento, pero siempre le asignan la melodía. ¿Qué acuerdo facilita la participación?|Practicar las dos partes y turnarse en las repeticiones.|Confundir las instrucciones de cada parte durante el ensayo.|Impedir que cambie de función en todo el curso.|Un reparto por turnos abre oportunidades de aprender y mantiene las funciones claras.
+estereotipo-musical|2|En clase proponen que ciertos instrumentos sean solo para un género. ¿Qué decisión garantiza una oportunidad equitativa?|Repartir los turnos según el interés y el acceso de cada estudiante.|Elegir según una idea previa de cómo debe actuar cada género.|Dejar los instrumentos más visibles sin posibilidad de préstamo.|La elección individual y los turnos permiten explorar instrumentos sin imponer papeles estereotipados.
+dialogo-revision|2|Dos personas tienen propuestas distintas para el final de una pieza. ¿Qué dinámica permite decidir con una comparación musical?|Ensayar las dos versiones y acordar qué efecto se busca.|Descartar una versión sin escucharla.|Cambiar ambas sin tocar ninguna ni discutir su finalidad.|Probar las dos versiones permite comparar cómo suena cada final y decidir con un criterio compartido.
+`);
+
+choices('Patrones de géneros y agrupaciones', `
+orquesta-camara|2|En una audición intervienen cuatro intérpretes, cada uno a cargo de su parte de cuerda. ¿Qué nombre describe el grupo?|Cuarteto de cuerda.|Coro mixto.|Banda de metales.|En un cuarteto de cuerda convencional intervienen dos violines, viola y violonchelo.
+coro-antifona|3|Un grupo vocal canta una frase y otro responde con la misma durante varias estrofas. ¿Qué organización usa?|Alternancia de llamada y respuesta.|Recitado monótono de una voz sin contestación.|Dos textos independientes que empiezan siempre a la vez.|El intercambio regular de frases entre grupos crea un patrón de pregunta y respuesta.
+jazz-referencia|2|En una actuación, un solista inventa frases nuevas mientras la sección rítmica mantiene un acompañamiento conocido. ¿Qué destreza aplica el solista?|Improvisación sobre una base.|Lectura idéntica de cada nota escrita.|Cambio de afinación de todos los instrumentos sin tocar.|La improvisación crea música en el momento y puede apoyarse en pautas compartidas.
+musical-historia|2|En una obra, una canción revela la decisión de un personaje de abandonar su casa. ¿Qué función ocupa en esa escena?|Hace avanzar la narración.|Ajusta únicamente el sonido de los altavoces.|Sirve de música ambiental sin relación con la historia.|Una canción teatral puede comunicar decisiones o acciones que desarrollan la trama.
+electronica-secuenciador|2|Un patrón de percusión electrónica vuelve después de ocho pasos programados. ¿Qué permite el secuenciador?|Ordenar y repetir eventos en posiciones temporales definidas.|Cambiar el oído de quienes escuchan cada ocho segundos.|Convertir por sí solo todos los golpes en instrumentos acústicos.|El secuenciador organiza eventos como golpes o notas según su posición en el patrón.
+bajo-funcion|2|En una banda, un bajo acompaña con notas graves mientras la voz canta el tema. ¿Qué función cumple ese bajo?|Refuerza la base armónica y rítmica.|Lee la letra a una altura más aguda que la voz.|Acompaña cambiando la iluminación del escenario.|La parte de bajo puede señalar las notas de apoyo y definirse rítmicamente junto a la percusión.
+escucha-a-capela|1|Cuatro personas interpretan una pieza solo con sus voces, sin acompañamiento de instrumentos. ¿Cómo se llama esa manera de cantar?|A capela.|Con acompañamiento orquestal.|En solo instrumental.|Cantar a capela significa interpretar sin acompañamiento instrumental.
+grupo-compas|2|Una agrupación de danza y otra de percusión actúan juntas. ¿Qué punto de acuerdo conviene establecer antes?|Qué pulsos y acentos compartidos organizan los movimientos.|Qué tipo de enchufe usará el cartel de entrada.|Qué nota exacta emitirá cada paso del baile.|Compartir referencias de pulso y acento permite pasar de los golpes a los movimientos coordinados.
+acustica-amplificacion|2|Una cantante usa un micrófono para llegar a un auditorio grande. ¿Qué elemento convierte su voz en una señal para el equipo de sonido?|El micrófono.|El elemento de iluminación frontal.|El cartel con el repertorio.|El micrófono transforma cambios de presión sonora en una señal que puede tratarse y amplificarse.
+seccion-recital|2|En un recital se anuncia que un fragmento breve se repetirá como bis. ¿En qué momento suele situarse ese bis?|Después del programa previsto, como pieza adicional.|Antes de que el auditorio permita entrar al público.|En cada compás de la primera obra.|Un bis es una intervención adicional tras el programa, habitualmente al final de la actuación.
+`);
+
+const reconocimiento = 'Ritmo y lectura aplicada';
+add('mitades-pulso', reconocimiento, 2, 'number',
+  'Cada negra equivale a dos corcheas. ¿Cuántas corcheas ocupan el mismo tiempo que tres negras?',
+  [], 6, 'Tres negras equivalen a 3 × 2 corcheas, es decir, seis corcheas.');
+add('ensayo-compases-duracion', reconocimiento, 3, 'number',
+  'Un patrón tiene cinco compases de 4/4 y se toca sin repetir. ¿Cuántos pulsos de negra contiene?',
+  [], 20, 'En 4/4 entran cuatro pulsos de negra por compás. Cinco compases suman 20 pulsos.');
+add('cambio-tempo-orden', reconocimiento, 2, 'order',
+  'Ordena estos tempos de menor a mayor número de pulsos por minuto.',
+  ['115 pulsos por minuto', '70 pulsos por minuto', '92 pulsos por minuto'], [1, 2, 0],
+  'Con números menores hay menos pulsos por minuto. El orden numérico es 70, 92 y 115.');
+
+const taller = 'Proyecto musical y edición';
+add('flujo-grabacion', taller, 2, 'order',
+  'Ordena los pasos del ensayo con grabación: se quiere decidir el arreglo después de oír una toma de prueba.',
+  ['Escuchar la toma', 'Grabar una interpretación de prueba', 'Decidir los ajustes del arreglo'], [1, 0, 2],
+  'La prueba produce una toma que se puede escuchar para decidir después qué ajustes aplicar.');
+add('capas-orden', taller, 2, 'order',
+  'Ordena la preparación de un acompañamiento para el que ya dispones de todas las pistas en un proyecto editable.',
+  ['Exportar la mezcla', 'Equilibrar niveles de las pistas', 'Escuchar el archivo exportado'], [1, 0, 2],
+  'Primero se mezclan las pistas, después se exporta el resultado y por último se comprueba el archivo generado.');
+add('ruidos-separar', taller, 3, 'multi',
+  'Vas a captar la voz de una compañera en un pasillo. Elige las dos acciones que ayudan a distinguir su voz de las conversaciones del fondo.',
+  ['Acercar el micrófono a la voz a una distancia adecuada', 'Abrir la puerta que da al patio concurrido', 'Elegir un momento con menos conversaciones', 'Colocar el micrófono en la dirección opuesta a la voz'],
+  [0, 2], 'La voz próxima llega con más nivel al micrófono y un entorno tranquilo reduce el ruido que compite con ella.');
+add('escucha-protocolo', taller, 2, 'multi',
+  'En una revisión del ensayo queréis identificar dificultades de sincronización. Selecciona dos datos que conviene anotar.',
+  ['El momento del audio donde se aprecia el desajuste', 'El número de sillas de todo el centro', 'Qué partes empezaron en momentos diferentes', 'El diseño de la carpeta de la asignatura'],
+  [0, 2], 'El instante y las partes implicadas permiten reproducir y trabajar el desajuste concreto.');
+add('ambiente-identificar', taller, 2, 'match',
+  'Empareja cada necesidad de una grabación con su recurso.',
+  ['Mantener una referencia de pulso', 'Dejar constancia del comienzo de una sección', 'Comprobar el resultado escuchado'], [2, 0, 1],
+  'El metrónomo da un pulso; una marca localiza una sección y la reproducción comprueba el resultado.',
+  {pairs: ['Marca temporal', 'Reproducción de la mezcla', 'Metrónomo']});
+
+const escucha = 'Lenguaje musical y escucha';
+add('duracion-parejas', escucha, 2, 'match',
+  'Empareja cada figura con su duración en pulsos de negra.',
+  ['Blanca', 'Corchea', 'Negra'], [1, 2, 0],
+  'La blanca dura dos pulsos de negra, la corchea dura la mitad y la negra dura uno.',
+  {pairs: ['Un pulso', 'Dos pulsos', 'Medio pulso']});
+add('expresion-atencion', escucha, 2, 'match',
+  'Relaciona la indicación musical con el cambio que pide.',
+  ['Crescendo', 'Accelerando', 'Diminuendo'], [1, 2, 0],
+  'Crescendo aumenta gradualmente la intensidad; diminuendo la reduce; accelerando acelera el pulso.',
+  {pairs: ['Cada vez más suave', 'Cada vez más fuerte', 'Cada vez más rápido']});
+add('roles-audicion-relacion', escucha, 3, 'match',
+  'Relaciona cada papel de una interpretación vocal con la tarea que describe.',
+  ['Solista', 'Coro', 'Dirección'], [2, 0, 1],
+  'El coro actúa en conjunto, la dirección coordina y el solista asume una parte individual destacada.',
+  {pairs: ['Interpretar una parte vocal colectiva', 'Coordinar entradas y cierres con señales', 'Interpretar una parte individual destacada']});
+add('termino-ritardando', escucha, 2, 'text',
+  'Escribe la indicación italiana de una palabra que suele abreviarse «rit.» y pide desacelerar gradualmente.',
+  [], 'ritardando', 'Ritardando indica que el pulso debe hacerse gradualmente más lento.');
+add('estribillo-reconocer', escucha, 2, 'text',
+  'En una canción, tras estrofas con letras cambiantes suele volver una sección cantada con la misma letra y melodía. Escribe su nombre en singular, sin artículo.',
+  [], 'estribillo', 'El estribillo suele conservar letra y melodía y regresar entre diferentes estrofas.');
+add('coda-reconocer', escucha, 3, 'text',
+  'Escribe el nombre musical de cuatro letras que recibe la sección final añadida para dar cierre a una obra. No uses artículo.',
+  [], 'coda', 'La coda es una sección de cierre que remata una pieza o un movimiento.');
+
 export {questions as musica1};
