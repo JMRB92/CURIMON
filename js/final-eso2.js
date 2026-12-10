@@ -1,3 +1,4 @@
+import {secondEsoSocialG} from './final-eso2-social-g.js';
 import {secondEsoStemF} from './final-eso2-stem-f.js';
 import {secondEsoSocioE} from './final-eso2-socio-e.js';
 import {secondEsoValuesD} from './final-eso2-values-d.js';
@@ -11,4 +12,4 @@ import {lengua2} from './final-lengua2.js';
 import {musica2} from './final-musica2.js';
 import {tecnologia2} from './final-technology2.js';
 
-export const secondEso = [...educacionFisica2, ...frances2, ...ingles2, ...lengua2, ...musica2, ...tecnologia2, ...secondEsoGapsA, ...secondEsoGapsB, ...secondEsoGeoC, ...secondEsoValuesD, ...secondEsoSocioE, ...secondEsoStemF];
+export const secondEso = [...educacionFisica2, ...frances2, ...ingles2, ...lengua2, ...musica2, ...tecnologia2, ...secondEsoGapsA, ...secondEsoGapsB, ...secondEsoGeoC, ...secondEsoValuesD, ...secondEsoSocioE, ...secondEsoStemF, ...secondEsoSocialG];
