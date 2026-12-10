@@ -1,3 +1,4 @@
+import {secondEsoGapsA} from './final-eso2-gap-a.js';
 import {educacionFisica2} from './final-ef2.js';
 import {frances2} from './final-fr2.js';
 import {ingles2} from './final-ingles2.js';
@@ -5,4 +6,4 @@ import {lengua2} from './final-lengua2.js';
 import {musica2} from './final-musica2.js';
 import {tecnologia2} from './final-technology2.js';
 
-export const secondEso = [...educacionFisica2, ...frances2, ...ingles2, ...lengua2, ...musica2, ...tecnologia2];
+export const secondEso = [...educacionFisica2, ...frances2, ...ingles2, ...lengua2, ...musica2, ...tecnologia2, ...secondEsoGapsA];
