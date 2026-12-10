@@ -13,31 +13,36 @@ const [{content: before}, {incubationQuestions: beforeIncubation}, {displayArea:
   await Promise.all(['js/content.js', 'js/incubation.js', 'js/academy.js'].map(fromBaseline));
 
 const historical = new Map(before.map(question => [question.id, question]));
-const current = new Map(content.map(question => [question.id, question]));
-assert.equal(current.size, content.length, 'Identificadores duplicados en el banco educativo');
-for (const [id, question] of historical) {
-  assert.deepEqual(current.get(id), question, 'Pregunta histórica modificada: ' + id);
-}
-assert.deepEqual(incubationQuestions, beforeIncubation);
-assert.equal(incubationQuestions.length, 100);
-assert.equal(new Set([...current.keys(), ...incubationQuestions.map(question => question.id)]).size,
-  current.size + incubationQuestions.length, 'Identificadores de incubación duplicados');
-
 const key = (course, area) => course + '|' + area;
 const newQuestions = content.filter(question => !historical.has(question.id));
-const prompts = new Set(before.map(question => key(question.course, question.prompt.trim().normalize('NFC'))));
 const catalogKeys = new Set(catalog.map(row => key(row.course, row.name)));
-for (const question of newQuestions) {
-  const promptKey = key(question.course, question.prompt.trim().normalize('NFC'));
-  assert(!prompts.has(promptKey), 'Enunciado duplicado: ' + question.id);
-  prompts.add(promptKey);
-  assert(validQuestion(question), 'Actividad incompatible con el motor: ' + question.id);
-  assert(!question.retiredForProgression, 'Pregunta nueva fuera de progresión: ' + question.id);
-  assert(catalogKeys.has(key(question.course, displayArea(question))), 'Materia sin configurar: ' + question.id);
-  assert(question.topic?.trim() && question.explanation.trim() && question.fact.trim() && question.source.trim(),
-    'Faltan datos educativos: ' + question.id);
-  assert(new Set(question.options).size === question.options.length, 'Opciones repetidas: ' + question.id);
+
+function verifyBank() {
+  const current = new Map(content.map(question => [question.id, question]));
+  assert.equal(current.size, content.length, 'Identificadores duplicados en el banco educativo');
+  for (const [id, question] of historical) {
+    assert.deepEqual(current.get(id), question, 'Pregunta histórica modificada: ' + id);
+  }
+  assert.deepEqual(incubationQuestions, beforeIncubation);
+  assert.equal(incubationQuestions.length, 100);
+  assert.equal(new Set([...current.keys(), ...incubationQuestions.map(question => question.id)]).size,
+    current.size + incubationQuestions.length, 'Identificadores de incubación duplicados');
+
+  const prompts = new Set(before.map(question => key(question.course, question.prompt.trim().normalize('NFC'))));
+  for (const question of newQuestions) {
+    const promptKey = key(question.course, question.prompt.trim().normalize('NFC'));
+    assert(!prompts.has(promptKey), 'Enunciado duplicado: ' + question.id);
+    prompts.add(promptKey);
+    assert(validQuestion(question), 'Actividad incompatible con el motor: ' + question.id);
+    assert(!question.retiredForProgression, 'Pregunta nueva fuera de progresión: ' + question.id);
+    assert(catalogKeys.has(key(question.course, displayArea(question))), 'Materia sin configurar: ' + question.id);
+    assert(question.topic?.trim() && question.explanation.trim() && question.fact.trim() && question.source.trim(),
+      'Faltan datos educativos: ' + question.id);
+    assert(new Set(question.options).size === question.options.length, 'Opciones repetidas: ' + question.id);
+  }
 }
+
+if (!process.argv.includes('--inventory-only')) verifyBank();
 
 const minima = new Map([
   ['6.º Primaria', 200], ['1.º ESO', 200], ['2.º ESO', 200], ['3.º ESO', 250],
@@ -62,7 +67,7 @@ const rows = new Set([...catalogKeys, ...initial.keys(), ...final.keys()]);
 let totalMissing = 0;
 
 console.log('# Inventario acumulativo de CURIMON\n');
-console.log('Punto de partida: `04d3d32f3289204efe485cac5daeb4efd10588d5`. Se cuentan las preguntas activas. La columna «Nuevas» recoge altas reales, por lo que un alias puede cambiar el recuento final sin sumar altas.\n');
+console.log('El recuento inicial corresponde a `04d3d32f3289204efe485cac5daeb4efd10588d5`. Se cuentan las preguntas activas. La columna «Nuevas» recoge altas reales, por lo que un alias puede cambiar el recuento final sin sumar altas.\n');
 console.log('| Curso | Materia | Inicial | Nuevas | Final | Mínimo | Pendientes |');
 console.log('| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |');
 for (const label of rows) {
@@ -75,5 +80,5 @@ for (const label of rows) {
 }
 console.log('| Incubación | Nivel básico | ' + [beforeIncubation.length, 0, incubationQuestions.length, 100, 0].join(' | ') + ' |');
 console.log('| **Total activo** | **Educación e incubación** | ' + [sum(initial) + beforeIncubation.length, newQuestions.length, sum(final) + incubationQuestions.length, '—', totalMissing].join(' | ') + ' |');
-console.log('\nPreguntas educativas históricas retiradas de progresión: ' + (before.length - sum(initial)) + '. Se mantienen en el banco.');
+console.log('\nSe mantienen en el banco las ' + (before.length - sum(initial)) + ' preguntas históricas retiradas de la progresión.');
 if (process.argv.includes('--require-minima')) assert.equal(totalMissing, 0, 'Hay materias por debajo de su mínimo');
