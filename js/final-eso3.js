@@ -1,2 +1,3 @@
+import {thirdEsoBioB} from './final-eso3-bio-b.js';
 import {thirdEsoMathA} from './final-eso3-math-a.js';
-export const thirdEso = [...thirdEsoMathA];
+export const thirdEso = [...thirdEsoMathA, ...thirdEsoBioB];
