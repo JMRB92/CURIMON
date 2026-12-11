@@ -229,3 +229,41 @@ La diferencia entre el objetivo acumulativo y la suma de déficits por materia d
 - Total previsto: 28357 de 35.997; pendientes: 7640; avance 78.78 %.
 - 1.º Bachillerato: 22/26 materias con mínimo previsto alcanzado. Pendientes: Dibujo Artístico I (232), Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I (292), Proyectos Artísticos (292), Lenguaje y Práctica Musical (292). Total: 1108.
 - Validación final de contenidos activos, calidad, duplicados y currículo pendiente. No se ejecutan pruebas intermedias ni se modifica main.
+
+## Seguimiento provisional r72
+
+- Código: `43de5cfdba3fc818d3a1d0582720b170fcac6110`.
+- Altas nuevas: 1.290 (1.108 en 1.º Bachillerato y 182 en 2.º Bachillerato).
+- Recuento previsto: 29647 de 35.997 (82.36 %); 6350 pendientes respecto al objetivo acumulativo.
+- 1.º Bachillerato: 26/26 materias con mínimo previsto alcanzado. Dibujo Artístico I (232 altas; se conservan las 60 anteriores), Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I (292), Proyectos Artísticos (292), Lenguaje y Práctica Musical (292).
+- 2.º Bachillerato: 7/29 materias con mínimo previsto alcanzado; se incorporan Geografía (68) y Matemáticas Aplicadas a las Ciencias Sociales II (114). Agregador `js/final-bach2.js`, integración en `js/content.js` y precaché r72.
+
+### Pendientes de 2.º Bachillerato según inventario de partida
+
+| Materia | Pendientes |
+| --- | ---: |
+| Historia de España | 287 |
+| Historia de la Filosofía | 278 |
+| Lengua Castellana y Literatura II | 284 |
+| Lengua Extranjera II | 289 |
+| Biología | 275 |
+| Dibujo Técnico II | 289 |
+| Geología y Ciencias Ambientales | 291 |
+| Latín II | 293 |
+| Griego II | 287 |
+| Historia del Arte | 290 |
+| Dibujo Artístico II | 292 |
+| Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II | 292 |
+| Diseño | 289 |
+| Fundamentos Artísticos | 292 |
+| Técnicas de Expresión Gráfico-plástica | 290 |
+| Análisis Musical II | 292 |
+| Artes Escénicas II | 290 |
+| Coro y Técnica Vocal II | 291 |
+| Historia de la Música y de la Danza | 290 |
+| Literatura Dramática | 289 |
+| Ciencias Generales | 290 |
+| Movimientos Culturales y Artísticos | 290 |
+| **Total** | **6350** |
+
+Recuentos provisionales basados en las altas, no en un recuento ejecutado del banco activo. Se mantiene la revisión de diversidad de variantes parametrizadas, duplicados, clasificación y currículo pendiente. No se han ejecutado pruebas intermedias ni modificado main. La discrepancia entre el déficit por materia y el objetivo global, si existe, deberá conciliarse al cierre.
