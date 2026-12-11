@@ -1,5 +1,6 @@
+import {firstBachPhilE} from './final-bach1-phil-e.js';
 import {firstBachEaeD} from './final-bach1-eae-d.js';
 import {firstBachMgenC} from './final-bach1-mgen-c.js';
 import {firstBachMacsB} from './final-bach1-macs-b.js';
 import {firstBachTeiA} from './final-bach1-tei-a.js';
-export const firstBach = [...firstBachTeiA, ...firstBachMacsB, ...firstBachMgenC, ...firstBachEaeD];
+export const firstBach = [...firstBachTeiA, ...firstBachMacsB, ...firstBachMgenC, ...firstBachEaeD, ...firstBachPhilE];
