@@ -330,3 +330,23 @@ Recuento acumulativo provisional, no auditoría ejecutada del banco activo. Se m
 | **Total** | **2913** |
 
 Recuento de altas provisional. Pendiente la validación del banco activo, revisión curricular, de duplicados, explicaciones, distractores, variantes de ejercicios y clasificación. No se ejecutan pruebas intermedias ni se modifica main.
+
+## Seguimiento provisional r88
+
+- Código: `8557985b66cb03aeb5409fceaa989b0fb8cca480`.
+- Artes Escénicas II: 240 altas concurrentes recuperadas, ya integradas en r85; se retira exclusivamente un módulo nuevo redundante que no llegó a integrarse, preservando todos los identificadores activos.
+- Altas nuevas propias: 871, distribuidas en Ciencias Generales (290), Historia de la Música y de la Danza (290) y Geología y Ciencias Ambientales (291). Se alinea el subject de Ciencias Generales con el banco histórico (Biología) sin cambiar IDs.
+- Recuento previsto: 33955 de 35.997 (94.33 %); 2042 pendientes. 2.º Bachillerato: 22/29 materias completas provisionalmente. Resto de cursos con mínimos previstos completos.
+
+| Materia pendiente | Déficit previsto |
+| --- | ---: |
+| Movimientos Culturales y Artísticos | 290 |
+| Coro y Técnica Vocal II | 291 |
+| Dibujo Artístico II | 292 |
+| Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II | 292 |
+| Fundamentos Artísticos | 292 |
+| Análisis Musical II | 292 |
+| Latín II | 293 |
+| **Total** | **2042** |
+
+Recuento de altas provisional, pendiente de verificar el banco activo, revisión curricular, clasificación, duplicados, explicaciones, distractores y diversidad de variantes parametrizadas. No se han ejecutado pruebas intermedias ni modificado main.
