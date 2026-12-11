@@ -298,3 +298,12 @@ Recuentos provisionales basados en las altas, no en un recuento ejecutado del ba
 | **Total** | **5226** |
 
 Recuento acumulativo provisional, no auditoría ejecutada del banco activo. Se mantienen pendientes la validación curricular y técnica definitiva, revisión de explicaciones, distractores, duplicados y clasificación. Se mantienen identificadores históricos, partidas y funcionalidades; main no se modifica. No se ejecutan pruebas intermedias.
+
+## Seguimiento provisional r84
+
+- Código: `a7065d3d29080ebcdb9d7caa32713fe73d235d0a`.
+- Recuperadas 2.023 altas ya integradas en Griego II (287), Lengua Extranjera II (289), Dibujo Técnico II (289), Diseño (289), Literatura Dramática (289), Historia del Arte (290) y Técnicas de Expresión Gráfico-plástica (290), comprobando sus módulos.
+- Altas nuevas: 50 en Artes Escénicas II (60/300 previstas, 240 pendientes).
+- Recuento previsto: 32844 de 35.997 (91.24 %); 3153 pendientes. 2.º Bachillerato: 18/29 materias completas provisionalmente.
+- Pendientes: Artes Escénicas II (240), Historia de la Música y de la Danza (290), Ciencias Generales (290), Movimientos Culturales y Artísticos (290), Geología y Ciencias Ambientales (291), Coro y Técnica Vocal II (291), Dibujo Artístico II (292), Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II (292), Fundamentos Artísticos (292), Análisis Musical II (292), Latín II (293).
+- Validación final pendiente. No se han ejecutado pruebas intermedias ni modificado main.
