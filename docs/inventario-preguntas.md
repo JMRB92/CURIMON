@@ -267,3 +267,34 @@ La diferencia entre el objetivo acumulativo y la suma de déficits por materia d
 | **Total** | **6350** |
 
 Recuentos provisionales basados en las altas, no en un recuento ejecutado del banco activo. Se mantiene la revisión de diversidad de variantes parametrizadas, duplicados, clasificación y currículo pendiente. No se han ejecutado pruebas intermedias ni modificado main. La discrepancia entre el déficit por materia y el objetivo global, si existe, deberá conciliarse al cierre.
+
+## Seguimiento provisional r76
+
+- Código: `df44f42a4635f6b242dde9bd92b42c349f5a0d83`.
+- Altas nuevas: 1.124, distribuidas en Biología (275), Historia de la Filosofía (278), Lengua Castellana y Literatura II (284) e Historia de España (287).
+- Recuento previsto: 30771 de 35.997 (85.48 %); 5226 pendientes.
+- 2.º Bachillerato: 11/29 materias con mínimo previsto alcanzado; 18 pendientes. Resto de cursos con mínimos previstos completos.
+
+| Materia pendiente de 2.º Bachillerato | Déficit previsto |
+| --- | ---: |
+| Lengua Extranjera II | 289 |
+| Dibujo Técnico II | 289 |
+| Geología y Ciencias Ambientales | 291 |
+| Latín II | 293 |
+| Griego II | 287 |
+| Historia del Arte | 290 |
+| Dibujo Artístico II | 292 |
+| Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II | 292 |
+| Diseño | 289 |
+| Fundamentos Artísticos | 292 |
+| Técnicas de Expresión Gráfico-plástica | 290 |
+| Análisis Musical II | 292 |
+| Artes Escénicas II | 290 |
+| Coro y Técnica Vocal II | 291 |
+| Historia de la Música y de la Danza | 290 |
+| Literatura Dramática | 289 |
+| Ciencias Generales | 290 |
+| Movimientos Culturales y Artísticos | 290 |
+| **Total** | **5226** |
+
+Recuento acumulativo provisional, no auditoría ejecutada del banco activo. Se mantienen pendientes la validación curricular y técnica definitiva, revisión de explicaciones, distractores, duplicados y clasificación. Se mantienen identificadores históricos, partidas y funcionalidades; main no se modifica. No se ejecutan pruebas intermedias.
