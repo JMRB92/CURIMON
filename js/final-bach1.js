@@ -1,3 +1,4 @@
+import {firstBachArtU} from './final-bach1-art-u.js';
 import {firstBachArtT} from './final-bach1-art-t.js';
 import {firstBachVolumeS} from './final-bach1-volume-s.js';
 import {firstBachEfR} from './final-bach1-ef-r.js';
@@ -18,4 +19,4 @@ import {firstBachEaeD} from './final-bach1-eae-d.js';
 import {firstBachMgenC} from './final-bach1-mgen-c.js';
 import {firstBachMacsB} from './final-bach1-macs-b.js';
 import {firstBachTeiA} from './final-bach1-tei-a.js';
-export const firstBach = [...firstBachTeiA, ...firstBachMacsB, ...firstBachMgenC, ...firstBachEaeD, ...firstBachPhilE, ...firstBachLatinF, ...firstBachBioG, ...firstBachDtH, ...firstBachLenguaI, ...firstBachEnglishJ, ...firstBachGreekK, ...firstBachHistoryL, ...firstBachAnalysisM, ...firstBachLitunivN, ...firstBachChoirO, ...firstBachAvP, ...firstBachSceneQ, ...firstBachEfR, ...firstBachVolumeS, ...firstBachArtT];
+export const firstBach = [...firstBachTeiA, ...firstBachMacsB, ...firstBachMgenC, ...firstBachEaeD, ...firstBachPhilE, ...firstBachLatinF, ...firstBachBioG, ...firstBachDtH, ...firstBachLenguaI, ...firstBachEnglishJ, ...firstBachGreekK, ...firstBachHistoryL, ...firstBachAnalysisM, ...firstBachLitunivN, ...firstBachChoirO, ...firstBachAvP, ...firstBachSceneQ, ...firstBachEfR, ...firstBachVolumeS, ...firstBachArtT, ...firstBachArtU];
