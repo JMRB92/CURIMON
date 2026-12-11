@@ -307,3 +307,26 @@ Recuento acumulativo provisional, no auditoría ejecutada del banco activo. Se m
 - Recuento previsto: 32844 de 35.997 (91.24 %); 3153 pendientes. 2.º Bachillerato: 18/29 materias completas provisionalmente.
 - Pendientes: Artes Escénicas II (240), Historia de la Música y de la Danza (290), Ciencias Generales (290), Movimientos Culturales y Artísticos (290), Geología y Ciencias Ambientales (291), Coro y Técnica Vocal II (291), Dibujo Artístico II (292), Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II (292), Fundamentos Artísticos (292), Análisis Musical II (292), Latín II (293).
 - Validación final pendiente. No se han ejecutado pruebas intermedias ni modificado main.
+
+## Seguimiento provisional r85
+
+- Código: `b2b376a40d4bb2632b2e49709c90a946df8af245`.
+- Se preservan las 50 preguntas incorporadas concurrentemente en `final-bach2-scene-n.js` y se añaden 240 en `final-bach2-scene-n2.js`, integradas en el agregador y precaché r85.
+- Recuento previsto: 33084 de 35.997 (91.91 %); 2913 pendientes. 2.º Bachillerato: 19/29 materias completas provisionalmente.
+- La clasificación general de Artes Escénicas II se conserva como Educación Plástica según el módulo concurrente; su coherencia con Artes Escénicas I (Música) debe revisarse en validación final sin alterar identificadores.
+
+| Materia pendiente | Déficit previsto |
+| --- | ---: |
+| Historia de la Música y de la Danza | 290 |
+| Ciencias Generales | 290 |
+| Movimientos Culturales y Artísticos | 290 |
+| Geología y Ciencias Ambientales | 291 |
+| Coro y Técnica Vocal II | 291 |
+| Dibujo Artístico II | 292 |
+| Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II | 292 |
+| Fundamentos Artísticos | 292 |
+| Análisis Musical II | 292 |
+| Latín II | 293 |
+| **Total** | **2913** |
+
+Recuento de altas provisional. Pendiente la validación del banco activo, revisión curricular, de duplicados, explicaciones, distractores, variantes de ejercicios y clasificación. No se ejecutan pruebas intermedias ni se modifica main.
