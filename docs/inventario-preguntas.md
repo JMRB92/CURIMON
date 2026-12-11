@@ -220,3 +220,12 @@ Este apartado conserva la tabla anterior como línea base histórica. Los recuen
 | **Total** | **4334** |
 
 La diferencia entre el objetivo acumulativo y la suma de déficits por materia deberá conciliarse con un recuento final de preguntas activas, alias, duplicados y contenidos no asignados. No se modifican preguntas históricas, partidas ni rama main. Se preserva la gratuidad y PWA. No se han ejecutado pruebas intermedias.
+
+## Seguimiento provisional r66
+
+- Código: `fa858d966393a774ddc68d4eefda5aa70f3468e3`.
+- 3.166 altas recuperadas en once módulos ya integrados (Lengua I, Inglés I, Griego I, Historia del Mundo Contemporáneo, Análisis Musical I, Literatura Universal, Coro I, Cultura Audiovisual, Artes Escénicas I, Educación Física y Volumen).
+- 60 altas nuevas en Dibujo Artístico I (68/300 previstas).
+- Total previsto: 28357 de 35.997; pendientes: 7640; avance 78.78 %.
+- 1.º Bachillerato: 22/26 materias con mínimo previsto alcanzado. Pendientes: Dibujo Artístico I (232), Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I (292), Proyectos Artísticos (292), Lenguaje y Práctica Musical (292). Total: 1108.
+- Validación final de contenidos activos, calidad, duplicados y currículo pendiente. No se ejecutan pruebas intermedias ni se modifica main.
