@@ -1,3 +1,4 @@
+import {secondBach} from './final-bach2.js';
 import {firstBach} from './final-bach1.js';
 import {fourthEso} from './final-eso4.js';
 import {thirdEso} from './final-eso3.js';
@@ -120,6 +121,6 @@ for (const question of [...firstEso, ...secondEso, ...thirdEso, ...fourthEso]) {
   content.push({...question, curricularReference: curriculumSources.ESO});
 }
 
-for (const question of firstBach) {
+for (const question of [...firstBach, ...secondBach]) {
   content.push({...question, curricularReference: curriculumSources[question.stage]||[]});
 }
