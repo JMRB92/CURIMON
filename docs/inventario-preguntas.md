@@ -177,3 +177,46 @@ El recuento inicial corresponde a `04d3d32f3289204efe485cac5daeb4efd10588d5`. Se
 | **Total activo** | **Educación e incubación** | 12063 | 4050 | 16113 | — | 19879 |
 
 Se mantienen en el banco las 120 preguntas históricas retiradas de la progresión.
+
+## Seguimiento provisional · 11/12/2026 · r54
+
+Este apartado conserva la tabla anterior como línea base histórica. Los recuentos siguientes proceden del seguimiento acumulativo de las altas y no constituyen una auditoría de las preguntas activas. La validación curricular, el análisis de duplicados y las pruebas finales siguen pendientes.
+
+- Rama: `ampliacion-intensiva`.
+- Último commit de código: `bef2197444c2a90bab082ea3b0cfe85e453394d1`.
+- Versión 1.9.2, caché r54.
+- Recuento previsto anterior: 23.572. Altas de este incremento: 1.559. Recuento previsto: 25.131 de 35.997 (69,81 %); 10.866 pendientes según el objetivo acumulativo.
+- Cobertura provisional: 6.º Primaria 7/7; 1.º ESO 12/12; 2.º ESO 13/13; 3.º ESO 14/14; 4.º ESO 20/20; 1.º Bachillerato 11/26.
+
+| Materia ampliada en 1.º Bachillerato | Nuevas en este incremento | Total previsto |
+| --- | ---: | ---: |
+| Matemáticas Generales | 236 | 300 |
+| Economía, Emprendimiento y Actividad Empresarial | 236 | 300 |
+| Filosofía | 259 | 300 |
+| Latín I | 259 | 300 |
+| Biología, Geología y Ciencias Ambientales | 281 | 300 |
+| Dibujo Técnico I | 288 | 300 |
+| **Total** | **1559** | **1800** |
+
+### Pendientes de 1.º Bachillerato según inventario de partida
+
+| Materia | Pendientes |
+| --- | ---: |
+| Educación Física | 290 |
+| Lengua Castellana y Literatura I | 284 |
+| Lengua Extranjera I | 287 |
+| Griego I | 287 |
+| Historia del Mundo Contemporáneo | 287 |
+| Literatura Universal | 288 |
+| Dibujo Artístico I | 292 |
+| Cultura Audiovisual | 289 |
+| Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I | 292 |
+| Proyectos Artísticos | 292 |
+| Volumen | 290 |
+| Análisis Musical I | 287 |
+| Artes Escénicas I | 289 |
+| Coro y Técnica Vocal I | 288 |
+| Lenguaje y Práctica Musical | 292 |
+| **Total** | **4334** |
+
+La diferencia entre el objetivo acumulativo y la suma de déficits por materia deberá conciliarse con un recuento final de preguntas activas, alias, duplicados y contenidos no asignados. No se modifican preguntas históricas, partidas ni rama main. Se preserva la gratuidad y PWA. No se han ejecutado pruebas intermedias.
