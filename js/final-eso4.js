@@ -1,3 +1,4 @@
+import {fourthEsoFoppL} from './final-eso4-fopp-l.js';
 import {fourthEsoFrK} from './final-eso4-fr-k.js';
 import {fourthEsoMusicJ} from './final-eso4-music-j.js';
 import {fourthEsoMusicI} from './final-eso4-music-i.js';
@@ -9,4 +10,4 @@ import {fourthEsoEfD} from './final-eso4-ef-d.js';
 import {fourthEsoBioC} from './final-eso4-bio-c.js';
 import {fourthEsoMathB} from './final-eso4-mathb-b.js';
 import {fourthEsoMathA} from './final-eso4-matha-a.js';
-export const fourthEso = [...fourthEsoMathA, ...fourthEsoMathB, ...fourthEsoBioC, ...fourthEsoEfD, ...fourthEsoGeoE, ...fourthEsoLenguaF, ...fourthEsoEnglishG, ...fourthEsoLatinH, ...fourthEsoMusicI, ...fourthEsoMusicJ, ...fourthEsoFrK];
+export const fourthEso = [...fourthEsoMathA, ...fourthEsoMathB, ...fourthEsoBioC, ...fourthEsoEfD, ...fourthEsoGeoE, ...fourthEsoLenguaF, ...fourthEsoEnglishG, ...fourthEsoLatinH, ...fourthEsoMusicI, ...fourthEsoMusicJ, ...fourthEsoFrK, ...fourthEsoFoppL];
