@@ -124,3 +124,44 @@ for (const question of [...firstEso, ...secondEso, ...thirdEso, ...fourthEso]) {
 for (const question of [...firstBach, ...secondBach]) {
   content.push({...question, curricularReference: curriculumSources[question.stage]||[]});
 }
+
+// Revisión localizada: conserva las claves de aprendizaje y las preguntas históricas.
+const revisedPrompts={
+  "intensive-eso2-gap-a-24": "En un debate, ¿qué diferencia una intervención argumentada de un ataque personal?",
+  "intensive-eso3-english-e-105": "Choose the correct quantifier: There isn't ___ milk left.",
+  "intensive-eso3-ext-j-161": "En el contacto entre sociedades extremeñas y americanas, ¿qué se entiende por mestizaje cultural?",
+  "intensive-eso3-project-k-098": "Al clasificar los datos de una encuesta, ¿qué ejemplo corresponde a una variable cualitativa con categorías ordenadas?",
+  "intensive-eso3-project-k-104": "Durante un proyecto, ¿qué implica revisar un diseño de forma iterativa?",
+  "intensive-eso4-bio-c-006": "En una investigación biológica, ¿cuándo se considera reproducible un resultado?",
+  "intensive-eso4-music-i-055": "En una banda sonora, ¿cómo se define un leitmotiv?",
+  "intensive-eso4-phil-m-029": "En un debate filosófico, ¿en qué consiste una falacia ad hominem?",
+  "intensive-bach1-phil-e-051": "¿Cuál es el objeto de estudio de la epistemología como rama de la filosofía?",
+  "intensive-bach1-bio-g-052": "¿Qué función cumplen los servicios ecosistémicos de regulación?",
+  "intensive-bach1-dt-h-068": "¿Qué propiedad de las distancias a los dos focos caracteriza a una elipse?",
+  "intensive-bach1-analysis-m-238": "Al analizar una partitura, ¿qué se entiende por motivo musical?",
+  "intensive-bach1-choir-o-245": "¿A qué compositor pertenece el oratorio coral El Mesías?",
+  "intensive-bach1-ef-r-001": "¿Qué rasgo distingue el ejercicio físico de la actividad física en general?",
+  "intensive-bach1-volume-s-002": "En escultura, ¿qué característica distingue al bajorrelieve?",
+  "intensive-bach1-art-t-011": "En dibujo artístico, ¿en qué consiste el claroscuro?",
+  "intensive-bach1-music-x-036": "En una composición, ¿qué es la unidad breve de material musical llamada motivo?",
+  "intensive-bach2-dtart-s-021": "En representación técnica, ¿cómo se realizan las proyecciones ortogonales?",
+  "intensive-bach2-movart-u-061": "¿Cómo se distingue el patrimonio cultural material del inmaterial?",
+  "intensive-bach2-fund-w-006": "En la fabricación de esculturas, ¿en qué consiste la técnica de fundición a la cera perdida?",
+  "intensive-bach2-fund-w-013": "En arquitectura, ¿qué diferencia constructiva existe entre los sistemas adintelado y abovedado?",
+  "intensive-bach2-analysis-y-054": "En análisis musical, ¿qué caracteriza una textura contrapuntística?"
+};
+const revisedIds=new Set(["intensive-eso2-gap-a-24","intensive-eso3-english-e-105","intensive-eso3-ext-j-161","intensive-eso3-project-k-098","intensive-eso3-project-k-104","intensive-eso4-bio-c-006","intensive-eso4-music-i-055","intensive-eso4-phil-m-029","intensive-bach1-phil-e-051","intensive-bach1-bio-g-052","intensive-bach1-dt-h-068","intensive-bach1-history-l-212","intensive-bach1-history-l-214","intensive-bach1-history-l-216","intensive-bach1-history-l-218","intensive-bach1-history-l-220","intensive-bach1-history-l-222","intensive-bach1-history-l-224","intensive-bach1-history-l-226","intensive-bach1-history-l-228","intensive-bach1-history-l-230","intensive-bach1-history-l-232","intensive-bach1-history-l-234","intensive-bach1-history-l-236","intensive-bach1-history-l-238","intensive-bach1-history-l-240","intensive-bach1-history-l-242","intensive-bach1-history-l-244","intensive-bach1-history-l-246","intensive-bach1-analysis-m-238","intensive-bach1-choir-o-245","intensive-bach1-scene-q-147","intensive-bach1-scene-q-151","intensive-bach1-scene-q-155","intensive-bach1-scene-q-167","intensive-bach1-scene-q-171","intensive-bach1-scene-q-175","intensive-bach1-scene-q-179","intensive-bach1-scene-q-183","intensive-bach1-scene-q-187","intensive-bach1-scene-q-191","intensive-bach1-scene-q-195","intensive-bach1-scene-q-203","intensive-bach1-scene-q-207","intensive-bach1-scene-q-211","intensive-bach1-scene-q-219","intensive-bach1-scene-q-223","intensive-bach1-scene-q-239","intensive-bach1-ef-r-001","intensive-bach1-volume-s-002","intensive-bach1-art-t-011","intensive-bach1-music-x-036","intensive-bach2-hist-f-283","intensive-bach2-hist-f-284","intensive-bach2-hist-f-285","intensive-bach2-dtart-s-021","intensive-bach2-dtart-s-196","intensive-bach2-dtart-s-244","intensive-bach2-dtart-s-292","intensive-bach2-movart-u-061","intensive-bach2-fund-w-006","intensive-bach2-fund-w-013","intensive-bach2-analysis-y-054"]);
+for(const q of content){
+  if(!revisedIds.has(q.id))continue;
+  if(revisedPrompts[q.id])q.prompt=revisedPrompts[q.id];
+  else if(q.prompt==='¿Qué secuencia cronológica es correcta?'){
+    const events=q.options[0].split(/ → |, /).sort((a,b)=>a.localeCompare(b,'es'));
+    q.prompt='Ordena cronológicamente estos acontecimientos, del más antiguo al más reciente: '+events.join('; ')+'. ¿Qué secuencia es correcta?';
+  }else if(q.id.startsWith('intensive-bach1-scene-q-')){
+    q.prompt=q.prompt.replace('¿Qué modalidad describe mejor ','¿A qué género o modalidad teatral pertenece ');
+  }else if(q.id.startsWith('intensive-bach2-dtart-s-')){
+    const variants={'196':[25,250],'244':[48,480],'292':[72,720]};
+    const pair=variants[q.id.slice(-3)];
+    if(pair){q.prompt='Un segmento de '+pair[0]+' mm de un plano se importa como '+pair[0]+' cm. ¿Cuánto mide ahora en milímetros?';q.answer=pair[1];q.fact=q.explanation=pair[0]+' cm × 10 mm/cm = '+pair[1]+' mm.';}
+  }
+}
