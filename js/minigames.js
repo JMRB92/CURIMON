@@ -7,9 +7,25 @@ const select=(prompt,options,answer,explanation)=>({mode:'select',prompt,options
 const sequence=(prompt,options,answer,explanation)=>({mode:'sequence',prompt,options,answer,explanation});
 const multi=(prompt,options,answer,explanation)=>({mode:'multi',prompt,options,answer,explanation});
 const num=()=>2+Math.floor(Math.random()*9);
+// Integer-valued electrical challenges with varying topology and target.
+const circuitQuiz=()=>{
+  const r=num(), i=num(), t=num(), k=Math.floor(Math.random()*8);
+  const a=2*r,v=4*r*i;
+  const number=(prompt,value,unit,why)=>select(prompt,[value,value+r,value*2+1].map(x=>x+' '+unit),0,why);
+  switch(k){
+    case 0:return multi('Selecciona los elementos necesarios para encender una lámpara en un circuito cerrado.',['Pila','Cable conductor','Lámpara','Piedra','Esponja'],[0,1,2],'Una fuente, un camino conductor cerrado y una carga permiten circular corriente.');
+    case 1:return number('Dos resistencias de '+r+' Ω y '+3*r+' Ω están en serie. ¿Cuál es la resistencia equivalente?',4*r,'Ω','En serie: R = '+r+' + '+3*r+' = '+4*r+' Ω.');
+    case 2:return number('Dos resistencias iguales de '+a+' Ω están en paralelo. ¿Cuál es la resistencia equivalente?',r,'Ω','Dos resistencias iguales en paralelo equivalen a la mitad: '+a+' / 2 = '+r+' Ω.');
+    case 3:return number('Una resistencia de '+r+' Ω está en serie con dos resistencias de '+a+' Ω en paralelo. Calcula la resistencia total.',2*r,'Ω','El paralelo equivale a '+r+' Ω; al sumar la resistencia en serie resultan '+2*r+' Ω.');
+    case 4:return number('Una resistencia de '+4*r+' Ω se conecta a '+v+' V. ¿Qué intensidad circula?',i,'A','I = V / R = '+v+' / '+4*r+' = '+i+' A.');
+    case 5:return number('Por una resistencia de '+r+' Ω circulan '+i+' A. ¿Qué tensión hay entre sus extremos?',r*i,'V','V = R · I = '+r+' × '+i+' = '+r*i+' V.');
+    case 6:return number('Un receptor funciona a '+v+' V y consume '+i+' A. ¿Qué potencia tiene?',v*i,'W','P = V · I = '+v+' × '+i+' = '+v*i+' W.');
+    default:return number('Una lámpara de '+r+' W funciona durante '+t+' horas. ¿Cuánta energía consume?',r*t,'Wh','E = P · t = '+r+' × '+t+' = '+r*t+' Wh.');
+  }
+};
 const variants={
 calc:()=>{const a=num(),b=num(),ans=a*b;return select(`Atrapa el resultado: ${a} × ${b}`, [String(ans-2),String(ans),String(ans+1),String(ans+12)],1,`${a} × ${b} = ${ans}.`);},
-circuit:()=>multi('Construye un circuito simple: selecciona los tres componentes necesarios.',['🔋 Pila','🧵 Cable conductor','💡 Lámpara','🪨 Piedra','🧽 Esponja'],[0,1,2],'Una fuente, un camino conductor cerrado y una carga permiten circular corriente.'),
+circuit:circuitQuiz,
 chemical:()=>multi('Selecciona los dos hidrógenos y el oxígeno de una molécula de agua.',['H₁','O','H₂','Na'],[0,2,1],'H₂O contiene dos hidrógenos y un oxígeno; el orden de los dos H es intercambiable en la molécula.'),
 geo:()=>select('Viaja a la capital de Italia.',['🇫🇷 París','🇮🇹 Roma','🇵🇹 Lisboa','🇬🇷 Atenas'],1,'Roma es la capital italiana.'),
 time:()=>sequence('Ordena los acontecimientos de más antiguo a más reciente.',['Llegada del ser humano a la Luna (1969)','Invención de la imprenta europea (siglo XV)','Inicio de la Primera Guerra Mundial (1914)','Caída del Imperio romano de Occidente (476)'],[3,1,2,0],'476 → siglo XV → 1914 → 1969.'),

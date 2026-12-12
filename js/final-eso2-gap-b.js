@@ -381,7 +381,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-19",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "Dos amigos quieren usar el mismo material escaso. ¿Qué solución atiende a ambos?",
     "options": [
@@ -402,7 +402,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-20",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué distingue una sanción proporcionada de una arbitraria?",
     "options": [
@@ -423,7 +423,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-21",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué responsabilidad tiene quien observa una situación de acoso escolar?",
     "options": [
@@ -444,7 +444,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-22",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué significa reparar el daño causado a otra persona?",
     "options": [
@@ -465,7 +465,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-23",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué práctica fomenta una discusión inclusiva?",
     "options": [
@@ -486,7 +486,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-24",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué criterio sirve para examinar una costumbre discriminatoria?",
     "options": [
@@ -507,7 +507,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-25",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué diferencia la solidaridad de una ayuda interesada exclusivamente en obtener premios?",
     "options": [
@@ -528,7 +528,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-26",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué actitud muestra humildad intelectual?",
     "options": [
@@ -549,7 +549,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-27",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué es un conflicto de intereses?",
     "options": [
@@ -570,7 +570,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-28",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué significa actuar con coherencia ética?",
     "options": [
@@ -591,7 +591,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-29",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué protege el derecho a la intimidad?",
     "options": [
@@ -612,7 +612,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-30",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué diferencia la crítica constructiva de la humillación?",
     "options": [
@@ -633,7 +633,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-31",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué actuación protege la libertad de expresión y la convivencia?",
     "options": [
@@ -654,7 +654,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-32",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué ejemplo muestra una decisión moral y no solo técnica?",
     "options": [
@@ -675,7 +675,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-33",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué es un prejuicio social?",
     "options": [
@@ -696,7 +696,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-34",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué práctica favorece la justicia ambiental?",
     "options": [
@@ -717,7 +717,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-35",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué significa libertad de conciencia?",
     "options": [
@@ -738,7 +738,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-36",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética aplicada",
     "prompt": "¿Qué actuación refleja responsabilidad al usar inteligencia artificial para una tarea?",
     "options": [
@@ -1137,7 +1137,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-55",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "Un plano tiene escala 1:100. ¿Qué distancia real representan 3 cm?",
     "options": [
@@ -1158,7 +1158,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-56",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Cuántos minutos son 2,75 horas?",
     "options": [
@@ -1179,7 +1179,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-57",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "Una planta crece de 12 a 15 cm. ¿Cuál es su incremento porcentual?",
     "options": [
@@ -1200,7 +1200,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-58",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué variable se mide como resultado de un experimento sobre fertilizantes y crecimiento?",
     "options": [
@@ -1221,7 +1221,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-59",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Por qué conviene incluir un grupo sin fertilizante en ese experimento?",
     "options": [
@@ -1242,7 +1242,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-60",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué dispositivo transforma energía eléctrica en movimiento giratorio?",
     "options": [
@@ -1263,7 +1263,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-61",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué efecto tiene aumentar el brazo de una llave sobre el momento para la misma fuerza perpendicular?",
     "options": [
@@ -1284,7 +1284,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-62",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "Una resistencia de 4 ohmios recibe 12 V. ¿Qué corriente circula?",
     "options": [
@@ -1305,7 +1305,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-63",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué componente protege un circuito frente a sobrecorrientes al fundirse?",
     "options": [
@@ -1326,7 +1326,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-64",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué cambio de estado permite obtener agua líquida a partir de vapor?",
     "options": [
@@ -1347,7 +1347,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-65",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Por qué el hielo flota habitualmente en agua líquida?",
     "options": [
@@ -1368,7 +1368,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-66",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué técnica recupera sal disuelta mediante eliminación del agua?",
     "options": [
@@ -1389,7 +1389,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-67",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué indica una pendiente descendente en un gráfico posición-tiempo rectilíneo?",
     "options": [
@@ -1410,7 +1410,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-68",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué característica distingue una magnitud de su unidad?",
     "options": [
@@ -1431,7 +1431,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-69",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué estructura proporciona soporte rígido a una célula vegetal?",
     "options": [
@@ -1452,7 +1452,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-70",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué ocurre con la energía al frenar una bicicleta mediante rozamiento?",
     "options": [
@@ -1473,7 +1473,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-71",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué propiedad hace útil un material elástico para una junta flexible?",
     "options": [
@@ -1494,7 +1494,7 @@ export const secondEsoGapsB = [
     "id": "intensive-eso2-gap-b-72",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Medición y razonamiento",
     "prompt": "¿Qué operación calcula la media de cuatro medidas?",
     "options": [

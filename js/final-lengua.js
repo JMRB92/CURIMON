@@ -5,7 +5,8 @@ let choiceCount = 0;
 
 function add(topic, rows) {
   for (const row of rows.trim().split('\n')) {
-    const [key, level, format, prompt, right, other, last, explanation] = row.split('|');
+    const [key, level, format, prompt, right, other, last, trailing] = row.split('|');
+    const explanation = trailing ?? (format === 'order' || format === 'multi' ? last : undefined);
     const difficulty = Number(level);
     let options = [];
     let answer = right;
@@ -131,7 +132,7 @@ ort-09|3|choice|¿En qué oración debe escribirse «tú» con tilde?|Tú trajis
 ort-10|3|choice|¿Qué expresión completa «El sendero está cortado ___ una rama derribó la valla»?|porque|por qué|porqué|Porque introduce la causa. Por qué pregunta por ella y porqué es un sustantivo.
 ort-11|2|choice|Al corregir «Guardaron el agua en un canpo cercano», ¿qué norma explica el cambio?|Se escribe m antes de p.|Toda sílaba cerrada termina en m.|La p se escribe doble entre vocales.|En campo, la consonante ante p debe ser m.
 ort-12|2|choice|¿Qué opción puntúa mejor dos ideas completas que se quieren presentar por separado, sin añadir un conector?|El recreo terminó. El grupo volvió al aula.|El recreo terminó el grupo volvió al aula.|El recreo, terminó el grupo, volvió al aula.|El punto delimita las dos oraciones completas, y tras él se escribe mayúscula.
-ort-13|3|multi|En un aviso se lee «Hoy biéne Lucía. El acto empieza a las seis». Marca los cambios que necesita «biène».|0,2|Cambiar b por v~Poner h al principio~Quitar el acento de la e~Cambiar la n por m|La forma correcta es viene, del verbo venir. Es llana acabada en vocal y se escribe sin tilde.
+ort-13|3|multi|En un aviso se lee «Hoy biéne Lucía. El acto empieza a las seis». Marca los cambios que necesita «biéne».|0,2|Cambiar b por v~Poner h al principio~Quitar el acento de la e~Cambiar la n por m|La forma correcta es viene, del verbo venir. Es llana acabada en vocal y se escribe sin tilde.
 ort-14|2|choice|Si el texto debe mostrar alegría, ¿qué signos encajan en «_Qué bien ha salido el experimento_»?|¡ al inicio y ! al final|¿ al inicio y ? al final|« al inicio y » al final|Los signos de exclamación enmarcan la expresión de alegría.
 ort-15|3|match|Relaciona cada forma con el contexto donde encaja.|2,0,1|Hecho~Echo~Echó|Yo ___ un poco de sal.~Ayer ella ___ un vistazo.~Lo que has ___ tiene mérito.|Hecho procede de hacer. Echo y echó son formas de echar y nunca llevan h inicial.
 `);

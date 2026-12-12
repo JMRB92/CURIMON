@@ -3,7 +3,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-1",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es una obligación moral?",
     "options": [
@@ -24,7 +24,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-2",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué distingue una decisión reflexiva de una impulsiva?",
     "options": [
@@ -45,7 +45,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-3",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué significa dignidad humana?",
     "options": [
@@ -66,7 +66,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-4",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es un dilema moral?",
     "options": [
@@ -87,7 +87,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-5",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué implica asumir una promesa libremente hecha?",
     "options": [
@@ -108,7 +108,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-6",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué diferencia una explicación de una justificación moral?",
     "options": [
@@ -129,7 +129,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-7",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es la deliberación ética?",
     "options": [
@@ -150,7 +150,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-8",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué implica respetar la autonomía de un amigo?",
     "options": [
@@ -171,7 +171,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-9",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué diferencia la prudencia de la cobardía?",
     "options": [
@@ -192,7 +192,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-10",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué actitud muestra integridad cuando nadie observa?",
     "options": [
@@ -213,7 +213,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-11",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es una norma convencional?",
     "options": [
@@ -234,7 +234,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-12",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué pregunta ayuda a detectar un doble rasero?",
     "options": [
@@ -255,7 +255,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-13",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué diferencia la intención de la consecuencia?",
     "options": [
@@ -276,7 +276,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-14",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué muestra responsabilidad ante un error involuntario?",
     "options": [
@@ -297,7 +297,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-15",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es una razón moral relevante al repartir recursos?",
     "options": [
@@ -318,7 +318,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-16",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué diferencia la tolerancia de la indiferencia?",
     "options": [
@@ -339,7 +339,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-17",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es un estereotipo?",
     "options": [
@@ -360,7 +360,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-18",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué actuación protege la reputación ajena ante un rumor?",
     "options": [
@@ -381,7 +381,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-19",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué caracteriza una disculpa responsable?",
     "options": [
@@ -402,7 +402,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-20",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué significa cooperación?",
     "options": [
@@ -423,7 +423,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-21",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es la escucha activa?",
     "options": [
@@ -444,7 +444,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-22",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué permite la mediación de conflictos?",
     "options": [
@@ -465,7 +465,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-23",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué diferencia una necesidad de un interés negociable?",
     "options": [
@@ -486,7 +486,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-24",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué actuación evita escalar una discusión?",
     "options": [
@@ -507,7 +507,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-25",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué significa comunicación asertiva?",
     "options": [
@@ -528,7 +528,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-26",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué respuesta es adecuada si un compañero rechaza participar en una broma?",
     "options": [
@@ -549,7 +549,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-27",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es la presión de grupo?",
     "options": [
@@ -570,7 +570,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-28",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué estrategia ayuda frente a una petición grupal perjudicial?",
     "options": [
@@ -591,7 +591,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-29",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué caracteriza una amistad respetuosa?",
     "options": [
@@ -612,7 +612,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-30",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué diferencia un desacuerdo de una agresión?",
     "options": [
@@ -633,7 +633,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-31",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué significa corresponsabilidad en un trabajo de grupo?",
     "options": [
@@ -654,7 +654,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-32",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué conviene hacer cuando alguien interpreta mal nuestras palabras?",
     "options": [
@@ -675,7 +675,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-33",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué es una represalia?",
     "options": [
@@ -696,7 +696,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-34",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué caracteriza un acuerdo justo?",
     "options": [
@@ -717,7 +717,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-35",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ética y convivencia",
     "prompt": "¿Qué significa confidencialidad?",
     "options": [
@@ -738,7 +738,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-36",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué derecho protege la posibilidad de reunirse pacíficamente?",
     "options": [
@@ -759,7 +759,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-37",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué diferencia un derecho de una concesión arbitraria?",
     "options": [
@@ -780,7 +780,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-38",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa igualdad ante la ley?",
     "options": [
@@ -801,7 +801,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-39",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué protege la presunción de inocencia?",
     "options": [
@@ -822,7 +822,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-40",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es el Estado de derecho?",
     "options": [
@@ -843,7 +843,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-41",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué función cumple una constitución democrática?",
     "options": [
@@ -864,7 +864,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-42",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa representación política?",
     "options": [
@@ -885,7 +885,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-43",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué aporta una oposición política democrática?",
     "options": [
@@ -906,7 +906,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-44",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es el pluralismo político?",
     "options": [
@@ -927,7 +927,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-45",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa rendición de cuentas?",
     "options": [
@@ -948,7 +948,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-46",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es la corrupción en el ejercicio de un cargo?",
     "options": [
@@ -969,7 +969,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-47",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué función tiene el presupuesto público?",
     "options": [
@@ -990,7 +990,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-48",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué ejemplo corresponde a un bien público local de uso común?",
     "options": [
@@ -1011,7 +1011,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-49",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es una consulta ciudadana?",
     "options": [
@@ -1032,7 +1032,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-50",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa participación asociativa?",
     "options": [
@@ -1053,7 +1053,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-51",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué actuación favorece un debate público informado?",
     "options": [
@@ -1074,7 +1074,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-52",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es la libertad de asociación?",
     "options": [
@@ -1095,7 +1095,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-53",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué caracteriza una protesta pacífica?",
     "options": [
@@ -1116,7 +1116,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-54",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué protege el derecho a la educación?",
     "options": [
@@ -1137,7 +1137,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-55",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es una discriminación indirecta?",
     "options": [
@@ -1158,7 +1158,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-56",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa ajuste razonable en accesibilidad?",
     "options": [
@@ -1179,7 +1179,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-57",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué ejemplo ilustra accesibilidad comunicativa?",
     "options": [
@@ -1200,7 +1200,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-58",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué diferencia integración de inclusión en educación?",
     "options": [
@@ -1221,7 +1221,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-59",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa igualdad de oportunidades?",
     "options": [
@@ -1242,7 +1242,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-60",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es la discriminación por edad?",
     "options": [
@@ -1263,7 +1263,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-61",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué actitud evita el paternalismo hacia una persona con discapacidad?",
     "options": [
@@ -1284,7 +1284,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-62",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa diversidad cultural?",
     "options": [
@@ -1305,7 +1305,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-63",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es el diálogo intercultural?",
     "options": [
@@ -1326,7 +1326,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-64",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué diferencia una adaptación lingüística de una reducción injustificada del contenido?",
     "options": [
@@ -1347,7 +1347,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-65",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué protege una política de igualdad de género?",
     "options": [
@@ -1368,7 +1368,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-66",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué ejemplo cuestiona un estereotipo profesional?",
     "options": [
@@ -1389,7 +1389,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-67",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es la exclusión social?",
     "options": [
@@ -1410,7 +1410,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-68",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué actuación reduce una barrera económica escolar?",
     "options": [
@@ -1431,7 +1431,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-69",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa protección social?",
     "options": [
@@ -1452,7 +1452,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-70",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué es el voluntariado?",
     "options": [
@@ -1473,7 +1473,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-71",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué diferencia ayudar de sustituir innecesariamente a otra persona?",
     "options": [
@@ -1494,7 +1494,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-72",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué protege la propiedad intelectual de una obra?",
     "options": [
@@ -1515,7 +1515,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-73",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué permite una licencia que autoriza reutilización con atribución?",
     "options": [
@@ -1536,7 +1536,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-74",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué significa huella digital personal?",
     "options": [
@@ -1557,7 +1557,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-75",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía e igualdad",
     "prompt": "¿Qué dato conviene evitar publicar junto a una fotografía escolar?",
     "options": [
@@ -1578,7 +1578,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-76",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué es el phishing?",
     "options": [
@@ -1599,7 +1599,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-77",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué práctica ayuda a verificar una petición digital inesperada de dinero?",
     "options": [
@@ -1620,7 +1620,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-78",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué es la minimización de datos?",
     "options": [
@@ -1641,7 +1641,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-79",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué significa transparencia de un sistema automatizado?",
     "options": [
@@ -1662,7 +1662,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-80",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué es un sesgo algorítmico perjudicial?",
     "options": [
@@ -1683,7 +1683,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-81",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué hacer si una herramienta automática rechaza injustificadamente una solicitud?",
     "options": [
@@ -1704,7 +1704,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-82",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué diferencia anonimato de impunidad?",
     "options": [
@@ -1725,7 +1725,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-83",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué es la manipulación de una imagen fuera de contexto?",
     "options": [
@@ -1746,7 +1746,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-84",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué aporta una fecha de publicación al evaluar información?",
     "options": [
@@ -1767,7 +1767,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-85",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué distingue una fuente independiente de una copia de otra fuente?",
     "options": [
@@ -1788,7 +1788,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-86",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué significa publicidad identificable?",
     "options": [
@@ -1809,7 +1809,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-87",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué actuación protege el bienestar en redes sociales?",
     "options": [
@@ -1830,7 +1830,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-88",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué es la economía del cuidado?",
     "options": [
@@ -1851,7 +1851,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-89",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué significa sostenibilidad social?",
     "options": [
@@ -1872,7 +1872,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-90",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Ciudadanía digital",
     "prompt": "¿Qué distingue un recurso común de un objeto estrictamente personal?",
     "options": [
@@ -1893,7 +1893,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-91",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es una externalidad ambiental negativa?",
     "options": [
@@ -1914,7 +1914,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-92",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué principio orienta a quien genera contaminación a asumir sus costes?",
     "options": [
@@ -1935,7 +1935,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-93",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es la biodiversidad?",
     "options": [
@@ -1956,7 +1956,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-94",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué actuación protege un hábitat durante una visita?",
     "options": [
@@ -1977,7 +1977,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-95",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué significa bienestar animal?",
     "options": [
@@ -1998,7 +1998,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-96",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué diferencia prevención ambiental de restauración?",
     "options": [
@@ -2019,7 +2019,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-97",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué permite una evaluación de impacto ambiental?",
     "options": [
@@ -2040,7 +2040,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-98",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es la adaptación climática?",
     "options": [
@@ -2061,7 +2061,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-99",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es la mitigación climática?",
     "options": [
@@ -2082,7 +2082,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-100",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué medida favorece el ahorro de agua en un centro escolar?",
     "options": [
@@ -2103,7 +2103,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-101",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué significa consumo de proximidad?",
     "options": [
@@ -2124,7 +2124,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-102",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué distingue reutilizar de reciclar?",
     "options": [
@@ -2145,7 +2145,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-103",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es la obsolescencia prematura?",
     "options": [
@@ -2166,7 +2166,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-104",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué criterio ayuda a comparar la sostenibilidad de dos productos?",
     "options": [
@@ -2187,7 +2187,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-105",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es la pobreza energética?",
     "options": [
@@ -2208,7 +2208,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-106",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué medida urbana ayuda frente a olas de calor?",
     "options": [
@@ -2229,7 +2229,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-107",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es la justicia distributiva?",
     "options": [
@@ -2250,7 +2250,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-108",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué es la justicia restaurativa?",
     "options": [
@@ -2271,7 +2271,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-109",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué significa imparcialidad en una competición?",
     "options": [
@@ -2292,7 +2292,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-110",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Sostenibilidad",
     "prompt": "¿Qué distingue una norma legítima de una amenaza particular?",
     "options": [
@@ -2313,7 +2313,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-111",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es un contrato social en filosofía política?",
     "options": [
@@ -2334,7 +2334,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-112",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué cuestión aborda la ética de las consecuencias?",
     "options": [
@@ -2355,7 +2355,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-113",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué destaca una ética centrada en deberes?",
     "options": [
@@ -2376,7 +2376,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-114",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué destaca la ética del cuidado?",
     "options": [
@@ -2397,7 +2397,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-115",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es una virtud moral?",
     "options": [
@@ -2418,7 +2418,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-116",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué diferencia valentía de temeridad?",
     "options": [
@@ -2439,7 +2439,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-117",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa moderación en el consumo?",
     "options": [
@@ -2460,7 +2460,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-118",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es una falacia de ataque personal?",
     "options": [
@@ -2481,7 +2481,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-119",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué problema presenta afirmar que algo es bueno solo porque lo hace la mayoría?",
     "options": [
@@ -2502,7 +2502,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-120",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa generalización apresurada?",
     "options": [
@@ -2523,7 +2523,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-121",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué aporta un contraejemplo a una afirmación universal?",
     "options": [
@@ -2544,7 +2544,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-122",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es una petición de principio?",
     "options": [
@@ -2565,7 +2565,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-123",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué práctica distingue una discusión racional?",
     "options": [
@@ -2586,7 +2586,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-124",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa incertidumbre al decidir?",
     "options": [
@@ -2607,7 +2607,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-125",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es un derecho colectivo?",
     "options": [
@@ -2628,7 +2628,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-126",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué diferencia paz negativa de paz positiva?",
     "options": [
@@ -2649,7 +2649,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-127",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué función tiene la cooperación internacional humanitaria?",
     "options": [
@@ -2670,7 +2670,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-128",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa desarrollo humano?",
     "options": [
@@ -2691,7 +2691,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-129",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué problema plantea el trabajo infantil perjudicial?",
     "options": [
@@ -2712,7 +2712,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-130",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué diferencia comercio justo de una afirmación comercial sin evidencia?",
     "options": [
@@ -2733,7 +2733,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-131",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es la seguridad alimentaria?",
     "options": [
@@ -2754,7 +2754,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-132",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué relación existe entre salud pública y responsabilidad colectiva?",
     "options": [
@@ -2775,7 +2775,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-133",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué caracteriza una medida preventiva proporcionada?",
     "options": [
@@ -2796,7 +2796,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-134",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa consentimiento informado en una actividad con riesgos?",
     "options": [
@@ -2817,7 +2817,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-135",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué función cumple un código de conducta escolar?",
     "options": [
@@ -2838,7 +2838,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-136",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué conviene hacer si una norma escolar parece injusta?",
     "options": [
@@ -2859,7 +2859,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-137",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es un compromiso verificable de mejora?",
     "options": [
@@ -2880,7 +2880,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-138",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué muestra responsabilidad en un proyecto comunitario?",
     "options": [
@@ -2901,7 +2901,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-139",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué distingue una evaluación participativa?",
     "options": [
@@ -2922,7 +2922,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-140",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es una prioridad ética en el diseño de un servicio de emergencia?",
     "options": [
@@ -2943,7 +2943,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-141",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa solidaridad internacional ante un desastre?",
     "options": [
@@ -2964,7 +2964,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-142",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué protege el respeto a la identidad personal?",
     "options": [
@@ -2985,7 +2985,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-143",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué diferencia autoestima de superioridad sobre otras personas?",
     "options": [
@@ -3006,7 +3006,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-144",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué actitud favorece gestionar frustración ante un fracaso escolar?",
     "options": [
@@ -3027,7 +3027,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-145",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa pedir ayuda responsablemente?",
     "options": [
@@ -3048,7 +3048,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-146",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué caracteriza un límite personal saludable?",
     "options": [
@@ -3069,7 +3069,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-147",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué actuación respeta a quien desea mantener una conversación privada?",
     "options": [
@@ -3090,7 +3090,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-148",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué diferencia una crítica de una amenaza?",
     "options": [
@@ -3111,7 +3111,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-149",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué es el reconocimiento mutuo?",
     "options": [
@@ -3132,7 +3132,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-150",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa responsabilidad compartida frente a un problema ambiental?",
     "options": [
@@ -3153,7 +3153,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-151",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué distingue una emergencia de una prioridad ordinaria en la asignación de recursos?",
     "options": [
@@ -3174,7 +3174,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-152",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué actitud permite convivir con desacuerdos sobre valores?",
     "options": [
@@ -3195,7 +3195,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-153",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué caracteriza una decisión responsable sobre un animal doméstico?",
     "options": [
@@ -3216,7 +3216,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-154",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué significa proteger el patrimonio común?",
     "options": [
@@ -3237,7 +3237,7 @@ export const secondEsoValuesD = [
     "id": "intensive-eso2-values-d-155",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Justicia y responsabilidad",
     "prompt": "¿Qué aporta un registro transparente de decisiones de un grupo?",
     "options": [

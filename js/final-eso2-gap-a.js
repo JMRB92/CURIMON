@@ -466,7 +466,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-23",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "Un compañero queda excluido de un grupo por su origen. ¿Qué principio se vulnera?",
     "options": [
@@ -487,7 +487,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-24",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué distingue un argumento de un insulto?",
     "options": [
@@ -508,7 +508,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-25",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Cómo puede una clase tomar una decisión democrática respetuosa?",
     "options": [
@@ -529,7 +529,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-26",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué significa autonomía moral?",
     "options": [
@@ -550,7 +550,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-27",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué opción muestra empatía ante una pérdida sufrida por otra persona?",
     "options": [
@@ -571,7 +571,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-28",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué caracteriza al consentimiento libre?",
     "options": [
@@ -592,7 +592,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-29",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Cómo actuar ante una fotografía privada de un compañero recibida sin autorización?",
     "options": [
@@ -613,7 +613,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-30",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué significa responsabilidad intergeneracional?",
     "options": [
@@ -634,7 +634,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-31",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué ejemplo representa una barrera de accesibilidad?",
     "options": [
@@ -655,7 +655,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-32",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué actitud ayuda a resolver un conflicto sin violencia?",
     "options": [
@@ -676,7 +676,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-33",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué significa que los derechos humanos sean universales?",
     "options": [
@@ -697,7 +697,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-34",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué decisión demuestra honestidad académica?",
     "options": [
@@ -718,7 +718,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-35",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Cuál es un ejemplo de participación cívica?",
     "options": [
@@ -739,7 +739,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-36",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué diferencia existe entre igualdad y equidad?",
     "options": [
@@ -760,7 +760,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-37",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué conviene hacer al recibir una noticia que provoca indignación inmediata?",
     "options": [
@@ -781,7 +781,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-38",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué significa respetar la diversidad religiosa?",
     "options": [
@@ -802,7 +802,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-39",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué acción refleja corresponsabilidad doméstica?",
     "options": [
@@ -823,7 +823,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-40",
     "course": "2.º ESO",
     "area": "Educación en Valores Cívicos y Éticos",
-    "subject": "Valores",
+    "subject": "Filosofía",
     "topic": "Convivencia y ciudadanía",
     "prompt": "¿Qué diferencia existe entre una norma justa y una orden arbitraria?",
     "options": [
@@ -1180,7 +1180,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-57",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "Un depósito contiene 2,4 litros. ¿Cuántos mililitros contiene?",
     "options": [
@@ -1201,7 +1201,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-58",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué variable debes mantener constante al estudiar cómo influye la luz en dos plantas iguales?",
     "options": [
@@ -1222,7 +1222,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-59",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué instrumento permite medir la temperatura del agua?",
     "options": [
@@ -1243,7 +1243,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-60",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "Un objeto pesa 60 g y ocupa 20 cm³. ¿Cuál es su densidad?",
     "options": [
@@ -1264,7 +1264,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-61",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Por qué una medición repetida varias veces puede ser útil?",
     "options": [
@@ -1285,7 +1285,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-62",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué forma de energía predomina en un muelle comprimido antes de soltarlo?",
     "options": [
@@ -1306,7 +1306,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-63",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué ocurre con la corriente de una resistencia ideal si se duplica la tensión y no cambia la resistencia?",
     "options": [
@@ -1327,7 +1327,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-64",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué ventaja presenta un circuito en paralelo para dos lámparas?",
     "options": [
@@ -1348,7 +1348,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-65",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué mecanismo cambia el sentido de una fuerza al elevar una carga sin multiplicarla idealmente?",
     "options": [
@@ -1369,7 +1369,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-66",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué tipo de gráfico conviene para representar temperatura registrada cada hora?",
     "options": [
@@ -1390,7 +1390,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-67",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué proceso separa arena insoluble de agua?",
     "options": [
@@ -1411,7 +1411,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-68",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué cambio ocurre al disolver sal en agua sin reacción química?",
     "options": [
@@ -1432,7 +1432,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-69",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "Un vehículo recorre 150 m en 30 s a velocidad constante. ¿Cuál es su rapidez?",
     "options": [
@@ -1453,7 +1453,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-70",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué material elegirías para un mango que debe reducir la transmisión de calor?",
     "options": [
@@ -1474,7 +1474,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-71",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué paso precede normalmente a la construcción de un prototipo?",
     "options": [
@@ -1495,7 +1495,7 @@ export const secondEsoGapsA = [
     "id": "intensive-eso2-gap-a-72",
     "course": "2.º ESO",
     "area": "Refuerzo Científico-Tecnológico",
-    "subject": "Ciencias",
+    "subject": "Matemáticas",
     "topic": "Resolución de problemas",
     "prompt": "¿Qué medida protege una cuenta digital frente al robo de contraseñas?",
     "options": [
