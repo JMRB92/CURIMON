@@ -350,3 +350,32 @@ Recuento de altas provisional. Pendiente la validación del banco activo, revisi
 | **Total** | **2042** |
 
 Recuento de altas provisional, pendiente de verificar el banco activo, revisión curricular, clasificación, duplicados, explicaciones, distractores y diversidad de variantes parametrizadas. No se han ejecutado pruebas intermedias ni modificado main.
+
+## Seguimiento provisional r95 — objetivo cuantitativo alcanzado
+
+- Código: `b122acb37993ad7d7cfaeaa4b541aedaadd12e1f`.
+- Altas nuevas: 2042 preguntas, distribuidas en las siete últimas materias de 2.º Bachillerato.
+- Recuento previsto: 35.997 de 35.997 (100 %); déficit cuantitativo previsto: 0.
+- 2.º Bachillerato: 29/29 materias con mínimo previsto alcanzado. Cobertura provisional de todos los cursos: 6.º Primaria 7/7; 1.º ESO 12/12; 2.º ESO 13/13; 3.º ESO 14/14; 4.º ESO 20/20; 1.º Bachillerato 26/26; 2.º Bachillerato 29/29 (121 materias-curso).
+- Agregador `js/final-bach2.js` y precaché r95 incluyen los siete módulos nuevos. Sin modificación de main ni pruebas intermedias.
+
+| Materia | Nuevas preguntas | Mínimo previsto | Módulo |
+| --- | ---: | ---: | --- |
+| Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II | 292 | 300 | `js/final-bach2-dtart-s.js` |
+| Latín II | 293 | 300 | `js/final-bach2-latin-t.js` |
+| Movimientos Culturales y Artísticos | 290 | 300 | `js/final-bach2-movart-u.js` |
+| Dibujo Artístico II | 292 | 300 | `js/final-bach2-art-v.js` |
+| Fundamentos Artísticos | 292 | 300 | `js/final-bach2-fund-w.js` |
+| Coro y Técnica Vocal II | 291 | 300 | `js/final-bach2-choir-x.js` |
+| Análisis Musical II | 292 | 300 | `js/final-bach2-analysis-y.js` |
+| **Total** | **2042** | **2.100** | |
+
+### Pendientes de validación definitiva (no ejecutada)
+
+- Recontar el banco activo, distinguiendo banco educativo e incubación, comprobar mínimos por materia y detectar IDs duplicados, preguntas repetidas y fallos de importación.
+- Revisar clasificación curricular, exactitud de respuestas, claridad de explicaciones, distractores, diversidad de variantes parametrizadas y cobertura de saberes; los módulos nuevos conservan `review: pending`. Las preguntas de opción múltiple con dos tareas por un mismo contexto son complementarias, no equivalen automáticamente a diversidad validada.
+- Comprobar especialmente Ciencias Generales y Artes Escénicas II por las clasificaciones históricas, y conciliar el inventario histórico con el banco realmente cargado.
+- Realizar las pruebas agrupadas finales de PWA, caché offline, integridad de partidas y contenidos previos, incubación, niveles, selección de materias y compatibilidad móvil; corregir únicamente fallos reales sin añadir funcionalidades.
+- No integrar ni publicar en producción hasta validar los requisitos originales.
+
+**Estado: ampliación cuantitativa provisional completa; validación y publicación pendientes.**
