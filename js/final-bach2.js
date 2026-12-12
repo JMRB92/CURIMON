@@ -1,3 +1,4 @@
+import {secondBachChoirX} from './final-bach2-choir-x.js';
 import {secondBachFundW} from './final-bach2-fund-w.js';
 import {secondBachArtV} from './final-bach2-art-v.js';
 import {secondBachMovartU} from './final-bach2-movart-u.js';
@@ -21,4 +22,4 @@ import {secondBachPhilD} from './final-bach2-phil-d.js';
 import {secondBachBioC} from './final-bach2-bio-c.js';
 import {secondBachMacsB} from './final-bach2-macs-b.js';
 import {secondBachGeoA} from './final-bach2-geo-a.js';
-export const secondBach = [...secondBachGeoA, ...secondBachMacsB, ...secondBachBioC, ...secondBachPhilD, ...secondBachLenguaE, ...secondBachHistF, ...secondBachGreekG, ...secondBachEnglishH, ...secondBachDtI, ...secondBachDesignJ, ...secondBachDramaK, ...secondBachHartL, ...secondBachTechplM, ...secondBachSceneN, ...secondBachSceneN2, ...secondBachCgeneralP, ...secondBachMusicHistoryQ, ...secondBachGeolR, ...secondBachDtartS, ...secondBachLatinT, ...secondBachMovartU, ...secondBachArtV, ...secondBachFundW];
+export const secondBach = [...secondBachGeoA, ...secondBachMacsB, ...secondBachBioC, ...secondBachPhilD, ...secondBachLenguaE, ...secondBachHistF, ...secondBachGreekG, ...secondBachEnglishH, ...secondBachDtI, ...secondBachDesignJ, ...secondBachDramaK, ...secondBachHartL, ...secondBachTechplM, ...secondBachSceneN, ...secondBachSceneN2, ...secondBachCgeneralP, ...secondBachMusicHistoryQ, ...secondBachGeolR, ...secondBachDtartS, ...secondBachLatinT, ...secondBachMovartU, ...secondBachArtV, ...secondBachFundW, ...secondBachChoirX];
