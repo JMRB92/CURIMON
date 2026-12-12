@@ -42,7 +42,19 @@ function verifyBank() {
   }
 }
 
-if (!process.argv.includes('--inventory-only')) verifyBank();
+if (process.argv.includes('--diagnose')) {
+  const ids = new Map(), prompts = new Map();
+  for (const q of content) {
+    if(ids.has(q.id)) console.log('DUP_ID', JSON.stringify([ids.get(q.id),q]));
+    ids.set(q.id,q);
+    const k=key(q.course,q.prompt.trim().normalize('NFC'));
+    if(prompts.has(k) && !historical.has(q.id)) console.log('DUP_PROMPT', JSON.stringify([prompts.get(k).id,q.id,q.prompt]));
+    prompts.set(k,q);
+    if(!historical.has(q.id) && (!validQuestion(q)||!catalogKeys.has(key(q.course,displayArea(q)))||!q.topic?.trim()||!q.explanation?.trim()||!q.fact?.trim()||!q.source?.trim()||new Set(q.options).size!==q.options.length)) console.log('INVALID',q.id);
+  }
+  for(const [id,q] of historical) if(JSON.stringify(ids.get(id))!==JSON.stringify(q)) console.log('HISTORICAL_CHANGE',id);
+}
+if (!process.argv.includes('--inventory-only') && !process.argv.includes('--diagnose')) verifyBank();
 
 const minima = new Map([
   ['6.º Primaria', 200], ['1.º ESO', 200], ['2.º ESO', 200], ['3.º ESO', 250],

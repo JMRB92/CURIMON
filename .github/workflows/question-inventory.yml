@@ -31,6 +31,7 @@ jobs:
           if [[ "$CURIMON_REQUIRE_MINIMA" == true ]]; then
             flags+=(--require-minima)
           fi
-          node scripts/question-inventory.mjs /tmp/curimon-before "${flags[@]}" | tee "$GITHUB_STEP_SUMMARY"
+          node scripts/question-inventory.mjs /tmp/curimon-before --diagnose | tee "$GITHUB_STEP_SUMMARY"
+          node scripts/question-inventory.mjs /tmp/curimon-before --require-minima
       - name: Existing regression suite
         run: npm test
