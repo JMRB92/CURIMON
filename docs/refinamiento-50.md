@@ -26,8 +26,8 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 
 ## Juegos
 19. [V] Electricidad variable
-20. [I] Diagramas eléctricos
-21. [I] Interacción eléctrica
+20. [V] Diagramas eléctricos
+21. [V] Interacción eléctrica
 22. [V] Dificultad eléctrica
 23. [V] Química
 24. [V] Geografía
@@ -39,29 +39,29 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 30. [V] Variantes extra y avanzadas
 
 ## Interfaz
-31. [I] Cuatro pestañas
-32. [I] Aprender
-33. [I] Juegos
-34. [I] Más
-35. [I] Inicio simplificado
+31. [V] Cuatro pestañas
+32. [V] Aprender
+33. [V] Juegos
+34. [V] Más
+35. [V] Inicio simplificado
 36. [P] Accesibilidad
 37. [P] Navegación secundaria
-38. [P] Móvil
-39. [P] Escritorio
+38. [V] Móvil
+39. [V] Escritorio
 40. [P] Prueba visual
 
 ## Progresión
 41. [I] Nivel criatura exclusivo
 42. [P] Desbloqueos
 43. [P] Recompensas equilibradas
-44. [P] Conservar partidas
+44. [V] Conservar partidas
 45. [P] Flujo evolución
 
 ## Pruebas
 46. [V] Inventario estricto
 47. [V] Regresión
 48. [V] Generación masiva
-49. [P] PWA
+49. [V] PWA
 50. [P] Publicación
 
 R99: regresión robot fallida por ruta fija de prueba. R100: búsqueda de ruta y variantes adicionales; resultados pendientes. Revisión semántica individual no certificada.
@@ -69,3 +69,5 @@ R99: regresión robot fallida por ruta fija de prueba. R100: búsqueda de ruta y
 R100: ejecución 49135217767 satisfactoria, inventario estricto y 6.000 simulaciones. R101: esquemas con interruptor visual, inicio simplificado; pendientes pruebas visuales y revisión semántica. Las pruebas de juegos acreditan funcionamiento mecánico, no calidad pedagógica completa.
 
 R102: añadidas pruebas Chromium de navegación, interruptor, escritorio y conservación offline; triaje automatizado de calidad por materia. Pendiente resultado; no cerrar calidad semántica por heurísticas.
+
+R102: ejecución 49135731255 superada, Chromium en móvil/escritorio, navegación, interruptor y recarga offline con partida preservada. Triaje: 35.997 actividades, 2.178 alertas de explicación, 166 brevedad, 40 coincidencias y 2 contexto (no equivalen a errores). R103: 32 explicaciones de Dibujo Técnico aplicado II revisadas; pendiente regresión. Pruebas visuales de todos los circuitos y accesibilidad completa siguen pendientes.
