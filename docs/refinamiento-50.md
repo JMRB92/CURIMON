@@ -89,3 +89,5 @@ R110: completados los tres módulos prioritarios, 224 explicaciones adicionales 
 R111: 190 explicaciones específicas incorporadas (Artes Escénicas I 001–120, Latín II 001–035, Análisis Musical II 001–035). Acumulado 1114 intervenciones; 31/50 previamente validadas. Sin pruebas intermedias. Se mantienen identificadores, preguntas y respuestas; quedan módulos incompletos.
 
 R112: 160 explicaciones específicas incorporadas (Artes Escénicas I 121–180, Latín II 036–085, Análisis Musical II 036–085). Acumulado 1274 intervenciones, incluyendo registros no marcados inicialmente; 31/50 previamente validadas. Sin CI intermedia. Identificadores, enunciados y respuestas conservados.
+
+R113: 65 explicaciones deficientes corregidas selectivamente (Latín II 44, Análisis Musical II 21). Acumulado 1339 intervenciones. Artes Escénicas I: no se modificaron las preguntas restantes por coincidencia literal o fórmulas genéricas en el filtro aplicado; queda pendiente la revisión de otros defectos. Sin CI intermedia. 31/50 actuaciones previamente validadas. IDs, enunciados y respuestas preservados.
