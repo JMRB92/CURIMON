@@ -1,6 +1,6 @@
 # Inventario de refinamiento CURIMON — 50 actuaciones
 
-Estados conservadores: V = validado en R98; I = implementado, pendiente de pruebas específicas; P = pendiente. No publicar main hasta completar.
+Estados conservadores: V = validado mediante pruebas; I = implementado, pendiente de pruebas específicas; P = pendiente. No publicar main hasta completar.
 
 ## Técnica
 1. [V] Recuento activo
@@ -25,25 +25,25 @@ Estados conservadores: V = validado en R98; I = implementado, pendiente de prueb
 18. [P] Diversidad
 
 ## Juegos
-19. [I] Electricidad variable
-20. [P] Diagramas eléctricos
-21. [P] Interacción eléctrica
-22. [I] Dificultad eléctrica
-23. [I] Química
-24. [I] Geografía
-25. [I] Historia
-26. [I] Estructuras
-27. [I] Robótica
-28. [I] Inglés
-29. [I] Biología y reciclaje
-30. [I] Variantes extra y avanzadas
+19. [V] Electricidad variable
+20. [I] Diagramas eléctricos
+21. [I] Interacción eléctrica
+22. [V] Dificultad eléctrica
+23. [V] Química
+24. [V] Geografía
+25. [V] Historia
+26. [V] Estructuras
+27. [V] Robótica
+28. [V] Inglés
+29. [V] Biología y reciclaje
+30. [V] Variantes extra y avanzadas
 
 ## Interfaz
 31. [I] Cuatro pestañas
 32. [I] Aprender
 33. [I] Juegos
 34. [I] Más
-35. [P] Inicio simplificado
+35. [I] Inicio simplificado
 36. [P] Accesibilidad
 37. [P] Navegación secundaria
 38. [P] Móvil
@@ -58,10 +58,12 @@ Estados conservadores: V = validado en R98; I = implementado, pendiente de prueb
 45. [P] Flujo evolución
 
 ## Pruebas
-46. [I] Inventario estricto
-47. [P] Regresión
-48. [P] Generación masiva
+46. [V] Inventario estricto
+47. [V] Regresión
+48. [V] Generación masiva
 49. [P] PWA
 50. [P] Publicación
 
 R99: regresión robot fallida por ruta fija de prueba. R100: búsqueda de ruta y variantes adicionales; resultados pendientes. Revisión semántica individual no certificada.
+
+R100: ejecución 49135217767 satisfactoria, inventario estricto y 6.000 simulaciones. R101: esquemas con interruptor visual, inicio simplificado; pendientes pruebas visuales y revisión semántica. Las pruebas de juegos acreditan funcionamiento mecánico, no calidad pedagógica completa.

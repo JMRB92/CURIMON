@@ -8,7 +8,7 @@ const sequence=(prompt,options,answer,explanation)=>({mode:'sequence',prompt,opt
 const multi=(prompt,options,answer,explanation)=>({mode:'multi',prompt,options,answer,explanation});
 const num=()=>2+Math.floor(Math.random()*9);
 // Integer-valued electrical challenges with varying topology and target.
-const circuitQuiz=(level=23)=>{
+const circuitQuestion=(level=23)=>{
   const r=num(), i=num(), t=num(), k=level<16?0:level<23?1+Math.floor(Math.random()*2):level<40?1+Math.floor(Math.random()*5):1+Math.floor(Math.random()*7);
   const a=2*r,v=4*r*i;
   const number=(prompt,value,unit,why)=>select(prompt,[value,value+r,value*2+1].map(x=>x+' '+unit),0,why);
@@ -22,6 +22,12 @@ const circuitQuiz=(level=23)=>{
     case 6:return number('Un receptor funciona a '+v+' V y consume '+i+' A. ¿Qué potencia tiene?',v*i,'W','P = V · I = '+v+' × '+i+' = '+v*i+' W.');
     default:return number('Una lámpara de '+r+' W funciona durante '+t+' horas. ¿Cuánta energía consume?',r*t,'Wh','E = P · t = '+r+' × '+t+' = '+r*t+' Wh.');
   }
+};
+const circuitQuiz=(level=23)=>{
+ const q=circuitQuestion(level);
+ const values=(q.prompt.match(/\d+\s*Ω/g)||[]).map(x=>parseInt(x,10));
+ const topology=q.prompt.includes('en serie con')?'mixed':q.prompt.includes('en paralelo')?'parallel':q.prompt.includes('en serie')?'series':'single';
+ return {...q,circuit:{topology,values,voltage:q.prompt.match(/\d+\s*V\b/)?.[0]||'',load:q.prompt.includes('lámpara')?'lamp':'resistor'},closed:false};
 };
 const pick=rows=>rows[Math.floor(Math.random()*rows.length)];
 const variants={
