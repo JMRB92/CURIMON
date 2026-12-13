@@ -38,3 +38,22 @@ const entries=[
 ];
 export const advancedGames=entries.map(([id,name,icon,subject,minLevel])=>({id:'adv-'+id,name,icon,subject,minLevel,type:'choice'}));
 export const advancedVariants=Object.fromEntries(entries.map(([id,,,,,factory])=>['adv-'+id,factory]));
+
+// Retos avanzados alternativos con contenido diferenciado.
+const pick=rows=>rows[rand(0,rows.length-1)];
+Object.assign(advancedVariants,{
+'adv-fractionorder':()=>{const n=rand(5,12);return o('Ordena de menor a mayor.',[3+'/'+n,1+'/'+n,2+'/'+n],[1,2,0],'Con igual denominador se ordenan los numeradores.');},
+'adv-syntactic':()=>{const a=pick([['Cantábamos','Dibujaron','Leeremos','Cantante','Dibujo (nombre)'],['Escribo','Corrieron','Vivís','Escritor','Carrera'],['Saldrás','Comieron','Dormimos','Salida','Comida']]);return m('Selecciona los verbos conjugados.',a,[0,1,2],'Las tres formas verbales expresan persona y número.');},
+'adv-pastverbs':()=>{const a=pick([['went','ate','wrote','goed','eated'],['saw','took','made','seed','taked'],['bought','ran','drank','buyed','runned']]);return m('Selecciona las formas correctas de pasado simple.',a,[0,1,2],a.slice(0,3).join(', ')+' son formas correctas.');},
+'adv-biocycle':()=>{const [p,a]=pick([['planta',['Germinación','Crecimiento','Floración','Producción de semillas']],['mariposa',['Huevo','Oruga','Crisálida','Mariposa adulta']],['rana',['Huevo','Renacuajo','Metamorfosis','Rana adulta']]]);return o('Ordena el ciclo vital de '+p+'.',a,[0,1,2,3],a.join(' → '));},
+'adv-laborder':()=>{const p=pick(['crecimiento de plantas','disolución de sal','germinación de semillas']);return o('Para investigar '+p+', ordena las etapas.',['Pregunta','Hipótesis','Experimento','Análisis de resultados'],[0,1,2,3],'Primero se plantea la pregunta y después se contrasta la hipótesis.');},
+'adv-coordinates':()=>{const x=rand(1,9)*(rand(0,1)?1:-1),y=rand(1,9)*(rand(0,1)?1:-1),q=x>0?(y>0?0:3):(y>0?1:2);return s('¿En qué cuadrante está ('+x+', '+y+')?',['I','II','III','IV'],q,'Los signos de las coordenadas determinan el cuadrante.');},
+'adv-roman':()=>{const a=pick([['Monarquía','República','Imperio'],['Fundación tradicional de Roma (753 a. C.)','Inicio de la República (509 a. C.)','Augusto (27 a. C.)'],['César cruza el Rubicón (49 a. C.)','Augusto (27 a. C.)','Caída del Imperio de Occidente (476)']]);return o('Ordena los hitos romanos del más antiguo al más reciente.',a,[0,1,2],a.join(' → '));},
+'adv-phases':()=>{const hot=rand(0,1);return m('Selecciona cambios que '+(hot?'absorben':'ceden')+' calor.',['Fusión','Condensación','Vaporización','Solidificación'],hot?[0,2]:[1,3],hot?'Fusión y vaporización absorben calor.':'Condensación y solidificación ceden calor.');},
+'adv-genetics':()=>{const [p,i]=pick([['Aa × Aa',0],['Aa × aa',1],['AA × aa',2],['aa × aa',3]]);return s('Cruce '+p+'. ¿Qué proporción esperada tiene aa?',['1/4','1/2','0','1'],i,'Con segregación mendeliana, la proporción es '+['1/4','1/2','0','1'][i]+'.');},
+'adv-debate':()=>{const [p,i]=pick([['Se ataca a la persona en vez de sus razones',0],['Se atribuye al rival una versión deformada de su argumento',1],['Se presentan solo dos opciones cuando existen más',2]]);return s(p+'. ¿Qué falacia es?',['Ad hominem','Hombre de paja','Falso dilema'],i,'Corresponde a '+['ad hominem','hombre de paja','falso dilema'][i]+'.');},
+'adv-chronicle':()=>{const a=pick([['1914: inicio de la Primera Guerra Mundial','1929: crac bursátil','1945: fin de la Segunda Guerra Mundial'],['1945: creación de la ONU','1957: Tratados de Roma','1989: caída del Muro de Berlín'],['1789: Revolución francesa','1815: Congreso de Viena','1871: Imperio alemán']]);return o('Ordena del más antiguo al más reciente.',a,[0,1,2],a.join(' → '));},
+'adv-latin':()=>{const a=pick(['rosa','puella','terra','aqua']);return s('Genitivo singular de '+a+' (primera declinación):',[a+'e',a+'m',a+'s'],0,'El genitivo singular termina en -ae.');},
+'adv-counterpoint':()=>{const [p,i]=pick([['Dos melodías independientes simultáneas',0],['Una melodía sola sin acompañamiento',1],['Una melodía principal con acompañamiento de acordes',2]]);return s(p+'. ¿Qué textura es?',['Polifonía contrapuntística','Monodia','Melodía acompañada'],i,'La organización de las voces define la textura.');},
+'adv-greek':()=>{const a=pick([['α','β','δ','Ж','Ñ'],['λ','μ','π','Д','Ç'],['θ','φ','ω','Я','Ł']]);return m('Selecciona las letras griegas.',a,[0,1,2],a.slice(0,3).join(', ')+' pertenecen al alfabeto griego.');}
+});
