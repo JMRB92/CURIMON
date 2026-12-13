@@ -44,18 +44,18 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 33. [V] Juegos
 34. [V] Más
 35. [V] Inicio simplificado
-36. [P] Accesibilidad
-37. [P] Navegación secundaria
+36. [I] Accesibilidad
+37. [I] Navegación secundaria
 38. [V] Móvil
 39. [V] Escritorio
 40. [P] Prueba visual
 
 ## Progresión
 41. [I] Nivel criatura exclusivo
-42. [P] Desbloqueos
+42. [I] Desbloqueos
 43. [P] Recompensas equilibradas
 44. [V] Conservar partidas
-45. [P] Flujo evolución
+45. [I] Flujo evolución
 
 ## Pruebas
 46. [V] Inventario estricto
@@ -103,3 +103,5 @@ R117: 60 explicaciones específicas incorporadas: Artes Escénicas II 031–050 
 R118: 237 explicaciones específicas incorporadas (Volumen 50, Coro I 72, Educación Física 60, Técnicas de Expresión Gráfico-plástica 55). Acumulado 2196 intervenciones; quedan las 62 alertas iniciales de Cultura Audiovisual. 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados, opciones y respuestas preservados.
 
 R119: 62 explicaciones específicas de Cultura Audiovisual (068–189, dos por grupo de cuatro). Acumulado 2258 intervenciones; completado el bloque de 419 alertas iniciales de seis materias. El recuento de intervenciones no equivale a certificar la ausencia de otras deficiencias. Actuación 14 pasa a I, 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados, opciones y respuestas preservados. Producción sin modificar.
+
+R120: navegación secundaria con retorno a sección, acceso directo por materia, asociación de etiquetas, foco de diálogos, foco visible y movimiento reducido; guía de evolución y próximos desbloqueos sin alterar progresión guardada. Actuaciones 36, 37, 42 y 45 pasan a I, pendientes de validación específica. No se modifican tasas de recompensa sin comprobar su equilibrio. Triaje conserva símbolos matemáticos y musicales para reducir falsos duplicados. 31 V, 6 I, 13 P. Sin CI intermedia.

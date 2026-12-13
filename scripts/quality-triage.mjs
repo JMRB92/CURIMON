@@ -2,7 +2,7 @@ import {content} from '../js/content.js';
 import {incubationQuestions} from '../js/incubation.js';
 import {displayArea} from '../js/academy.js';
 const bank=[...content.filter(q=>!q.retiredForProgression),...incubationQuestions];
-const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^\p{L}\p{N}\p{Sm}♯♭♮°%/^-]+/gu,' ').trim();
 const rows=new Map(), samples=new Map(), signatures=new Map();
 for(const q of bank){
  const key=q.course+' | '+displayArea(q), counts=rows.get(key)||{total:0,short:0,tautology:0,context:0,duplicate:0};
