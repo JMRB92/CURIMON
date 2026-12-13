@@ -18,7 +18,7 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 11. [P] Respuestas inequívocas
 12. [P] Distractores
 13. [P] Duplicados semánticos
-14. [I] Explicaciones (lotes identificados intervenidos; validación final pendiente)
+14. [V] Explicaciones (filtro de tautologías: 0 alertas; no equivale a certificación académica completa)
 15. [P] Unidades
 16. [P] Contexto suficiente
 17. [P] Dificultad
@@ -53,7 +53,7 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 ## Progresión
 41. [I] Nivel criatura exclusivo
 42. [I] Desbloqueos
-43. [I] Recompensas equilibradas (límite XP y contabilización efectiva; pendiente de validación)
+43. [I] Recompensas equilibradas (regresión de límite XP superada; equilibrio global pendiente)
 44. [V] Conservar partidas
 45. [I] Flujo evolución
 
@@ -107,3 +107,5 @@ R119: 62 explicaciones específicas de Cultura Audiovisual (068–189, dos por g
 R120: navegación secundaria con retorno a sección, acceso directo por materia, asociación de etiquetas, foco de diálogos, foco visible y movimiento reducido; guía de evolución y próximos desbloqueos sin alterar progresión guardada. Actuaciones 36, 37, 42 y 45 pasan a I, pendientes de validación específica. No se modifican tasas de recompensa sin comprobar su equilibrio. Triaje conserva símbolos matemáticos y musicales para reducir falsos duplicados. 31 V, 6 I, 13 P. Sin CI intermedia.
 
 R121: corrección del límite de XP para evitar disminuir experiencia histórica; mensaje de recompensa refleja XP y monedas efectivamente concedidos, incluidos límites de evolución. Prueba específica añadida. Sin cambios en curva, precios, premios ya cobrados o partidas. 31 V, 7 I, 12 P antes de CI. Se inicia validación agrupada de regresión, inventario y navegador. Calidad semántica pendiente: no se acredita mediante pruebas automáticas por sí solas.
+
+R122: R121 ejecución 49147341943 superada, 44/44 pruebas, navegador/offline e inventario 35.997 sin déficits, históricos conservados. Triaje: 0 tautologías, 128 enunciados breves, 2 contextos (tabla data16-11 y texto incluido intensive-eso3-lengua-d-018; falsos positivos), 3 coincidencias. Se corrige el duplicado nuevo intensive-eso4-bio-c-212 mediante cruce diferente con la misma respuesta numérica. Las dos coincidencias sixth-162 y sixth-202 son históricas, no se alteran sin una política explícita de migración. No se certifica el resto de calidad semántica. 32 V, 6 I, 12 P antes de CI R122.
