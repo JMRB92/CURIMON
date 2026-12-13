@@ -51,7 +51,7 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 40. [P] Prueba visual
 
 ## Progresión
-41. [I] Nivel criatura exclusivo
+41. [V] Nivel criatura exclusivo (regresión R123: criaturas independientes)
 42. [I] Desbloqueos
 43. [I] Recompensas equilibradas (regresión de límite XP superada; equilibrio global pendiente)
 44. [V] Conservar partidas
@@ -111,3 +111,5 @@ R121: corrección del límite de XP para evitar disminuir experiencia histórica
 R122: R121 ejecución 49147341943 superada, 44/44 pruebas, navegador/offline e inventario 35.997 sin déficits, históricos conservados. Triaje: 0 tautologías, 128 enunciados breves, 2 contextos (tabla data16-11 y texto incluido intensive-eso3-lengua-d-018; falsos positivos), 3 coincidencias. Se corrige el duplicado nuevo intensive-eso4-bio-c-212 mediante cruce diferente con la misma respuesta numérica. Las dos coincidencias sixth-162 y sixth-202 son históricas, no se alteran sin una política explícita de migración. No se certifica el resto de calidad semántica. 32 V, 6 I, 12 P antes de CI R122.
 
 R123: R122 CI 49147668955 superada. Añadidas verificaciones específicas de navegación secundaria, práctica por materia, cierre de diálogos por teclado, etiquetas de ajustes, guía evolutiva y desbloqueos, independencia de niveles entre criaturas, recompensa efectiva, no duplicación y descanso. Pendientes resultados R123. No se declaran validadas accesibilidad universal ni calidad semántica íntegra mediante estas pruebas. Sin cambios en datos educativos ni partidas.
+
+R124: R123 ejecución 49148958954: inventario estricto y regresión funcional superados, incluida independencia de nivel y premios únicos/descanso. Fallo de navegador en el propio selector de prueba: esperaba visibilidad de un diálogo correctamente cerrado por Escape. Se sustituye por espera de ocultación del diálogo abierto y comprobación explícita de su propiedad open=false. No se suprime ninguna comprobación. 33 V, 5 I, 12 P antes del nuevo resultado. Sin modificación de preguntas, partidas ni producción.
