@@ -35,3 +35,9 @@ jobs:
           node scripts/question-inventory.mjs /tmp/curimon-before --require-minima
       - name: Existing regression suite
         run: npm test
+      - name: Install browser test dependencies
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Browser and offline regression
+        run: node tests/browser.mjs
+      - name: Educational quality triage
+        run: node scripts/quality-triage.mjs

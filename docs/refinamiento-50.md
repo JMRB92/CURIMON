@@ -67,3 +67,5 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 R99: regresión robot fallida por ruta fija de prueba. R100: búsqueda de ruta y variantes adicionales; resultados pendientes. Revisión semántica individual no certificada.
 
 R100: ejecución 49135217767 satisfactoria, inventario estricto y 6.000 simulaciones. R101: esquemas con interruptor visual, inicio simplificado; pendientes pruebas visuales y revisión semántica. Las pruebas de juegos acreditan funcionamiento mecánico, no calidad pedagógica completa.
+
+R102: añadidas pruebas Chromium de navegación, interruptor, escritorio y conservación offline; triaje automatizado de calidad por materia. Pendiente resultado; no cerrar calidad semántica por heurísticas.
