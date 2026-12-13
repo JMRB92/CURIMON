@@ -83,3 +83,5 @@ R107: 150 explicaciones específicas incorporadas (preguntas 051–100 de Histor
 R108: 150 explicaciones específicas incorporadas (101–150 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 550 intervenciones; 31/50 actuaciones previamente validadas. Implementación acelerada sin CI intermedia; validación agrupada pendiente. Se conservan IDs, enunciados y respuestas.
 
 R109: 150 explicaciones específicas incorporadas (151–200 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 700 intervenciones; 31/50 actuaciones previamente validadas. Sin CI intermedia. Identificadores, enunciados y respuestas conservados.
+
+R110: completados los tres módulos prioritarios, 224 explicaciones adicionales (Historia de España 201–287, Historia de la Filosofía 201–278, Filosofía 201–259). Acumulado 924 explicaciones intervenidas, incluyendo preguntas que no necesariamente estaban marcadas por el triaje. 31/50 previamente validadas; sin pruebas intermedias. Identificadores, enunciados y respuestas conservados.
