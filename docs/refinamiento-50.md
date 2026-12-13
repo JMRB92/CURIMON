@@ -77,3 +77,5 @@ R104: completadas las 68 explicaciones restantes detectadas de Dibujo Técnico a
 R105: corregidas 60 explicaciones específicas (20 Historia de España, 20 Historia de la Filosofía, 20 Filosofía), acumulado 160 intervenciones. Identificadores, preguntas y respuestas conservados. Pendiente validación R105. Estado 31/50 sin nuevos cierres.
 
 R106: 90 explicaciones específicas incorporadas (preguntas 021–050 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 250 intervenciones; 31/50 actuaciones validadas. R105 superó ejecución 49136483394. R106 pendiente de validación. Se mantienen identificadores, enunciados y respuestas.
+
+R107: 150 explicaciones específicas incorporadas (preguntas 051–100 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 400 intervenciones; 31/50 actuaciones validadas. R106 ejecución 49136744077 pendiente al inicio; R107 pendiente de validación. Se mantienen identificadores, enunciados y respuestas.
