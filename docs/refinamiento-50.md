@@ -53,7 +53,7 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 ## Progresión
 41. [I] Nivel criatura exclusivo
 42. [I] Desbloqueos
-43. [P] Recompensas equilibradas
+43. [I] Recompensas equilibradas (límite XP y contabilización efectiva; pendiente de validación)
 44. [V] Conservar partidas
 45. [I] Flujo evolución
 
@@ -105,3 +105,5 @@ R118: 237 explicaciones específicas incorporadas (Volumen 50, Coro I 72, Educac
 R119: 62 explicaciones específicas de Cultura Audiovisual (068–189, dos por grupo de cuatro). Acumulado 2258 intervenciones; completado el bloque de 419 alertas iniciales de seis materias. El recuento de intervenciones no equivale a certificar la ausencia de otras deficiencias. Actuación 14 pasa a I, 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados, opciones y respuestas preservados. Producción sin modificar.
 
 R120: navegación secundaria con retorno a sección, acceso directo por materia, asociación de etiquetas, foco de diálogos, foco visible y movimiento reducido; guía de evolución y próximos desbloqueos sin alterar progresión guardada. Actuaciones 36, 37, 42 y 45 pasan a I, pendientes de validación específica. No se modifican tasas de recompensa sin comprobar su equilibrio. Triaje conserva símbolos matemáticos y musicales para reducir falsos duplicados. 31 V, 6 I, 13 P. Sin CI intermedia.
+
+R121: corrección del límite de XP para evitar disminuir experiencia histórica; mensaje de recompensa refleja XP y monedas efectivamente concedidos, incluidos límites de evolución. Prueba específica añadida. Sin cambios en curva, precios, premios ya cobrados o partidas. 31 V, 7 I, 12 P antes de CI. Se inicia validación agrupada de regresión, inventario y navegador. Calidad semántica pendiente: no se acredita mediante pruebas automáticas por sí solas.
