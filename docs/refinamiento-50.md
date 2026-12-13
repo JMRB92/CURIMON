@@ -71,3 +71,5 @@ R100: ejecución 49135217767 satisfactoria, inventario estricto y 6.000 simulaci
 R102: añadidas pruebas Chromium de navegación, interruptor, escritorio y conservación offline; triaje automatizado de calidad por materia. Pendiente resultado; no cerrar calidad semántica por heurísticas.
 
 R102: ejecución 49135731255 superada, Chromium en móvil/escritorio, navegación, interruptor y recarga offline con partida preservada. Triaje: 35.997 actividades, 2.178 alertas de explicación, 166 brevedad, 40 coincidencias y 2 contexto (no equivalen a errores). R103: 32 explicaciones de Dibujo Técnico aplicado II revisadas; pendiente regresión. Pruebas visuales de todos los circuitos y accesibilidad completa siguen pendientes.
+
+R104: completadas las 68 explicaciones restantes detectadas de Dibujo Técnico aplicado II (100 explicaciones revisadas entre R103 y R104). No equivale a certificar toda la materia. R103 validado en 49135885714. Pendiente regresión R104.
