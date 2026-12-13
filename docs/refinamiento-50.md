@@ -44,18 +44,18 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 33. [V] Juegos
 34. [V] Más
 35. [V] Inicio simplificado
-36. [I] Accesibilidad
-37. [I] Navegación secundaria
+36. [V] Accesibilidad (pruebas funcionales específicas; no certificación WCAG completa)
+37. [V] Navegación secundaria
 38. [V] Móvil
 39. [V] Escritorio
 40. [P] Prueba visual
 
 ## Progresión
 41. [V] Nivel criatura exclusivo (regresión R123: criaturas independientes)
-42. [I] Desbloqueos
-43. [I] Recompensas equilibradas (regresión de límite XP superada; equilibrio global pendiente)
+42. [V] Desbloqueos
+43. [I] Recompensas equilibradas (premios efectivos, no duplicación y descanso validados; equilibrio global pendiente)
 44. [V] Conservar partidas
-45. [I] Flujo evolución
+45. [V] Flujo evolución
 
 ## Pruebas
 46. [V] Inventario estricto
@@ -113,3 +113,5 @@ R122: R121 ejecución 49147341943 superada, 44/44 pruebas, navegador/offline e i
 R123: R122 CI 49147668955 superada. Añadidas verificaciones específicas de navegación secundaria, práctica por materia, cierre de diálogos por teclado, etiquetas de ajustes, guía evolutiva y desbloqueos, independencia de niveles entre criaturas, recompensa efectiva, no duplicación y descanso. Pendientes resultados R123. No se declaran validadas accesibilidad universal ni calidad semántica íntegra mediante estas pruebas. Sin cambios en datos educativos ni partidas.
 
 R124: R123 ejecución 49148958954: inventario estricto y regresión funcional superados, incluida independencia de nivel y premios únicos/descanso. Fallo de navegador en el propio selector de prueba: esperaba visibilidad de un diálogo correctamente cerrado por Escape. Se sustituye por espera de ocultación del diálogo abierto y comprobación explícita de su propiedad open=false. No se suprime ninguna comprobación. 33 V, 5 I, 12 P antes del nuevo resultado. Sin modificación de preguntas, partidas ni producción.
+
+R125: R124 CI 49149283555 SUCCESS, 46/46 pruebas y navegador/offline. Se acreditan 36, 37, 42 y 45 según alcance de pruebas funcionales. Se sustituyen 17 preguntas de clasificación teatral repetitiva o ambigua por preguntas de análisis dramático específicas, con distractores diferenciados y explicaciones razonadas; se mantienen IDs e índice de respuesta. Las 2258 intervenciones previas se conservan como recuento histórico. 37 V, 1 I, 12 P antes de CI R125. Calidad curricular integral y visual aún no certificadas. No se publica producción.
