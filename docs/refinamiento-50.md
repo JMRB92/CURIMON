@@ -99,3 +99,5 @@ R115: 300 explicaciones deficientes sustituidas por explicaciones específicas (
 R116: 60 explicaciones específicas de Artes Escénicas II (001–030 de ambos módulos). Acumulado 1899 intervenciones. Quedan 359 alertas iniciales del bloque de seis materias. Sin CI intermedia; IDs, preguntas y respuestas conservados; 31/50 previamente validadas.
 
 R117: 60 explicaciones específicas incorporadas: Artes Escénicas II 031–050 y 031–040 (30), Volumen 53–110 en las 30 preguntas de seguimiento/error identificadas. Acumulado 1959 intervenciones; quedan 299 alertas iniciales de este bloque. 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados y respuestas preservados.
+
+R118: 237 explicaciones específicas incorporadas (Volumen 50, Coro I 72, Educación Física 60, Técnicas de Expresión Gráfico-plástica 55). Acumulado 2196 intervenciones; quedan las 62 alertas iniciales de Cultura Audiovisual. 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados, opciones y respuestas preservados.
