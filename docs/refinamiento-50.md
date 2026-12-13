@@ -85,3 +85,5 @@ R108: 150 explicaciones específicas incorporadas (101–150 de Historia de Espa
 R109: 150 explicaciones específicas incorporadas (151–200 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 700 intervenciones; 31/50 actuaciones previamente validadas. Sin CI intermedia. Identificadores, enunciados y respuestas conservados.
 
 R110: completados los tres módulos prioritarios, 224 explicaciones adicionales (Historia de España 201–287, Historia de la Filosofía 201–278, Filosofía 201–259). Acumulado 924 explicaciones intervenidas, incluyendo preguntas que no necesariamente estaban marcadas por el triaje. 31/50 previamente validadas; sin pruebas intermedias. Identificadores, enunciados y respuestas conservados.
+
+R111: 190 explicaciones específicas incorporadas (Artes Escénicas I 001–120, Latín II 001–035, Análisis Musical II 001–035). Acumulado 1114 intervenciones; 31/50 previamente validadas. Sin pruebas intermedias. Se mantienen identificadores, preguntas y respuestas; quedan módulos incompletos.
