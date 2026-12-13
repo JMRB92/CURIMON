@@ -75,3 +75,5 @@ R102: ejecución 49135731255 superada, Chromium en móvil/escritorio, navegació
 R104: completadas las 68 explicaciones restantes detectadas de Dibujo Técnico aplicado II (100 explicaciones revisadas entre R103 y R104). No equivale a certificar toda la materia. R103 validado en 49135885714. Pendiente regresión R104.
 
 R105: corregidas 60 explicaciones específicas (20 Historia de España, 20 Historia de la Filosofía, 20 Filosofía), acumulado 160 intervenciones. Identificadores, preguntas y respuestas conservados. Pendiente validación R105. Estado 31/50 sin nuevos cierres.
+
+R106: 90 explicaciones específicas incorporadas (preguntas 021–050 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 250 intervenciones; 31/50 actuaciones validadas. R105 superó ejecución 49136483394. R106 pendiente de validación. Se mantienen identificadores, enunciados y respuestas.
