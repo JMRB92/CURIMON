@@ -18,7 +18,7 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 11. [P] Respuestas inequívocas
 12. [P] Distractores
 13. [P] Duplicados semánticos
-14. [P] Explicaciones
+14. [I] Explicaciones (lotes identificados intervenidos; validación final pendiente)
 15. [P] Unidades
 16. [P] Contexto suficiente
 17. [P] Dificultad
@@ -101,3 +101,5 @@ R116: 60 explicaciones específicas de Artes Escénicas II (001–030 de ambos m
 R117: 60 explicaciones específicas incorporadas: Artes Escénicas II 031–050 y 031–040 (30), Volumen 53–110 en las 30 preguntas de seguimiento/error identificadas. Acumulado 1959 intervenciones; quedan 299 alertas iniciales de este bloque. 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados y respuestas preservados.
 
 R118: 237 explicaciones específicas incorporadas (Volumen 50, Coro I 72, Educación Física 60, Técnicas de Expresión Gráfico-plástica 55). Acumulado 2196 intervenciones; quedan las 62 alertas iniciales de Cultura Audiovisual. 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados, opciones y respuestas preservados.
+
+R119: 62 explicaciones específicas de Cultura Audiovisual (068–189, dos por grupo de cuatro). Acumulado 2258 intervenciones; completado el bloque de 419 alertas iniciales de seis materias. El recuento de intervenciones no equivale a certificar la ausencia de otras deficiencias. Actuación 14 pasa a I, 31/50 previamente validadas. Sin CI intermedia; IDs, enunciados, opciones y respuestas preservados. Producción sin modificar.
