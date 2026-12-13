@@ -81,3 +81,5 @@ R106: 90 explicaciones específicas incorporadas (preguntas 021–050 de Histori
 R107: 150 explicaciones específicas incorporadas (preguntas 051–100 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 400 intervenciones; 31/50 actuaciones validadas. R106 ejecución 49136744077 pendiente al inicio; R107 pendiente de validación. Se mantienen identificadores, enunciados y respuestas.
 
 R108: 150 explicaciones específicas incorporadas (101–150 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 550 intervenciones; 31/50 actuaciones previamente validadas. Implementación acelerada sin CI intermedia; validación agrupada pendiente. Se conservan IDs, enunciados y respuestas.
+
+R109: 150 explicaciones específicas incorporadas (151–200 de Historia de España, Historia de la Filosofía y Filosofía). Acumulado 700 intervenciones; 31/50 actuaciones previamente validadas. Sin CI intermedia. Identificadores, enunciados y respuestas conservados.
