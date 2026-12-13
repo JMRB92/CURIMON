@@ -36,5 +36,34 @@ assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inici
 await act('nav','games');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);await act('close');
 for(const id of ['home','discover','games','more']){await act('nav',id);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento escritorio '+id);}
 assert.deepEqual(errors,[]);
+// R123: explicit navigation, accessibility and unlock presentation.
+await act('nav','home');
+await page.locator('.evolution-guide summary').click();
+assert.match(await page.locator('.evolution-guide').innerText(),/nivel pertenece a Brotín/);
+assert.match(await page.locator('.evolution-guide').innerText(),/Misión evolutiva: nivel 20/);
+await act('nav','discover');
+const direct=page.locator('details').filter({has:page.locator('summary',{hasText:'Practicar por materia'})});
+await direct.locator('summary').click();
+assert.ok(await direct.locator('button[data-act="academicArea"]').count()>0);
+await direct.locator('button[data-act="academicArea"]').first().click();
+await page.locator('#modal[open]').waitFor();
+assert.equal(await page.locator('#modal').getAttribute('aria-labelledby'),'modal-title');
+await page.keyboard.press('Escape');
+await page.locator('#modal:not([open])').waitFor();
+await act('nav','academy');
+assert.equal(await page.locator('.secondary-nav button').innerText(),'← Volver a Aprender');
+await page.locator('.secondary-nav button').click();
+assert.equal(await page.locator('#nav button[data-id="discover"]').getAttribute('aria-current'),'page');
+await act('nav','more');await act('nav','settings');
+assert.ok(await page.locator('#settings-form select').evaluate(el=>el.labels?.length>0));
+await page.locator('.secondary-nav button').click();
+await act('nav','games');
+assert.match(await page.locator('summary').filter({hasText:'Próximos desbloqueos'}).innerText(),/Próximos desbloqueos/);
+await page.locator('summary').filter({hasText:'Próximos desbloqueos'}).click();
+assert.ok(await page.locator('#app').getByText(/Necesitas nivel/).count()>0);
+await page.emulateMedia({reducedMotion:'reduce'});
+assert.equal(await page.locator('body').evaluate(el=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
+assert.deepEqual(errors,[]);
+console.log('R123: navegación secundaria, acceso directo, diálogos, etiquetas y guía de desbloqueos superados.');
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
