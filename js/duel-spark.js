@@ -40,6 +40,7 @@ export function makeDuelClient({f,db,auth}){
   async create(build){
    const uid=self();if(!validBuild(build))throw Error('Reparte 20 puntos entre ataque, defensa y vida.');
    const code=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+   await this.deck(code[0]);
    const stamp=f.serverTimestamp(),batch=f.writeBatch(db);
    batch.set(roomRef(code),{host:uid,guest:'',createdAt:stamp,startedAt:null,deck:code[0],
     hostBuild:build,guestBuild:null,processed:0,hpHost:build.life,hpGuest:0,outcome:'',winner:-1,leftBy:'',
