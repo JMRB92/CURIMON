@@ -12,7 +12,7 @@ const server=createServer(async(req,res)=>{try{let pathname=new URL(req.url,'htt
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
 let browser;
 try{
-browser=await chromium.launch({headless:true});
+browser=await chromium.launch({headless:true,executablePath:process.env.CURIMON_CHROMIUM_PATH||undefined});
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,locale:'es-ES'});
 const page=await context.newPage();let errors=[];page.on('pageerror',e=>errors.push(String(e)));
 const act=(a,id)=>page.locator('button[data-act="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')).first().click();
@@ -32,7 +32,26 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
 }
 assert.equal(await page.locator('header').isVisible(),false);assert.equal(await page.locator('#nav').isVisible(),false);assert.match(await page.locator('.welcome').textContent(),/Nueva aventura/);assert.ok(await page.locator('.welcome-resume .pet svg').isVisible());assert.equal(await page.locator('.welcome-logo').count(),0);await act('welcomeSettings');await page.locator('#settings-form').waitFor();await act('welcomeBack');assert.match(await page.locator('.welcome').textContent(),/Nueva aventura/);await act('welcomePlay');await page.locator('#settings-form').waitFor();assert.match(await page.locator('body').evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/welcome-r151\.webp/);await page.selectOption('#settings-form select','daily');await page.locator('#settings-form button[type=submit]').click();
 await act('speciesMenu','nature');await act('speciesEgg','nature-0');
-async function answer(){const prompt=await page.locator('#modal-body h3').textContent();const q=[...incubationQuestions,...content.filter(q=>q.course==='6.º Primaria'&&!q.retiredForProgression)].find(q=>q.prompt===prompt);assert.ok(q,prompt);if(q.type==='number'||q.type==='text'){await page.locator('#response').fill(String(q.answer));await page.locator('#answer-form button[type=submit]').click();}else if(q.type==='multi'){for(const i of q.answer)await act('multiToggle',String(i));await act('multiCheck');}else if(q.type==='match'){for(let i=0;i<q.answer.length;i++)await page.locator('#pair-'+i).selectOption(String(q.answer[i]));await page.locator('#match-form button[type=submit]').click();}else if(q.type==='order'||q.type==='memory'){if(q.type==='memory')await act('reveal');for(const i of q.answer)await act('order',String(i));await act('checkOrder');}else await act('answer',String(q.answer));}
+async function answer(correct=true){
+ const prompt=await page.locator('#modal-body h3').textContent();
+ const q=[...incubationQuestions,...content.filter(q=>q.course==='6.º Primaria'&&!q.retiredForProgression)].find(q=>q.prompt===prompt);
+ assert.ok(q,prompt);
+ if(q.type==='number'||q.type==='text'){
+  await page.locator('#response').fill(String(correct?q.answer:q.type==='number'?q.answer+100000:'Respuesta deliberadamente incorrecta'));
+  await page.locator('#answer-form button[type=submit]').click();
+ }else if(q.type==='multi'){
+  for(const i of correct?q.answer:[q.options.findIndex((_,i)=>!q.answer.includes(i))])await act('multiToggle',String(i));
+  await act('multiCheck');
+ }else if(q.type==='match'){
+  for(let i=0;i<q.answer.length;i++)await page.locator('#pair-'+i).selectOption(String(correct?q.answer[i]:q.answer[(i+1)%q.answer.length]));
+  await page.locator('#match-form button[type=submit]').click();
+ }else if(q.type==='order'||q.type==='memory'){
+  if(q.type==='memory')await act('reveal');
+  for(const i of correct?q.answer:[...q.answer.slice(1),q.answer[0]])await act('order',String(i));
+  await act('checkOrder');
+ }else await act('answer',String(correct?q.answer:q.options.findIndex((_,i)=>i!==q.answer)));
+ return q;
+}
 await act('hatch');const incubationSeen=new Set();for(let i=0;i<5;i++){assert.ok(await page.locator('#modal').evaluate(d=>d.open));assert.match(await page.locator('#modal-body').textContent(),new RegExp('Pregunta '+(i+1)+' de 5'));const prompt=await page.locator('#modal-body h3').textContent();assert.ok(incubationQuestions.some(q=>q.prompt===prompt));assert.ok(!incubationSeen.has(prompt));incubationSeen.add(prompt);const beforeReward=Number((await page.locator('#wallet').innerText()).match(/\d+/)[0]);
 await answer();if(i<4)await act('hatchNext');else{
   assert.match(await page.locator('.mission-award').innerText(),/monedas de misión abonadas/);
@@ -155,5 +174,20 @@ for(const id of ['water','joy','sleep','health']){
   assert.match(rows[2],/\+20 .*0\/4 aciertos.*Difícil/);
   await act('close');
 }
+await act('care','water');
+const beforeCare=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));
+await act('challengeCare','glasswater');
+const missed=await answer(false);
+await page.getByText('Respuesta incorrecta. No has ganado puntos ni recuperación.').waitFor();
+assert.equal(await page.locator('#modal [data-act="answer"],#modal form,#modal [data-act="checkOrder"],#modal [data-act="multiCheck"]').count(),0);
+const missedSave=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));
+assert.equal(missedSave.coins,beforeCare.coins);
+assert.equal(missedSave.pets[0].xp,beforeCare.pets[0].xp);
+assert.deepEqual(missedSave.pets[0].needs,beforeCare.pets[0].needs);
+assert.deepEqual(missedSave.pets[0].careProgress,beforeCare.pets[0].careProgress);
+assert.deepEqual(missedSave.inventory,beforeCare.inventory);
+assert.ok(missedSave.learning[missed.id].careAttemptDay);
+await act('challengeCare','glasswater');assert.notEqual(await page.locator('#modal-body h3').textContent(),missed.prompt);
+await answer();await page.getByText(/Vaso de agua (aplicado|guardado)/).waitFor();
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

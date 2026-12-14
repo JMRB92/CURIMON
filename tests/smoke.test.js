@@ -224,3 +224,30 @@ test('Electricidad alterna interruptores, reparación y secuencias desde el nive
     }
   }
 });
+
+test('Los fallos no dan recuperación, experiencia, monedas ni progreso en los cinco cuidados',()=>{
+  for(const need of ['food','water','joy','energy','health']){
+    for(const item of items.filter(x=>x.type==='care'&&x.need===need)){
+      const s=E.fresh();E.setSchedule(s,'daily');const p=E.addEgg(s,'nature');p.egg=false;p.needs[need]=40;
+      const snapshot=()=>JSON.stringify([p.needs,p.careProgress,p.xp,s.coins,s.inventory,s.stats,s.discoveries]);
+      const before=snapshot();
+      const q=E.pick(s,{care:true,item:item.id});
+      const wrong=Array.isArray(q.answer)?[]:q.type==='text'?'Respuesta deliberadamente incorrecta':Number(q.answer)+100000;
+      assert.deepEqual(E.answerCare(s,p,q,wrong,item.id),{correct:false,reward:'',earned:false});
+      assert.equal(snapshot(),before);
+      assert.equal(s.learning[q.id].attempts,1);
+      const restored=E.normalize(JSON.parse(JSON.stringify(s)));
+      assert.equal(E.answerCare(s,p,q,q.answer,item.id),null);
+      assert.equal(E.answerCare(restored,E.pet(restored),q,q.answer,item.id),null);
+      assert.notEqual(E.pick(s,{care:true,item:item.id})?.id,q.id);
+      for(let i=0;i<item.tasks;i++){
+        const next=E.pick(s,{care:true,item:item.id,exclude:p.careProgress[item.id]||[]});
+        const result=E.answerCare(s,p,next,next.answer,item.id);
+        assert.equal(result.correct,true);
+        assert.equal(result.earned,i===item.tasks-1);
+        assert.equal(p.needs[need],40+(result.earned?item.value:0));
+        assert.equal(E.answerCare(s,p,next,next.answer,item.id),null);
+      }
+    }
+  }
+});
