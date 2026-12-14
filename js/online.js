@@ -1,0 +1,127 @@
+import {onlineConfig as cfg} from './online-config.js';
+import {gates,thresholds} from './evolution.js';
+import {mountDuelFeature} from './duel-spark-view.js';
+
+const sdk='https://www.gstatic.com/firebasejs/11.10.0/';
+const validId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
+const maxPets=180;
+const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+export function cleanPet(p){
+ const id=String(p?.id||''),species=String(p?.species||'');
+ if(!validId.test(id)||!species||species.length>80)throw Error('Identificador de criatura inválido.');
+ const xp=Math.min(thresholds[100],Math.max(0,Math.floor(Number(p.xp)||0)));
+ return {id,species,name:String(p.name||'Curimon').trim().slice(0,24)||'Curimon',xp,egg:p.egg===true,
+  hibernating:p.hibernating===true,evolutions:gates.filter(g=>Array.isArray(p.evolutions)&&p.evolutions.includes(g)&&xp>=thresholds[g+1])};
+}
+export function mergePet(old,next){
+ const newer=cleanPet(next);if(!old)return newer;
+ const prior=cleanPet(old);
+ if(prior.id!==newer.id||prior.species!==newer.species)throw Error('La criatura guardada no coincide.');
+ return {...newer,xp:Math.max(prior.xp,newer.xp),egg:prior.egg&&newer.egg,
+  evolutions:gates.filter(g=>prior.evolutions.includes(g)||newer.evolutions.includes(g))};
+}
+const key=p=>JSON.stringify(cleanPet(p));
+
+export function onlineGame(game){
+ const enabled=cfg.enabled===true&&!!cfg.projectId;
+ let duel=null;
+ let connection,service,user,node,busy=false,signing=false,syncing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
+ const btn=(id,label)=>'<button type="button" class="full" data-spark="'+id+'">'+label+'</button>';
+ function render(){
+  if(!node?.isConnected)return;
+  if(!enabled){node.innerHTML='<p>La copia en línea está en pruebas. Puedes seguir jugando sin conexión.</p>';return}
+  if(busy||signing||syncing){node.innerHTML='<p role="status">'+(syncing?'Sincronizando criaturas y XP…':'Conectando…')+'</p>';return}
+  const info='<p role="status">'+safe(message)+'</p>';
+  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+btn('sync','Sincronizar ahora')+info+btn('logout','Cerrar sesión')+(cfg.duelsEnabled&&ready?'<section class="panel" data-spark-duels aria-label="Duelos en línea"></section>':''):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar'))+info);
+  const arena=node.querySelector('[data-spark-duels]');
+  if(arena&&service&&user){duel??=mountDuelFeature({...service,game});duel.mount(arena);}
+ }
+ const pets=(s,uid)=>s.f.collection(s.db,'curimonAccounts',uid,'pets');
+ async function pull(s,current,token,{manual=false}={}){
+  if(!game.canLink(current.uid)){message='Esta partida está vinculada a otra cuenta. Exporta una copia antes de cambiarla.';await s.a.signOut(s.auth);return}
+  if(!navigator.onLine){message='Sin conexión. No se ha modificado la partida.';render();return}
+  ready=false;busy=true;render();
+  try{
+   if(saving)await saving;
+   const q=s.f.query(pets(s,current.uid),s.f.limit(maxPets+1));
+   const docs=await s.f.getDocsFromServer(q);
+   if(docs.size>maxPets)throw Error('La colección supera el límite de recuperación.');
+   if(token!==epoch||user?.uid!==current.uid)return;
+   const raw=docs.docs.map(d=>cleanPet(d.data()));
+   saved=new Map(raw.map(p=>[p.id,key(p)]));
+   await game.restore(current.uid,raw,game.owner()!==current.uid);
+   if(token!==epoch||user?.uid!==current.uid)return;
+   ready=true;dirty=true;message='';
+   return true;
+  }catch{message='No se pudo recuperar la copia. Tu partida local sigue disponible.'}
+  finally{if(token===epoch){busy=false;render();if(!manual)void flush()}}
+ }
+ async function connect(){
+  if(!enabled)return;
+  if(connection)return connection;
+  connection=Promise.all(['app','auth','firestore'].map(n=>import(sdk+'firebase-'+n+'.js'))).then(async([app,a,f])=>{
+   const instance=app.initializeApp(cfg.firebase,'curimon-spark');const auth=a.getAuth(instance),db=f.getFirestore(instance);
+   if(cfg.emulator){a.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});f.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+   await a.setPersistence(auth,a.browserLocalPersistence);
+   service={a,f,auth,db};
+   a.onAuthStateChanged(auth,current=>{
+    if(user?.uid!==current?.uid){duel?.close();duel=null;}
+    const token=++epoch;user=current;ready=false;busy=false;saved=new Map();
+    if(current)void pull(service,current,token).catch(()=>{message='No se pudo comprobar la cuenta.';render()});
+    else render();
+   });
+   render();
+  }).catch(()=>{connection=null;service=null;message='No se pudo conectar. Puedes seguir jugando sin conexión.';render()});
+  return connection;
+ }
+ function flush(){
+  if(saving||!service||!dirty||!ready||!user||busy||!navigator.onLine)return saving;
+  const owner=user.uid, token=epoch, s=service;dirty=false;
+  let all;
+  try{all=game.snapshot().pets.map(cleanPet)}catch{message='No se pudo copiar alguna criatura. La partida local sigue guardada.';render();return false}
+  if(new Set([...saved.keys(),...all.map(p=>p.id)]).size>maxPets){message='La colección supera el límite de copia en línea. La partida local sigue guardada.';render();return false}
+  const pending=all.filter(p=>saved.get(p.id)!==key(p));
+  if(!pending.length)return;
+  saving=s.f.runTransaction(s.db,async tx=>{
+   const refs=pending.map(p=>s.f.doc(pets(s,owner),p.id));
+   const docs=await Promise.all(refs.map(ref=>tx.get(ref)));
+   if(epoch!==token||user?.uid!==owner)throw Error('Cuenta cambiada.');
+   for(let i=0;i<refs.length;i++){const old=docs[i].data(),next=mergePet(old,pending[i]);if(!old||key(old)!==key(next))tx.set(refs[i],next)}
+  }).then(()=>{if(epoch===token){for(const p of pending)saved.set(p.id,key(p));message='Copia en línea actualizada.';render();return true}return false}).catch(()=>{if(epoch===token){dirty=true;message='La copia en línea sigue pendiente. La partida local está guardada.';render()}return false}).finally(()=>{saving=null});
+  return saving;
+ }
+ function changed(){if(enabled)dirty=true}
+ async function click(e){
+  const action=e.target.closest('[data-spark]')?.dataset.spark;if(!action||busy||signing||syncing)return;
+  if(action==='retry'){void connect();return}
+  if(!service)return;
+  try{
+   if(action==='login'){
+    signing=true;render();
+    const provider=new service.a.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+    await service.a.signInWithPopup(service.auth,provider);
+   }
+   if(action==='sync'&&user){
+    const token=epoch;
+    syncing=true;render();
+    if(await pull(service,user,token,{manual:true})&&token===epoch){
+     if(!navigator.onLine)message='Se ha perdido la conexión. Tu partida local sigue guardada.';
+     else{
+      const result=await flush();
+      if(token===epoch&&result===undefined)message=game.snapshot().pets.length
+       ?'Tu copia en línea ya está al día.'
+       :'Aún no tienes ningún Curimon para copiar. Empieza tu aventura para conseguir el primero.';
+     }
+    }
+   }
+   if(action==='logout'){const pending=flush();if(pending)await pending;await service.a.signOut(service.auth);message='Sesión cerrada. La partida se conserva en este dispositivo.'}
+  }catch{message=action==='sync'?'No se pudo sincronizar. Tu partida local sigue guardada.':'No se pudo completar la acción. Comprueba la conexión y permite las ventanas emergentes.'}
+  finally{signing=false;syncing=false;render()}
+ }
+ function mount(next){if(!next||node===next)return;node=next;node.addEventListener('click',click);render();if(enabled)void connect()}
+ if(enabled){
+  setInterval(()=>{if(!document.hidden)void flush()},15000);
+  window.addEventListener('online',()=>{if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
+ }
+ return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,init:()=>{if(enabled&&game.owner())void connect()}};
+}

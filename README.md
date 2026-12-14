@@ -1,8 +1,16 @@
-# CURIMON 1.9 — POLISH
+# CURIMON 2.0
 
-PWA local, sin Firebase. Conserva el guardado de 1.1 y migra la experiencia preservando nivel y fracción de progreso; la antigua RC1 sigue usando una clave separada.
+CURIMON sigue siendo un juego completo sin cuenta ni conexión. La cuenta opcional de Google añade una copia privada de criaturas y XP mediante Firebase Spark, sin cambiar las partidas locales ni el banco de preguntas. Las monedas y el historial de juego permanecen en el dispositivo.
 
-## Reglas
+- El respaldo de la última versión pública anterior, **CURIMON 1.0**, es la rama [respaldo/curimon-1.0](https://github.com/JMRB92/CURIMON/tree/respaldo/curimon-1.0), commit `ee799603dff416d36cbf1011d56807f666c7ecf0`.
+- El guardado del dispositivo conserva la clave `curimon_evolution_v2` y la identidad de instalación PWA.
+- [Configuración y verificación de Firebase Spark](docs/configuracion-spark.md).
+
+## Historial del desarrollo anterior
+
+Las notas siguientes describen hitos anteriores y no son el inventario de la 2.0.
+
+### Reglas históricas
 - Huevo: 3 actividades de 6.º Primaria. Niveles 1–15 6.º Primaria, 16–40 ESO inicial, 41–60 ESO superior, 61–80 y 81–100 Bachillerato. Misiones evolutivas en 20,40,60,80,99. XP creciente. Selección estricta por curso, sin acumular XP más allá de la puerta.
 - Días activos: diario, lunes a viernes o fin de semana. Cambios el siguiente lunes. Vacaciones congelan cuidados y recompensas. Visitas de descanso permiten aprender sin premio. Sin castigo por entrar en día de descanso.
 - Alimentación -20, agua -25 y felicidad -15 por día activo. Vida baja cuando las necesidades son críticas. Hibernación a cero y recuperación parcial tras 3 actividades distintas. Descanso de energía gratis una vez por día; explorar cuesta 10. Cuidar no da XP extra.

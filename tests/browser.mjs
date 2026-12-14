@@ -19,9 +19,16 @@ const act=(a,id)=>page.locator('button[data-act="'+a+'"]'+(id===undefined?'':'[d
 const moreActivities=()=>page.getByText('Más actividades',{exact:true}).click();
 const gameCatalog=async()=>{await act('nav','more');await page.locator('summary').getByText('Misiones y progreso',{exact:true}).click();await act('nav','games');};
 
+await context.route('https://www.gstatic.com/firebasejs/**',route=>route.abort());
 await page.goto(url);await page.locator('.welcome').waitFor();
+await page.getByRole('button',{name:'Entrar con Google',exact:true}).click();
+await page.getByRole('heading',{name:'Cuenta y copia en línea'}).waitFor();
+await page.locator('#online-app').getByText('Puedes jugar sin cuenta.',{exact:false}).waitFor();
+await act('nav','welcome');
+await page.getByRole('button',{name:'Nueva aventura sin cuenta',exact:true}).waitFor();
+
 const versionFooter = page.locator('#game-version');
-assert.match(await versionFooter.innerText(),/^Versión 1\.9\.2 · R\d+$/);
+assert.match(await versionFooter.innerText(),/^Versión 2\.0$/);
 assert.ok(await versionFooter.isVisible());
 
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);
@@ -70,6 +77,14 @@ for(let i=0;i<5;i++){await answer();await act('trialNext');}assert.match(await p
 await act('trialExit');assert.match(await page.locator('#app').textContent(),/5\/5/);
 await page.locator('#nav button[data-id="home"]').click();await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:20000});await page.waitForFunction(()=>{try{const s=JSON.parse(localStorage.getItem('curimon_evolution_v2'));return s?.trialBest?.['6.º Primaria']===5&&Object.keys(s.challengeBonuses||{}).length===1;}catch{return false;}});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento horizontal móvil');
+await page.getByRole('button',{name:'Abrir monedero, logros y recompensas'}).click();
+await page.getByRole('heading',{name:'Monedero y logros'}).waitFor();
+assert.match(await page.locator('#app').innerText(),/Subir de nivel[\s\S]*Misiones con premio/);
+const course=page.locator('.wallet-groups details').last();
+await course.locator('summary').click();
+assert.ok(await course.locator('li').first().isVisible());
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Monedero móvil');
+await act('nav','home');
 const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));await context.setOffline(true);await page.reload();await page.locator('.welcome').waitFor();assert.ok(await versionFooter.isVisible());
 const launchManifest = await page.evaluate(async () => {
   const url = document.querySelector('link[rel="manifest"]').href;
@@ -88,6 +103,7 @@ const launchManifest = await page.evaluate(async () => {
 });
 assert.deepEqual(launchManifest,{background:'#d1eadc',iconAvailable:true,corners:[0,0,0,0]});
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);assert.match(await page.locator('.welcome').textContent(),/Continuar aventura/);assert.match(await page.locator('.welcome-resume').textContent(),/Brotín/);assert.match(await page.locator('.welcome-resume').innerText(),/Nivel \d+/);assert.ok(await page.locator('.welcome-resume .meter').isVisible());await act('welcomeSettings');await page.locator('#settings-form').waitFor();await act('welcomeBack');await act('welcomePlay');await act('nav','creature');await page.locator('#app .stats').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));assert.equal(after.pets[0].id,before.pets[0].id);assert.equal(after.pets[0].xp,before.pets[0].xp);assert.equal(after.coins,before.coins);assert.match(await page.locator('#app').textContent(),/Brotín/);await act('nav','discover');await moreActivities();await act('nav','academy');assert.match(await page.locator('#app').textContent(),/5\/5/);
+await act('nav','wallet');await page.getByRole('heading',{name:'Monedero y logros'}).waitFor();
 assert.deepEqual(errors,[]);console.log('Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados.');
 
 await context.setOffline(false);await page.setViewportSize({width:320,height:640});await page.reload();await page.locator('.welcome').waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Bienvenida 320 px');await act('welcomePlay');await act('nav','home');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento 320 px');

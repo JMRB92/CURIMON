@@ -1,0 +1,168 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function sparkOwner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+    function validSparkPet(p, id) {
+      return id.matches('[A-Za-z0-9][A-Za-z0-9_-]{0,79}')
+        && p.keys().hasOnly(['id','species','name','xp','egg','hibernating','evolutions'])
+        && p.keys().hasAll(['id','species','name','xp','egg','hibernating','evolutions'])
+        && p.id == id && p.species is string && p.species.size() > 0 && p.species.size() <= 80
+        && p.name is string && p.name.size() > 0 && p.name.size() <= 24
+        && p.xp is int && p.xp >= 0 && p.xp <= 662246 && p.egg is bool && p.hibernating is bool
+        && p.evolutions is list && p.evolutions.size() <= 5 && p.evolutions.hasOnly([20,40,60,80,99]);
+    }
+    match /curimonAccounts/{uid}/pets/{petId} {
+      allow get: if sparkOwner(uid);
+      allow list: if sparkOwner(uid) && request.query.limit <= 181;
+      allow create: if sparkOwner(uid) && validSparkPet(request.resource.data, petId);
+      allow update: if sparkOwner(uid) && validSparkPet(request.resource.data, petId)
+        && request.resource.data.species == resource.data.species
+        && request.resource.data.xp >= resource.data.xp
+        && (!request.resource.data.egg || resource.data.egg)
+        && request.resource.data.evolutions.hasAll(resource.data.evolutions);
+      allow delete: if false;
+    }
+    function duelGoogle() {
+      return request.auth != null && request.auth.token.email_verified == true &&
+        request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function duelRoomPath(code) { return /databases/$(database)/documents/sparkDuelRooms/$(code); }
+    function duelSlotPath(uid) { return /databases/$(database)/documents/sparkDuelSlots/$(uid); }
+    function duelMember(r) { return duelGoogle() && (request.auth.uid == r.host || request.auth.uid == r.guest); }
+    function duelLive(r) { return request.time < r.createdAt + duration.value(10,'m'); }
+    function duelRoundKey(n) { return ['r0','r1','r2','r3','r4','r5','r6','r7','r8','r9'][n]; }
+    function duelDeadline(r,n) { return r.startedAt + duration.value((n+1)*6,'s'); }
+    function duelActive(r) { return r.guest != '' && r.startedAt is timestamp && r.outcome == '' && r.processed < 10; }
+    function duelDelete(r) {
+      return duelMember(r) && (!duelLive(r) || (r.guest == '' && request.auth.uid == r.host) ||
+        (r.outcome != '' && r.hostAck && r.guestAck));
+    }
+    function duelSlotMatches(uid, code) {
+      let slot = getAfter(duelSlotPath(uid)).data;
+      return slot.code == code && slot.createdAt == request.time;
+    }
+    function duelValidBuild(b) {
+      return b is map && b.keys().hasOnly(['attack','defense','life']) &&
+        b.attack is int && b.defense is int && b.life is int &&
+        b.attack >= 5 && b.attack <= 9 && b.defense >= 2 && b.defense <= 6 &&
+        b.life >= 5 && b.attack+b.defense+b.life == 20;
+    }
+    function duelHp(x) { return x < 0 ? 0 : x; }
+    function duelDamage(a,b) {
+      let delta = a.attack - b.defense;
+      return delta >= 6 ? 4 : delta >= 4 ? 3 : delta >= 2 ? 2 : 1;
+    }
+    function duelCorrect(code,n,uid,key) {
+      let round = duelRoundKey(n);
+      let path = /databases/$(database)/documents/sparkDuelRooms/$(code)/rounds/$(round)/answers/$(uid);
+      return exists(path) && get(path).data.option == key;
+    }
+    function duelAwardResult(next,hh,hg,result,win,awardH,awardG) {
+      return next.hpHost == hh && next.hpGuest == hg && next.outcome == result && next.winner == win &&
+        next.hostAward == awardH && next.guestAward == awardG;
+    }
+    function duelSettle(code,old,next) {
+      let deck = old.deck;
+      let answer = get(/databases/$(database)/documents/sparkDuelKeys/$(deck)).data.keys[old.processed];
+      let h = duelCorrect(code,old.processed,old.host,answer);
+      let g = duelCorrect(code,old.processed,old.guest,answer);
+      let hh = duelHp(old.hpHost - (g && !h ? duelDamage(old.guestBuild,old.hostBuild) : 0));
+      let hg = duelHp(old.hpGuest - (h && !g ? duelDamage(old.hostBuild,old.guestBuild) : 0));
+      return answer is int && answer >= 0 && answer <= 3 && next.processed == old.processed+1 &&
+        next.diff(old).affectedKeys().hasOnly(['processed','hpHost','hpGuest','outcome','winner','hostAward','guestAward']) &&
+        (hg == 0 ? duelAwardResult(next,hh,hg,'win',0,10,0) :
+         hh == 0 ? duelAwardResult(next,hh,hg,'win',1,0,10) :
+         next.processed == 10 ? duelAwardResult(next,duelHp(hh-1),duelHp(hg-1),'draw',-1,2,2) :
+         duelAwardResult(next,hh,hg,'',-1,0,0));
+    }
+    function duelAbandon(old,next) {
+      let hostLeft = request.auth.uid == old.host;
+      let hp = hostLeft ? old.hpHost : old.hpGuest;
+      let life = hostLeft ? old.hostBuild.life : old.guestBuild.life;
+      let award = math.floor(10.0 * (life - hp) / life);
+      return next.diff(old).affectedKeys().hasOnly(['outcome','winner','leftBy','hostAward','guestAward']) &&
+        next.leftBy == request.auth.uid &&
+        duelAwardResult(next,old.hpHost,old.hpGuest,'abandon',hostLeft ? 1 : 0,hostLeft ? 0 : award,hostLeft ? award : 0);
+    }
+    match /sparkDuelSlots/{uid} {
+      function own() { return duelGoogle() && request.auth.uid == uid; }
+      function validSlot() {
+        let next = request.resource.data;
+        let room = getAfter(duelRoomPath(next.code)).data;
+        return next.keys().hasOnly(['code','createdAt']) && next.code is string && next.code.matches('[0-9a-f]{32}') &&
+          next.createdAt == request.time && room.outcome == '' &&
+          ((room.host == uid && room.createdAt == request.time) || (room.guest == uid && room.startedAt == request.time));
+      }
+      allow get: if own();
+      allow list, delete: if false;
+      allow create: if own() && validSlot();
+      allow update: if own() && validSlot() && request.time >= resource.data.createdAt + duration.value(60,'s') &&
+        (!exists(duelRoomPath(resource.data.code)) || !duelLive(get(duelRoomPath(resource.data.code)).data) ||
+          get(duelRoomPath(resource.data.code)).data.outcome != '');
+    }
+    match /sparkDuelDecks/{deck} { allow get: if duelGoogle() && deck.matches('[0-9a-f]'); allow list, write: if false; }
+    match /sparkDuelKeys/{deck} { allow read, write: if false; }
+    match /sparkDuelRooms/{code} {
+      function exact(r) {
+        let fields = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest','outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck'];
+        return r.keys().hasOnly(fields) && r.keys().hasAll(fields) && r.processed is int && r.hpHost is int && r.hpGuest is int
+          && r.winner is int && r.hostAward is int && r.guestAward is int;
+      }
+      function start(next) {
+        let deck = next.deck;
+        return duelGoogle() && code.matches('[0-9a-f]{32}') && exact(next) && next.host == request.auth.uid &&
+          next.guest == '' && next.createdAt == request.time && next.startedAt == null &&
+          next.deck is string && next.deck.matches('[0-9a-f]') && code.matches(next.deck + '[0-9a-f]{31}') &&
+          duelValidBuild(next.hostBuild) && next.guestBuild == null && next.processed == 0 &&
+          next.hpHost == next.hostBuild.life && next.hpGuest == 0 && next.outcome == '' && next.winner == -1 &&
+          next.leftBy == '' && next.hostAward == 0 && next.guestAward == 0 && next.hostAck == false && next.guestAck == false &&
+          exists(/databases/$(database)/documents/sparkDuelDecks/$(deck)) &&
+          exists(/databases/$(database)/documents/sparkDuelKeys/$(deck)) && duelSlotMatches(request.auth.uid,code);
+      }
+      function join(old,next) {
+        return old.guest == '' && request.auth.uid != old.host && request.time + duration.value(120,'s') <= old.createdAt + duration.value(10,'m') &&
+          next.diff(old).affectedKeys().hasOnly(['guest','guestBuild','startedAt','hpGuest']) && next.guest == request.auth.uid &&
+          duelValidBuild(next.guestBuild) && next.startedAt == request.time && next.hpGuest == next.guestBuild.life && duelSlotMatches(request.auth.uid,code);
+      }
+      function ack(old,next) {
+        return old.outcome != '' && (
+          (request.auth.uid == old.host && next.hostAck == true && next.diff(old).affectedKeys().hasOnly(['hostAck'])) ||
+          (request.auth.uid == old.guest && next.guestAck == true && next.diff(old).affectedKeys().hasOnly(['guestAck'])));
+      }
+      function play(old,next) {
+        return duelMember(old) && (ack(old,next) || (duelActive(old) && (request.time >= duelDeadline(old,old.processed) ?
+          duelSettle(code,old,next) : duelAbandon(old,next))));
+      }
+      allow get: if duelMember(resource.data) && duelLive(resource.data);
+      allow list: if false;
+      allow create: if start(request.resource.data);
+      allow update: if duelGoogle() && duelLive(resource.data) && exact(request.resource.data) &&
+        (join(resource.data,request.resource.data) || play(resource.data,request.resource.data));
+      allow delete: if duelDelete(resource.data);
+      match /rounds/{roundId}/answers/{uid} {
+        function room() { return get(duelRoomPath(code)).data; }
+        function validRound() { return roundId.matches('r[0-9]'); }
+        function round() { return {'r0':0,'r1':1,'r2':2,'r3':3,'r4':4,'r5':5,'r6':6,'r7':7,'r8':8,'r9':9}[roundId]; }
+        function canRead(r) {
+          return duelMember(r) && duelLive(r) && validRound() && r.startedAt is timestamp &&
+            (request.auth.uid == uid || request.time >= duelDeadline(r,round()));
+        }
+        function canAnswer(r) {
+          return duelMember(r) && duelLive(r) && duelActive(r) && request.auth.uid == uid && validRound() &&
+            request.time >= r.startedAt + duration.value(round()*6,'s') && request.time < duelDeadline(r,round()) &&
+            request.resource.data.keys().hasOnly(['option']) && request.resource.data.option is int &&
+            request.resource.data.option >= 0 && request.resource.data.option <= 3;
+        }
+        allow get: if canRead(room());
+        allow create: if canAnswer(room());
+        allow list, update: if false;
+        allow delete: if duelDelete(room());
+      }
+    }
+
+  }
+}

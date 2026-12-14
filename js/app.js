@@ -1,3 +1,5 @@
+import {recommendedBuild} from './duel-rules.js';
+import {onlineGame} from './online.js';
 import {INCUBATION_TARGET} from './incubation.js';
 import * as Q from './trials.js';
 import * as W from './wildlife.js';
@@ -8,6 +10,66 @@ import * as R from './evolution.js';
 import {species,speciesFor} from './species.js';
 import {VERSION,subjects,courses,families,stages,needs,actions,items,worlds,games,missions} from './catalog.js';import {content,gameContent} from './content.js';import * as E from './engine.js';import * as S from './storage.js';import {creatureArt} from './art.js';import * as MG from './minigames.js?v=r150';import * as X from './exploration.js';import {palettes,roomThemes} from './customization.js';import * as TP from './teacher-pack.js';
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),body=$('#modal-body');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=esc;const btn=(a,t,id='',cls='')=>`<button type="button" ${a==='close'?'aria-label="Cerrar diálogo"':''} class="${cls}" data-act="${a}" data-id="${attr(id)}">${t}</button>`;const panel=(t,h)=>`<section class="panel"><h2>${t}</h2>${h}</section>`;const tile=(icon,title,desc,action)=>`<div class="tile"><div class="emoji">${icon}</div><h3>${title}</h3><small>${desc}</small>${action||''}</div>`;const opt=(v,label,sel)=>`<option value="${attr(v)}" ${v===sel?'selected':''}>${esc(label)}</option>`;const subjectOptions=selected=>subjects.map(x=>opt(x,x,selected)).join('');let state,saveBlocked=false;try{state=(await S.load(E.normalize))||E.fresh();}catch{state=E.fresh();saveBlocked=true;}let mini=null,battle=null,trial=null;let missionFilter='current',missionOffset=0;let screen=saveBlocked?'settings':'welcome',welcomeSettings=false,current=null,search='',filter='',favorites=false,toastTimer,homeFact=null,goalShown=false;let shopType='care',shopPage=0,teacherSubject='Tecnología';
+const online = onlineGame({
+  owner: () => state.onlineOwner,
+  canLink: uid => !saveBlocked && (!state.onlineOwner || state.onlineOwner === uid),
+  snapshot() {
+    state.onlineDevice ||= crypto.randomUUID();
+    return {device:state.onlineDevice,pets:state.pets.map(pet=>({
+      id:pet.id,species:pet.species,name:pet.name,xp:Math.min(R.thresholds[100],Math.floor(pet.xp||0)),
+      egg:pet.egg,hibernating:pet.hibernating,evolutions:pet.evolutions||[]
+    }))};
+  },
+  async restore(uid, pets, reset) {
+    for(const remote of pets){
+      const local=state.pets.find(pet=>pet.id===remote.id);
+      if(local){
+        local.xp=Math.max(local.xp,remote.xp);
+        local.egg=local.egg&&remote.egg;
+        local.evolutions=[...new Set([...(local.evolutions||[]),...remote.evolutions])];
+        continue;
+      }
+      const entry=species.find(row=>row.id===remote.species);
+      if(!entry)continue;
+      state.pets.push({...remote,family:entry.family,needs:E.freshNeeds(),knowledge:{},careProgress:{},gateAnswers:{},
+        incubated:[],cracks:0,reserve:state.pets.length>0,world:'forest',sleep:false,clothes:null,decor:null});
+      if(!state.active)state.active=remote.id;
+      const restored=state.pets.at(-1);
+      for(const key of Object.keys(restored.needs))restored.needs[key]=50;
+      if(restored.hibernating)restored.needs.health=0;
+    }
+    if(reset){
+      for(const pet of state.pets.filter(row=>!row.egg)){
+        for(const key of Object.keys(pet.needs))pet.needs[key]=50;
+        if(pet.hibernating)pet.needs.health=0;
+      }
+      state.last=Date.now();
+    }
+    state.onlineOwner=uid;
+    state.onlineDevice ||= crypto.randomUUID();
+    await S.save(state);
+    show();
+  },
+  activePet:()=>p()&&!p().egg&&!p().reserve&&!p().hibernating?p().id:null,
+  build:()=>recommendedBuild(speciesFor(p())?.shape),
+  history:()=>{const rows=state.onlineDuelHistory||[];return rows.slice(-10).reverse();},
+  async award(id,result,coins){
+    if(saveBlocked)throw Error('No se puede guardar el premio en este dispositivo.');
+    state.onlineDuelHistory??=[];
+    if(!state.onlineDuelHistory.some(row=>row.id===id)){
+      state.onlineDuelHistory.push({id,result,coins});
+      state.coins+=coins;
+    }
+    await S.save(state);
+    $('#wallet').textContent='🪙 '+state.coins;
+  }
+});
+let onlineReturn = 'welcome';
+function onlinePage(){
+  return '<h1>Cuenta y copia en línea</h1><section id="online-app" class="panel"></section>'
+    +(onlineReturn==='welcome'&&state.onlineOwner?btn('welcomePlay',state.pets.length?'Continuar aventura':'Empezar aventura','','primary full'):'')
+    +btn('nav', 'Volver', onlineReturn, 'soft full');
+}
 let missionAward = 0;
 const missionAwardMessage = coins => '+' + coins.toLocaleString('es-ES') + ' monedas de misión abonadas';
 const persist = ({collect=true}={}) => {
@@ -30,12 +92,37 @@ const persist = ({collect=true}={}) => {
   } else if (coins) {
     toast(missionAwardMessage(coins));
   }
-  return S.save(state).catch(()=>toast('No se pudo guardar. Exporta una copia desde Ajustes.'));
+  return S.save(state).then(()=>online.changed()).catch(()=>toast('No se pudo guardar. Exporta una copia desde Ajustes.'));
 };
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)};const p=()=>E.pet(state);const byItem=id=>items.find(x=>x.id===id);const meter=v=>`<div class="meter" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(E.clamp(v))}"><span style="width:${E.clamp(v)}%"></span></div>`;
 function petArt(a){const f=E.family(a),v=palettes[a.variant||0]||palettes[0];return creatureArt(a,{...f,color:v.color||f.color,accent:v.accent||f.accent},E.level(a),E.stage(a).name,byItem(a.clothes)?.icon||'');}
-function show(){if(!state)return;document.body.classList.remove('launching');const onWelcome=screen==='welcome'&&!saveBlocked;document.body.classList.toggle('welcome-screen',onWelcome);$('#nav').hidden=onWelcome||welcomeSettings;document.querySelector('header').hidden=onWelcome;$('#wallet').textContent=`🪙 ${state.coins}`;const navs=[['home','🏠','Inicio'],['creature','🐾','Mi Curimon'],['discover','🎮','Aprender y jugar']];$('#nav').innerHTML=navs.map(([id,i,t])=>`<button data-act="nav" data-id="${id}" ${(screen===id||({home:['eggs','pets'],discover:['subjectPlay','academy','reviewDue','encyclopedia','classroom','games','worlds','arena']}[id]||[]).includes(screen))?'aria-current="page"':''}><span>${i}</span>${t}</button>`).join('');const pages={welcome,home,creature,eggs,pets,discover,subjectPlay,more,reviewDue,customize,collection,classroom,bag,shop,worlds:worldPage,arena:arenaPage,academy:academyPage,games:gamePage,missions:missionPage,encyclopedia,settings,teacher,profile,progress};app.innerHTML=saveBlocked?panel('No se pudo abrir la partida','<p>Tu partida anterior sigue guardada. Descarga la copia de recuperación o importa una válida. No se guardarán cambios hasta que elijas.</p>'+btn('rescueSave','Descargar copia de recuperación','','primary full')+'<label>Importar copia válida</label><input id="import-save" type="file" accept=".json">'+btn('import','Restaurar copia','','full')+btn('newSave','Iniciar una partida nueva','','full')):(pages[screen]||home)();if(!saveBlocked&&!onWelcome){const parent={subjectPlay:'discover',academy:'discover',reviewDue:'discover',encyclopedia:'discover',classroom:'discover',worlds:'games',arena:'games',pets:'more',shop:'more',bag:'more',collection:'more',customize:'more',missions:'more',progress:'more',settings:'more',teacher:'more',profile:'more',eggs:'home'}[screen];if(parent&&!welcomeSettings){const names={home:'Inicio',discover:'Aprender y jugar',games:'Juegos',more:'Opciones'};app.insertAdjacentHTML('afterbegin','<div class="secondary-nav">'+btn('nav','← Volver a '+names[parent],parent,'soft')+'</div>');}for(const label of app.querySelectorAll('label:not([for])')){if(label.querySelector('input,select,textarea'))continue;const control=label.nextElementSibling;if(control?.matches('input,select,textarea')){control.id||='field-'+screen+'-'+Array.from(app.querySelectorAll('input,select,textarea')).indexOf(control);label.htmlFor=control.id;}}}}
-function navigate(id){if(id!=='settings'&&id!=='teacher')welcomeSettings=false;screen=id;search='';filter='';favorites=false;show();window.scrollTo(0,0);app.focus({preventScroll:true});}
+function show(){if(!state)return;document.body.classList.remove('launching');const onWelcome=screen==='welcome'&&!saveBlocked;document.body.classList.toggle('welcome-screen',onWelcome);$('#nav').hidden=onWelcome||welcomeSettings;document.querySelector('header').hidden=onWelcome;$('#wallet').textContent=`🪙 ${state.coins}`;const navs=[['home','🏠','Inicio'],['creature','🐾','Mi Curimon'],['discover','🎮','Aprender y jugar']];$('#nav').innerHTML=navs.map(([id,i,t])=>`<button data-act="nav" data-id="${id}" ${(screen===id||({home:['eggs','pets'],discover:['subjectPlay','academy','reviewDue','encyclopedia','classroom','games','worlds','arena']}[id]||[]).includes(screen))?'aria-current="page"':''}><span>${i}</span>${t}</button>`).join('');const pages={welcome,online:onlinePage,wallet:walletPage,home,creature,eggs,pets,discover,subjectPlay,more,reviewDue,customize,collection,classroom,bag,shop,worlds:worldPage,arena:arenaPage,academy:academyPage,games:gamePage,missions:missionPage,encyclopedia,settings,teacher,profile,progress};app.innerHTML=saveBlocked?panel('No se pudo abrir la partida','<p>Tu partida anterior sigue guardada. Descarga la copia de recuperación o importa una válida. No se guardarán cambios hasta que elijas.</p>'+btn('rescueSave','Descargar copia de recuperación','','primary full')+'<label>Importar copia válida</label><input id="import-save" type="file" accept=".json">'+btn('import','Restaurar copia','','full')+btn('newSave','Iniciar una partida nueva','','full')):(pages[screen]||home)();if(screen==='online'&&!saveBlocked)online.mount($('#online-app'));if(!saveBlocked&&!onWelcome){const parent={subjectPlay:'discover',academy:'discover',reviewDue:'discover',encyclopedia:'discover',classroom:'discover',worlds:'games',arena:'games',wallet:'home',pets:'more',shop:'more',bag:'more',collection:'more',customize:'more',missions:'more',progress:'more',settings:'more',teacher:'more',profile:'more',eggs:'home'}[screen];if(parent&&!welcomeSettings){const names={home:'Inicio',discover:'Aprender y jugar',games:'Juegos',more:'Opciones'};app.insertAdjacentHTML('afterbegin','<div class="secondary-nav">'+btn('nav','← Volver a '+names[parent],parent,'soft')+'</div>');}for(const label of app.querySelectorAll('label:not([for])')){if(label.querySelector('input,select,textarea'))continue;const control=label.nextElementSibling;if(control?.matches('input,select,textarea')){control.id||='field-'+screen+'-'+Array.from(app.querySelectorAll('input,select,textarea')).indexOf(control);label.htmlFor=control.id;}}}}
+function navigate(id){if(id==='online'&&screen!=='online')onlineReturn=screen;if(id!=='settings'&&id!=='teacher')welcomeSettings=false;screen=id;search='';filter='';favorites=false;show();window.scrollTo(0,0);app.focus({preventScroll:true});}
+function walletPage(){
+ const fmt=n=>Number(n).toLocaleString('es-ES');
+ const coins=n=>'+'+fmt(n)+' 🪙';
+ const row=(name,reward,desc)=>'<li><span><b>'+esc(name)+'</b><small>'+esc(desc)+'</small></span><strong>'+esc(reward)+'</strong></li>';
+ const top=E.totalLevel(state),missions=E.missionRows(state).filter(m=>m.coins>0);
+ const claimed=new Set(state.claimed);
+ const groups=new Map();
+ for(const m of missions){const category=m.course||'Generales';if(!groups.has(category))groups.set(category,[]);groups.get(category).push(m);}
+ const goalRows=R.collectionRewards.map(m=>row('Alcanzar el nivel '+m.level,coins(m.coins),claimed.has('collection-level-'+m.level)?'Cobrado':'Por alcanzar · nivel más alto: '+top)).join('');
+ const missionGroups=[...groups].map(([group,items],i)=>'<details'+(i===0?' open':'')+'><summary>'+esc(group)+' · '+items.filter(x=>x.claimed).length+'/'+items.length+'</summary><ul class="wallet-list">'+items.map(m=>row(m.name,coins(m.coins),m.claimed?'Cobrado':fmt(Math.min(m.progress,m.target))+'/'+fmt(m.target)+' de progreso')).join('')+'</ul></details>').join('');
+ const mini=state.miniDaily?.day===R.dayKey(Date.now())?(state.miniDaily.ids?.length||0):0;
+ const sources=[
+  row('Subir de nivel',coins(E.LEVEL_COINS),'Por cada nivel nuevo de cada Curimon, desde el nivel 2. Sin premios retroactivos.'),
+  row('Aprende, Retos y Repaso','+1 / +2 / +4 🪙','Por un acierto con recompensa de tu nivel. La misma pregunta no vuelve a pagar antes de 24 horas.'),
+  row('Minijuegos',coins(3),'Por minijuego distinto premiado; máximo tres al día ('+Math.min(3,mini)+'/3 hoy).'),
+  row('Completar expediciones','+10–170 🪙','Una vez por ruta, según la expedición.'),
+  row('Arena local','+11–59 / +22–118 🪙','Primera victoria contra cada guardián: individual / equipo.'),
+  row('Prueba de dominio',coins(5),'Extra por 4 de 5 aciertos como mínimo, una vez por curso y día, con las necesidades mínimas cubiertas.'),
+  row('Duelo en línea','+10 / +2 🪙',(online.duelsEnabled?'':'Disponible cuando se activen los duelos. ')+'Victoria / empate. Derrota o abandono propio: 0. Si abandona tu rival, cobras según el daño que le causaste.')
+ ].join('');
+ return '<h1>Monedero y logros</h1>'+panel('Saldo: '+fmt(state.coins)+' CURICOINS','<p>Tu saldo se guarda en este dispositivo.</p>')
+  +panel('Cómo ganar monedas','<ul class="wallet-list">'+sources+'</ul>')
+  +panel('Logros de nivel de la colección','<ul class="wallet-list">'+goalRows+'</ul>')
+  +panel('Misiones con premio · '+missions.filter(m=>m.claimed).length+'/'+missions.length,'<div class="wallet-groups">'+missionGroups+'</div>');
+}
 function welcome() {
   const active = p();
   const featured = state.pets.reduce((best, candidate) => {
@@ -59,7 +146,11 @@ function welcome() {
     + '<div class="welcome-resume"><div class="pet">' + petArt(model) + '</div>'
     + '<div class="welcome-pet-info"><h1 id="welcome-title">' + esc(title) + '</h1>' + progress + '</div></div>'
     + '<div class="welcome-actions">'
-    + btn('welcomePlay',hasAdventure?'Continuar aventura':'Nueva aventura','','primary full')
+    + (!hasAdventure&&!state.onlineOwner
+      ? '<p class="welcome-choice">Elige cómo empezar. Tu correo de Google permite recuperar tus criaturas en otro dispositivo.</p>'
+        + btn('nav','Entrar con Google','online','primary full') + btn('welcomePlay','Nueva aventura sin cuenta','','soft full')
+      : btn('welcomePlay',hasAdventure?'Continuar aventura':'Nueva aventura','','primary full')
+        + btn('nav',state.onlineOwner?'Cuenta y recuperación':'Vincular con Google','online','soft full'))
     + btn('welcomeSettings','⚙ Ajustes y copias','','full') + '</div></section>';
 }
 
@@ -199,7 +290,7 @@ function more() {
     ['Misiones y progreso', [['missions', 'Misiones'], ['progress', 'Mi progreso'], ['games', 'Catálogo de minijuegos']]],
     ['Ajustes', [['settings', 'Días de juego y ajustes'], ['profile', 'Perfil'], ['teacher', 'Profesorado']]]
   ];
-  return '<h1>Más</h1>' + sections.map(([title, links]) =>
+  return '<h1>Más</h1>'+btn('nav','Cuenta y copia en línea','online','full') + sections.map(([title, links]) =>
     '<details class="panel"><summary>' + title + '</summary>'
     + links.map(([id, label]) => btn('nav', label, id, 'full')).join('')
     + '</details>'
@@ -328,7 +419,7 @@ async function act(a,id){if(saveBlocked&&!['rescueSave','newSave','import'].incl
 document.addEventListener('click',async ev=>{const el=ev.target.closest('[data-act]');if(!el)return;ev.preventDefault();try{if(el.dataset.act==='progressQuestions')progressQuestions(el.dataset.id);else await act(el.dataset.act,el.dataset.id);}catch(e){toast(e.message||'No se pudo completar la acción.');}});
 document.addEventListener('change',ev=>{if(ev.target.id==='teacher-subject'){teacherSubject=ev.target.value;const select=document.querySelector('[name=question]');if(select)select.innerHTML=E.bank(state).filter(q=>q.subject===teacherSubject).map(q=>opt(q.id,q.prompt)).join('');}});
 document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,d=new FormData(f);try{switch(f.id){case'mini-number-form':if(mini?.mode==='circuit-number'){mini.input=String(d.get('value'));void act('miniCheck');}return;case'answer-form':check(d.get('response'));return;case'match-form':check(d.getAll('pair').map(Number));return;case'rename-form':{const x=state.pets.find(x=>x.id===d.get('id'));if(x)x.name=String(d.get('name')).trim().slice(0,24)||x.name;close();break;}case'settings-form':{let first=!state.settings.configured;E.setSchedule(state,d.get('mode'));if(first&&!welcomeSettings)navigate('eggs');toast('Calendario guardado');break;}case'profile-form':state.profile={name:String(d.get('name')).trim(),course:d.get('course'),difficulty:Number(d.get('difficulty')),subjects:d.getAll('subject')};homeFact=null;toast('Perfil guardado');break;case'group-form':state.teacher.groups.push({id:E.uid(),name:String(d.get('name')).trim(),code:E.uid().replace(/-/g,'').slice(0,8).toUpperCase()});toast('Grupo local creado');break;case'question-form':{const options=[d.get('correct'),d.get('wrong1'),d.get('wrong2')].map(x=>String(x).trim());if(new Set(options).size!==3||options.some(x=>!x))throw Error('Escribe tres respuestas diferentes.');const answer=Math.floor(Math.random()*3);[options[0],options[answer]]=[options[answer],options[0]];state.teacher.questions.push({id:E.uid(),subject:d.get('subject'),fact:d.get('fact'),prompt:d.get('prompt'),options,answer,explanation:d.get('explanation'),source:d.get('source'),difficulty:1,course:state.profile.course,type:'choice'});toast('Actividad añadida');break;}case'assignment-form':state.teacher.assignments.push({id:E.uid(),group:d.get('group'),name:d.get('name'),question:d.get('question')});toast('Misión creada');break;default:return;}persist();show();}catch(e){toast(e.message);}});
-modal.addEventListener('close',()=>{if(!modal.open){current=null;mini=null;trial=null;missionAward=0;show();if(dialogOrigin?.isConnected)dialogOrigin.focus();else app.focus({preventScroll:true});dialogOrigin=null}});E.tick(state);persist();show();let lastDay=state.day;setInterval(()=>{if(document.hidden)return;E.tick(state,Date.now(),true);if(lastDay!==state.day){goalShown=false;lastDay=state.day;}persist();if((screen==='home'||screen==='creature')&&!modal.open)show();},60000);document.addEventListener('visibilitychange',()=>{E.tick(state,Date.now(),document.hidden);persist();if(!document.hidden&&!modal.open&&screen!=='welcome')show()});window.addEventListener('pagehide',()=>persist());if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
+modal.addEventListener('close',()=>{if(!modal.open){current=null;mini=null;trial=null;missionAward=0;show();if(dialogOrigin?.isConnected)dialogOrigin.focus();else app.focus({preventScroll:true});dialogOrigin=null}});E.tick(state);persist();if(!saveBlocked&&online.duelsEnabled&&/^#duelo=[a-f0-9]{32}$/.test(location.hash)){onlineReturn=screen;screen='online'}show();online.init();let lastDay=state.day;setInterval(()=>{if(document.hidden)return;E.tick(state,Date.now(),true);if(lastDay!==state.day){goalShown=false;lastDay=state.day;}persist();if((screen==='home'||screen==='creature')&&!modal.open)show();},60000);document.addEventListener('visibilitychange',()=>{E.tick(state,Date.now(),document.hidden);persist();if(!document.hidden&&!modal.open&&screen!=='welcome')show()});window.addEventListener('pagehide',()=>persist());if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
   if(new URLSearchParams(location.search).has('actualizar')) return registration.update();
 }).catch(()=>{});
 
@@ -375,7 +466,7 @@ function collection(){return `<h1>Álbum de criaturas</h1><p>${species.filter(f=
 function classroom(){const a=state.teacher.imported||[];const codes=[...new Set(a.map(x=>x.code))];return `<h1>Misiones de clase</h1><p class="muted">Importa el archivo del profesor. No necesitas una cuenta ni dar tu nombre.</p>${panel('Importar paquete','<input type="file" id="class-pack" accept=".json,application/json">'+btn('importClass','Incorporar misiones','','primary full'))}${a.map(x=>panel(esc(x.name),`<small>${esc(x.title)}</small><p>${state.teacher.completed.includes(x.id)?'✓ Completada':btn('classMission','Jugar',x.id,'primary full')}</p>`)).join('')}${codes.map(c=>btn('exportClassReport','Exportar progreso de '+esc(c),c,'full')).join('')}`;}
 
 
-function arenaPage(){let a=p(),l=E.level(a);return '<h1>⚔️ Arena</h1><p class="muted">Supera retos para atacar, defenderte o recuperarte. No se pierde vida real. Primer triunfo: premio único. Entrada: 15 de energía.</p>'+B.bosses.map(b=>panel(b.icon+' '+esc(b.name),'<p>Nivel '+b.level+' · '+b.xp+' XP · '+b.coins+' CURICOINS '+(state.bossWins?.[b.id]?' · ✓ Vencido':'')+'</p>'+(l>=b.level?btn('boss','Combatir',b.id,'primary full')+(B.eligibleTeam(state,a,b).length>=2?btn('teamBoss','Combate por equipos',b.id,'full'):''):'<small>🔒 Bloqueado</small>'))).join('');}
+function arenaPage(){let a=p(),l=E.level(a);return '<h1>⚔️ Arena</h1>'+(online.duelsEnabled?btn('nav','Duelo en línea','online','full'):'')+'<p class="muted">Supera retos para atacar, defenderte o recuperarte. No se pierde vida real. Primer triunfo: premio único. Entrada: 15 de energía.</p>'+B.bosses.map(b=>panel(b.icon+' '+esc(b.name),'<p>Nivel '+b.level+' · '+b.xp+' XP · '+b.coins+' CURICOINS '+(state.bossWins?.[b.id]?' · ✓ Vencido':'')+'</p>'+(l>=b.level?btn('boss','Combatir',b.id,'primary full')+(B.eligibleTeam(state,a,b).length>=2?btn('teamBoss','Combate por equipos',b.id,'full'):''):'<small>🔒 Bloqueado</small>'))).join('');}
 function renderBattle(explanation='',answered=null){if(!battle)return;let b=B.bosses.find(x=>x.id===battle.id),a=B.actor(state,battle);let html='<div class="battle-affinity">'+esc(B.stats(a).afinidad)+' · '+esc(B.stats(a).especialidad)+'</div><div class="battle-stage"><div class="battle-side"><div class="battle-portrait pet">'+petArt(a)+'</div><strong>'+esc(a?.name||'CURIMON')+'</strong><small>Vida de combate '+battle.hp+'/'+battle.maxHp+'</small>'+meter(100*battle.hp/battle.maxHp)+'</div><div class="battle-vs" aria-hidden="true">VS</div><div class="battle-side enemy"><div class="battle-portrait guardian" aria-hidden="true">'+b.icon+'</div><strong>'+esc(b.name)+'</strong><small>Vida rival '+battle.enemy+'/'+battle.enemyMax+'</small>'+meter(100*battle.enemy/battle.enemyMax)+'</div></div><p class="info">'+esc(battle.log)+'</p>'+(explanation?'<p>'+esc(explanation)+'</p>'+answerDetails(answered):'');if(battle.team)html+='<div class="team-roster">'+battle.team.map((m,i)=>{const a=state.pets.find(p=>p.id===m.id);return '<div><small>'+esc(a?.name||'Criatura')+' · '+m.hp+'/'+m.maxHp+'</small>'+(!battle.done&&i!==battle.member&&m.hp>0?btn('teamSwitch','Relevo',i,'soft'):'')+'</div>';}).join('')+'</div>';if(!battle.done)html+=(B.enemyIntent(battle)==='charge'?'<p class="notice">⚠️ El guardián prepara una carga. Defender puede bloquearla.</p>':'')+'<p>Turno '+(battle.round+1)+'/25</p><div class="actions">'+btn('battleAction','⚔️ Atacar','attack','primary')+btn('battleAction','🛡️ Defender','guard')+btn('battleAction','💚 Curar','heal')+(battle.specialCharge>=2?btn('battleAction','✨ '+B.specialSkill(state,battle).name,'special','primary'):'<small>Especial: '+(battle.specialCharge||0)+'/2</small>')+'</div>';html+=btn('battleExit',battle.done?'Terminar':'Abandonar','','full');open(battle.done?(battle.win?'¡Victoria!':'Fin del combate'):'Arena',html);}
 
 function bankOverview(){const bank=E.bank(state);return '<details class="panel"><summary>📊 Banco de preguntas por curso y materia</summary><p class="muted">Actividades disponibles, sin contar las retiradas de la progresión.</p>'+R.schoolYears.map(course=>{const pool=bank.filter(q=>q.course===course&&!q.retiredForProgression),counts=new Map(A.coverage(bank,course).map(m=>[m.name,m.count]));for(const q of pool){const area=A.displayArea(q);if(!counts.has(area))counts.set(area,pool.filter(x=>A.displayArea(x)===area).length);}return '<details><summary>'+esc(course)+' · '+pool.length+' preguntas</summary>'+[...counts].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([name,n])=>'<div class="list-item"><div class="row"><strong>'+esc(name)+'</strong><span>'+n+'</span></div></div>').join('')+'</details>';}).join('')+'</details>';}
