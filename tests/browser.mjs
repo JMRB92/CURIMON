@@ -16,28 +16,31 @@ browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,locale:'es-ES'});
 const page=await context.newPage();let errors=[];page.on('pageerror',e=>errors.push(String(e)));
 const act=(a,id)=>page.locator('button[data-act="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')).first().click();
+const moreActivities=()=>page.getByText('Más actividades',{exact:true}).click();
+const gameCatalog=async()=>{await act('nav','more');await page.locator('summary').getByText('Misiones y progreso',{exact:true}).click();await act('nav','games');};
+
 await page.goto(url);await page.locator('.welcome').waitFor();assert.equal(await page.locator('header').isVisible(),false);assert.equal(await page.locator('#nav').isVisible(),false);assert.match(await page.locator('.welcome').textContent(),/Nueva aventura/);await page.waitForFunction(()=>{const i=document.querySelector('.welcome-logo');return i?.complete&&i.naturalWidth===192});await act('welcomeSettings');await page.locator('#settings-form').waitFor();await act('welcomeBack');assert.match(await page.locator('.welcome').textContent(),/Nueva aventura/);await act('welcomePlay');await page.locator('#settings-form').waitFor();await page.selectOption('#settings-form select','daily');await page.locator('#settings-form button[type=submit]').click();
 await act('speciesMenu','nature');await act('speciesEgg','nature-0');
 async function answer(){const prompt=await page.locator('#modal-body h3').textContent();const q=[...incubationQuestions,...content.filter(q=>q.course==='6.º Primaria'&&!q.retiredForProgression)].find(q=>q.prompt===prompt);assert.ok(q,prompt);if(q.type==='number'||q.type==='text'){await page.locator('#response').fill(String(q.answer));await page.locator('#answer-form button[type=submit]').click();}else if(q.type==='multi'){for(const i of q.answer)await act('multiToggle',String(i));await act('multiCheck');}else if(q.type==='match'){for(let i=0;i<q.answer.length;i++)await page.locator('#pair-'+i).selectOption(String(q.answer[i]));await page.locator('#match-form button[type=submit]').click();}else if(q.type==='order'||q.type==='memory'){if(q.type==='memory')await act('reveal');for(const i of q.answer)await act('order',String(i));await act('checkOrder');}else await act('answer',String(q.answer));}
 await act('hatch');const incubationSeen=new Set();for(let i=0;i<5;i++){assert.ok(await page.locator('#modal').evaluate(d=>d.open));assert.match(await page.locator('#modal-body').textContent(),new RegExp('Pregunta '+(i+1)+' de 5'));const prompt=await page.locator('#modal-body h3').textContent();assert.ok(incubationQuestions.some(q=>q.prompt===prompt));assert.ok(!incubationSeen.has(prompt));incubationSeen.add(prompt);await answer();if(i<4)await act('hatchNext');else await act('finish');}
 await page.locator('#app .stats').waitFor();assert.match(await page.locator('#app').textContent(),/Nivel 1/);
-await act('nav','more');await page.locator('summary').getByText('Criaturas',{exact:true}).click();await act('nav','pets');await act('creatureCard');assert.equal(await page.locator('.form-preview').count(),6);assert.equal(await page.locator('#modal-body [data-species-mark="nature-0"]').count(),7);assert.equal(await page.locator('#modal-body .form-preview svg').count(),6);await act('close');await act('nav','home');await act('nav','discover');await act('challenge');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);await answer();assert.match(await page.locator('#modal-body').textContent(),/XP extra/);await act('finish');
-await act('nav','discover');await act('nav','academy');assert.ok(await page.locator('summary').getByText('Elegir tema',{exact:true}).count()>0);await act('trialBegin');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);
+await act('nav','more');await page.locator('summary').getByText('Criaturas',{exact:true}).click();await act('nav','pets');await act('creatureCard');assert.equal(await page.locator('.form-preview').count(),6);assert.equal(await page.locator('#modal-body [data-species-mark="nature-0"]').count(),7);assert.equal(await page.locator('#modal-body .form-preview svg').count(),6);await act('close');await act('nav','home');assert.match(await page.locator('.companion-card.is-active').innerText(),/Brotín/);await act('selectPet');await page.locator('.stats').waitFor();await act('nav','discover');await act('playArea','Matemáticas');await act('playQuestion','Matemáticas');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);await answer();assert.match(await page.locator('#modal-body').textContent(),/XP extra/);await act('finish');
+await act('nav','discover');await moreActivities();await act('nav','academy');assert.ok(await page.locator('summary').getByText('Elegir tema',{exact:true}).count()>0);await act('trialBegin');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);
 for(let i=0;i<5;i++){await answer();await act('trialNext');}assert.match(await page.locator('#modal-body').textContent(),/5\/5 aciertos/);
 await act('trialExit');assert.match(await page.locator('#app').textContent(),/5\/5/);
 await page.locator('#nav button[data-id="home"]').click();await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:20000});await page.waitForFunction(()=>{try{const s=JSON.parse(localStorage.getItem('curimon_evolution_v2'));return s?.trialBest?.['6.º Primaria']===5&&Object.keys(s.challengeBonuses||{}).length===1;}catch{return false;}});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento horizontal móvil');
-const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));await context.setOffline(true);await page.reload();await page.locator('.welcome').waitFor();assert.match(await page.locator('.welcome').textContent(),/Continuar aventura/);assert.match(await page.locator('.welcome-resume').textContent(),/Brotín/);await act('welcomeSettings');await page.locator('#settings-form').waitFor();await act('welcomeBack');await act('welcomePlay');await page.locator('#app .stats').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));assert.equal(after.pets[0].id,before.pets[0].id);assert.equal(after.pets[0].xp,before.pets[0].xp);assert.equal(after.coins,before.coins);assert.match(await page.locator('#app').textContent(),/Brotín/);await act('nav','discover');await act('nav','academy');assert.match(await page.locator('#app').textContent(),/5\/5/);
+const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));await context.setOffline(true);await page.reload();await page.locator('.welcome').waitFor();assert.match(await page.locator('.welcome').textContent(),/Continuar aventura/);assert.match(await page.locator('.welcome-resume').textContent(),/Brotín/);await act('welcomeSettings');await page.locator('#settings-form').waitFor();await act('welcomeBack');await act('welcomePlay');await act('nav','creature');await page.locator('#app .stats').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));assert.equal(after.pets[0].id,before.pets[0].id);assert.equal(after.pets[0].xp,before.pets[0].xp);assert.equal(after.coins,before.coins);assert.match(await page.locator('#app').textContent(),/Brotín/);await act('nav','discover');await moreActivities();await act('nav','academy');assert.match(await page.locator('#app').textContent(),/5\/5/);
 assert.deepEqual(errors,[]);console.log('Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados.');
 
 await context.setOffline(false);await page.setViewportSize({width:320,height:640});await page.reload();await page.locator('.welcome').waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Bienvenida 320 px');await act('welcomePlay');await act('nav','home');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento 320 px');
 await page.setViewportSize({width:1280,height:800});
-assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🎓Aprender','🎮Juegos','☰Más']);
-await act('nav','games');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);await act('close');
-for(const id of ['home','discover','games','more']){await act('nav',id);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento escritorio '+id);}
+assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi criatura','🎮Aprender y jugar']);
+await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);await act('close');
+for(const id of ['home','creature','discover','more']){await act('nav',id);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento escritorio '+id);}
 assert.deepEqual(errors,[]);
 // R123: explicit navigation, accessibility and unlock presentation.
-await act('nav','home');
+await act('nav','creature');
 assert.ok(await page.locator('.stats .stat').first().isVisible());
 await page.getByRole('button',{name:'Ver evoluciones'}).click();
 await page.locator('#modal[open]').waitFor();
@@ -46,23 +49,23 @@ assert.match(await page.locator('#modal-body').innerText(),/Próxima forma: Juve
 assert.equal(await page.locator('#modal-body .form-preview').count(),6);
 await act('close');
 await act('nav','discover');
-const direct=page.locator('details').filter({has:page.locator('summary',{hasText:'Practicar por materia'})});
-await direct.locator('summary').click();
-assert.ok(await direct.locator('button[data-act="academicArea"]').count()>0);
-await direct.locator('button[data-act="academicArea"]').first().click();
+await act('playArea','Matemáticas');
+assert.equal(await page.locator('#app h1').innerText(),'Matemáticas');
+await act('playQuestion','Matemáticas');
 await page.locator('#modal[open]').waitFor();
 assert.equal(await page.locator('#modal').getAttribute('aria-labelledby'),'modal-title');
 await page.keyboard.press('Escape');
 await page.locator('#modal[open]').waitFor({state:'hidden'});
 assert.equal(await page.locator('#modal').evaluate(d=>d.open),false);
+await act('nav','discover');await moreActivities();
 await act('nav','academy');
-assert.equal(await page.locator('.secondary-nav button').innerText(),'← Volver a Aprender');
+assert.equal(await page.locator('.secondary-nav button').innerText(),'← Volver a Aprender y jugar');
 await page.locator('.secondary-nav button').click();
 assert.equal(await page.locator('#nav button[data-id="discover"]').getAttribute('aria-current'),'page');
 await act('nav','more');await page.locator('summary').getByText('Ajustes',{exact:true}).click();await act('nav','settings');
 assert.ok(await page.locator('#settings-form select').evaluate(el=>el.labels?.length>0));
 await page.locator('.secondary-nav button').click();
-await act('nav','games');
+await gameCatalog();
 assert.match(await page.locator('summary').filter({hasText:'Próximos desbloqueos'}).innerText(),/Próximos desbloqueos/);
 await page.locator('summary').filter({hasText:'Próximos desbloqueos'}).click();
 assert.ok(await page.locator('#app').getByText(/Necesitas nivel/).count()>0);
