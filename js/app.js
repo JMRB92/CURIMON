@@ -25,8 +25,8 @@ function discover() {
   return '<h1>Aprender</h1>'
     + btn('challenge', 'Responder una pregunta', '', 'primary full')
     + (due ? btn('nav', 'Repasar (' + due + ')', 'reviewDue', 'full') : '')
-    + '<details class="panel"><summary>Practicar por materia</summary>'
     + btn('nav', 'Academia y temas', 'academy', 'full')
+    + '<details class="panel"><summary>Practicar por materia</summary>'
     + areas.map(area => btn('academicArea', esc(area), area, 'full')).join('')
     + '</details><details class="panel"><summary>Curiosidades y clase</summary>'
     + btn('fact', 'Descubrir una curiosidad', '', 'full')
