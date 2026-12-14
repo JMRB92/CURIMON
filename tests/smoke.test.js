@@ -158,3 +158,38 @@ test('Los tres alimentos se aplican tras completar sus retos del nivel de dificu
   }
   assert.equal(p.needs.food,35);
 });
+
+test('Los premios de colección permiten obtener las 60 especies y se abonan una vez', () => {
+  const s = E.fresh();
+  E.setSchedule(s, 'daily');
+  const first = E.addEgg(s, 'nature');
+  first.egg = false;
+  first.xp = R.thresholds[100];
+  first.evolutions = [...R.gates];
+  s.coins = 0;
+  const rewards = E.claimAll(s).filter(reward => reward.id.startsWith('collection-level-'));
+  assert.equal(rewards.length, 5);
+  assert.equal(s.coins, 120000);
+  assert.equal(E.claimAll(s).length, 0);
+  for (const entry of species.filter(entry => entry.id !== first.species)) {
+    assert.equal(E.addEgg(s, entry.family, entry.id).species, entry.id);
+  }
+  assert.equal(new Set(s.pets.map(pet => pet.species)).size, 60);
+  assert.equal(s.coins, 5500);
+  const loaded = E.normalize(JSON.parse(JSON.stringify(s)));
+  assert.equal(E.claimAll(loaded).length, 0);
+  assert.equal(loaded.coins, 5500);
+});
+
+test('El refuerzo visual empieza en nivel 41 y distingue las cuatro formas superiores', () => {
+  for (const entry of species) {
+    const family = families.find(row => row.id === entry.family);
+    const pet = {family: entry.family, species: entry.id, needs: E.freshNeeds()};
+    for (const level of [1, 21, 41, 61, 81, 100]) {
+      const sprite = creatureArt(pet, family, level, 'Forma');
+      assert.ok(sprite.includes('data-species-mark="' + entry.id + '"'));
+      if (level < 41) assert.ok(!sprite.includes('data-evolved-tier'));
+      else assert.ok(sprite.includes('data-evolved-tier="' + level + '"'));
+    }
+  }
+});

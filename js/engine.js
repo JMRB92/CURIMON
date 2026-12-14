@@ -52,7 +52,27 @@ export function activate(s,id){let p=s.pets.find(x=>x.id===id);if(!p)return fals
 export function rest(s,p){if(!p||p.egg||p.reserve||p.hibernating||!R.dayActive(s.settings,Date.now()))return false;let k=R.dayKey(Date.now());if(p.lastRest===k||p.needs.energy>=100)return false;p.lastRest=k;p.needs.energy=100;return true;}
 export function miniReward(s,p,id,subject){const game=games.find(g=>g.id===id);if(!game||level(p)<(game.minLevel||1))return false;if(!p||p.egg||p.reserve||p.hibernating||!R.dayActive(s.settings,Date.now()))return false;let k=R.dayKey(Date.now());s.miniDaily??={};if(s.miniDaily.day!==k)s.miniDaily={day:k,ids:[]};if(s.miniDaily.ids.includes(id)||s.miniDaily.ids.length>=3)return false;s.miniDaily.ids.push(id);s.stats.games++;const academic=bank(s).some(q=>R.allowed(q,level(p))&&q.subject===subject);gain(s,p,academic?15:0,3,academic?subject:null);p.needs.joy=clamp(p.needs.joy+30);return true;}
 
-export function claimAll(s){if(!R.dayActive(s.settings,Date.now()))return [];const rewards=[];for(const m of missionRows(s))if(!m.claimed&&m.progress>=m.target){s.claimed.push(m.id);s.coins+=m.coins;rewards.push({id:m.id,coins:m.coins});}return rewards;}
+export function claimAll(s) {
+  if (!R.dayActive(s.settings, Date.now())) return [];
+  const rewards = [];
+  for (const mission of missionRows(s)) {
+    if (!mission.claimed && mission.progress >= mission.target) {
+      s.claimed.push(mission.id);
+      s.coins += mission.coins;
+      rewards.push({id: mission.id, coins: mission.coins});
+    }
+  }
+  const highest = totalLevel(s);
+  for (const {level, coins} of R.collectionRewards) {
+    const id = 'collection-level-' + level;
+    if (highest < level || s.claimed.includes(id)) continue;
+    s.claimed.push(id);
+    s.coins += coins;
+    rewards.push({id, coins});
+  }
+  return rewards;
+}
+
 
 export function earnEgg(s,speciesId,origin){const sp=species.find(x=>x.id===speciesId);if(!sp||!s.settings.configured||!R.dayActive(s.settings,Date.now()))return null;const p={id:uid(),family:sp.family,species:sp.id,name:sp.name,egg:true,cracks:0,xp:0,needs:freshNeeds(),knowledge:{},clothes:null,decor:null,world:'forest',sleep:false,reserve:true,hibernating:false,evolutions:[],gateAnswers:{},careProgress:{},recovery:[],origin};s.pets.push(p);return p;}
 
