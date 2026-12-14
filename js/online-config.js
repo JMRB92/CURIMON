@@ -2,7 +2,7 @@
 export const onlineConfig = {
   enabled: true,
   // Enable only after deploying the verified duel rules and seeding the private answer decks.
-  duelsEnabled: false,
+  duelsEnabled: true,
   projectId: 'curimon-94262',
   firebase: {
     apiKey: 'AIzaSyBkA9-V00EUqvxhhW0VbAwYdxCmTe07oKI',
