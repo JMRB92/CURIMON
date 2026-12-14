@@ -77,6 +77,47 @@ try{
  await assertFails(setDoc(petRef(a),{...pet,xp:50}));
  await assertFails(setDoc(petRef(a),{...pet,email:'nunca-en-firestore@example.test'}));
  console.log('Firestore: cuenta propia recupera y otras cuentas no tienen acceso.');
+ const t=env.authenticatedContext('trainingPlayer',google).firestore();
+ const u=env.authenticatedContext('rivalPlayer',google).firestore();
+ const makePet=(db,uid,id,xp,evolutions=[])=>setDoc(doc(db,'curimonAccounts',uid,'pets',id),{...pet,id,xp,evolutions});
+ const trainedInvite='a1'.repeat(16);
+ function allocateTrained(db,uid,id,power,join=false){
+  const batch=writeBatch(db),stamp=serverTimestamp();
+  if(join)batch.update(room(db,trainedInvite),{guest:uid,guestPet:id,startedAt:stamp,guestBuild:power,hpGuest:power.life});
+  else batch.set(room(db,trainedInvite),{...base,host:uid,hostPet:id,guestPet:'',hostBuild:power,hpHost:power.life,createdAt:stamp});
+  batch.set(slot(db,uid),{code:trainedInvite,createdAt:stamp});
+  return batch.commit();
+ }
+ const type21={attack:9,defense:4,life:8},type40={attack:16,defense:11,life:13};
+ await makePet(t,'trainingPlayer','rank5',166);
+ await makePet(t,'trainingPlayer','blocked',662246,[20,40,60,80]);
+ await makePet(t,'trainingPlayer','rank100',662246,[20,40,60,80,99]);
+ await makePet(u,'rivalPlayer','rival1',0);
+ await env.withSecurityRulesDisabled(async context=>{
+  const db=context.firestore();
+  await setDoc(doc(db,'sparkDuelDecks','a'),{questions:Array.from({length:10},(_,i)=>({prompt:'Prueba '+i,options:['A','B','C','D']}))});
+  await setDoc(doc(db,'sparkDuelKeys','a'),{keys:Array(10).fill(0)});
+ });
+ await assertFails(allocateTrained(t,'trainingPlayer','rank5',type40));
+ await assertFails(allocateTrained(t,'trainingPlayer','rival1',type21));
+ await assertFails(allocateTrained(t,'trainingPlayer','blocked',type40));
+ await assertSucceeds(allocateTrained(t,'trainingPlayer','rank100',type40));
+ await assertFails(allocateTrained(u,'rivalPlayer','rival1',type21,true));
+ await assertSucceeds(allocateTrained(u,'rivalPlayer','rival1',build,true));
+ const trainingRoom=(await getDocFromServer(room(t,trainedInvite))).data();
+ assert.equal(trainingRoom.hostBuild.attack+trainingRoom.hostBuild.defense+trainingRoom.hostBuild.life,40);
+ assert.equal(trainingRoom.guestBuild.attack+trainingRoom.guestBuild.defense+trainingRoom.guestBuild.life,20);
+ // Check higher-level damage through the real Firestore validation. Move only the test clock.
+ await env.withSecurityRulesDisabled(async context=>{
+  await updateDoc(room(context.firestore(),trainedInvite),{startedAt:Timestamp.fromMillis(Date.now()-6500)});
+  await setDoc(response(context.firestore(),0,'trainingPlayer',trainedInvite),{option:0});
+  await setDoc(response(context.firestore(),0,'rivalPlayer',trainedInvite),{option:1});
+ });
+ const trainedHit=duelAfterRound(trainingRoom,true,false);
+ assert.equal(trainedHit.hpGuest,1);
+ await assertSucceeds(updateDoc(room(t,trainedInvite),trainedHit));
+ console.log('Firestore: valida criaturas privadas, umbrales de XP, puertas y daño de 40 frente a 20 puntos.');
+
 
  await env.withSecurityRulesDisabled(async context=>{
   const db=context.firestore();

@@ -16,7 +16,11 @@ export const recommendedBuild = shape => ({...(builds[shape]||builds[0])});
 export const validBuild = b => !!b && [b.attack,b.defense,b.life].every(Number.isInteger)
   && b.attack >= 5 && b.attack <= 9 && b.defense >= 2 && b.defense <= 6
   && b.life >= 5 && b.attack+b.defense+b.life === 20;
-export const damage = (attacker, defender) => 1 + Math.max(0, Math.floor((attacker.attack-defender.defense)/2));
+export const validTrainedBuild=b=>!!b&&Object.keys(b).length===3
+  &&[b.attack,b.defense,b.life].every(Number.isInteger)
+  &&b.attack>=5&&b.attack<=29&&b.defense>=2&&b.defense<=26&&b.life>=5&&b.life<=31
+  &&b.attack+b.defense+b.life>=20&&b.attack+b.defense+b.life<=40;
+export const damage = (attacker, defender) => Math.min(8,1 + Math.max(0, Math.floor((attacker.attack-defender.defense)/2)));
 export const abandonmentCoins = (remaining, total) => Math.floor(10*(total-remaining)/total);
 
 export function finish(room, outcome, winner=null, abandoned=null) {

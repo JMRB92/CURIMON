@@ -1,5 +1,5 @@
 import qrcode from './vendor/qrcode-generator.js';
-import {isDuelCode} from './duel-spark.js';
+import {isDuelCode} from './duel-spark.js?v=potencia2';
 
 export function duelInvite(code,pageURL){
  if(!isDuelCode(code))throw Error('Invitación no válida.');

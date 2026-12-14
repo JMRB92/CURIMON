@@ -1,6 +1,6 @@
-import {onlineConfig as cfg} from './online-config.js';
+import {onlineConfig as cfg} from './online-config.js?v=potencia2';
 import {gates,thresholds} from './evolution.js';
-import {mountDuelFeature} from './duel-spark-view.js';
+import {mountDuelFeature} from './duel-spark-view.js?v=potencia2';
 
 const sdk='https://www.gstatic.com/firebasejs/11.10.0/';
 const validId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
@@ -83,15 +83,24 @@ export function onlineGame(game){
    if(!enabled||!cfg.duelsEnabled){
     node.innerHTML='<h2>Jugar con un amigo</h2><p>Los duelos con premio están en pruebas. Tu partida local no se mueve.</p><a class="duel-preview-link" href="./prueba-2.0/">Abrir la versión de pruebas</a>';
    }else if(!navigator.onLine){
-    node.innerHTML='<h2>Sin conexión</h2><p>Puedes ver tus Curimon sin internet; para un duelo hace falta conectarse.</p>';
+    node.innerHTML='<h2>Sin conexión</h2><p>Puedes ver tus Curimon sin internet; para un duelo hace falta conectarse.</p><button type="button" class="full" disabled>Crear sala</button>';
    }else if(busy||signing||syncing){
-    node.innerHTML='<p role="status">Conectando…</p>';
+    node.innerHTML='<p role="status">Preparando el acceso al duelo…</p><button type="button" class="full" disabled>Crear sala</button>';
    }else if(!user||!ready||!service){
     node.innerHTML='<h2>Jugar con un amigo</h2><p>Entra con Google para crear o unirte a una sala privada.</p>'
-     +(!user?(service?btn('login','Entrar con Google'):btn('retry','Conectar')):btn('sync','Sincronizar ahora'))
+     +'<button type="button" class="full" disabled>Crear sala</button>'
+     +(!user?(service?btn('login','Entrar con Google'):btn('retry','Conectar')):btn('sync','Volver a conectar al duelo'))
      +(message?'<p role="status">'+safe(message)+'</p>':'');
    }else{
-    duel??=mountDuelFeature({...service,game});duel.mount(node);duel.refresh();
+    duel??=mountDuelFeature({...service,game:{...game,prepareFighter:async()=>{
+     const fighter=game.fighter?.();
+     if(!fighter)throw Error('Elige un Curimon activo y despierto.');
+     const who=user?.uid, token=epoch;
+     if(!who||!ready||!navigator.onLine)throw Error('Conecta tu cuenta antes de jugar.');
+     if(saving)await saving;
+     if(await flush()===false||token!==epoch||user?.uid!==who)throw Error('No se pudo guardar la XP de tu Curimon. Sincroniza y vuelve a intentar.');
+     return fighter;
+    }}});duel.mount(node);duel.refresh();
    }
    return;
   }

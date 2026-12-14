@@ -81,10 +81,31 @@ service cloud.firestore {
         b.attack >= 5 && b.attack <= 9 && b.defense >= 2 && b.defense <= 6 &&
         b.life >= 5 && b.attack+b.defense+b.life == 20;
     }
+    function duelHasProgress(uid,id,bonus) {
+      let pet = get(/databases/$(database)/documents/curimonAccounts/$(uid)/pets/$(id)).data;
+      let milestones = [0,166,586,1366,2596,4396,6946,10346,14746,20546,28346,
+                        38546,51746,70246,97496,135496,187246,257246,352246,482246,662246];
+      return !pet.egg && !pet.hibernating && pet.xp >= milestones[bonus]
+        && (bonus < 5 || 20 in pet.evolutions)
+        && (bonus < 9 || 40 in pet.evolutions)
+        && (bonus < 13 || 60 in pet.evolutions)
+        && (bonus < 17 || 80 in pet.evolutions)
+        && (bonus < 20 || 99 in pet.evolutions);
+    }
+    function duelTrainedBuild(uid,id,b) {
+      let bonus = b.attack+b.defense+b.life-20;
+      return id is string && id.matches('[A-Za-z0-9][A-Za-z0-9_-]{0,79}')
+        && b is map && b.keys().hasOnly(['attack','defense','life'])
+        && b.attack is int && b.defense is int && b.life is int
+        && b.attack >= 5 && b.attack <= 29 && b.defense >= 2 && b.defense <= 26
+        && b.life >= 5 && b.life <= 31 && bonus >= 0 && bonus <= 20
+        && duelHasProgress(uid,id,bonus);
+    }
     function duelHp(x) { return x < 0 ? 0 : x; }
     function duelDamage(a,b) {
       let delta = a.attack - b.defense;
-      return delta >= 6 ? 4 : delta >= 4 ? 3 : delta >= 2 ? 2 : 1;
+      return delta >= 14 ? 8 : delta >= 12 ? 7 : delta >= 10 ? 6 : delta >= 8 ? 5 :
+        delta >= 6 ? 4 : delta >= 4 ? 3 : delta >= 2 ? 2 : 1;
     }
     function duelCorrect(code,n,uid,key) {
       let round = duelRoundKey(n);
@@ -139,7 +160,10 @@ service cloud.firestore {
     match /sparkDuelRooms/{code} {
       function exact(r) {
         let fields = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest','outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck'];
-        return r.keys().hasOnly(fields) && r.keys().hasAll(fields) && r.processed is int && r.hpHost is int && r.hpGuest is int
+        let roster = r.keys().hasAny(['hostPet','guestPet']);
+        return r.keys().hasOnly(roster ? fields.concat(['hostPet','guestPet']) : fields) &&
+          r.keys().hasAll(roster ? fields.concat(['hostPet','guestPet']) : fields) &&
+          r.processed is int && r.hpHost is int && r.hpGuest is int
           && r.winner is int && r.hostAward is int && r.guestAward is int;
       }
       function start(next) {
@@ -147,16 +171,21 @@ service cloud.firestore {
         return duelGoogle() && code.matches('[0-9a-f]{32}') && exact(next) && next.host == request.auth.uid &&
           next.guest == '' && next.createdAt == request.time && next.startedAt == null &&
           next.deck is string && next.deck.matches('[0-9a-f]') && code.matches(next.deck + '[0-9a-f]{31}') &&
-          duelValidBuild(next.hostBuild) && next.guestBuild == null && next.processed == 0 &&
+          (next.keys().hasAll(['hostPet','guestPet']) ? next.guestPet == '' &&
+            duelTrainedBuild(request.auth.uid,next.hostPet,next.hostBuild) : duelValidBuild(next.hostBuild)) &&
+          next.guestBuild == null && next.processed == 0 &&
           next.hpHost == next.hostBuild.life && next.hpGuest == 0 && next.outcome == '' && next.winner == -1 &&
           next.leftBy == '' && next.hostAward == 0 && next.guestAward == 0 && next.hostAck == false && next.guestAck == false &&
           exists(/databases/$(database)/documents/sparkDuelDecks/$(deck)) &&
           exists(/databases/$(database)/documents/sparkDuelKeys/$(deck)) && duelSlotMatches(request.auth.uid,code);
       }
       function join(old,next) {
+        let roster = old.keys().hasAll(['hostPet','guestPet']);
         return old.guest == '' && request.auth.uid != old.host && request.time + duration.value(120,'s') <= old.createdAt + duration.value(10,'m') &&
-          next.diff(old).affectedKeys().hasOnly(['guest','guestBuild','startedAt','hpGuest']) && next.guest == request.auth.uid &&
-          duelValidBuild(next.guestBuild) && next.startedAt == request.time && next.hpGuest == next.guestBuild.life && duelSlotMatches(request.auth.uid,code);
+          next.diff(old).affectedKeys().hasOnly(roster ? ['guest','guestPet','guestBuild','startedAt','hpGuest'] :
+            ['guest','guestBuild','startedAt','hpGuest']) && next.guest == request.auth.uid &&
+          (roster ? duelTrainedBuild(request.auth.uid,next.guestPet,next.guestBuild) : duelValidBuild(next.guestBuild)) &&
+          next.startedAt == request.time && next.hpGuest == next.guestBuild.life && duelSlotMatches(request.auth.uid,code);
       }
       function ack(old,next) {
         return old.outcome != '' && (

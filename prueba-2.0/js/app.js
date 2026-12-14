@@ -1,5 +1,5 @@
-import {duelProfile} from './duel-profile.js';
-import {onlineGame} from './online.js';
+import {duelProfile} from './duel-profile.js?v=potencia2';
+import {onlineGame} from './online.js?v=potencia2';
 import {INCUBATION_TARGET} from './incubation.js';
 import * as Q from './trials.js';
 import * as W from './wildlife.js';
@@ -57,7 +57,7 @@ const online = onlineGame({
     show();
   },
   activePet:()=>duelPet()?.id||null,
-  build:()=>{const pet=duelPet();return pet?duelProfile(pet.id,E.level(pet)).build:null;},
+  fighter:()=>{const pet=duelPet();return pet?{id:pet.id,build:duelProfile(pet.id,E.level(pet)).build}:null;},
 
   history:()=>{const rows=state.onlineDuelHistory||[];return rows.slice(-10).reverse();},
   async award(id,result,coins){
@@ -82,9 +82,9 @@ function duelStatLine(values){return '<div class="duel-stat-line">'+[['attack','
 function duelProfileCard(pet){
  const profile=duelProfile(pet.id,E.level(pet));
  const note=profile.next?'Mejora un atributo al llegar al nivel '+profile.next+'.':'Entrenamiento máximo.';
- const fair=profile.level>=5?'<details><summary>Estadísticas equilibradas para duelos con premio</summary>'+duelStatLine(profile.build)+'</details>':'';
+ const points=Object.values(profile.trained).reduce((sum,n)=>sum+n,0);
  return '<div class="duel-profile-top"><div class="pet">'+petArt(pet)+'</div><div><h2>'+esc(pet.name)+'</h2><p>Nivel '+profile.level+'</p></div></div>'
-  +duelStatLine(profile.trained)+'<p class="muted">Estadísticas propias desde el nacimiento. '+note+'</p>'+fair;
+  +duelStatLine(profile.trained)+'<p class="muted"><strong>'+points+' puntos de combate.</strong> Empiezas con 20 y ganas 1 cada 5 niveles. '+note+'</p>';
 }
 function duelsPage(){
  const creature=duelPet(), options=eligibleDuelPets();

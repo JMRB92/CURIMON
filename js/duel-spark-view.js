@@ -1,5 +1,5 @@
-import {duelInvite,duelInviteCode,duelQR} from './duel-invite.js';
-import {isDuelCode,makeDuelClient,ROUND_MS,ROOM_MS,ROUND_COUNT} from './duel-spark.js';
+import {duelInvite,duelInviteCode,duelQR} from './duel-invite.js?v=potencia2';
+import {isDuelCode,makeDuelClient,ROUND_MS,ROOM_MS,ROUND_COUNT} from './duel-spark.js?v=potencia2';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const time=t=>t?.toMillis?.()??0;
@@ -26,8 +26,8 @@ export function mountDuelFeature({f,db,auth,game}){
   if(!room){
    const ready=!!game.activePet?.();
    target.innerHTML='<h2>⚔️ Duelos en línea</h2><p>Salas privadas, 10 preguntas y un minuto. Firebase valida los premios.</p>'+n+(busy?'<p>Conectando…</p>':ready?
-    control('create','Crear duelo')+'<label for="duel-code-input">Enlace de invitación</label><input id="duel-code-input" data-duel-code maxlength="512" value="'+esc(form)+'" autocomplete="off" placeholder="Pega el enlace o escanea el QR con tu cámara">'+control('join','Unirme al duelo')+control('resume','Retomar un duelo abierto')
-    :'<p>Necesitas un Curimon activo y despierto para jugar.</p>');
+    control('create','Crear sala')+'<label for="duel-code-input">Enlace de invitación</label><input id="duel-code-input" data-duel-code maxlength="512" value="'+esc(form)+'" autocomplete="off" placeholder="Pega el enlace o escanea el QR con tu cámara">'+control('join','Unirme a una sala')+control('resume','Retomar un duelo abierto')
+    :'<p>Necesitas un Curimon nacido, despierto y en tu equipo para crear una sala.</p><button type="button" class="full" disabled>Crear sala</button>'+control('resume','Retomar un duelo abierto'));
    return;
   }
   if(room.outcome){
@@ -36,7 +36,7 @@ export function mountDuelFeature({f,db,auth,game}){
   if(!room.guest){
    const invite=duelInvite(code,location.href);
    if(qrLink!==invite){qrLink=invite;qrMarkup=duelQR(invite);}
-   target.innerHTML='<h2>Esperando rival</h2><p>La otra persona puede escanear el QR con su cámara. La invitación dura 10 minutos.</p>'
+   target.innerHTML='<h2>Esperando rival</h2><p>La otra persona puede escanear el QR con su cámara. El rival puede unirse durante los primeros 8 minutos; la sala caduca a los 10.</p>'
     +'<div class="duel-qr" role="img" aria-label="Código QR de la invitación privada">'+qrMarkup+'</div>'
     +n+control('copy','Copiar enlace privado')+control('cancel','Cerrar invitación');return;
   }
@@ -114,12 +114,12 @@ export function mountDuelFeature({f,db,auth,game}){
   try{
    if(action==='create'){
     if(!game.activePet?.())throw Error('Activa un Curimon antes de crear un duelo.');
-    await start(await client.create(game.build()));
+    await start(await client.create(await game.prepareFighter()));
    }else if(action==='join'){
     if(!game.activePet?.())throw Error('Activa un Curimon antes de unirte.');
     const invited=duelInviteCode(form);
     if(!invited)throw Error('Pega el enlace privado completo o escanea su QR.');
-    const joined=await client.join(invited,game.build());await start(invited,joined);
+    const joined=await client.join(invited,await game.prepareFighter());await start(invited,joined);
    }else if(action==='resume'){
     const id=await client.current();const available=id?await client.read(id).catch(()=>null):null;
     if(!available)throw Error('No tienes ninguna sala abierta.');
@@ -133,7 +133,7 @@ export function mountDuelFeature({f,db,auth,game}){
    }else if(action==='result')await collect();
    else if(action==='close'){reset();}
    else if(selected!==null&&room){await client.answer(code,round,selected);submitted=round;}
-  }catch(error){notice=error?.code==='permission-denied'?'La sala, el turno o el límite de creación no permiten esa acción.':error.message||'No se pudo completar esa acción.';}
+  }catch(error){notice=error?.code==='permission-denied'?'Firebase no permitió esa acción. Comprueba que la sala sigue abierta, que tu Curimon está sincronizado y que las reglas de duelos están actualizadas.':error.message||'No se pudo completar esa acción.';}
   finally{busy=false;render(true);void tick();}
  }
  const interval=setInterval(()=>void tick(),250);

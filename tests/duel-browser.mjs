@@ -66,7 +66,12 @@ try{
  await selector.selectOption({label:'Segundo Curimon · Nivel 5'});
  await host.page.getByRole('heading',{name:'Segundo Curimon',exact:true}).waitFor();
  assert.match(await host.page.locator('#duel-profile').innerText(),/Ataque[\s\S]*Defensa[\s\S]*Vida/);
- await host.page.getByRole('button',{name:'Crear duelo',exact:true}).click();
+ assert.match(await host.page.locator('#duel-profile').innerText(),/21 puntos de combate/);
+ assert.equal(await host.page.getByText('mock@example.test',{exact:true}).count(),0);
+ assert.equal(await host.page.getByRole('button',{name:'Cerrar sesión',exact:true}).count(),0);
+ assert.equal(await host.page.getByRole('button',{name:'Sincronizar ahora',exact:true}).count(),0);
+
+ await host.page.getByRole('button',{name:'Crear sala',exact:true}).click();
  await host.page.getByRole('heading',{name:'Esperando rival'}).waitFor();
  assert.ok(await host.page.locator('.duel-qr svg').isVisible());
  assert.ok(await host.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Duelos a 320 px');
@@ -78,7 +83,7 @@ try{
  const guest=await account('test-guest','guest',link);
  await guest.page.getByRole('heading',{name:'Duelos',exact:true}).waitFor();
  assert.equal(await guest.page.locator('[data-duel-code]').inputValue(),new URL(link).hash.slice(7));
- await guest.page.getByRole('button',{name:'Unirme al duelo'}).click();
+ await guest.page.getByRole('button',{name:'Unirme a una sala'}).click();
  await guest.page.getByRole('heading',{name:'Duelo privado'}).waitFor();
  await guest.page.getByText('Pregunta de prueba 1',{exact:true}).waitFor();
  await guest.page.getByRole('button',{name:'Primera',exact:true}).click();
