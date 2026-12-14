@@ -72,9 +72,17 @@ const launchManifest = await page.evaluate(async () => {
   const manifest = await (await fetch(url)).json();
   const icon = manifest.icons.find(icon => icon.purpose.includes('maskable'));
   const iconResponse = await fetch(new URL(icon.src, url));
-  return {background:manifest.background_color,iconAvailable:iconResponse.ok};
+  const regular = manifest.icons.find(icon=>icon.sizes==='512x512'&&icon.purpose==='any');
+  const bitmap = await createImageBitmap(await (await fetch(new URL(regular.src,url))).blob());
+  const canvas = document.createElement('canvas');
+  canvas.width=bitmap.width;
+  canvas.height=bitmap.height;
+  const context = canvas.getContext('2d');
+  context.drawImage(bitmap,0,0);
+  const corners = [[0,0],[511,0],[0,511],[511,511]].map(([x,y])=>context.getImageData(x,y,1,1).data[3]);
+  return {background:manifest.background_color,iconAvailable:iconResponse.ok,corners};
 });
-assert.deepEqual(launchManifest,{background:'#d1eadc',iconAvailable:true});
+assert.deepEqual(launchManifest,{background:'#d1eadc',iconAvailable:true,corners:[0,0,0,0]});
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);assert.match(await page.locator('.welcome').textContent(),/Continuar aventura/);assert.match(await page.locator('.welcome-resume').textContent(),/Brotín/);assert.match(await page.locator('.welcome-resume').innerText(),/Nivel \d+/);assert.ok(await page.locator('.welcome-resume .meter').isVisible());await act('welcomeSettings');await page.locator('#settings-form').waitFor();await act('welcomeBack');await act('welcomePlay');await act('nav','creature');await page.locator('#app .stats').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));assert.equal(after.pets[0].id,before.pets[0].id);assert.equal(after.pets[0].xp,before.pets[0].xp);assert.equal(after.coins,before.coins);assert.match(await page.locator('#app').textContent(),/Brotín/);await act('nav','discover');await moreActivities();await act('nav','academy');assert.match(await page.locator('#app').textContent(),/5\/5/);
 assert.deepEqual(errors,[]);console.log('Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados.');
 
