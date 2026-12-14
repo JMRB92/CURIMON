@@ -17,7 +17,19 @@ for(const [size,hash] of Object.entries(hashes)){
 }
 const m=JSON.parse(readFileSync('manifest.webmanifest','utf8')),html=readFileSync('index.html','utf8'),sw=readFileSync('sw.js','utf8');
 assert.equal(m.name,'CURIMON');assert.equal(m.short_name,'CURIMON');assert.equal(m.id,'./');assert.equal(m.start_url,'./');assert.equal(m.scope,'./');
-for(const size of [192,512])assert.ok(m.icons.some(i=>i.src==='assets/icon-'+size+'.png'&&i.sizes===size+'x'+size&&i.type==='image/png'));
+assert.equal(m.background_color,'#d1eadc');
+for(const size of [192,512]){
+ const icon=m.icons.find(i=>i.src==='assets/launch-icon-'+size+'-r155.png');
+ assert.equal(icon?.sizes,size+'x'+size);
+ assert.equal(icon?.type,'image/png');
+ assert.ok(icon.purpose.split(' ').includes('any'));
+ if(size===512)assert.ok(icon.purpose.split(' ').includes('maskable'));
+ const bytes=readFileSync(icon.src);
+ assert.equal(bytes.readUInt32BE(16),size);
+ assert.equal(bytes.readUInt32BE(20),size);
+ assert.ok(sw.includes('./'+icon.src));
+}
+assert.ok(sw.includes('./manifest.webmanifest?v=r155'));
 assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="assets\/icon-180\.png"/);
 assert.match(html,/rel="icon" type="image\/png" sizes="32x32" href="assets\/icon-32\.png"/);
 for(const size of [192,512,180,32])assert.ok(sw.includes('./assets/icon-'+size+'.png'));
