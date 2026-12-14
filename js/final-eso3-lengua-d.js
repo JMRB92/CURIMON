@@ -364,15 +364,15 @@ export const thirdEsoLenguaD = [
     "area": "Lengua Castellana y Literatura",
     "subject": "Lengua",
     "topic": "Comprensión e inferencia",
-    "prompt": "«La ponente se limitó a describir los datos». ¿Qué no hizo según el texto?",
+    "prompt": "«La ponente se limitó a describir los datos». ¿Qué se deduce de la expresión «se limitó a»?",
     "options": [
-      "Presentar datos.",
-      "Hablar ante asistentes.",
-      "Desarrollar una interpretación adicional."
+      "Describió los datos y después explicó sus causas.",
+      "Evitó describir los datos y presentó solo sus conclusiones.",
+      "Describió los datos sin añadir una interpretación."
     ],
     "answer": 2,
-    "fact": "Limitarse restringe el alcance de su actuación.",
-    "explanation": "Limitarse restringe el alcance de su actuación.",
+    "fact": "«Limitarse a» indica que la acción no fue más allá de lo que se menciona. La ponente describió los datos sin interpretarlos.",
+    "explanation": "«Limitarse a» indica que la acción no fue más allá de lo que se menciona. La ponente describió los datos sin interpretarlos.",
     "type": "choice",
     "difficulty": 2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
