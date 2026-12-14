@@ -51,6 +51,7 @@ assert.equal(await page.locator('#modal').getAttribute('aria-labelledby'),'modal
 await page.keyboard.press('Escape');
 await page.locator('#modal[open]').waitFor({state:'hidden'});
 assert.equal(await page.locator('#modal').evaluate(d=>d.open),false);
+if (!await direct.evaluate(el=>el.open)) await direct.locator('summary').click();
 await act('nav','academy');
 assert.equal(await page.locator('.secondary-nav button').innerText(),'← Volver a Aprender');
 await page.locator('.secondary-nav button').click();
