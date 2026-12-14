@@ -75,6 +75,12 @@ await answer();if(i<4)await act('hatchNext');else{
   await act('finish');
 }}
 await page.locator('#app .stats').waitFor();assert.match(await page.locator('#app').textContent(),/Nivel 1/);
+await page.getByRole('button',{name:'Duelos',exact:false}).first().click();
+await page.getByRole('heading',{name:'Duelos',exact:true}).waitFor();
+assert.match(await page.locator('.duel-roster').innerText(),/Brotín[\s\S]*Ataque[\s\S]*Defensa[\s\S]*Vida/);
+assert.equal(await page.locator('#duel-pet-choice option').count(),1);
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Pestaña Duelos móvil');
+
 await act('nav','more');await page.locator('summary').getByText('Criaturas',{exact:true}).click();await act('nav','pets');await act('creatureCard');assert.equal(await page.locator('.form-preview').count(),6);assert.equal(await page.locator('#modal-body [data-species-mark="nature-0"]').count(),7);assert.equal(await page.locator('#modal-body .form-preview svg').count(),6);await act('close');await act('nav','home');assert.match(await page.locator('.companion-card.is-active').innerText(),/Brotín/);await act('selectPet');await page.locator('.stats').waitFor();await act('nav','discover');assert.match(await page.locator('.play-character').innerText(),/Brotín[\s\S]*Nivel 1[\s\S]*XP acumulada/);assert.equal(await page.locator('.play-character svg').count(),1);assert.match(await page.locator('.play-character').innerText(),/Faltan 30 XP para el nivel 2/);assert.ok(await page.locator('.play-subject-icon').count()>0);await act('playArea','Matemáticas');await act('playQuestion','Matemáticas');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);await answer();assert.match(await page.locator('#modal-body').textContent(),/XP extra/);await act('finish');
 await act('nav','discover');await moreActivities();await act('nav','academy');assert.ok(await page.locator('summary').getByText('Elegir tema',{exact:true}).count()>0);await act('trialBegin');assert.equal(await page.locator('#modal-body').getByText('¿Sabías que…?',{exact:true}).count(),0);
 for(let i=0;i<5;i++){await answer();await act('trialNext');}assert.match(await page.locator('#modal-body').textContent(),/5\/5 aciertos/);
@@ -123,7 +129,7 @@ assert.ok(await versionFooter.isVisible());
 assert.ok((await versionFooter.boundingBox()).y >= (await page.locator('#nav').boundingBox()).y
   + (await page.locator('#nav').boundingBox()).height - 1);
 
-assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi Curimon','🎮Aprender y jugar']);
+assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi Curimon','🎮Aprender y jugar','⚔️Duelos']);
 await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);
 assert.equal(await page.locator('#modal-body .mini-options').count(),0);
 await act('miniSwitch');

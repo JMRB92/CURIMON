@@ -23,6 +23,23 @@ const shoulderShapes = {
   legend: 'M54 115L13 104L25 74L39 89L51 71L65 95Z'
 };
 
+
+// The advanced plating varies by family without changing earlier forms or the base anatomy.
+const armorEngravings = {
+  nature:'M100 103v19m0-7q-14-1-18-12 13 0 18 12m0 0q14-1 18-12-13 0-18 12',
+  tech:'M86 106h11v-6h6v6h11v12h-11v6h-6v-6H86Z M91 112h3m12 0h3',
+  mystery:'M107 101q-15 3-13 14 2 7 11 8-19 4-20-10 0-9 10-12Z M114 106v6m-3-3h6',
+  fire:'M100 124q-14-4-10-13 4 4 7-3l1-8q11 6 12 16-1 8-10 8Z',
+  ancient:'M85 122l6-3v-6h6v-6h6v6h6v6l6 3H85Z',
+  ocean:'M84 108q8-10 16 0t16 0m-32 8q8-10 16 0t16 0',
+  space:'M92 121q-12-1-5-8 9-9 21-10 13-1 3 8-9 7-19 10Z M100 106v13',
+  art:'M88 121l9-13 3 3-9 13Z m13-10 5-7 4 3-5 7m-14-10h3m17 16h4',
+  logic:'M100 101l13 7v9l-13 7-13-7v-9Z m0 12 13 7 13-7m-13 7v9',
+  sound:'M84 113h6l4-8 5 17 6-16 4 8h7',
+  travel:'M100 101l4 9 10 3-10 3-4 9-4-9-10-3 10-3Z M100 109v8',
+  legend:'M86 104l6 5 8-8 8 8 6-5-4 15H90Z M94 123h12'
+};
+
 function evolvedArmor(family, level, color, edge, accent) {
   if (level < 41) return {back: '', front: ''};
   const plate = shoulderShapes[family] || shoulderShapes.logic;
@@ -40,11 +57,19 @@ function evolvedArmor(family, level, color, edge, accent) {
   const arms = master ? '<path d="M39 121 51 115 63 138 52 151 33 144Z M161 121l-12-6-12 23 11 13 19-7Z" fill="'
     + color + '" stroke="' + edge + '" stroke-width="4"/>' : '';
   const trim = final ? '<path d="M63 148l17 11h40l17-11M30 98l15 5m110 0 15-5M91 46l9-10 9 10" fill="none" stroke="#fff1b0" stroke-width="3" stroke-linecap="round"/>' : '';
+  const engraving = '<path d="' + (armorEngravings[family] || armorEngravings.logic)
+    + '" fill="none" stroke="#fff4cc" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>';
+  const plated = adult ? '<path d="M66 109L78 100H122L134 109 122 129H78Z" fill="' + edge
+    + '" stroke="' + accent + '" stroke-width="2.5"/>' + engraving : '';
+  const filigree = master ? '<path d="M22 89l12 6 9-2m135-4-12 6-9-2M43 130l10-3m104 3-10-3" fill="none" stroke="'
+    + accent + '" stroke-width="2.5" stroke-linecap="round"/>' : '';
+  const relics = final ? '<path d="M8 62l4-7 4 7-4 7Zm176 0 4-7 4 7-4 7ZM38 36l3-6 3 6-3 6Zm118 0 3-6 3 6-3 6Z" fill="'
+    + accent + '" stroke="' + edge + '" stroke-width="1.5"/>' : '';
   return {
-    back: halo + silhouette,
+    back: halo + silhouette + relics,
     front: '<g data-evolved-tier="' + (final ? 100 : master ? 81 : adult ? 61 : 41) + '">'
       + '<g fill="' + color + '" stroke="' + edge + '" stroke-width="3.5" stroke-linejoin="round">' + shoulders + '</g>'
-      + crest + arms + trim + '</g>'
+      + crest + arms + plated + filigree + trim + '</g>'
   };
 }
 

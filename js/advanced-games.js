@@ -4,6 +4,79 @@ const m=(prompt,options,answer,explanation)=>({mode:'multi',prompt,options,answe
 const o=(prompt,options,answer,explanation)=>({mode:'sequence',prompt,options,answer,explanation});
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const numeric=(prompt,v,explanation)=>s(prompt,[String(v),String(v+1),String(v-2)],0,explanation);
+
+const esNumber=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2,useGrouping:false});
+const numES=value=>esNumber.format(value);
+function electricityQuestion(prompt,solution,unit,explanation,wrong,input){
+  const values=[...new Set([solution,...wrong].filter(n=>Number.isFinite(n)&&n>=0))];
+  for(let n=1;values.length<4;n++)if(!values.includes(solution+n))values.push(solution+n);
+  return {...s(prompt,values.slice(0,4).map(n=>numES(n)+' '+unit),0,explanation),
+    electricity:{family:input.family,template:input.template,data:input.data,solution,unit}};
+}
+// Two different unknowns where the circuit allows them; small integer data maintain exact solutions.
+const electricityFamilies={
+  serie:[
+    ({rand:n,ask})=>{const a=n(2,12),b=n(2,12),c=n(2,12),r=a+b+c;
+      return ask(`Tres resistencias de ${a} Ω, ${b} Ω y ${c} Ω forman una sola rama en serie. ¿Cuánto vale la resistencia equivalente?`,r,'Ω',
+        `En serie, Rₑ = R₁ + R₂ + R₃ = ${a} + ${b} + ${c} = ${r} Ω.`,[a+b,b+c,Math.max(a,b,c)],{a,b,c});},
+    ({rand:n,ask})=>{const a=n(2,12),b=n(2,12),i=n(1,5),r=a+b,v=i*r;
+      return ask(`Una fuente de ${v} V alimenta resistencias de ${a} Ω y ${b} Ω en serie. ¿Qué corriente pasa por ambas?`,i,'A',
+        `Rₑ = ${a} + ${b} = ${r} Ω. La corriente es la misma en ambas: I = V/Rₑ = ${v}/${r} = ${i} A.`,[v,v/a,i*2],{a,b,i,v});}
+  ],
+  paralelo:[
+    ({rand:n,ask})=>{const k=n(2,12),a=2*k,b=2*k;
+      return ask(`Conectas dos resistencias de ${a} Ω entre los mismos dos bornes, en paralelo. ¿Qué resistencia equivalente resulta?`,k,'Ω',
+        `Dos resistencias iguales en paralelo equivalen a la mitad de una: Rₑ = ${a}/2 = ${k} Ω.`,[a,a+b,k+1],{a,b});},
+    ({rand:n,ask})=>{const k=n(2,10),a=2*k,b=3*k,v=6*k*n(1,5),i=v/a+v/b;
+      return ask(`Dos ramas en paralelo de ${a} Ω y ${b} Ω se conectan a ${v} V. ¿Qué corriente total entrega la fuente?`,i,'A',
+        `Ambas ramas reciben ${v} V. Se suman sus corrientes: ${v}/${a} + ${v}/${b} = ${v/a} + ${v/b} = ${i} A.`,[v/a,v/b,v],{a,b,v});}
+  ],
+  mixto:[
+    ({rand:n,ask})=>{const k=n(2,10),a=n(2,12),b=2*k,c=2*k,r=a+k;
+      return ask(`Un circuito mixto tiene una resistencia de ${a} Ω en serie con un bloque de dos resistencias en paralelo, de ${b} Ω y ${c} Ω. ¿Cuál es la resistencia total?`,r,'Ω',
+        `El bloque en paralelo equivale a ${b}/2 = ${k} Ω. Luego, en serie: Rₑ = ${a} + ${k} = ${r} Ω.`,[a+b+c,k,a+b],{a,b,c});},
+    ({rand:n,ask})=>{const k=n(2,10),a=n(2,12),b=3*k,c=6*k,i=n(1,5),r=a+2*k,v=i*r;
+      return ask(`Una fuente de ${v} V alimenta una resistencia de ${a} Ω en serie con un bloque en paralelo de ${b} Ω y ${c} Ω. ¿Qué corriente total sale de la fuente?`,i,'A',
+        `El paralelo da (${b} × ${c})/(${b} + ${c}) = ${2*k} Ω. Rₑ = ${r} Ω; I = ${v}/${r} = ${i} A.`,[v,v/a,i*2],{a,b,c,v});}
+  ],
+  ohm:[
+    ({rand:n,ask})=>{const r=n(2,18),i=n(1,6),v=r*i;
+      return ask(`Una resistencia óhmica de ${r} Ω conduce ${i} A. ¿Qué tensión se mide entre sus extremos?`,v,'V',
+        `Ley de Ohm: V = R × I = ${r} × ${i} = ${v} V.`,[r+i,r/i,v+2],{r,i});},
+    ({rand:n,ask})=>{const r=n(2,18),i=n(2,6),v=r*i;
+      return ask(`En un componente óhmico se miden ${v} V y ${i} A. ¿Cuánto vale su resistencia?`,r,'Ω',
+        `Ley de Ohm despejada: R = V/I = ${v}/${i} = ${r} Ω.`,[v*i,v-i,v],{v,i});}
+  ],
+  potencia:[
+    ({rand:n,ask})=>{const v=n(3,18),i=n(2,6),w=v*i;
+      return ask(`Un motor de corriente continua funciona a ${v} V y toma ${i} A. ¿Qué potencia eléctrica recibe?`,w,'W',
+        `P = V × I = ${v} × ${i} = ${w} W.`,[v+i,v/i,w+3],{v,i});},
+    ({rand:n,ask})=>{const r=n(2,16),i=n(2,6),w=i*i*r;
+      return ask(`Una resistencia de ${r} Ω lleva una corriente de ${i} A. ¿Cuánta potencia disipa como calor?`,w,'W',
+        `P = I²R = ${i}² × ${r} = ${w} W.`,[i*r,i*i+r,w+3],{r,i});}
+  ],
+  energia:[
+    ({rand:n,ask})=>{const w=10*n(2,20),h=n(2,8),wh=w*h;
+      return ask(`Una luminaria de ${w} W permanece encendida durante ${h} horas. ¿Cuánta energía consume en vatios hora?`,wh,'Wh',
+        `E = P × t = ${w} W × ${h} h = ${wh} Wh.`,[w+h,w/h,wh*60],{w,h});},
+    ({rand:n,ask})=>{const w=250*n(2,8),h=2*n(1,6),kwh=w*h/1000;
+      return ask(`Un equipo de ${w} W funciona ${h} horas. ¿Cuánto marca el contador en kilovatios hora para ese equipo?`,kwh,'kWh',
+        `E = ${w} × ${h} = ${w*h} Wh. Al dividir entre 1000 se obtienen ${numES(kwh)} kWh.`,[w*h,kwh*10,kwh+1],{w,h});}
+  ]
+};
+export function makeElectricityQuestion({family,template,random=Math.random}={}){
+  const keys=Object.keys(electricityFamilies);
+  const n=(min,max)=>min+Math.floor(random()*(max-min+1));
+  family??=keys[n(0,keys.length-1)];
+  if(!Object.hasOwn(electricityFamilies,family))throw new RangeError('Familia eléctrica desconocida.');
+  const rows=electricityFamilies[family];
+  template??=n(0,rows.length-1);
+  if(!Number.isInteger(template)||!rows[template])throw new RangeError('Modelo eléctrico desconocido.');
+  const ask=(prompt,solution,unit,explanation,wrong,data)=>
+    electricityQuestion(prompt,solution,unit,explanation,wrong,{family,template,data});
+  return rows[template]({rand:n,ask});
+}
+
 const entries=[
 ['discount','Mercado de descuentos','🛒','Matemáticas',4,()=>{let n=rand(2,20);return numeric('Un precio de '+4*n+' € baja un 25 %. Precio final en €:',3*n,'Quedan tres cuartas partes: '+3*n+'.');}],
 ['fractionorder','Escalera de fracciones','🧮','Matemáticas',5,()=>o('Ordena de menor a mayor.',['3/4','1/4','1/2','1'],[1,2,0,3],'1/4 < 1/2 < 3/4 < 1.')],
@@ -15,7 +88,7 @@ const entries=[
 ['laborder','Método científico','🧪','Biología',16,()=>o('Ordena una investigación sencilla.',['Analizar resultados','Formular hipótesis','Plantear pregunta','Experimentar'],[2,1,3,0],'Pregunta, hipótesis, experimento, análisis.')],
 ['coordinates','Mapa cartesiano','📍','Matemáticas',18,()=>{let a=rand(1,9),b=rand(1,9);return s('¿En qué cuadrante está ('+(-a)+','+b+')?',['II','I','IV','III'],0,'x negativa, y positiva: segundo cuadrante.');}],
 ['roman','Cronista romano','🏛️','Historia',20,()=>o('Ordena las etapas políticas de Roma.',['Imperio','República','Monarquía'],[2,1,0],'Monarquía → República → Imperio.')],
-['circuitseries','Circuito en serie','🔋','Tecnología',23,()=>{let a=rand(2,20),b=rand(2,20);return numeric('Resistencias de '+a+' Ω y '+b+' Ω en serie. Resistencia total (Ω):',a+b,'En serie se suman.');}],
+['circuitseries','Laboratorio de circuitos','🔋','Tecnología',23,()=>makeElectricityQuestion()],
 ['phases','Cambios de estado','🧊','Física',25,()=>m('Selecciona cambios que absorben calor en condiciones habituales.',['Fusión','Condensación','Vaporización','Solidificación'],[0,2],'Fusión y vaporización absorben energía.')],
 ['ratio','Reto proporcional','📐','Matemáticas',30,()=>{let a=rand(3,15),b=rand(2,6);return numeric(b+' piezas cuestan '+a*b+' €. ¿Cuánto cuestan '+(b+1)+'?',a*(b+1),'Cada pieza cuesta '+a+' €.');}],
 ['oxidation','Átomo en equilibrio','⚛️','Química',32,()=>{let a=rand(3,15);return numeric('Átomo neutro con '+a+' protones. ¿Cuántos electrones tiene?',a,'En un átomo neutro las cargas se compensan.');}],

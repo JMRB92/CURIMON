@@ -51,7 +51,7 @@ export function onlineGame(game){
  }
  async function registerPlayer(s,current,token){
   const uid=current.uid;
-  if(!current.emailVerified||counted.has(uid)||registering.has(uid))return;
+  if(cfg.countRegistration===false||!current.emailVerified||counted.has(uid)||registering.has(uid))return;
   registering.add(uid);
   const marker=s.f.doc(s.db,'curimonPlayerRegistrations',uid);
   const counter=s.f.doc(s.db,'curimonPublic','playerCount');
@@ -75,16 +75,30 @@ export function onlineGame(game){
   finally{registering.delete(uid)}
  }
 
- let connection,service,user,node,busy=false,signing=false,syncing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
+ let connection,service,user,node,mode='account',busy=false,signing=false,syncing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
  const btn=(id,label)=>'<button type="button" class="full" data-spark="'+id+'">'+label+'</button>';
  function render(){
   if(!node?.isConnected)return;
+  if(mode==='duels'){
+   if(!enabled||!cfg.duelsEnabled){
+    node.innerHTML='<h2>Jugar con un amigo</h2><p>Los duelos con premio están en pruebas. Tu partida local no se mueve.</p><a class="duel-preview-link" href="./prueba-2.0/">Abrir la versión de pruebas</a>';
+   }else if(!navigator.onLine){
+    node.innerHTML='<h2>Sin conexión</h2><p>Puedes ver tus Curimon sin internet; para un duelo hace falta conectarse.</p>';
+   }else if(busy||signing||syncing){
+    node.innerHTML='<p role="status">Conectando…</p>';
+   }else if(!user||!ready||!service){
+    node.innerHTML='<h2>Jugar con un amigo</h2><p>Entra con Google para crear o unirte a una sala privada.</p>'
+     +(!user?(service?btn('login','Entrar con Google'):btn('retry','Conectar')):btn('sync','Sincronizar ahora'))
+     +(message?'<p role="status">'+safe(message)+'</p>':'');
+   }else{
+    duel??=mountDuelFeature({...service,game});duel.mount(node);duel.refresh();
+   }
+   return;
+  }
   if(!enabled){node.innerHTML='<p>La copia en línea está en pruebas. Puedes seguir jugando sin conexión.</p>';return}
   if(busy||signing||syncing){node.innerHTML='<p role="status">'+(syncing?'Sincronizando criaturas y XP…':'Conectando…')+'</p>';return}
   const info='<p role="status">'+safe(message)+'</p>';
-  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+btn('sync','Sincronizar ahora')+info+btn('logout','Cerrar sesión')+(cfg.duelsEnabled&&ready?'<section class="panel" data-spark-duels aria-label="Duelos en línea"></section>':''):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar'))+info);
-  const arena=node.querySelector('[data-spark-duels]');
-  if(arena&&service&&user){duel??=mountDuelFeature({...service,game});duel.mount(arena);}
+  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+btn('sync','Sincronizar ahora')+info+btn('logout','Cerrar sesión'):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar'))+info);
  }
  const pets=(s,uid)=>s.f.collection(s.db,'curimonAccounts',uid,'pets');
  async function pull(s,current,token,{manual=false}={}){
@@ -168,10 +182,11 @@ export function onlineGame(game){
   }catch{message=action==='sync'?'No se pudo sincronizar. Tu partida local sigue guardada.':'No se pudo completar la acción. Comprueba la conexión y permite las ventanas emergentes.'}
   finally{signing=false;syncing=false;render()}
  }
- function mount(next){if(!next||node===next)return;node=next;node.addEventListener('click',click);render();if(enabled)void connect()}
+ function mount(next,nextMode='account'){if(!next||node===next)return;node=next;mode=nextMode;node.addEventListener('click',click);render();if(enabled&&(mode==='account'||cfg.duelsEnabled))void connect()}
  if(enabled){
   setInterval(()=>{if(!document.hidden)void flush()},15000);
-  window.addEventListener('online',()=>{void readCount();if(ready&&service&&user)void registerPlayer(service,user,epoch);if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
+  window.addEventListener('offline',()=>{if(mode==='duels')render()});
+  window.addEventListener('online',()=>{if(mode==='duels')render();void readCount();if(ready&&service&&user)void registerPlayer(service,user,epoch);if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
  }
  return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
 }
