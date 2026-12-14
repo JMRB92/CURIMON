@@ -26,7 +26,7 @@ export function dayActive(settings,t){let d=new Date(t).getDay();return !setting
 export const activeLimit=l=>Math.min(6,1+Math.floor(l/20));
 export const prices={Común:500,Rara:1500,Épica:4000,Legendaria:10000};
 export const rarityLevels={Común:0,Rara:20,Épica:40,Legendaria:80};
-export const careRules={apple:[15,3,1],sandwich:[30,6,2],meal:[60,12,4],glasswater:[15,3,1],water:[40,6,2],toy:[20,6,2],medicine:[25,15,3],potion:[50,30,5]};
+export const careRules={apple:[5,3,1],sandwich:[10,6,2],meal:[20,12,4],glasswater:[15,3,1],water:[40,6,2],toy:[20,6,2],medicine:[25,15,3],potion:[50,30,5]};
 export const rewardFor=q=>({xp:[0,5,10,20][Math.max(1,Math.min(3,q.difficulty||1))]+(/^(workshop17-|cases18-)/.test(q.id)?5:0),coins:[0,1,2,4][Math.max(1,Math.min(3,q.difficulty||1))]});
 const essentialNeeds = ['food', 'water', 'joy'];
 export const emptyNeeds = p => essentialNeeds.filter(key => p.needs[key] <= 0);

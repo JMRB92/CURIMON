@@ -38,7 +38,7 @@ test('Premios automáticos sin duplicados',()=>{let s=E.fresh();E.setSchedule(s,
 
 import * as M from '../js/mastery.js';import * as A from '../js/academy.js';import * as MG from '../js/minigames.js';import * as S from '../js/storage.js';import {games} from '../js/catalog.js';
 test('Catálogo de modalidades',()=>{assert.equal(new Set(A.bachSubjects.map(x=>x.route)).size,6);assert.ok(A.coverage(content,'2.º Bachillerato').length>20);});
-test('Dominio y premios de cuidado',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.needs.food=40;let q=E.pick(s);E.record(s,q,true);E.reward(s,p,q,{kind:'care',item:'apple'});assert.equal(p.needs.food,55);assert.equal(M.report(p).total,1);E.record(s,q,true);E.reward(s,p,q,{kind:'care',item:'apple'});assert.equal(p.needs.food,55);assert.equal(M.report(p).total,1);});
+test('Dominio y premios de cuidado',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.needs.food=40;let q=E.pick(s);E.record(s,q,true);E.reward(s,p,q,{kind:'care',item:'apple'});assert.equal(p.needs.food,45);assert.equal(M.report(p).total,1);E.record(s,q,true);E.reward(s,p,q,{kind:'care',item:'apple'});assert.equal(p.needs.food,45);assert.equal(M.report(p).total,1);});
 test('Las cinco puertas admiten evolución hasta 100',()=>{for(const l of R.gates){let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.thresholds[l+1];p.evolutions=R.gates.filter(x=>x<l);let turns=0;while(E.level(p)===l&&turns++<100){let q=E.pick(s,{exclude:p.gateAnswers?.[l]||[],gate:true});assert.ok(q);E.record(s,q,true);E.reward(s,p,q,{kind:'gate'});}assert.equal(E.level(p),l+1);}});
 test('Guardado conserva versión más reciente',()=>{assert.equal(S.newest({schema:2,pets:[],last:1},{schema:2,pets:[],saveRevision:2}).saveRevision,2);});
 test('Carga y habilidad especial',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.thresholds[12];let b=B.begin(s,p,'a-beacon');assert.ok(b);for(let i=0;i<2;i++){let q=B.question(s,b,'heal');B.answer(s,b,q,true);}assert.equal(b.specialCharge,2);let q=B.question(s,b,'special');B.answer(s,b,q,true);assert.equal(b.specialCharge,0);assert.ok(b.enemy<b.enemyMax);});
@@ -65,7 +65,7 @@ test('120 variantes de Matemáticas A y B comprobadas',()=>{let n=0;for(const q 
 import {reasoning16} from '../js/reasoning16.js';import {data16} from '../js/data16.js';
 test('Discovery: 148 preguntas originales, 22 con tablas y cuatro opciones distintas',()=>{assert.equal(reasoning16.length,126);assert.equal(data16.length,22);for(const q of [...reasoning16,...data16]){assert.ok(E.validQuestion(q));assert.equal(new Set(q.options).size,4);assert.ok(q.explanation.includes(q.options[q.answer]));}for(const q of data16)assert.ok(q.visual.rows.every(r=>r.length===q.visual.headers.length));});
 test('Bonus de conocimiento único, sin errores previos y sin reiniciar la partida',()=>{for(const [l,bonus] of [[1,10],[16,20],[41,30],[61,60],[81,80]]){let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.thresholds[l];p.evolutions=R.gates.filter(x=>x<l);let q=E.pick(s,{challenge:true});let xp=p.xp;E.record(s,q,true,p);assert.match(E.reward(s,p,q,{kind:'challenge',firstAttempt:true}),/XP extra/);assert.equal(p.xp-xp,R.rewardFor(q).xp+bonus);xp=p.xp;E.reward(s,p,q,{kind:'challenge',firstAttempt:true});assert.equal(p.xp,xp);const saved=E.normalize(JSON.parse(JSON.stringify(s)));assert.equal(saved.challengeBonuses[M.conceptKey(q)],true);let variant=content.find(x=>x.id!==q.id&&M.conceptKey(x)===M.conceptKey(q));if(variant){xp=p.xp;E.record(s,variant,true,p);E.reward(s,p,variant,{kind:'challenge',firstAttempt:true});assert.equal(p.xp-xp,R.rewardFor(variant).xp);}}let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;let q=E.pick(s,{challenge:true});E.record(s,q,false,p);E.record(s,q,true,p);E.reward(s,p,q,{kind:'challenge',firstAttempt:false});assert.equal(s.challengeBonuses?.[M.conceptKey(q)],undefined);});
-test('Mochila: uso directo sin desperdicio y sin consumo en descanso',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.needs.food=40;s.inventory.sandwich=1;assert.equal(E.useStockForNeed(s,p,'food').id,'sandwich');assert.equal(p.needs.food,70);assert.equal(s.inventory.sandwich,0);p.needs.food=95;s.inventory.apple=1;assert.equal(E.useStockForNeed(s,p,'food'),null);assert.equal(s.inventory.apple,1);p.needs.food=20;s.settings.paused=true;assert.equal(E.useStockForNeed(s,p,'food'),null);assert.equal(s.inventory.apple,1);});
+test('Mochila: uso directo sin desperdicio y sin consumo en descanso',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.needs.food=40;s.inventory.sandwich=1;assert.equal(E.useStockForNeed(s,p,'food').id,'sandwich');assert.equal(p.needs.food,50);assert.equal(s.inventory.sandwich,0);p.needs.food=96;s.inventory.apple=1;assert.equal(E.useStockForNeed(s,p,'food'),null);assert.equal(s.inventory.apple,1);p.needs.food=20;s.settings.paused=true;assert.equal(E.useStockForNeed(s,p,'food'),null);assert.equal(s.inventory.apple,1);});
 test('Práctica temática y preguntas de interpretación',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;let q=E.pick(s,{area:'Matemáticas',topic:'Estadística'});assert.equal(q.area,'Matemáticas');assert.equal(q.topic,'Estadística');assert.equal(q.course,'6.º Primaria');});
 
 import * as X from '../js/exploration.js';
@@ -135,4 +135,26 @@ test('La XP exige el mínimo de cada tramo en las tres necesidades', () => {
       assert.deepEqual(R.needsBelowXpMinimum(pet), [key]);
     }
   }
+});
+
+test('Los tres alimentos se aplican tras completar sus retos del nivel de dificultad previsto', () => {
+  const s = E.fresh();
+  E.setSchedule(s, 'daily');
+  const p = E.addEgg(s, 'nature');
+  p.egg = false;
+  p.needs.food = 0;
+  let total = 0;
+  for (const [item, value, tasks, difficulty] of [['apple',5,1,1],['sandwich',10,2,2],['meal',20,4,3]]) {
+    for (let i = 0; i < tasks; i++) {
+      const q = E.pick(s, {care:true,item,exclude:p.careProgress?.[item]||[]});
+      assert.equal(q.difficulty, difficulty);
+      const context = {kind:'care',item};
+      const message = E.reward(s,p,q,context);
+      assert.equal(Boolean(context.earned), i === tasks - 1);
+      if (context.earned) assert.ok(message.includes('aplicado: +' + value));
+      assert.equal(p.needs.food,total+(context.earned?value:0));
+    }
+    total += value;
+  }
+  assert.equal(p.needs.food,35);
 });

@@ -86,5 +86,14 @@ await act('close');
 const bach = page.locator('#app details').filter({has:page.locator('summary',{hasText:/^1\.º Bachillerato/})});
 await bach.locator('summary').click();
 assert.equal(await bach.getByText('Inteligencia Artificial',{exact:true}).count(),1);
+await act('nav','creature');
+await act('care','food');
+assert.deepEqual(await page.locator('#modal-body section h2').allTextContents(),['🍎 Manzana','🥪 Bocadillo','🥗 Comida completa']);
+await act('challengeCare','sandwich');
+await answer();
+await page.getByText(/Bocadillo: 1\/2 aciertos/).waitFor();
+await act('challengeCare','sandwich');
+await answer();
+await page.getByText(/Bocadillo guardado en la mochila/).waitFor();
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
