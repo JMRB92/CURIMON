@@ -95,5 +95,15 @@ await page.getByText(/Bocadillo: 1\/2 aciertos/).waitFor();
 await act('challengeCare','sandwich');
 await answer();
 await page.getByText(/Bocadillo guardado en la mochila/).waitFor();
+await act('close');
+for(const id of ['water','joy','sleep','health']){
+  await act('care',id);
+  const rows=await page.locator('#modal-body section p').allTextContents();
+  assert.equal(rows.length,3);
+  assert.match(rows[0],/\+5 .*0\/1 aciertos.*Fácil/);
+  assert.match(rows[1],/\+10 .*0\/2 aciertos.*Media/);
+  assert.match(rows[2],/\+20 .*0\/4 aciertos.*Difícil/);
+  await act('close');
+}
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

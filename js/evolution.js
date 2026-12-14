@@ -34,7 +34,17 @@ export const collectionRewards = [
   {level: 80, coins: 50000},
   {level: 100, coins: 5000}
 ];
-export const careRules={apple:[5,3,1],sandwich:[10,6,2],meal:[20,12,4],glasswater:[15,3,1],water:[40,6,2],toy:[20,6,2],medicine:[25,15,3],potion:[50,30,5]};
+const basicCare = [5, 3, 1];
+const intermediateCare = [10, 6, 2];
+const advancedCare = [20, 12, 4];
+export const careRules = {
+  apple: basicCare, sandwich: intermediateCare, meal: advancedCare,
+  glasswater: basicCare, water: intermediateCare, waterJug: advancedCare,
+  toy: basicCare, puzzleToy: intermediateCare, playSet: advancedCare,
+  shortNap: basicCare, nap: intermediateCare, deepRest: advancedCare,
+  bandage: basicCare, medicine: intermediateCare, potion: advancedCare
+};
+export const careDifficulty = id => [basicCare, intermediateCare, advancedCare].indexOf(careRules[id]) + 1;
 export const rewardFor=q=>({xp:[0,5,10,20][Math.max(1,Math.min(3,q.difficulty||1))]+(/^(workshop17-|cases18-)/.test(q.id)?5:0),coins:[0,1,2,4][Math.max(1,Math.min(3,q.difficulty||1))]});
 const essentialNeeds = ['food', 'water', 'joy'];
 export const emptyNeeds = p => essentialNeeds.filter(key => p.needs[key] <= 0);

@@ -71,7 +71,7 @@ test('Práctica temática y preguntas de interpretación',()=>{let s=E.fresh();E
 import * as X from '../js/exploration.js';
 test('Expediciones y guardianes priorizan conceptos distintos',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.thresholds[10];let e=X.expeditions.find(x=>x.world==='forest'&&!x.previous);let q1=X.nextQuestion(s,e);X.completeStep(s,e,q1);let q2=X.nextQuestion(s,e);assert.notEqual(M.conceptKey(q1),M.conceptKey(q2));X.completeStep(s,e,q2);assert.ok(X.collect(s,p,e));assert.equal(X.collect(s,p,e),false);let b=B.begin(s,p,'sprout');let seen=new Set();while(!b.done){let q=B.question(s,b,'attack');assert.ok(q);assert.ok(!seen.has(M.conceptKey(q)));seen.add(M.conceptKey(q));B.answer(s,b,q,true);}assert.ok(b.win);});
 
-import {workshop17} from '../js/workshop17.js';import {creatureArt} from '../js/art.js';import {families} from '../js/catalog.js';
+import {workshop17} from '../js/workshop17.js';import {creatureArt} from '../js/art.js';import {families,items} from '../js/catalog.js';
 test('80 talleres originales: relaciones, secuencias y conceptos independientes',()=>{assert.equal(workshop17.length,80);assert.equal(workshop17.filter(q=>q.type==='match').length,54);assert.equal(workshop17.filter(q=>q.type==='order').length,26);assert.equal(new Set(workshop17.map(M.conceptKey)).size,80);for(const q of workshop17){assert.ok(E.validQuestion(q));assert.equal(new Set(q.options).size,q.options.length);if(q.type==='match')assert.equal(new Set(q.pairs).size,q.pairs.length);assert.equal(R.rewardFor(q).xp,(q.difficulty===2?10:20)+5);}});
 test('160 pruebas de dominio variadas, con retos estructurados en todas las etapas',()=>{for(const l of [1,16,31,41,51,61,81,99])for(let i=0;i<20;i++){let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.thresholds[l];p.evolutions=R.gates.filter(x=>x<l);let t=Q.begin(s,p);const qs=t.questions.map(id=>content.find(q=>q.id===id));assert.ok(['match','order','multi'].includes(qs[0].type));assert.equal(new Set(qs.map(M.conceptKey)).size,5);assert.ok(qs.every(q=>R.allowed(q,l)));while(!t.done)assert.ok(Q.answer(s,t,Q.next(s,t),true));assert.equal(t.correct,5);assert.ok(t.rewarded);}});
 test('360 formas válidas y doce siluetas familiares distintas',()=>{const forms=new Set(),base=new Set();for(const sp of species)for(const l of [1,21,41,61,81,100]){const f=families.find(x=>x.id===sp.family),p={egg:false,species:sp.id,family:sp.family,branch:'Ciencia',needs:E.freshNeeds()};let svg=creatureArt(p,f,l,'Forma');assert.ok(svg.startsWith('<svg'));assert.ok(!/undefined|NaN/.test(svg));forms.add(svg);if(l===1&&sp.shape===0)base.add(svg.match(/<path d="([^"]+)" transform="translate\(100 111\)/)?.[1]);}assert.equal(forms.size,360);assert.equal(base.size,12);assert.ok(!base.has(undefined));});
@@ -137,26 +137,30 @@ test('La XP exige el mínimo de cada tramo en las tres necesidades', () => {
   }
 });
 
-test('Los tres alimentos se aplican tras completar sus retos del nivel de dificultad previsto', () => {
-  const s = E.fresh();
-  E.setSchedule(s, 'daily');
-  const p = E.addEgg(s, 'nature');
-  p.egg = false;
-  p.needs.food = 0;
-  let total = 0;
-  for (const [item, value, tasks, difficulty] of [['apple',5,1,1],['sandwich',10,2,2],['meal',20,4,3]]) {
-    for (let i = 0; i < tasks; i++) {
-      const q = E.pick(s, {care:true,item,exclude:p.careProgress?.[item]||[]});
-      assert.equal(q.difficulty, difficulty);
-      const context = {kind:'care',item};
-      const message = E.reward(s,p,q,context);
-      assert.equal(Boolean(context.earned), i === tasks - 1);
-      if (context.earned) assert.ok(message.includes('aplicado: +' + value));
-      assert.equal(p.needs.food,total+(context.earned?value:0));
+test('Los cinco cuidados aplican +5, +10 y +20 tras 1, 2 y 4 aciertos', () => {
+  for (const need of ['food','water','joy','energy','health']) {
+    const s = E.fresh();
+    E.setSchedule(s, 'daily');
+    const p = E.addEgg(s, 'nature');
+    p.egg = false;
+    p.needs[need] = 1;
+    let total = 1;
+    const careItems = items.filter(item => item.need === need).sort((a,b) => a.value-b.value);
+    assert.deepEqual(careItems.map(item => [item.value,item.tasks]), [[5,1],[10,2],[20,4]]);
+    for (const [index, item] of careItems.entries()) {
+      for (let i = 0; i < item.tasks; i++) {
+        const q = E.pick(s, {care:true,item:item.id,exclude:p.careProgress?.[item.id]||[]});
+        assert.equal(q.difficulty, index+1);
+        const context = {kind:'care',item:item.id};
+        const message = E.reward(s,p,q,context);
+        assert.equal(Boolean(context.earned), i === item.tasks - 1);
+        if (context.earned) assert.ok(message.includes('aplicado: +' + item.value));
+        assert.equal(p.needs[need],total+(context.earned?item.value:0));
+      }
+      total += item.value;
     }
-    total += value;
+    assert.equal(p.needs[need],36);
   }
-  assert.equal(p.needs.food,35);
 });
 
 test('Los premios de colección permiten obtener las 60 especies y se abonan una vez', () => {

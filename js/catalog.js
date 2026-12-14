@@ -43,7 +43,17 @@ items.push(...[
 // Long-term milestones without daily deadlines or loss.
 for(const [kind,label,targets] of [['discoveries','Descubrimientos',[15,30,75,150,300,500,750,1000,1500,2000,3000,4000]],['cares','Cuidados',[15,30,75,150,300,500,750,1000]],['games','Minijuegos',[15,30,75,150,300,500,750,1000]],['hatched','Nacimientos',[5,15,30,60]],['worldVisits','Mundos visitados',[3,4,5,6,7,8,9,10,11,12]]])for(const target of targets)missions.push({id:`rc-${kind}-${target}`,name:`${target} ${label.toLowerCase()}`,kind,target,coins:Math.min(200,10+target)});
 
-items.push({id:'glasswater',name:'Vaso de agua',icon:'💧',type:'care',need:'water'},{id:'potion',name:'Poción',icon:'🧪',type:'care',need:'health'});for(let i=items.length-1;i>=0;i--)if(items[i].type==='care'&&!careRules[items[i].id])items.splice(i,1);for(const i of items){if(careRules[i.id]){[i.value,i.price,i.tasks]=careRules[i.id];}else i.price=Math.max(i.type==='clothes'?50:150,i.price*3);}for(const m of missions)m.coins=Math.min(100,Math.max(5,Math.round(m.coins/3)));
+items.push(
+  {id:'glasswater',name:'Vaso de agua',icon:'💧',type:'care',need:'water'},
+  {id:'waterJug',name:'Jarra de agua',icon:'🏺',type:'care',need:'water'},
+  {id:'playSet',name:'Juego de construcción',icon:'🧱',type:'care',need:'joy'},
+  {id:'shortNap',name:'Pausa breve',icon:'⏸️',type:'care',need:'energy'},
+  {id:'nap',name:'Siesta',icon:'💤',type:'care',need:'energy'},
+  {id:'deepRest',name:'Descanso profundo',icon:'🌙',type:'care',need:'energy'},
+  {id:'bandage',name:'Venda',icon:'🩹',type:'care',need:'health'},
+  {id:'potion',name:'Poción',icon:'🧪',type:'care',need:'health'}
+);
+for(let i=items.length-1;i>=0;i--)if(items[i].type==='care'&&!careRules[items[i].id])items.splice(i,1);for(const i of items){if(careRules[i.id]){[i.value,i.price,i.tasks]=careRules[i.id];}else i.price=Math.max(i.type==='clothes'?50:150,i.price*3);}for(const m of missions)m.coins=Math.min(100,Math.max(5,Math.round(m.coins/3)));
 worlds.push(...[
 ['orchard','Huerto de los saberes','🍎','Biología',5],['words','Valle de las palabras','✍️','Lengua',8],['rhythm','Isla de los ritmos','🎵','Música',12],['geometry','Templo de las formas','📐','Matemáticas',18],
 ['maps','Archipiélago de los mapas','🗺️','Geografía',25],['library','Biblioteca perdida','📚','Lengua',30],['energy','Central de energía','⚡','Física',36],['ecosystem','Reserva de los ecosistemas','🌱','Biología',40],

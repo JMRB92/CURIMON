@@ -40,7 +40,7 @@ function home() {
     + btn('nav', 'Gestionar criaturas', 'pets', 'soft full');
 }
 
-function creature(){const a=p();if(!state.settings.configured)return panel('Elige tus días de juego',btn('nav','Configurar','settings','primary full'));if(!a)return panel('¡Tu aventura empieza aquí!','<p>Elige tu primer huevo gratis.</p>'+btn('nav','Elegir huevo','eggs','primary full'));let active=R.dayActive(state.settings,Date.now()),notice=active?'':'<p class="notice">Hoy es descanso. Puedes aprender sin obtener recompensas.</p>';if(a.egg)return '<section class="panel hero"><div class="speech">¡Ayúdame a salir del cascarón!</div><div class="pet">'+petArt(a)+'</div><h2>Huevo · Primaria</h2><p>'+a.cracks+'/'+INCUBATION_TARGET+' aciertos</p>'+meter(a.cracks/INCUBATION_TARGET*100)+notice+btn('hatch','Incubar','','primary full')+'</section>';let l=E.level(a),xp=E.xpProgress(a),spec=R.specialization(a);return '<section class="panel hero" data-world="'+attr(a.roomTheme||a.world)+'"><div class="pet spark">'+petArt(a)+'</div><div class="pet-title">'+esc(a.name)+' <button type="button" class="evolution-info" data-act="evolutionInfo" aria-label="Ver evoluciones" aria-haspopup="dialog">ⓘ</button></div><small>Nivel '+l+' · '+R.band(l).name+' · '+esc(a.specialization||spec.route)+'</small><div class="xp-line">'+meter(xp.percent)+'<small>'+(l===100?'Nivel máximo':xp.current+'/'+xp.target+' XP')+'</small></div>'+notice+(a.reserve?'<p class="notice">En reserva: activa esta criatura para cuidarla.</p>':'')+(a.hibernating?btn('recovery','Revivir a '+esc(a.name),'','primary full'):'')+ '</section><section class="panel stats"><h2>Necesidades</h2>'+needsWarning(a)+Object.entries(needs).map(([k,n])=>'<div class="stat" data-low="'+(a.needs[k]<25?'true':'false')+'"><span>'+n.icon+' '+n.name+'</span>'+meter(a.needs[k])+'<b>'+Math.round(a.needs[k])+'%</b></div>').join('')+'<div class="actions">'+actions.filter(x=>x.item||x.id==='sleep').map(x=>btn('care','<span class="emoji">'+x.icon+'</span>'+(x.id==='joy'?'Entretener':x.name),x.id)).join('')+(a.needs.health<100&&!a.hibernating?btn('care','<span class="emoji">🩹</span>Curar','health'):'')+'</div></section>';}
+function creature(){const a=p();if(!state.settings.configured)return panel('Elige tus días de juego',btn('nav','Configurar','settings','primary full'));if(!a)return panel('¡Tu aventura empieza aquí!','<p>Elige tu primer huevo gratis.</p>'+btn('nav','Elegir huevo','eggs','primary full'));let active=R.dayActive(state.settings,Date.now()),notice=active?'':'<p class="notice">Hoy es descanso. Puedes aprender sin obtener recompensas.</p>';if(a.egg)return '<section class="panel hero"><div class="speech">¡Ayúdame a salir del cascarón!</div><div class="pet">'+petArt(a)+'</div><h2>Huevo · Primaria</h2><p>'+a.cracks+'/'+INCUBATION_TARGET+' aciertos</p>'+meter(a.cracks/INCUBATION_TARGET*100)+notice+btn('hatch','Incubar','','primary full')+'</section>';let l=E.level(a),xp=E.xpProgress(a),spec=R.specialization(a);return '<section class="panel hero" data-world="'+attr(a.roomTheme||a.world)+'"><div class="pet spark">'+petArt(a)+'</div><div class="pet-title">'+esc(a.name)+' <button type="button" class="evolution-info" data-act="evolutionInfo" aria-label="Ver evoluciones" aria-haspopup="dialog">ⓘ</button></div><small>Nivel '+l+' · '+R.band(l).name+' · '+esc(a.specialization||spec.route)+'</small><div class="xp-line">'+meter(xp.percent)+'<small>'+(l===100?'Nivel máximo':xp.current+'/'+xp.target+' XP')+'</small></div>'+notice+(a.reserve?'<p class="notice">En reserva: activa esta criatura para cuidarla.</p>':'')+(a.hibernating?btn('recovery','Revivir a '+esc(a.name),'','primary full'):'')+ '</section><section class="panel stats"><h2>Necesidades</h2>'+needsWarning(a)+Object.entries(needs).map(([k,n])=>'<div class="stat" data-low="'+(a.needs[k]<25?'true':'false')+'"><span>'+n.icon+' '+n.name+'</span>'+meter(a.needs[k])+'<b>'+Math.round(a.needs[k])+'%</b></div>').join('')+'<div class="actions">'+actions.filter(x=>x.item||x.id==='sleep').map(x=>btn('care','<span class="emoji">'+x.icon+'</span>'+(x.id==='joy'?'Entretener':x.name),x.id)).join('')+(!a.hibernating?btn('care','<span class="emoji">🩹</span>Curar','health'):'')+'</div></section>';}
 function needsWarning(a) {
   const low = R.needsBelowXpMinimum(a);
   if (a.hibernating || !low.length) return '';
@@ -249,24 +249,22 @@ function care(id) {
   if (active.reserve) return toast('Activa esta criatura desde Criaturas.');
   if (active.hibernating) return toast('Primero aprueba el examen para revivir.');
   if (!R.dayActive(state.settings, Date.now())) return toast('Hoy es descanso; puedes aprender sin recompensas.');
-  if (id === 'sleep') return toast(E.rest(state, active) ? 'Energía recuperada.' : 'Ya has descansado hoy.');
-  const need = id === 'health' || id === 'food' || id === 'water' ? id : 'joy';
+  const need = id === 'sleep' ? 'energy' : id;
   const options = items.filter(item => item.type === 'care' && item.need === need).sort((a, b) => a.value - b.value);
-  const tiers = {apple:'Fácil',sandwich:'Media',meal:'Difícil'};
+  const tiers = ['', 'Fácil', 'Media', 'Difícil'];
   const cards = options.map(item => {
     const stock = state.inventory[item.id] || 0;
     const count = active.careProgress?.[item.id]?.length || 0;
     const effect = '+' + item.value + ' de ' + needs[need].name.toLowerCase();
     return panel(item.icon + ' ' + esc(item.name),
       '<p><strong>' + esc(effect) + '</strong> · ' + count + '/' + item.tasks + ' aciertos'
-      + (tiers[item.id] ? ' · ' + tiers[item.id] : '') + '</p>'
+      + ' · ' + tiers[R.careDifficulty(item.id)] + '</p>'
       + (stock ? btn('useCare', 'Usar (' + stock + ' en mochila)', item.id, 'primary full') : '')
       + btn('challengeCare', count ? 'Continuar retos' : 'Conseguir aprendiendo', item.id, stock ? 'full' : 'primary full'));
   }).join('');
   const notes = need === 'health'
     ? '<p>La vida se recupera hasta el 100 %. Arena: mínimo 40 %. Evolución: mínimo 60 %. Con 0 %, tendrás que aprobar el examen para revivir.</p>' : '';
-  open((need === 'health' ? 'Curar a ' : 'Cuidar a ') + esc(active.name), notes + cards
-    + (need === 'joy' ? btn('goGames', 'Minijuegos', '', 'full') : ''));
+  open((need === 'health' ? 'Curar a ' : 'Cuidar a ') + esc(active.name), notes + cards);
 }
 
 function readFile(id){const f=$(id)?.files?.[0];if(!f)throw Error('Selecciona un archivo.');if(f.size>10000000)throw Error('Archivo demasiado grande.');return f.text().then(JSON.parse);}
