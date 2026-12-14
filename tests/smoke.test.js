@@ -251,3 +251,23 @@ test('Los fallos no dan recuperación, experiencia, monedas ni progreso en los c
     }
   }
 });
+
+test('Aprendizaje, retos y repaso no premian fallos ni repetir la respuesta revelada el mismo día',()=>{
+  for(const kind of ['learn','challenge','review']){
+    const s=E.fresh();E.setSchedule(s,'daily');const p=E.addEgg(s,'nature');p.egg=false;
+    const q=E.pick(s,{xpQuiz:true,challenge:kind==='challenge'});
+    const wrong=Array.isArray(q.answer)?[]:q.type==='text'?'Respuesta deliberadamente incorrecta':Number(q.answer)+100000;
+    const snapshot=()=>JSON.stringify([p.xp,s.coins,s.stats,s.discoveries,p.knowledge,p.needs]);
+    const before=snapshot();
+    assert.deepEqual(E.answerXpQuestion(s,p,q,wrong,kind),{correct:false,reward:''});
+    assert.equal(snapshot(),before);
+    assert.ok(E.xpQuestionMissed(s,q));
+    for(const mode of ['learn','challenge','review'])assert.equal(E.answerXpQuestion(s,p,q,q.answer,mode),null);
+    const restored=E.normalize(JSON.parse(JSON.stringify(s)));
+    assert.equal(E.answerXpQuestion(restored,E.pet(restored),q,q.answer,kind),null);
+    const next=E.pick(s,{xpQuiz:true,challenge:kind==='challenge'});
+    assert.notEqual(next.id,q.id);
+    assert.equal(E.answerXpQuestion(s,p,next,next.answer,kind).correct,true);
+    assert.ok(p.xp>0&&s.coins>0);
+  }
+});
