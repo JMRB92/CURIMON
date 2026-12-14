@@ -67,6 +67,7 @@ const online = onlineGame({
 let onlineReturn = 'welcome';
 function onlinePage(){
   return '<h1>Cuenta y copia en línea</h1><section id="online-app" class="panel"></section>'
+    +(onlineReturn==='welcome'&&state.onlineOwner?btn('welcomePlay',state.pets.length?'Continuar aventura':'Empezar aventura','','primary full'):'')
     +btn('nav', 'Volver', onlineReturn, 'soft full');
 }
 let missionAward = 0;
@@ -95,8 +96,33 @@ const persist = ({collect=true}={}) => {
 };
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)};const p=()=>E.pet(state);const byItem=id=>items.find(x=>x.id===id);const meter=v=>`<div class="meter" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(E.clamp(v))}"><span style="width:${E.clamp(v)}%"></span></div>`;
 function petArt(a){const f=E.family(a),v=palettes[a.variant||0]||palettes[0];return creatureArt(a,{...f,color:v.color||f.color,accent:v.accent||f.accent},E.level(a),E.stage(a).name,byItem(a.clothes)?.icon||'');}
-function show(){if(!state)return;document.body.classList.remove('launching');const onWelcome=screen==='welcome'&&!saveBlocked;document.body.classList.toggle('welcome-screen',onWelcome);$('#nav').hidden=onWelcome||welcomeSettings;document.querySelector('header').hidden=onWelcome;$('#wallet').textContent=`🪙 ${state.coins}`;const navs=[['home','🏠','Inicio'],['creature','🐾','Mi Curimon'],['discover','🎮','Aprender y jugar']];$('#nav').innerHTML=navs.map(([id,i,t])=>`<button data-act="nav" data-id="${id}" ${(screen===id||({home:['eggs','pets'],discover:['subjectPlay','academy','reviewDue','encyclopedia','classroom','games','worlds','arena']}[id]||[]).includes(screen))?'aria-current="page"':''}><span>${i}</span>${t}</button>`).join('');const pages={welcome,online:onlinePage,home,creature,eggs,pets,discover,subjectPlay,more,reviewDue,customize,collection,classroom,bag,shop,worlds:worldPage,arena:arenaPage,academy:academyPage,games:gamePage,missions:missionPage,encyclopedia,settings,teacher,profile,progress};app.innerHTML=saveBlocked?panel('No se pudo abrir la partida','<p>Tu partida anterior sigue guardada. Descarga la copia de recuperación o importa una válida. No se guardarán cambios hasta que elijas.</p>'+btn('rescueSave','Descargar copia de recuperación','','primary full')+'<label>Importar copia válida</label><input id="import-save" type="file" accept=".json">'+btn('import','Restaurar copia','','full')+btn('newSave','Iniciar una partida nueva','','full')):(pages[screen]||home)();if(screen==='online'&&!saveBlocked)online.mount($('#online-app'));if(!saveBlocked&&!onWelcome){const parent={subjectPlay:'discover',academy:'discover',reviewDue:'discover',encyclopedia:'discover',classroom:'discover',worlds:'games',arena:'games',pets:'more',shop:'more',bag:'more',collection:'more',customize:'more',missions:'more',progress:'more',settings:'more',teacher:'more',profile:'more',eggs:'home'}[screen];if(parent&&!welcomeSettings){const names={home:'Inicio',discover:'Aprender y jugar',games:'Juegos',more:'Opciones'};app.insertAdjacentHTML('afterbegin','<div class="secondary-nav">'+btn('nav','← Volver a '+names[parent],parent,'soft')+'</div>');}for(const label of app.querySelectorAll('label:not([for])')){if(label.querySelector('input,select,textarea'))continue;const control=label.nextElementSibling;if(control?.matches('input,select,textarea')){control.id||='field-'+screen+'-'+Array.from(app.querySelectorAll('input,select,textarea')).indexOf(control);label.htmlFor=control.id;}}}}
+function show(){if(!state)return;document.body.classList.remove('launching');const onWelcome=screen==='welcome'&&!saveBlocked;document.body.classList.toggle('welcome-screen',onWelcome);$('#nav').hidden=onWelcome||welcomeSettings;document.querySelector('header').hidden=onWelcome;$('#wallet').textContent=`🪙 ${state.coins}`;const navs=[['home','🏠','Inicio'],['creature','🐾','Mi Curimon'],['discover','🎮','Aprender y jugar']];$('#nav').innerHTML=navs.map(([id,i,t])=>`<button data-act="nav" data-id="${id}" ${(screen===id||({home:['eggs','pets'],discover:['subjectPlay','academy','reviewDue','encyclopedia','classroom','games','worlds','arena']}[id]||[]).includes(screen))?'aria-current="page"':''}><span>${i}</span>${t}</button>`).join('');const pages={welcome,online:onlinePage,wallet:walletPage,home,creature,eggs,pets,discover,subjectPlay,more,reviewDue,customize,collection,classroom,bag,shop,worlds:worldPage,arena:arenaPage,academy:academyPage,games:gamePage,missions:missionPage,encyclopedia,settings,teacher,profile,progress};app.innerHTML=saveBlocked?panel('No se pudo abrir la partida','<p>Tu partida anterior sigue guardada. Descarga la copia de recuperación o importa una válida. No se guardarán cambios hasta que elijas.</p>'+btn('rescueSave','Descargar copia de recuperación','','primary full')+'<label>Importar copia válida</label><input id="import-save" type="file" accept=".json">'+btn('import','Restaurar copia','','full')+btn('newSave','Iniciar una partida nueva','','full')):(pages[screen]||home)();if(screen==='online'&&!saveBlocked)online.mount($('#online-app'));if(!saveBlocked&&!onWelcome){const parent={subjectPlay:'discover',academy:'discover',reviewDue:'discover',encyclopedia:'discover',classroom:'discover',worlds:'games',arena:'games',wallet:'home',pets:'more',shop:'more',bag:'more',collection:'more',customize:'more',missions:'more',progress:'more',settings:'more',teacher:'more',profile:'more',eggs:'home'}[screen];if(parent&&!welcomeSettings){const names={home:'Inicio',discover:'Aprender y jugar',games:'Juegos',more:'Opciones'};app.insertAdjacentHTML('afterbegin','<div class="secondary-nav">'+btn('nav','← Volver a '+names[parent],parent,'soft')+'</div>');}for(const label of app.querySelectorAll('label:not([for])')){if(label.querySelector('input,select,textarea'))continue;const control=label.nextElementSibling;if(control?.matches('input,select,textarea')){control.id||='field-'+screen+'-'+Array.from(app.querySelectorAll('input,select,textarea')).indexOf(control);label.htmlFor=control.id;}}}}
 function navigate(id){if(id==='online'&&screen!=='online')onlineReturn=screen;if(id!=='settings'&&id!=='teacher')welcomeSettings=false;screen=id;search='';filter='';favorites=false;show();window.scrollTo(0,0);app.focus({preventScroll:true});}
+function walletPage(){
+ const fmt=n=>Number(n).toLocaleString('es-ES');
+ const coins=n=>'+'+fmt(n)+' 🪙';
+ const row=(name,reward,desc)=>'<li><span><b>'+esc(name)+'</b><small>'+esc(desc)+'</small></span><strong>'+esc(reward)+'</strong></li>';
+ const top=E.totalLevel(state),missions=E.missionRows(state).filter(m=>m.coins>0);
+ const claimed=new Set(state.claimed);
+ const groups=new Map();
+ for(const m of missions){const category=m.course||'Generales';if(!groups.has(category))groups.set(category,[]);groups.get(category).push(m);}
+ const goalRows=R.collectionRewards.map(m=>row('Alcanzar el nivel '+m.level,coins(m.coins),claimed.has('collection-level-'+m.level)?'Cobrado':'Por alcanzar · nivel más alto: '+top)).join('');
+ const missionGroups=[...groups].map(([group,items],i)=>'<details'+(i===0?' open':'')+'><summary>'+esc(group)+' · '+items.filter(x=>x.claimed).length+'/'+items.length+'</summary><ul class="wallet-list">'+items.map(m=>row(m.name,coins(m.coins),m.claimed?'Cobrado':fmt(Math.min(m.progress,m.target))+'/'+fmt(m.target)+' de progreso')).join('')+'</ul></details>').join('');
+ const mini=state.miniDaily?.day===R.dayKey(Date.now())?(state.miniDaily.ids?.length||0):0;
+ const sources=[
+  row('Subir de nivel',coins(E.LEVEL_COINS),'Por cada nivel nuevo de cada Curimon, desde el nivel 2. Sin premios retroactivos.'),
+  row('Aprende, Retos y Repaso','+1 / +2 / +4 🪙','Por un acierto con recompensa de tu nivel. La misma pregunta no vuelve a pagar antes de 24 horas.'),
+  row('Minijuegos',coins(3),'Por minijuego distinto premiado; máximo tres al día ('+Math.min(3,mini)+'/3 hoy).'),
+  row('Completar expediciones','+10–170 🪙','Una vez por ruta, según la expedición.'),
+  row('Arena local','+11–59 / +22–118 🪙','Primera victoria contra cada guardián: individual / equipo.'),
+  row('Prueba de dominio',coins(5),'Extra por 4 de 5 aciertos como mínimo, una vez por curso y día, con las necesidades mínimas cubiertas.'),
+  row('Duelo en línea','+10 / +2 🪙',(online.duelsEnabled?'':'Disponible cuando se activen los duelos. ')+'Victoria / empate. Derrota o abandono propio: 0. Si abandona tu rival, cobras según el daño que le causaste.')
+ ].join('');
+ return '<h1>Monedero y logros</h1>'+panel('Saldo: '+fmt(state.coins)+' CURICOINS','<p>Tu saldo se guarda en este dispositivo.</p>')
+  +panel('Cómo ganar monedas','<ul class="wallet-list">'+sources+'</ul>')
+  +panel('Logros de nivel de la colección','<ul class="wallet-list">'+goalRows+'</ul>')
+  +panel('Misiones con premio · '+missions.filter(m=>m.claimed).length+'/'+missions.length,'<div class="wallet-groups">'+missionGroups+'</div>');
+}
 function welcome() {
   const active = p();
   const featured = state.pets.reduce((best, candidate) => {
@@ -120,8 +146,12 @@ function welcome() {
     + '<div class="welcome-resume"><div class="pet">' + petArt(model) + '</div>'
     + '<div class="welcome-pet-info"><h1 id="welcome-title">' + esc(title) + '</h1>' + progress + '</div></div>'
     + '<div class="welcome-actions">'
-    + btn('welcomePlay',hasAdventure?'Continuar aventura':'Nueva aventura','','primary full')
-    + btn('welcomeSettings','⚙ Ajustes y copias','','full') + btn('nav','Cuenta y recuperación','online','full') + '</div></section>';
+    + (!hasAdventure&&!state.onlineOwner
+      ? '<p class="welcome-choice">Elige cómo empezar. Tu correo de Google permite recuperar tus criaturas en otro dispositivo.</p>'
+        + btn('nav','Entrar con Google','online','primary full') + btn('welcomePlay','Nueva aventura sin cuenta','','soft full')
+      : btn('welcomePlay',hasAdventure?'Continuar aventura':'Nueva aventura','','primary full')
+        + btn('nav',state.onlineOwner?'Cuenta y recuperación':'Vincular con Google','online','soft full'))
+    + btn('welcomeSettings','⚙ Ajustes y copias','','full') + '</div></section>';
 }
 
 function evolutionMission(a) {
