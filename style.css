@@ -61,3 +61,5 @@ body.welcome-screen #app{max-width:none;padding:0;min-height:100vh;min-height:10
 
 /* R120: navegación y acceso */
 .secondary-nav{margin:0 0 12px}.secondary-nav button{min-height:44px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #185b9b;outline-offset:3px}summary{cursor:pointer;min-height:44px;align-content:center}button{overflow-wrap:anywhere}dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto}.evolution-guide p{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.evolution-info{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font-size:1.35rem;vertical-align:middle}

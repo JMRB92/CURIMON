@@ -38,9 +38,13 @@ for(const id of ['home','discover','games','more']){await act('nav',id);assert.o
 assert.deepEqual(errors,[]);
 // R123: explicit navigation, accessibility and unlock presentation.
 await act('nav','home');
-await page.locator('.evolution-guide summary').click();
-assert.match(await page.locator('.evolution-guide').innerText(),/nivel pertenece a Brotín/);
-assert.match(await page.locator('.evolution-guide').innerText(),/Misión evolutiva: nivel 20/);
+assert.ok(await page.locator('.stats .stat').first().isVisible());
+await page.getByRole('button',{name:'Ver evoluciones'}).click();
+await page.locator('#modal[open]').waitFor();
+assert.match(await page.locator('#modal-title').innerText(),/Evoluciones de Brotín/);
+assert.match(await page.locator('#modal-body').innerText(),/Próxima forma: Juvenil/);
+assert.equal(await page.locator('#modal-body .form-preview').count(),6);
+await act('close');
 await act('nav','discover');
 const direct=page.locator('details').filter({has:page.locator('summary',{hasText:'Practicar por materia'})});
 await direct.locator('summary').click();
