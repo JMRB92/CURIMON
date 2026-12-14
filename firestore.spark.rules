@@ -30,6 +30,36 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email_verified == true &&
         request.auth.token.firebase.sign_in_provider == 'google.com';
     }
+    function playerCountPath() {
+      return /databases/$(database)/documents/curimonPublic/playerCount;
+    }
+    function playerMarkerPath(uid) {
+      return /databases/$(database)/documents/curimonPlayerRegistrations/$(uid);
+    }
+    function validPlayerCount(data) {
+      return data.keys().hasOnly(['count']) && data.count is int && data.count >= 1;
+    }
+    function countMovedByOne() {
+      let counter = playerCountPath();
+      return existsAfter(counter) && validPlayerCount(getAfter(counter).data)
+        && getAfter(counter).data.count == (exists(counter) ? get(counter).data.count + 1 : 1);
+    }
+    function registeringNewPlayer() {
+      return duelGoogle() && !exists(playerMarkerPath(request.auth.uid))
+        && existsAfter(playerMarkerPath(request.auth.uid));
+    }
+    match /curimonPublic/playerCount {
+      allow get: if true;
+      allow create: if registeringNewPlayer() && validPlayerCount(request.resource.data)
+        && request.resource.data.count == 1;
+      allow update: if registeringNewPlayer() && validPlayerCount(request.resource.data)
+        && request.resource.data.count == resource.data.count + 1;
+    }
+    match /curimonPlayerRegistrations/{uid} {
+      allow get: if sparkOwner(uid);
+      allow create: if sparkOwner(uid) && request.resource.data.keys().hasOnly(['registeredAt'])
+        && request.resource.data.registeredAt == request.time && countMovedByOne();
+    }
     function duelRoomPath(code) { return /databases/$(database)/documents/sparkDuelRooms/$(code); }
     function duelSlotPath(uid) { return /databases/$(database)/documents/sparkDuelSlots/$(uid); }
     function duelMember(r) { return duelGoogle() && (request.auth.uid == r.host || request.auth.uid == r.guest); }

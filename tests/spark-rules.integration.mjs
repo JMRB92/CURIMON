@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
-import {collection,doc,getDocFromServer,getDocsFromServer,limit,query,setDoc,writeBatch,updateDoc,deleteDoc,serverTimestamp,Timestamp} from 'firebase/firestore';
+import {collection,doc,getDocFromServer,getDocsFromServer,limit,query,setDoc,writeBatch,runTransaction,updateDoc,deleteDoc,serverTimestamp,Timestamp} from 'firebase/firestore';
 import {duelAfterRound,duelAbandonment} from '../js/duel-spark.js';
 
 const endpoint=process.env.FIRESTORE_EMULATOR_HOST||'127.0.0.1:8983';
@@ -36,6 +36,38 @@ async function seedState(id,{elapsed,createdAgo=elapsed+4000,...rest}){
 }
 try{
  await env.clearFirestore();
+ const countRef=db=>doc(db,'curimonPublic','playerCount');
+ const playerRef=(db,uid)=>doc(db,'curimonPlayerRegistrations',uid);
+ const register=(db,uid)=>runTransaction(db,async tx=>{
+  if((await tx.get(playerRef(db,uid))).exists())return;
+  const before=await tx.get(countRef(db));
+  tx.set(playerRef(db,uid),{registeredAt:serverTimestamp()});
+  tx.set(countRef(db),{count:(before.data()?.count||0)+1});
+ });
+ const paired=(db,uid,count)=>{
+  const batch=writeBatch(db);
+  batch.set(playerRef(db,uid),{registeredAt:serverTimestamp()});
+  batch.set(countRef(db),{count});
+  return batch.commit();
+ };
+ assert.equal((await assertSucceeds(getDocFromServer(countRef(guest)))).exists(),false);
+ await assertFails(setDoc(countRef(a),{count:1}));
+ await assertFails(setDoc(playerRef(a,'alice'),{registeredAt:serverTimestamp()}));
+ await assertFails(paired(otherProvider,'alice',1));
+ await assertFails(paired(a,'bob',1));
+ await assertSucceeds(register(a,'alice'));
+ await assertSucceeds(register(a,'alice'));
+ assert.equal((await getDocFromServer(countRef(guest))).data().count,1);
+ await assertFails(paired(a,'alice',2));
+ await assertFails(paired(b,'bob',3));
+ await assertFails(getDocFromServer(playerRef(b,'alice')));
+ await assertFails(getDocsFromServer(collection(guest,'curimonPublic')));
+ await assertFails(deleteDoc(countRef(a)));
+ await assertSucceeds(register(b,'bob'));
+ assert.equal((await getDocFromServer(countRef(guest))).data().count,2);
+ console.log('Firestore: total público, un incremento por cuenta verificada y marcas privadas.');
+
+
  const petRef=db=>doc(db,'curimonAccounts','alice','pets','p-test');
  await assertSucceeds(setDoc(petRef(a),pet));
  const a2=env.authenticatedContext('alice',google).firestore();

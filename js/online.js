@@ -25,6 +25,56 @@ const key=p=>JSON.stringify(cleanPet(p));
 export function onlineGame(game){
  const enabled=cfg.enabled===true&&!!cfg.projectId;
  let duel=null;
+ const counted=new Set(), registering=new Set();
+ let shownCount=-1;
+ const updateCount=n=>{
+  if(!Number.isSafeInteger(n)||n<0||n<shownCount)return;
+  shownCount=n;
+  const label=document.getElementById('registered-player-count');
+  if(label){
+   label.textContent=n.toLocaleString('es-ES')+(n===1?' jugador registrado':' jugadores registrados');
+   label.hidden=false;
+  }
+ };
+ async function readCount(){
+  if(!enabled||!navigator.onLine)return;
+  const host=cfg.emulator?'http://127.0.0.1:8080':'https://firestore.googleapis.com';
+  const endpoint=host+'/v1/projects/'+encodeURIComponent(cfg.projectId)+'/databases/(default)/documents/curimonPublic/playerCount'
+   +(cfg.emulator?'':'?key='+encodeURIComponent(cfg.firebase.apiKey));
+  try{
+   const response=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(6000)});
+   if(response.status===404){updateCount(0);return}
+   if(!response.ok)return;
+   const body=await response.json(), value=body?.fields?.count?.integerValue;
+   if(typeof value==='string'&&/^\d+$/.test(value))updateCount(Number(value));
+  }catch{/* The footer is optional; offline play never depends on it. */}
+ }
+ async function registerPlayer(s,current,token){
+  const uid=current.uid;
+  if(!current.emailVerified||counted.has(uid)||registering.has(uid))return;
+  registering.add(uid);
+  const marker=s.f.doc(s.db,'curimonPlayerRegistrations',uid);
+  const counter=s.f.doc(s.db,'curimonPublic','playerCount');
+  try{
+   const value=await s.f.runTransaction(s.db,async tx=>{
+    const membership=await tx.get(marker);
+    if(token!==epoch||user?.uid!==uid)throw Error('Cuenta cambiada.');
+    if(membership.exists())return;
+    const previous=await tx.get(counter);
+    if(token!==epoch||user?.uid!==uid)throw Error('Cuenta cambiada.');
+    const total=previous.exists()?previous.data().count:0;
+    if(!Number.isSafeInteger(total)||total<0||total>=Number.MAX_SAFE_INTEGER)throw Error('Contador no válido.');
+    tx.set(marker,{registeredAt:s.f.serverTimestamp()});
+    tx.set(counter,{count:total+1});
+    return total+1;
+   });
+   counted.add(uid);
+   if(value!==undefined)updateCount(value);
+   else void readCount();
+  }catch{/* Older rules or a network failure must not block synchronization. */}
+  finally{registering.delete(uid)}
+ }
+
  let connection,service,user,node,busy=false,signing=false,syncing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
  const btn=(id,label)=>'<button type="button" class="full" data-spark="'+id+'">'+label+'</button>';
  function render(){
@@ -51,7 +101,7 @@ export function onlineGame(game){
    saved=new Map(raw.map(p=>[p.id,key(p)]));
    await game.restore(current.uid,raw,game.owner()!==current.uid);
    if(token!==epoch||user?.uid!==current.uid)return;
-   ready=true;dirty=true;message='';
+   ready=true;dirty=true;message='';void registerPlayer(s,current,token);
    return true;
   }catch{message='No se pudo recuperar la copia. Tu partida local sigue disponible.'}
   finally{if(token===epoch){busy=false;render();if(!manual)void flush()}}
@@ -121,7 +171,7 @@ export function onlineGame(game){
  function mount(next){if(!next||node===next)return;node=next;node.addEventListener('click',click);render();if(enabled)void connect()}
  if(enabled){
   setInterval(()=>{if(!document.hidden)void flush()},15000);
-  window.addEventListener('online',()=>{if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
+  window.addEventListener('online',()=>{void readCount();if(ready&&service&&user)void registerPlayer(service,user,epoch);if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
  }
- return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,init:()=>{if(enabled&&game.owner())void connect()}};
+ return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
 }
