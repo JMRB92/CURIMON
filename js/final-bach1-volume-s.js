@@ -868,15 +868,15 @@ export const firstBachVolumeS = [
     "area": "Volumen",
     "subject": "Educación Plástica",
     "topic": "Fundamentos del lenguaje tridimensional",
-    "prompt": "¿Qué es una instalación artística?",
+    "prompt": "Una obra distribuye luces y telas por una sala. Al recorrerla, el público ve cómo cambian las sombras y se superponen las telas. ¿Qué rasgo permite analizarla como instalación?",
     "options": [
-      "Cualquier tornillo aislado",
-      "Una escultura necesariamente pequeña",
-      "Obra que organiza elementos y espacio como experiencia situada"
+      "Las telas proceden de una sola pieza de tejido",
+      "Todas las luces se encienden al mismo tiempo",
+      "La disposición de la sala y el recorrido del público forman parte de la experiencia"
     ],
     "answer": 2,
-    "fact": "La relación con el entorno puede ser esencial.",
-    "explanation": "La relación con el entorno puede ser esencial.",
+    "fact": "En una instalación, la posición de los elementos y su relación con el espacio pueden determinar lo que percibe el público.",
+    "explanation": "El recorrido modifica los ángulos de visión y la relación entre luces, telas y sombras. Por eso la organización de la sala forma parte de la obra.",
     "type": "choice",
     "difficulty": 2,
     "source": "Elaboración propia · Decreto 109/2022 de Extremadura",
