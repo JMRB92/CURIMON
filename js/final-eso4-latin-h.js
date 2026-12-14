@@ -4081,7 +4081,7 @@ export const fourthEsoLatinH = [
     "area": "Latín",
     "subject": "Latín",
     "topic": "Roma e Hispania",
-    "prompt": "¿Qué emperador romano nació en Itálica?",
+    "prompt": "¿Qué emperador procedente de Itálica gobernó Roma durante las campañas de conquista de Dacia?",
     "options": [
       "Augusto.",
       "Tiberio.",
@@ -4333,7 +4333,7 @@ export const fourthEsoLatinH = [
     "area": "Latín",
     "subject": "Latín",
     "topic": "Literatura, religión y legado clásico",
-    "prompt": "¿Qué héroe protagoniza la Eneida?",
+    "prompt": "En el libro II de la Eneida, ¿quién relata ante Dido cómo escapó de Troya con su padre Anquises?",
     "options": [
       "Odiseo.",
       "Heracles.",

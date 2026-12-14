@@ -5130,7 +5130,7 @@ export const secondBachGreekG = [
     "area": "Griego II",
     "subject": "Griego",
     "topic": "Literatura, historia y legado",
-    "prompt": "¿Qué autor escribió Medea?",
+    "prompt": "¿Qué dramaturgo ateniense llevó a escena en 431 a. C. una tragedia en la que Medea se venga de Jasón?",
     "options": [
       "Esquilo",
       "Eurípides",

@@ -69,7 +69,7 @@ export const secondBachArtV = [
     "area": "Dibujo Artístico II",
     "subject": "Educación Plástica",
     "topic": "Percepción y representación",
-    "prompt": "¿Qué principio gestáltico agrupa elementos cercanos?",
+    "prompt": "En un cartel, varios círculos idénticos parecen formar dos grupos porque se reduce la distancia entre los círculos de cada grupo. ¿Qué principio perceptivo explica la agrupación?",
     "options": [
       "Proximidad",
       "Cierre exclusivamente",

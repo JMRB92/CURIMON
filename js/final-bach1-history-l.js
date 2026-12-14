@@ -4291,7 +4291,7 @@ export const firstBachHistoryL = [
     "area": "Historia del Mundo Contemporáneo",
     "subject": "Historia",
     "topic": "Conceptos de historia contemporánea",
-    "prompt": "¿Qué distingue migración voluntaria y desplazamiento forzado?",
+    "prompt": "Al comparar a quien emigra para aceptar un empleo con quien huye de una guerra, ¿qué criterio distingue ambas situaciones?",
     "options": [
       "Grado de libertad y circunstancias de salida",
       "Todo desplazamiento es turismo",

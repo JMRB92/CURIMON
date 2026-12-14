@@ -1897,7 +1897,7 @@ export const fourthEsoFoppL = [
     "area": "Formación y Orientación Personal y Profesional",
     "subject": "Filosofía",
     "topic": "Sociología, grupos y convivencia",
-    "prompt": "¿Qué significa comunicación asertiva?",
+    "prompt": "Durante un trabajo en equipo, te piden asumir otra tarea que no puedes atender. ¿En qué consiste responder con asertividad?",
     "options": [
       "Expresar necesidades y límites respetando a otras personas",
       "Aceptar siempre todo sin expresar opinión",

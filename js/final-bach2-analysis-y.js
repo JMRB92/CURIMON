@@ -783,7 +783,7 @@ export const secondBachAnalysisY = [
     "area": "Análisis Musical II",
     "subject": "Música",
     "topic": "Armonía tonal",
-    "prompt": "¿Qué caracteriza pedal armónico?",
+    "prompt": "En un pasaje, el bajo repite la misma nota mientras las voces superiores forman acordes distintos. ¿Qué rasgo permite reconocer un pedal armónico?",
     "options": [
       "Cambio de pedal instrumental obligatorio",
       "Nota mantenida o reiterada mientras cambia la armonía",

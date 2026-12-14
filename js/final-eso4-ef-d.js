@@ -2170,7 +2170,7 @@ export const fourthEsoEfD = [
     "area": "Educación Física",
     "subject": "Educación Física",
     "topic": "Deportes colectivos: táctica y cooperación",
-    "prompt": "¿Qué es una línea de pase?",
+    "prompt": "En baloncesto, un defensor se coloca entre quien tiene el balón y su compañero. ¿Qué trayectoria intenta interceptar?",
     "options": [
       "Una línea que siempre coincide con el borde del campo.",
       "Trayectoria potencial entre pasador y receptor.",

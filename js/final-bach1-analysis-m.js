@@ -3724,7 +3724,7 @@ export const firstBachAnalysisM = [
     "area": "Análisis Musical I",
     "subject": "Música",
     "topic": "Escucha contextualizada",
-    "prompt": "¿Quién compuso El Mesías?",
+    "prompt": "¿Quién compuso el oratorio barroco en inglés cuyo coro «Hallelujah» cierra la segunda parte?",
     "options": [
       "Georg Friedrich Händel",
       "Joseph Haydn",

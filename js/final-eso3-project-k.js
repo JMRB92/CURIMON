@@ -2653,7 +2653,7 @@ export const thirdEsoProjectK = [
     "area": "Proyecto interdisciplinar u oferta propia",
     "subject": "Cultura general",
     "topic": "Competencia digital y gestión de información",
-    "prompt": "¿Qué fórmula de hoja de cálculo suma A1 y A2?",
+    "prompt": "En una hoja de cálculo, A1 contiene el gasto de transporte y A2 el de materiales. ¿Qué fórmula calcula su total?",
     "options": [
       "=A1+A2",
       "=A1*A2",
@@ -4732,7 +4732,7 @@ export const thirdEsoProjectK = [
     "area": "Proyecto interdisciplinar u oferta propia",
     "subject": "Cultura general",
     "topic": "Evaluación, validación y transferencia",
-    "prompt": "¿Qué es una línea base de evaluación?",
+    "prompt": "Un proyecto quiere comprobar si reduce el consumo de agua del centro. ¿Qué representa su línea base de evaluación?",
     "options": [
       "La situación inicial con la que se comparan resultados posteriores.",
       "La conclusión inventada al final.",
