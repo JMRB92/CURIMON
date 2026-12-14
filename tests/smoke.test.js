@@ -19,6 +19,9 @@ test('Las necesidades vacías bloquean la XP y su pérdida de vida se acumula', 
   assert.equal(E.restore(p, 7, 10), true);
   assert.deepEqual(p.needs, {health: 10, food: 35, water: 35, joy: 35, energy: 50});
   E.gain(s, p, 20, 0);
+  assert.equal(p.xp, 0);
+  Object.assign(p.needs, {food: 50, water: 50, joy: 50});
+  E.gain(s, p, 20, 0);
   assert.equal(p.xp, 20);
 });
 
@@ -118,5 +121,18 @@ test('Examen de reanimación en los cinco tramos sin cambiar el progreso', () =>
     assert.equal(p.needs.health, 10);
     assert.equal(p.xp, R.thresholds[level]);
     assert.deepEqual(s.learning, {});
+  }
+});
+
+test('La XP exige el mínimo de cada tramo en las tres necesidades', () => {
+  for (const [level, minimum] of [[1,50],[20,50],[21,55],[40,55],[41,60],[60,60],[61,65],[80,65],[81,70],[100,70]]) {
+    assert.equal(R.xpNeedMinimum(level), minimum);
+    for (const key of ['food', 'water', 'joy']) {
+      const pet = {egg: false, xp: R.thresholds[level], evolutions: R.gates.filter(g => g < level),
+        needs: {health: 10, food: minimum, water: minimum, joy: minimum, energy: 0}};
+      assert.deepEqual(R.needsBelowXpMinimum(pet), []);
+      pet.needs[key]--;
+      assert.deepEqual(R.needsBelowXpMinimum(pet), [key]);
+    }
   }
 });

@@ -28,7 +28,10 @@ export const prices={Común:500,Rara:1500,Épica:4000,Legendaria:10000};
 export const rarityLevels={Común:0,Rara:20,Épica:40,Legendaria:80};
 export const careRules={apple:[15,3,1],sandwich:[30,6,2],meal:[60,12,4],glasswater:[15,3,1],water:[40,6,2],toy:[20,6,2],medicine:[25,15,3],potion:[50,30,5]};
 export const rewardFor=q=>({xp:[0,5,10,20][Math.max(1,Math.min(3,q.difficulty||1))]+(/^(workshop17-|cases18-)/.test(q.id)?5:0),coins:[0,1,2,4][Math.max(1,Math.min(3,q.difficulty||1))]});
-export const emptyNeeds = p => ['food', 'water', 'joy'].filter(key => p.needs[key] <= 0);
+const essentialNeeds = ['food', 'water', 'joy'];
+export const emptyNeeds = p => essentialNeeds.filter(key => p.needs[key] <= 0);
+export const xpNeedMinimum = level => 50 + 5 * Math.min(4, Math.floor(Math.max(0, level - 1) / 20));
+export const needsBelowXpMinimum = p => essentialNeeds.filter(key => p.needs[key] < xpNeedMinimum(cappedLevel(p)));
 export const revivalLength = level => level <= 20 ? 10 : level <= 40 ? 15 : level <= 60 ? 20 : level <= 80 ? 25 : 30;
 export const revivalPassing = length => Math.ceil(length * 7 / 10);
 
