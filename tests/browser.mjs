@@ -66,5 +66,18 @@ await page.emulateMedia({reducedMotion:'reduce'});
 assert.equal(await page.locator('body').evaluate(el=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
 assert.deepEqual(errors,[]);
 console.log('R123: navegación secundaria, acceso directo, diálogos, etiquetas y guía de desbloqueos superados.');
+await act('nav','more');
+await page.locator('summary').getByText('Misiones y progreso',{exact:true}).click();
+await act('nav','progress');
+assert.equal(await page.locator('#app details').count(),13);
+const early = page.locator('#app details').filter({has:page.locator('summary',{hasText:/^1\.º Primaria/})});
+await early.locator('summary').click();
+assert.equal(await early.getByText('Matemáticas',{exact:true}).count(),1);
+await early.getByRole('button',{name:'Ver preguntas'}).first().click();
+await page.locator('#modal[open] ol li').first().waitFor();
+await act('close');
+const bach = page.locator('#app details').filter({has:page.locator('summary',{hasText:/^1\.º Bachillerato/})});
+await bach.locator('summary').click();
+assert.equal(await bach.getByText('Inteligencia Artificial',{exact:true}).count(),1);
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
