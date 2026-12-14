@@ -1,0 +1,21 @@
+import {conceptKey} from './mastery.js';
+import * as R from './evolution.js';
+import * as E from './engine.js';
+import {worlds} from './catalog.js';
+const stories=['Un pequeño brote necesita tu ayuda para conocer el bosque.','Una máquina ha dejado de funcionar. Descubre cómo se diseñan los mecanismos.','Un escriba ha perdido parte de su historia. Investiga el pasado.','Una señal llega desde una estrella. Aprende sobre el universo.','El laboratorio tiene una sustancia misteriosa. Explora la química.','Un arrecife esconde criaturas fascinantes. Aprende sobre sus habitantes.','Un puente numérico separa dos islas. Resuelve sus secretos.','Una carta ha llegado en otro idioma. Descubre qué significa.','Un cuadro misterioso espera a un artista curioso.','Construye un futuro más sostenible con decisiones informadas.','Una red de mensajes necesita un guardián responsable.','Un taller lleno de inventos te invita a experimentar.'];
+export const expeditions=worlds.flatMap((w,i)=>[1,2,3,4,5,6].map(n=>({id:`exp-${w.id}-${n}`,world:w.id,subject:w.subject,name:[`Primer encuentro`,`Secretos de ${w.name}`,`Guardián de ${w.name}`,`Ruta secreta`,`Archivo de ${w.name}`,`Maestría de ${w.name}`][n-1],intro:stories[i]||'Descubre los secretos de '+w.name+'.',target:n+1,coins:10*n,xp:Math.round((20+Math.pow(w.level,1.3))*n),previous:n===1?null:`exp-${w.id}-${n-1}`})));
+export function expeditionState(s,id){s.expeditions??={};return s.expeditions[id]??={answers:[],claimed:false};}
+export function available(s,e){return !e.previous||!!s.expeditions?.[e.previous]?.claimed;}
+export function completeStep(s,e,q){const x=expeditionState(s,e.id);if(!x.claimed&&available(s,e)&&x.answers.length<e.target&&!x.answers.includes(q.id))x.answers.push(q.id);}
+
+const moreStories=['Observa con calma los detalles del paisaje y encuentra nuevas conexiones.','Un mapa incompleto te lleva a una zona desconocida.','Un habitante quiere compartir un descubrimiento contigo.','Busca pistas para explicar un fenómeno de este mundo.','Reúne conocimientos para elaborar un pequeño diario de viaje.','Una última ruta te invita a recordar y aplicar lo aprendido.'];
+for(const w of worlds)for(let n=7;n<=12;n++)expeditions.push({id:`exp-${w.id}-${n}`,world:w.id,subject:w.subject,name:['Mirador de descubrimientos','Mapa incompleto','Encuentro curioso','Pistas y enigmas','Diario de viaje','Gran travesía'][n-7],intro:moreStories[n-7],target:n+1,coins:10*n,xp:Math.round((20+Math.pow(w.level,1.3))*n),previous:`exp-${w.id}-${n-1}`});
+
+export function collect(s,p,e){if(!p||p.egg||p.reserve||p.hibernating||!R.dayActive(s.settings,Date.now())||E.level(p)<worlds.find(w=>w.id===e.world)?.level)return false;const x=expeditionState(s,e.id);if(x.claimed||!available(s,e)||x.answers.length<e.target)return false;x.claimed=true;E.gain(s,p,e.xp,e.coins);s.stats.expeditions=Object.values(s.expeditions).filter(x=>x.claimed).length;return true;}
+export function collectAll(s,p){let rewards=[];for(const e of expeditions)if(s.expeditions?.[e.id]&&collect(s,p,e))rewards.push(e);return rewards;}
+
+for(const w of worlds)for(let n=13;n<=16;n++)expeditions.push({id:'exp-'+w.id+'-'+n,world:w.id,subject:w.subject,name:['Archivo avanzado','Travesía de expertos','Reto de síntesis','Guardia del mundo'][n-13]+' · '+w.name,intro:'Demuestra lo aprendido con retos distintos. El premio se abona al completar la ruta.',target:n+2,coins:10*n,xp:Math.round((20+Math.pow(w.level,1.3))*n),previous:'exp-'+w.id+'-'+(n-1)});
+
+for(let i=0;i<20;i++){const w=worlds[i];expeditions.push({id:'exp-'+w.id+'-17',world:w.id,subject:w.subject,name:'Último desafío · '+w.name,intro:'Demuestra lo aprendido en la región con preguntas variadas.',target:20,coins:170,xp:Math.round((20+Math.pow(w.level,1.3))*17),previous:'exp-'+w.id+'-16'});}
+
+export function nextQuestion(s,e){if(!e||!available(s,e))return null;const x=expeditionState(s,e.id);if(x.claimed||x.answers.length>=e.target)return null;const used=new Set(x.answers),keys=E.bank(s).filter(q=>used.has(q.id)).map(conceptKey);return E.pick(s,{subject:e.subject,exclude:x.answers,excludeConcepts:keys})||E.pick(s,{exclude:x.answers,excludeConcepts:keys})||E.pick(s,{subject:e.subject,exclude:x.answers})||E.pick(s,{exclude:x.answers});}

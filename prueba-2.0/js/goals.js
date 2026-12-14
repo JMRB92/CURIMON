@@ -1,0 +1,8 @@
+// Academic milestones: distinct concepts, not repetitions or time connected.
+import {conceptKey} from './mastery.js';
+import {allowed,bands} from './evolution.js';
+export function createGoals(bank){const groups=new Map();for(const q of bank){if(!bands.some(b=>allowed(q,b.min)))continue;const key=q.course+'|'+q.subject;let g=groups.get(key);if(!g){g={course:q.course,subject:q.subject,keys:new Set()};groups.set(key,g);}g.keys.add(conceptKey(q));}
+const goals=[];for(const [key,g] of groups){for(const [target,coins] of [[3,3],[6,6],[12,10],[25,18],[50,30],[100,50]])if(g.keys.size>=target)goals.push({id:'goal15:'+key+':'+target,name:g.subject+' · '+g.course+' · '+target+' conceptos',kind:'academic',key,course:g.course,target,coins});for(const [target,coins] of [[3,6],[10,15],[25,35]])if(g.keys.size>=target)goals.push({id:'master15:'+key+':'+target,name:g.subject+' · '+g.course+' · '+target+' conceptos consolidados',kind:'mastered',key,course:g.course,target,coins});}
+return goals;}
+export function academicCounts(s){const learned=new Map(),mastered=new Map();for(const p of s.pets||[])for(const [id,r] of Object.entries(p.academic||{})){if(!r?.course||!r.subject)continue;const key=r.course+'|'+r.subject;let a=learned.get(key)||new Set();a.add(id);learned.set(key,a);if(r.correct>=3&&new Set(r.days||[]).size>=3){let b=mastered.get(key)||new Set();b.add(id);mastered.set(key,b);}}return {learned,mastered};}
+export function goalProgress(s,m,counts){if(m.kind!=='academic'&&m.kind!=='mastered')return s.stats[m.kind]||0;const c=counts||academicCounts(s);return (m.kind==='academic'?c.learned:c.mastered).get(m.key)?.size||0;}
