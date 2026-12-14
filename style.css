@@ -64,6 +64,8 @@ body.welcome-screen #app{max-width:none;padding:0;min-height:100vh;min-height:10
 
 .evolution-info{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font-size:1.35rem;vertical-align:middle}
 
+.companion-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.companion-grid .companion-card{flex:0 0 calc((100% - 10px)/2);min-width:0}
 .companion-card,.subject-card{display:grid;place-items:center;gap:.45rem;min-height:52px;text-align:center}.companion-card .pet{height:115px;width:100%;margin:0}.companion-card.is-active{outline:2px solid currentColor;outline-offset:-2px}.companion-active{font-weight:700}
 
 .play-character{display:grid;grid-template-columns:clamp(74px,18vw,112px) minmax(0,1fr);align-items:center;gap:14px;padding:12px 16px;margin:0 0 14px;border:1px solid #c7dfd2;border-radius:20px;background:linear-gradient(125deg,#d9eee1,#fbfffc)}

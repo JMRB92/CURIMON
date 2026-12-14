@@ -34,6 +34,13 @@ const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_ev
 assert.deepEqual(errors,[]);console.log('Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados.');
 
 await context.setOffline(false);await page.setViewportSize({width:320,height:640});await page.reload();await page.locator('.welcome').waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Bienvenida 320 px');await act('welcomePlay');await act('nav','home');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento 320 px');
+const centered = await page.locator('.companion-grid').evaluate(grid => {
+  const parent = grid.getBoundingClientRect();
+  const child = grid.firstElementChild.getBoundingClientRect();
+  return Math.abs((parent.left + parent.right) - (child.left + child.right)) < 2;
+});
+assert.ok(centered, 'La criatura única queda centrada a 320 px');
+
 await page.setViewportSize({width:1280,height:800});
 assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi criatura','🎮Aprender y jugar']);
 await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);await act('close');
