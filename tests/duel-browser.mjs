@@ -40,7 +40,7 @@ async function account(uid,seat,link){
    let room={...base,createdAt:{toMillis:()=>begin}};
    export const getFirestore=()=>({});export const collection=(db,...p)=>p.join('/');
    export const limit=n=>n;export const query=(...q)=>q;
-   export const getDocsFromServer=async()=>({size:0,docs:[]});
+   export const getDocsFromServer=async()=>{window.syncAttempts=(window.syncAttempts||0)+1;await new Promise(r=>setTimeout(r,180));if(window.failSync)throw Error('Conexión de prueba');return {size:0,docs:[]}};
    export const doc=(db,...p)=>[typeof db==='string'?db:'',...p].filter(Boolean).join('/');
    export const serverTimestamp=clock;
    export const getDocFromServer=async p=>({exists:()=>true,data:()=>p.includes('sparkDuelDecks/')?{questions}:p.includes('sparkDuelRooms/')?room:null});
@@ -71,7 +71,28 @@ try{
  assert.equal(await host.page.getByRole('button',{name:'Cerrar sesión',exact:true}).count(),0);
  assert.equal(await host.page.getByRole('button',{name:'Sincronizar ahora',exact:true}).count(),0);
 
- await host.page.getByRole('button',{name:'Crear sala',exact:true}).click();
+ const create=host.page.getByRole('button',{name:'Crear sala',exact:true});
+ const joining=host.page.getByRole('button',{name:'Unirme a una sala',exact:true});
+ await host.page.waitForFunction(()=>!document.querySelector('[data-duel=create]')?.disabled&&!!document.querySelector('[data-duel=create]'));
+ const reads=await host.page.evaluate(()=>window.syncAttempts);
+ await host.page.locator('#nav [data-id="home"]').click();
+ await host.page.locator('#nav [data-id="duels"]').click();
+ await host.page.waitForFunction(n=>window.syncAttempts>n,reads);
+ assert.equal(await create.isDisabled(),true);
+ assert.equal(await joining.isDisabled(),true);
+ await host.page.waitForFunction(()=>!!document.querySelector('[data-duel=create]'));
+ await host.context.setOffline(true);
+ await host.page.getByRole('heading',{name:'Sin conexión',exact:true}).waitFor();
+ assert.equal(await create.isDisabled(),true);
+ assert.equal(await joining.isDisabled(),true);
+ await host.page.evaluate(()=>window.failSync=true);
+ await host.context.setOffline(false);
+ await host.page.getByText('No se pudo sincronizar para jugar.',{exact:false}).waitFor();
+ assert.equal(await create.isDisabled(),true);
+ assert.equal(await joining.isDisabled(),true);
+ await host.page.evaluate(()=>window.failSync=false);
+ await host.page.getByRole('button',{name:'Reintentar sincronización'}).click();
+ await create.click();
  await host.page.getByRole('heading',{name:'Esperando rival'}).waitFor();
  assert.ok(await host.page.locator('.duel-qr svg').isVisible());
  assert.ok(await host.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Duelos a 320 px');
