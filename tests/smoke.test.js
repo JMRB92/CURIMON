@@ -2,7 +2,26 @@ import test from 'node:test';import assert from 'node:assert/strict';import * as
 test('Banco y etapas',()=>{assert.equal(species.length,60);assert.ok(content.length>4303);assert.ok(content.every(E.validQuestion));for(const b of R.bands)assert.ok(content.filter(q=>R.allowed(q,b.min)).length>=10,b.name);assert.equal(new Set(content.map(q=>q.id)).size,content.length);});
 test('Calendario y supervivencia',()=>{let s=E.fresh();E.setSchedule(s,'weekend',new Date(2026,11,4,12).getTime());let p={egg:false,needs:E.freshNeeds()};s.pets=[p];s.last=new Date(2026,11,4,12).getTime();E.tick(s,new Date(2026,11,7,12).getTime());assert.equal(p.needs.food,60);assert.equal(p.needs.water,50);assert.equal(p.needs.joy,70);});
 test('Curva y puertas',()=>{assert.equal(R.xpCost(1),30);assert.equal(R.xpCost(99),40000);assert.equal(R.thresholds[100],662246);let p={egg:false,xp:R.thresholds[100],evolutions:[]};assert.equal(E.level(p),20);p.evolutions=[20,40,60,80,99];assert.equal(E.level(p),100);});
-test('Hibernación y rescate',()=>{let p={egg:false,needs:{food:0,water:0,joy:0,energy:0,health:1}};R.consumeDay(p);assert.ok(p.hibernating);assert.equal(E.restore(p),false);p.recovery=['a','b','c'];assert.ok(E.restore(p));assert.equal(p.needs.health,40);});
+test('Las necesidades vacías bloquean la XP y su pérdida de vida se acumula', () => {
+  const s = E.fresh();
+  E.setSchedule(s, 'daily');
+  const p = E.addEgg(s, 'nature');
+  p.egg = false;
+  p.needs = {food: 0, water: 0, joy: 25, energy: 100, health: 55};
+  E.gain(s, p, 20, 0);
+  assert.equal(p.xp, 0);
+  R.consumeDay(p);
+  assert.equal(p.needs.health, 30);
+  R.consumeDay(p);
+  assert.equal(p.needs.health, 0);
+  assert.ok(p.hibernating);
+  assert.equal(E.restore(p, 6, 10), false);
+  assert.equal(E.restore(p, 7, 10), true);
+  assert.deepEqual(p.needs, {health: 10, food: 35, water: 35, joy: 35, energy: 50});
+  E.gain(s, p, 20, 0);
+  assert.equal(p.xp, 20);
+});
+
 test('Nueva partida y huevo',()=>{let s=E.fresh();assert.equal(s.schema,2);E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');for(let i=0;i<5;i++){let q=E.pickIncubation(p);assert.equal(q.course,'Primaria');assert.equal(q.difficulty,1);E.record(s,q,true);E.reward(s,p,q,{kind:'egg'});assert.equal(p.egg,i<4);}assert.equal(E.level(p),1);assert.ok(E.pick(s).course.includes('Primaria'));assert.throws(()=>E.addEgg(s,'nature'));});
 
 test('Migración 1.1 a 1.2 conserva nivel',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.previousThresholds[50]+300;p.evolutions=[20,40];delete s.progressionVersion;let m=E.normalize(s);assert.equal(E.level(m.pets[0]),50);assert.equal(m.progressionVersion,2);assert.equal(E.normalize(JSON.parse(JSON.stringify(m))).pets[0].xp,m.pets[0].xp);});
@@ -74,3 +93,30 @@ test('R122: cruce ABO alternativo conserva respuesta e identificador',()=>{const
 test('R123: nivel independiente por criatura, premios únicos y descanso',()=>{const s=E.fresh();E.setSchedule(s,'daily');const a=E.addEgg(s,'nature');a.egg=false;a.xp=R.thresholds[21];a.evolutions=[20];s.coins=1000;const b=E.addEgg(s,'nature');b.egg=false;assert.equal(E.level(a),21);assert.equal(E.level(b),1);assert.equal(E.totalLevel(s),21);E.activate(s,b.id);const q=E.pick(s);assert.ok(R.allowed(q,1));const xp=b.xp;const cash=s.coins;E.record(s,q,true,b);E.reward(s,b,q,{kind:'learn'});assert.equal(b.xp-xp,R.rewardFor(q).xp);assert.equal(s.coins-cash,R.rewardFor(q).coins);const earned=b.xp,paid=s.coins;E.reward(s,b,q,{kind:'learn'});assert.equal(b.xp,earned);assert.equal(s.coins,paid);s.settings.paused=true;E.gain(s,b,100,100);assert.equal(b.xp,earned);assert.equal(s.coins,paid);assert.equal(E.level(a),21);});
 
 test('R125: análisis teatral específico sin alternativas de género solapadas',()=>{const ids=["intensive-bach1-scene-q-147","intensive-bach1-scene-q-151","intensive-bach1-scene-q-155","intensive-bach1-scene-q-167","intensive-bach1-scene-q-171","intensive-bach1-scene-q-175","intensive-bach1-scene-q-179","intensive-bach1-scene-q-183","intensive-bach1-scene-q-187","intensive-bach1-scene-q-191","intensive-bach1-scene-q-195","intensive-bach1-scene-q-203","intensive-bach1-scene-q-207","intensive-bach1-scene-q-211","intensive-bach1-scene-q-219","intensive-bach1-scene-q-223","intensive-bach1-scene-q-239"];const rows=ids.map(id=>content.find(q=>q.id===id));assert.ok(rows.every(q=>q&&E.validQuestion(q)&&q.explanation.length>100&&!q.prompt.includes('modalidad describe mejor')));assert.equal(new Set(rows.map(q=>q.prompt)).size,17);});
+
+test('Examen de reanimación en los cinco tramos sin cambiar el progreso', () => {
+  for (const [level, length, passing] of [[1,10,7],[21,15,11],[41,20,14],[61,25,18],[81,30,21]]) {
+    const s = E.fresh();
+    E.setSchedule(s, 'daily');
+    const p = E.addEgg(s, 'nature');
+    p.egg = false;
+    p.xp = R.thresholds[level];
+    p.hibernating = true;
+    p.needs.health = 0;
+    p.evolutions = R.gates.filter(g => g < level);
+    for (const count of [passing - 1, passing]) {
+      const exam = Q.beginRevival(s, p);
+      assert.equal(exam.questions.length, length);
+      assert.equal(new Set(exam.questions).size, length);
+      for (let index = 0; index < length; index++) {
+        const question = Q.next(s, exam);
+        assert.ok(R.allowed(question, level));
+        assert.ok(Q.answerRevival(s, exam, question, index < count));
+      }
+      assert.equal(exam.revived, count === passing);
+    }
+    assert.equal(p.needs.health, 10);
+    assert.equal(p.xp, R.thresholds[level]);
+    assert.deepEqual(s.learning, {});
+  }
+});
