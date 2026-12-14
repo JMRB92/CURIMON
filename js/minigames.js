@@ -7,13 +7,32 @@ const select=(prompt,options,answer,explanation)=>({mode:'select',prompt,options
 const sequence=(prompt,options,answer,explanation)=>({mode:'sequence',prompt,options,answer,explanation});
 const multi=(prompt,options,answer,explanation)=>({mode:'multi',prompt,options,answer,explanation});
 const num=()=>2+Math.floor(Math.random()*9);
+const basicCircuits = [
+  () => ({...multi('Selecciona los tres elementos para montar una linterna sencilla.', ['Pila','Cable conductor','Lámpara','Hilo de lana','Cartón'], [0,1,2], 'La pila suministra energía, los cables cierran el camino y la lámpara transforma parte de esa energía en luz.'), diagram: 'lamp'}),
+  () => select('Has montado una linterna y la bombilla funciona. Un cable queda suelto. ¿Qué debes hacer para que encienda?', ['Conectar de nuevo el cable','Pintar el cable','Cambiar la posición de la linterna'], 0, 'Un cable suelto abre el circuito. Conectarlo vuelve a cerrar el camino.'),
+  () => select('¿Qué pieza puedes poner en el hueco de un circuito para que pase la corriente?', ['Una tira de cartón seco','Un alambre de cobre','Una goma elástica'], 1, 'El cobre conduce la corriente. El cartón seco y la goma la dificultan.'),
+  () => ({...select('Prueba el interruptor. ¿Cómo debe quedar para que se encienda la bombilla?', ['Separado','Cerrado','Con un solo cable conectado'], 1, 'Al cerrar el interruptor, sus dos contactos se unen y se completa el circuito.'), diagram: 'lamp'}),
+  () => select('En un timbre eléctrico, ¿qué pieza produce el sonido?', ['La pila','El pulsador','El zumbador'], 2, 'El zumbador recibe energía eléctrica y la transforma en sonido.'),
+  () => multi('Selecciona los dos objetos que suelen conducir la electricidad.', ['Cuchara de acero','Palito de madera seca','Papel de aluminio','Tapón de plástico'], [0,2], 'El acero y el aluminio son metales conductores.'),
+  () => select('¿Para qué se recubre un cable de cobre con plástico?', ['Para aislar el cobre del exterior','Para que el cobre produzca corriente','Para que el plástico conduzca más'], 0, 'El plástico actúa como aislante y evita el contacto accidental con la parte conductora.'),
+  () => select('Un coche de juguete tiene una pila, dos cables y un motor. ¿Qué pieza hace girar el eje?', ['La pila','Uno de los cables','El motor'], 2, 'El motor transforma energía eléctrica en movimiento.'),
+  () => ({...select('La bombilla funciona y el interruptor está cerrado. ¿Qué ocurre si abres el interruptor?', ['Se apaga','Brilla más','Sigue igual'], 0, 'Al abrir el interruptor se interrumpe el camino y deja de circular corriente.'), diagram: 'lamp', initiallyClosed: true}),
+  () => multi('Selecciona dos máquinas que usan un motor eléctrico para producir movimiento.', ['Ventilador eléctrico','Bombilla de linterna','Batidora eléctrica','Pila'], [0,2], 'El ventilador y la batidora usan motores para mover aspas o cuchillas.'),
+  () => select('En un circuito sencillo, ¿qué pieza suministra la energía?', ['La lámpara','La pila','El interruptor'], 1, 'La pila suministra energía al circuito. El interruptor controla el paso de corriente.'),
+  () => select('Un circuito tiene pila y bombilla en buen estado, pero los dos cables tocan el mismo borne de la pila. ¿Cómo lo corriges?', ['Giras la bombilla sin mover los cables','Quitas uno de los cables','Conectas un cable a cada borne, pasando por la bombilla'], 2, 'Para alimentar la bombilla, el camino debe unir los dos bornes de la pila a través de ella.')
+];
+
 // Integer-valued electrical challenges with varying topology and target.
-const circuitQuestion=(level=23)=>{
-  const r=num(), i=num(), t=num(), k=level<16?0:level<23?1+Math.floor(Math.random()*2):level<40?1+Math.floor(Math.random()*5):1+Math.floor(Math.random()*7);
+const circuitQuestion=(level=23,round)=>{
+  const advancedCount=level<16?0:level<23?2:level<40?5:7;
+  const count=basicCircuits.length+advancedCount;
+  const index=(Number.isSafeInteger(round)&&round>=0?round:Math.floor(Math.random()*count))%count;
+  if(index<basicCircuits.length)return basicCircuits[index]();
+  const r=num(), i=num(), t=num(), k=index-basicCircuits.length+1;
   const a=2*r,v=4*r*i;
-  const number=(prompt,value,unit,why)=>select(prompt,[value,value+r,value*2+1].map(x=>x+' '+unit),0,why);
+  const number=(prompt,value,unit,why)=>select(prompt,[value,value+r,value*2+r].map(x=>x+' '+unit),0,why);
   switch(k){
-    case 0:return multi('Selecciona los elementos necesarios para encender una lámpara en un circuito cerrado.',['Pila','Cable conductor','Lámpara','Piedra','Esponja'],[0,1,2],'Una fuente, un camino conductor cerrado y una carga permiten circular corriente.');
+
     case 1:return number('Dos resistencias de '+r+' Ω y '+3*r+' Ω están en serie. ¿Cuál es la resistencia equivalente?',4*r,'Ω','En serie: R = '+r+' + '+3*r+' = '+4*r+' Ω.');
     case 2:return number('Dos resistencias iguales de '+a+' Ω están en paralelo. ¿Cuál es la resistencia equivalente?',r,'Ω','Dos resistencias iguales en paralelo equivalen a la mitad: '+a+' / 2 = '+r+' Ω.');
     case 3:return number('Una resistencia de '+r+' Ω está en serie con dos resistencias de '+a+' Ω en paralelo. Calcula la resistencia total.',2*r,'Ω','El paralelo equivale a '+r+' Ω; al sumar la resistencia en serie resultan '+2*r+' Ω.');
@@ -23,8 +42,10 @@ const circuitQuestion=(level=23)=>{
     default:return number('Una lámpara de '+r+' W funciona durante '+t+' horas. ¿Cuánta energía consume?',r*t,'Wh','E = P · t = '+r+' × '+t+' = '+r*t+' Wh.');
   }
 };
-const circuitQuiz=(level=23)=>{
- const q=circuitQuestion(level);
+const circuitQuiz=(level=23,round)=>{
+ const q=circuitQuestion(level,round);
+ if(q.diagram==='lamp')return {...q,circuit:{topology:'single',values:[],load:'lamp'},closed:Boolean(q.initiallyClosed)};
+ if(!q.prompt.includes('Ω'))return q;
  const values=(q.prompt.match(/\d+\s*Ω/g)||[]).map(x=>parseInt(x,10));
  const topology=q.prompt.includes('en serie con')?'mixed':q.prompt.includes('en paralelo')?'parallel':q.prompt.includes('en serie')?'series':'single';
  return {...q,circuit:{topology,values,voltage:q.prompt.match(/\d+\s*V\b/)?.[0]||'',load:q.prompt.includes('lámpara')?'lamp':'resistor'},closed:false};
@@ -47,6 +68,6 @@ news:()=>multi('Antes de compartir una noticia, selecciona las verificaciones ú
 market:()=>{const a=num(),b=num(),total=a+b;return select(`🛒 Compras por ${a} € y ${b} €. ¿Cuánto pagas?`,[`${total+1} €`,`${total} €`,`${total-1} €`],1,`${a}+${b}=${total} €.`);},
 memory:()=>{const icons=mix(['🐟','🐝','🐸','🦋','🐢']);return {mode:'memory',prompt:'Memoriza la secuencia de tres animales.',options:icons,answer:[0,1,2],explanation:'La práctica de recuperación ayuda a recordar información.'};}
 };
-export function newGame(id,level=23){const make=variants[id]||extraVariants[id]||advancedVariants[id];if(!make)return null;const g=make(level);return {...g,id,selected:[],position:g.start??0,steps:0,revealed:false,done:false,error:'',display:g.mode==='path'?range(g.options.length):mix(range(g.options.length))};}
+export function newGame(id,level=23,round){const make=variants[id]||extraVariants[id]||advancedVariants[id];if(!make)return null;const g=make(level,round);return {...g,id,selected:[],position:g.start??0,steps:0,revealed:false,done:false,error:'',display:g.mode==='path'?range(g.options.length):mix(range(g.options.length))};}
 export function choose(g,i){if(g.done||!Number.isInteger(i)||i<0||i>=g.options.length||(g.mode==='memory'&&!g.revealed))return;if(g.mode==='path'){const d=Math.abs(i-g.position);const adjacent=d===3||(d===1&&Math.floor(i/3)===Math.floor(g.position/3));if(!adjacent||g.blocks.includes(i)){g.error='Escoge una casilla vecina libre.';return;}g.position=i;g.steps++;g.error='';return;}if(g.mode==='select')g.selected=[i];else if(g.mode==='multi'){g.selected=g.selected.includes(i)?g.selected.filter(x=>x!==i):[...g.selected,i];}else if(!g.selected.includes(i)&&g.selected.length<g.answer.length)g.selected.push(i);g.error='';}
 export function correct(g){if(g.mode==='path')return g.position===g.goal;if(g.id==='fraction')return g.selected.length===g.answer.length;const a=g.mode==='multi'?[...g.selected].sort((a,b)=>a-b):g.selected,b=g.mode==='multi'?[...g.answer].sort((a,b)=>a-b):g.answer;return a.length===b.length&&a.every((x,i)=>x===b[i]);}

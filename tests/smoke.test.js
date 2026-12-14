@@ -197,3 +197,22 @@ test('El refuerzo visual empieza en nivel 41 y distingue las cuatro formas super
     }
   }
 });
+
+test('Electricidad rota preguntas y soluciones distintas desde el nivel inicial', () => {
+  const games = Array.from({length:12}, (_, round) => MG.newGame('circuit', 1, round));
+  assert.equal(new Set(games.map(game => game.prompt)).size, 12);
+  assert.equal(new Set(games.map(game => game.answer.map(i => game.options[i]).join('|'))).size, 12);
+  assert.equal(MG.newGame('circuit',1,12).prompt, games[0].prompt);
+  assert.ok(games.some(game => game.initiallyClosed));
+  for (const game of games) {
+    for (const index of game.answer) MG.choose(game,index);
+    assert.ok(MG.correct(game),game.prompt);
+  }
+  for (const [level, count] of [[16,2],[23,5],[40,7]]) {
+    for (let round=12;round<12+count;round++) {
+      const game = MG.newGame('circuit',level,round);
+      assert.equal(new Set(game.options).size,game.options.length);
+      assert.ok(game.answer.length===1);
+    }
+  }
+});

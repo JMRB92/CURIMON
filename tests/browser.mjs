@@ -43,7 +43,17 @@ assert.ok(centered, 'La criatura única queda centrada a 320 px');
 
 await page.setViewportSize({width:1280,height:800});
 assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi criatura','🎮Aprender y jugar']);
-await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);await act('close');
+await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);
+for (const label of ['Pila','Cable conductor','Lámpara']) {
+  await page.getByRole('button',{name:label,exact:true}).click();
+}
+await act('miniCheck');
+await act('miniAgain');
+assert.match(await page.locator('#modal-body').innerText(),/cable queda suelto/);
+await act('close');
+await act('game','circuit');
+assert.match(await page.locator('#modal-body').innerText(),/hueco de un circuito/);
+await act('close');
 for(const id of ['home','creature','discover','more']){await act('nav',id);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento escritorio '+id);}
 assert.deepEqual(errors,[]);
 // R123: explicit navigation, accessibility and unlock presentation.
