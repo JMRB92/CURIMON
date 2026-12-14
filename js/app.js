@@ -75,14 +75,47 @@ function playAreas() {
   return areas;
 }
 
+const playSubjectStyles = [
+  [/matemát|estadíst/, '🔢', 'plum'],
+  [/medio natural|biolog|geolog|ecolog|ambiental|ciencias generales/, '🌿', 'green'],
+  [/artíst|plástic|dibujo|diseño|volumen|audiovisual|escénic/, '🎨', 'rose'],
+  [/física y química|química|^física$/, '🧪', 'blue'],
+  [/educación física|actividad física|deporte/, '🏃', 'amber'],
+  [/extranjera|inglés|francés|latín|griego/, '🌍', 'blue'],
+  [/lengua|literatura/, '📖', 'rose'],
+  [/historia|geograf|clásica|unión europea|extremestiza/, '🧭', 'amber'],
+  [/música|musical|coro/, '🎵', 'plum'],
+  [/tecnolog|digital|ingenier|inteligencia artificial/, '💡', 'blue'],
+  [/econom|emprend|empresa/, '📊', 'green'],
+  [/valores|filosof|psicolog|orientación/, '🤝', 'amber']
+];
+
+function playSubjectStyle(name) {
+  const match = playSubjectStyles.find(([pattern]) => pattern.test(name.toLowerCase()));
+  return match ? match.slice(1) : ['📚', 'green'];
+}
+
+function playCharacter(active) {
+  const level = E.level(active);
+  const xp = E.xpProgress(active);
+  return '<section class="play-character" aria-label="Criatura activa"><div class="pet" aria-hidden="true">'
+    + petArt(active) + '</div><div class="play-character-info"><strong>' + esc(active.name)
+    + '</strong><span>Nivel ' + level + ' · ' + Number(active.xp || 0).toLocaleString('es-ES') + ' XP acumulada</span>'
+    + (level === 100 ? '<small>Nivel máximo</small>' : '<div class="xp-line" aria-label="Experiencia del nivel">'
+      + meter(xp.percent) + '<small>' + xp.current + '/' + xp.target + ' XP</small></div>') + '</div></section>';
+}
+
 function discover() {
   const active = p();
   if (!active || active.egg) return '<h1>Aprender y jugar</h1><p>Incuba una criatura para abrir sus materias.</p>'
     + btn('nav', 'Ir a mi criatura', 'creature', 'primary full');
   const areas = [...playAreas().keys()].sort((a, b) => a.localeCompare(b, 'es'));
-  return '<h1>Aprender y jugar</h1><p>' + esc(active.name) + ' · Nivel ' + E.level(active) + '</p>'
-    + needsWarning(active) + '<div class="grid">' + areas.map(area =>
-      btn('playArea', esc(area), area, 'full subject-card')).join('') + '</div>'
+  return '<h1>Aprender y jugar</h1>' + playCharacter(active)
+    + needsWarning(active) + '<div class="grid play-subject-grid">' + areas.map(area => {
+      const [icon, color] = playSubjectStyle(area);
+      return btn('playArea', '<span class="play-subject-icon" aria-hidden="true">' + icon
+        + '</span><span>' + esc(area) + '</span>', area, 'full subject-card play-subject-' + color);
+    }).join('') + '</div>'
     + '<details class="panel"><summary>Más actividades</summary>'
     + btn('nav', 'Academia y temas', 'academy', 'full')
     + btn('nav', 'Repasar', 'reviewDue', 'full')
@@ -96,7 +129,7 @@ function discover() {
 function subjectPlay() {
   const area = playAreas().get(selectedPlayArea);
   if (!area) return discover();
-  return '<h1>' + esc(selectedPlayArea) + '</h1>' + needsWarning(p())
+  return '<h1>' + esc(selectedPlayArea) + '</h1>' + playCharacter(p()) + needsWarning(p())
     + btn('playQuestion', 'Responder preguntas', selectedPlayArea, 'primary full')
     + (area.games.length ? '<h2>Jugar</h2><div class="grid">' + area.games.map(game =>
       btn('game', esc(game.icon + ' ' + game.name), game.id, 'full')).join('') + '</div>' : '');
