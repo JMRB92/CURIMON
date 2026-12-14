@@ -1,6 +1,8 @@
-// Public browser configuration. Keep access disabled until the test backend is ready.
+// Browser configuration; local play never depends on Firebase.
 export const onlineConfig = {
-  enabled: false,
+  enabled: true,
+  // Enable only after deploying the verified duel rules and seeding the private answer decks.
+  duelsEnabled: false,
   projectId: 'curimon-94262',
   firebase: {
     apiKey: 'AIzaSyBkA9-V00EUqvxhhW0VbAwYdxCmTe07oKI',

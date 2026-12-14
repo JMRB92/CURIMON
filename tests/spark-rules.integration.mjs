@@ -1,0 +1,118 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
+import {collection,doc,getDocFromServer,getDocsFromServer,limit,query,setDoc,writeBatch,updateDoc,deleteDoc,serverTimestamp,Timestamp} from 'firebase/firestore';
+import {duelAfterRound,duelAbandonment} from '../js/duel-spark.js';
+
+const endpoint=process.env.FIRESTORE_EMULATOR_HOST||'127.0.0.1:8983';
+if(!/^127\.0\.0\.1:[0-9]+$/.test(endpoint))throw Error('Esta prueba solo funciona con el emulador local.');
+const env=await initializeTestEnvironment({projectId:'demo-curimon',firestore:{
+ host:'127.0.0.1',port:Number(endpoint.split(':')[1]),rules:await fs.readFile(new URL('../firestore.spark.rules',import.meta.url),'utf8')
+}});
+const google={email_verified:true,firebase:{sign_in_provider:'google.com',identities:{}}};
+const a=env.authenticatedContext('alice',google).firestore(),b=env.authenticatedContext('bob',google).firestore();
+const third=env.authenticatedContext('guest',google).firestore(),guest=env.unauthenticatedContext().firestore();
+const otherProvider=env.authenticatedContext('alice',{...google,firebase:{sign_in_provider:'password'}}).firestore();
+const pet={id:'p-test',species:'rio',name:'Curimon de prueba',xp:950,egg:false,hibernating:false,evolutions:[]};
+const build={attack:8,defense:4,life:8},code='a'.repeat(32);
+const room=(db,id=code)=>doc(db,'sparkDuelRooms',id);
+const slot=(db,uid)=>doc(db,'sparkDuelSlots',uid);
+const response=(db,round,uid,id=code)=>doc(room(db,id),'rounds','r'+round,'answers',uid);
+const base={host:'alice',guest:'',startedAt:null,deck:'a',hostBuild:build,guestBuild:null,processed:0,
+ hpHost:8,hpGuest:0,outcome:'',winner:-1,leftBy:'',hostAward:0,guestAward:0,hostAck:false,guestAck:false};
+async function allocate(db,uid,id=code,join=false){
+ const batch=writeBatch(db),stamp=serverTimestamp();
+ if(join)batch.update(room(db,id),{guest:uid,startedAt:stamp,guestBuild:build,hpGuest:8});
+ else batch.set(room(db,id),{...base,host:uid,deck:id[0],createdAt:stamp});
+ batch.set(slot(db,uid),{code:id,createdAt:stamp});
+ return batch.commit();
+}
+async function seedState(id,{elapsed,createdAgo=elapsed+4000,...rest}){
+ await env.withSecurityRulesDisabled(async context=>{
+  const db=context.firestore(),ts=Date.now();
+  await setDoc(room(db,id),{...base,guest:'bob',guestBuild:build,hpGuest:8,
+   createdAt:Timestamp.fromMillis(ts-createdAgo),startedAt:Timestamp.fromMillis(ts-elapsed),...rest});
+ });
+}
+try{
+ await env.clearFirestore();
+ const petRef=db=>doc(db,'curimonAccounts','alice','pets','p-test');
+ await assertSucceeds(setDoc(petRef(a),pet));
+ const a2=env.authenticatedContext('alice',google).firestore();
+ assert.equal((await assertSucceeds(getDocFromServer(petRef(a2)))).data().xp,950);
+ await assertSucceeds(getDocsFromServer(query(collection(a2,'curimonAccounts','alice','pets'),limit(181))));
+ for(const denied of [b,guest,otherProvider])await assertFails(getDocFromServer(petRef(denied)));
+ await assertFails(setDoc(petRef(a),{...pet,xp:50}));
+ await assertFails(setDoc(petRef(a),{...pet,email:'nunca-en-firestore@example.test'}));
+ console.log('Firestore: cuenta propia recupera y otras cuentas no tienen acceso.');
+
+ await env.withSecurityRulesDisabled(async context=>{
+  const db=context.firestore();
+  const questions=Array.from({length:10},(_,i)=>({prompt:'Prueba '+i,options:['A','B','C','D']}));
+  await setDoc(doc(db,'sparkDuelDecks','a'),{questions});
+  await setDoc(doc(db,'sparkDuelKeys','a'),{keys:Array(10).fill(0)});
+ });
+ await assertFails(getDocFromServer(doc(a,'sparkDuelKeys','a')));
+ await assertFails(setDoc(doc(a,'sparkDuelKeys','a'),{keys:Array(10).fill(1)}));
+ await assertSucceeds(getDocFromServer(doc(a,'sparkDuelDecks','a')));
+ await assertSucceeds(allocate(a,'alice'));
+ await assertFails(allocate(a,'alice','ab'.repeat(16)));
+ await assertFails(getDocFromServer(room(third)));
+ await assertFails(getDocFromServer(room(b)));
+ await assertFails(getDocsFromServer(collection(third,'sparkDuelRooms')));
+ await assertSucceeds(allocate(b,'bob',code,true));
+ await assertFails(allocate(third,'guest',code,true));
+ const opened=(await getDocFromServer(room(a))).data();
+ await assertFails(setDoc(response(a,1,'alice'),{option:0}));
+ await assertFails(setDoc(response(a,0,'bob'),{option:0}));
+ await assertSucceeds(setDoc(response(a,0,'alice'),{option:0}));
+ await assertFails(updateDoc(response(a,0,'alice'),{option:1}));
+ await assertSucceeds(setDoc(response(b,0,'bob'),{option:1}));
+ await assertFails(getDocFromServer(response(b,0,'alice')));
+ await assertFails(updateDoc(room(a),duelAfterRound(opened,true,false)));
+ await seedState(code,{elapsed:9500});
+ await assertSucceeds(getDocFromServer(response(b,0,'alice')));
+ let current=(await getDocFromServer(room(a))).data();
+ await assertFails(updateDoc(room(a),duelAfterRound(current,false,true)));
+ await assertSucceeds(updateDoc(room(a),duelAfterRound(current,true,false)));
+ const hit=(await getDocFromServer(room(a))).data();
+ assert.equal(hit.hpGuest,5);
+ assert.equal(hit.processed,1);
+ assert.equal(hit.hostAward,0);
+ console.log('Firestore: invitación no enumerable, reloj y respuestas privadas; daño validado.');
+
+ await seedState(code,{elapsed:61000,processed:9,hpGuest:2});
+ await env.withSecurityRulesDisabled(ctx=>setDoc(response(ctx.firestore(),9,'alice'),{option:0}));
+ current=(await getDocFromServer(room(a))).data();
+ const win=duelAfterRound(current,true,false);
+ await assertFails(updateDoc(room(b),{...win,hostAward:0,guestAward:10}));
+ await assertSucceeds(updateDoc(room(a),win));
+ assert.equal((await getDocFromServer(room(b))).data().hostAward,10);
+ await assertFails(updateDoc(room(b),{hostAck:true}));
+ await assertSucceeds(updateDoc(room(a),{hostAck:true}));
+ await assertFails(deleteDoc(room(a)));
+ await assertSucceeds(updateDoc(room(b),{guestAck:true}));
+ const cleanup=writeBatch(a);
+ for(const uid of ['alice','bob'])for(let n=0;n<10;n++)cleanup.delete(response(a,n,uid));
+ cleanup.delete(room(a));
+ await assertSucceeds(cleanup.commit());
+
+ const drawId='ac'.repeat(16);
+ await seedState(drawId,{elapsed:61000,processed:9});
+ current=(await getDocFromServer(room(a,drawId))).data();
+ await assertSucceeds(updateDoc(room(a,drawId),duelAfterRound(current,false,false)));
+ const draw=(await getDocFromServer(room(a,drawId))).data();
+ assert.deepEqual([draw.hpHost,draw.hpGuest,draw.hostAward,draw.guestAward],[7,7,2,2]);
+
+ const abandonId='ad'.repeat(16);
+ await seedState(abandonId,{elapsed:1000,processed:0,hpGuest:4});
+ current=(await getDocFromServer(room(b,abandonId))).data();
+ await assertSucceeds(updateDoc(room(b,abandonId),duelAbandonment(current,'bob')));
+ assert.equal((await getDocFromServer(room(a,abandonId))).data().hostAward,5);
+
+ const expired='ae'.repeat(16);
+ await seedState(expired,{elapsed:605000});
+ await assertFails(getDocFromServer(room(a,expired)));
+ await assertSucceeds(deleteDoc(room(a,expired)));
+ console.log('Firestore: premios 10/0, 2/2 y abandono proporcional; doble confirmación, borrado y caducidad.');
+}finally{await env.cleanup();}

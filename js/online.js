@@ -1,5 +1,6 @@
 import {onlineConfig as cfg} from './online-config.js';
 import {gates,thresholds} from './evolution.js';
+import {mountDuelFeature} from './duel-spark-view.js';
 
 const sdk='https://www.gstatic.com/firebasejs/11.10.0/';
 const validId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
@@ -23,6 +24,7 @@ const key=p=>JSON.stringify(cleanPet(p));
 
 export function onlineGame(game){
  const enabled=cfg.enabled===true&&!!cfg.projectId;
+ let duel=null;
  let connection,service,user,node,busy=false,signing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
  const btn=(id,label)=>'<button type="button" class="full" data-spark="'+id+'">'+label+'</button>';
  function render(){
@@ -30,7 +32,9 @@ export function onlineGame(game){
   if(!enabled){node.innerHTML='<p>La copia en línea está en pruebas. Puedes seguir jugando sin conexión.</p>';return}
   if(busy||signing){node.innerHTML='<p role="status">Conectando…</p>';return}
   const info='<p role="status">'+safe(message)+'</p>';
-  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+btn('sync','Sincronizar ahora')+btn('logout','Cerrar sesión'):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar')))+info;
+  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+btn('sync','Sincronizar ahora')+btn('logout','Cerrar sesión')+(cfg.duelsEnabled&&ready?'<section class="panel" data-spark-duels aria-label="Duelos en línea"></section>':''):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar')))+info;
+  const arena=node.querySelector('[data-spark-duels]');
+  if(arena&&service&&user){duel??=mountDuelFeature({...service,game});duel.mount(arena);}
  }
  const pets=(s,uid)=>s.f.collection(s.db,'curimonAccounts',uid,'pets');
  async function pull(s,current,token){
@@ -60,6 +64,7 @@ export function onlineGame(game){
    await a.setPersistence(auth,a.browserLocalPersistence);
    service={a,f,auth,db};
    a.onAuthStateChanged(auth,current=>{
+    if(user?.uid!==current?.uid){duel?.close();duel=null;}
     const token=++epoch;user=current;ready=false;busy=false;saved=new Map();
     if(current)void pull(service,current,token).catch(()=>{message='No se pudo comprobar la cuenta.';render()});
     else render();
@@ -103,7 +108,7 @@ export function onlineGame(game){
  function mount(next){if(!next||node===next)return;node=next;node.addEventListener('click',click);render();if(enabled)void connect()}
  if(enabled){
   setInterval(()=>{if(!document.hidden)void flush()},15000);
-  window.addEventListener('online',()=>{if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
+  window.addEventListener('online',()=>{if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
  }
- return {mount,changed,init:()=>{if(enabled)void connect()}};
+ return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,init:()=>{if(enabled&&game.owner())void connect()}};
 }

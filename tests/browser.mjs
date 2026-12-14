@@ -19,14 +19,16 @@ const act=(a,id)=>page.locator('button[data-act="'+a+'"]'+(id===undefined?'':'[d
 const moreActivities=()=>page.getByText('Más actividades',{exact:true}).click();
 const gameCatalog=async()=>{await act('nav','more');await page.locator('summary').getByText('Misiones y progreso',{exact:true}).click();await act('nav','games');};
 
+await context.route('https://www.gstatic.com/firebasejs/**',route=>route.abort());
 await page.goto(url);await page.locator('.welcome').waitFor();
 await act('nav','online');
-await page.getByText('La copia en línea está en pruebas.',{exact:false}).waitFor();
+await page.getByRole('heading',{name:'Cuenta y copia en línea'}).waitFor();
+await page.locator('#online-app').getByText('Puedes jugar sin cuenta.',{exact:false}).waitFor();
 await act('nav','welcome');
 await page.locator('.welcome').waitFor();
 
 const versionFooter = page.locator('#game-version');
-assert.match(await versionFooter.innerText(),/^Versión 1\.9\.2 · R\d+$/);
+assert.match(await versionFooter.innerText(),/^Versión 2\.0$/);
 assert.ok(await versionFooter.isVisible());
 
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);
