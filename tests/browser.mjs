@@ -44,15 +44,22 @@ assert.ok(centered, 'La criatura única queda centrada a 320 px');
 await page.setViewportSize({width:1280,height:800});
 assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi criatura','🎮Aprender y jugar']);
 await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);
-for (const label of ['Pila','Cable conductor','Lámpara']) {
+assert.equal(await page.locator('#modal-body .mini-options').count(),0);
+await act('miniSwitch');
+await act('miniCheck');
+await act('miniAgain');
+assert.match(await page.locator('#modal-body').innerText(),/cable suelto/);
+await act('miniWire');
+await act('miniCheck');
+await page.getByText('¡Lo has conseguido!',{exact:true}).waitFor();
+await act('close');
+await act('game','circuit');
+assert.match(await page.locator('#modal-body').innerText(),/Ordena el recorrido/);
+for (const label of ['Borne positivo','Interruptor','Lámpara','Borne negativo']) {
   await page.getByRole('button',{name:label,exact:true}).click();
 }
 await act('miniCheck');
-await act('miniAgain');
-assert.match(await page.locator('#modal-body').innerText(),/cable queda suelto/);
-await act('close');
-await act('game','circuit');
-assert.match(await page.locator('#modal-body').innerText(),/hueco de un circuito/);
+await page.getByText('¡Lo has conseguido!',{exact:true}).waitFor();
 await act('close');
 for(const id of ['home','creature','discover','more']){await act('nav',id);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento escritorio '+id);}
 assert.deepEqual(errors,[]);

@@ -42,7 +42,7 @@ test('Dominio y premios de cuidado',()=>{let s=E.fresh();E.setSchedule(s,'daily'
 test('Las cinco puertas admiten evolución hasta 100',()=>{for(const l of R.gates){let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.thresholds[l+1];p.evolutions=R.gates.filter(x=>x<l);let turns=0;while(E.level(p)===l&&turns++<100){let q=E.pick(s,{exclude:p.gateAnswers?.[l]||[],gate:true});assert.ok(q);E.record(s,q,true);E.reward(s,p,q,{kind:'gate'});}assert.equal(E.level(p),l+1);}});
 test('Guardado conserva versión más reciente',()=>{assert.equal(S.newest({schema:2,pets:[],last:1},{schema:2,pets:[],saveRevision:2}).saveRevision,2);});
 test('Carga y habilidad especial',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;p.xp=R.thresholds[12];let b=B.begin(s,p,'a-beacon');assert.ok(b);for(let i=0;i<2;i++){let q=B.question(s,b,'heal');B.answer(s,b,q,true);}assert.equal(b.specialCharge,2);let q=B.question(s,b,'special');B.answer(s,b,q,true);assert.equal(b.specialCharge,0);assert.ok(b.enemy<b.enemyMax);});
-test('60 minijuegos: 100 partidas por cada uno',()=>{assert.equal(games.length,60);for(const game of games)for(let i=0;i<100;i++){let g=MG.newGame(game.id,1+i);assert.ok(g);if(g.mode==='path'){const queue=[[g.start]],seen=new Set([g.start]);let route;while(queue.length){const path=queue.shift(),at=path.at(-1);if(at===g.goal){route=path;break;}for(let n=0;n<9;n++){const d=Math.abs(n-at);if(!seen.has(n)&&!g.blocks.includes(n)&&(d===3||(d===1&&Math.floor(n/3)===Math.floor(at/3)))){seen.add(n);queue.push([...path,n]);}}}assert.ok(route,'Laberinto sin solución');for(const j of route.slice(1))MG.choose(g,j);}else{g.revealed=true;for(const j of g.answer)MG.choose(g,j);}assert.ok(MG.correct(g),game.id);}});
+test('60 minijuegos: 100 partidas por cada uno',()=>{assert.equal(games.length,60);for(const game of games)for(let i=0;i<100;i++){let g=MG.newGame(game.id,1+i);assert.ok(g);if(g.mode==='path'){const queue=[[g.start]],seen=new Set([g.start]);let route;while(queue.length){const path=queue.shift(),at=path.at(-1);if(at===g.goal){route=path;break;}for(let n=0;n<9;n++){const d=Math.abs(n-at);if(!seen.has(n)&&!g.blocks.includes(n)&&(d===3||(d===1&&Math.floor(n/3)===Math.floor(at/3)))){seen.add(n);queue.push([...path,n]);}}}assert.ok(route,'Laberinto sin solución');for(const j of route.slice(1))MG.choose(g,j);}else if(g.mode==='circuit-action'){g.closed=g.action!=='open';g.broken=false;}else if(g.mode==='circuit-number'){g.input=String(g.value);}else{g.revealed=true;for(const j of g.answer)MG.choose(g,j);}assert.ok(MG.correct(g),game.id);}});
 test('Recompensas de minijuego por nivel',()=>{let s=E.fresh();E.setSchedule(s,'daily');let p=E.addEgg(s,'nature');p.egg=false;assert.equal(E.miniReward(s,p,'adv-derivative','Matemáticas'),false);p.xp=R.thresholds[5];assert.ok(E.miniReward(s,p,'adv-discount','Matemáticas'));assert.equal(E.miniReward(s,p,'adv-discount','Matemáticas'),false);});
 
 import * as W from '../js/wildlife.js';import * as T from '../js/skills.js';import {depth} from '../js/depth-content.js';import {validateDepth} from './depth-oracle.js';
@@ -198,21 +198,29 @@ test('El refuerzo visual empieza en nivel 41 y distingue las cuatro formas super
   }
 });
 
-test('Electricidad rota preguntas y soluciones distintas desde el nivel inicial', () => {
+test('Electricidad alterna interruptores, reparación y secuencias desde el nivel inicial', () => {
   const games = Array.from({length:12}, (_, round) => MG.newGame('circuit', 1, round));
   assert.equal(new Set(games.map(game => game.prompt)).size, 12);
-  assert.equal(new Set(games.map(game => game.answer.map(i => game.options[i]).join('|'))).size, 12);
   assert.equal(MG.newGame('circuit',1,12).prompt, games[0].prompt);
-  assert.ok(games.some(game => game.initiallyClosed));
+  assert.deepEqual(games.slice(0,3).map(g=>g.mode),['circuit-action','circuit-action','sequence']);
   for (const game of games) {
-    for (const index of game.answer) MG.choose(game,index);
+    assert.equal(MG.correct(game),false,game.prompt);
+    if(game.mode==='circuit-action'){
+      game.closed=game.action!=='open';
+      game.broken=false;
+    }else{
+      for (const index of game.answer) MG.choose(game,index);
+    }
     assert.ok(MG.correct(game),game.prompt);
   }
-  for (const [level, count] of [[16,2],[23,5],[40,7]]) {
-    for (let round=12;round<12+count;round++) {
-      const game = MG.newGame('circuit',level,round);
-      assert.equal(new Set(game.options).size,game.options.length);
-      assert.ok(game.answer.length===1);
+  for (const [level,count] of [[16,2],[23,5],[40,7]]) {
+    for(let round=12;round<12+count;round++){
+      const game=MG.newGame('circuit',level,round);
+      assert.equal(game.mode,'circuit-number');
+      assert.equal(game.options.length,0);
+      assert.equal(MG.correct(game),false);
+      game.input=String(game.value);
+      assert.ok(MG.correct(game));
     }
   }
 });

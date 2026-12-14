@@ -7,16 +7,21 @@ const select=(prompt,options,answer,explanation)=>({mode:'select',prompt,options
 const sequence=(prompt,options,answer,explanation)=>({mode:'sequence',prompt,options,answer,explanation});
 const multi=(prompt,options,answer,explanation)=>({mode:'multi',prompt,options,answer,explanation});
 const num=()=>2+Math.floor(Math.random()*9);
+const circuitAction = (prompt, action, explanation) => ({
+  mode:'circuit-action', prompt, action, options:[], answer:[], explanation,
+  diagram:'lamp', initiallyClosed:action!=='close', broken:action==='repair'
+});
+
 const basicCircuits = [
-  () => ({...multi('Selecciona los tres elementos para montar una linterna sencilla.', ['Pila','Cable conductor','Lámpara','Hilo de lana','Cartón'], [0,1,2], 'La pila suministra energía, los cables cierran el camino y la lámpara transforma parte de esa energía en luz.'), diagram: 'lamp'}),
-  () => select('Has montado una linterna y la bombilla funciona. Un cable queda suelto. ¿Qué debes hacer para que encienda?', ['Conectar de nuevo el cable','Pintar el cable','Cambiar la posición de la linterna'], 0, 'Un cable suelto abre el circuito. Conectarlo vuelve a cerrar el camino.'),
-  () => select('¿Qué pieza puedes poner en el hueco de un circuito para que pase la corriente?', ['Una tira de cartón seco','Un alambre de cobre','Una goma elástica'], 1, 'El cobre conduce la corriente. El cartón seco y la goma la dificultan.'),
-  () => ({...select('Prueba el interruptor. ¿Cómo debe quedar para que se encienda la bombilla?', ['Separado','Cerrado','Con un solo cable conectado'], 1, 'Al cerrar el interruptor, sus dos contactos se unen y se completa el circuito.'), diagram: 'lamp'}),
+  () => circuitAction('Enciende la bombilla accionando el interruptor del esquema.', 'close', 'El interruptor cerrado completa el circuito y enciende la bombilla.'),
+  () => circuitAction('La bombilla no enciende: hay un cable suelto. Reconecta el tramo y comprueba el circuito.', 'repair', 'Al reconectar el cable vuelve a existir un camino completo entre los bornes de la pila.'),
+  () => sequence('Ordena el recorrido de un circuito en el que el interruptor va antes de la lámpara. Empieza en el borne positivo.', ['Borne positivo','Interruptor','Lámpara','Borne negativo'], [0,1,2,3], 'En este recorrido, la corriente convencional sale del borne positivo, pasa por el interruptor y la lámpara y vuelve al borne negativo.'),
+  () => multi('Selecciona los tres elementos para montar una linterna sencilla.', ['Pila','Cable conductor','Lámpara','Hilo de lana','Cartón'], [0,1,2], 'La pila suministra energía, los cables cierran el camino y la lámpara transforma parte de esa energía en luz.'),
   () => select('En un timbre eléctrico, ¿qué pieza produce el sonido?', ['La pila','El pulsador','El zumbador'], 2, 'El zumbador recibe energía eléctrica y la transforma en sonido.'),
   () => multi('Selecciona los dos objetos que suelen conducir la electricidad.', ['Cuchara de acero','Palito de madera seca','Papel de aluminio','Tapón de plástico'], [0,2], 'El acero y el aluminio son metales conductores.'),
   () => select('¿Para qué se recubre un cable de cobre con plástico?', ['Para aislar el cobre del exterior','Para que el cobre produzca corriente','Para que el plástico conduzca más'], 0, 'El plástico actúa como aislante y evita el contacto accidental con la parte conductora.'),
   () => select('Un coche de juguete tiene una pila, dos cables y un motor. ¿Qué pieza hace girar el eje?', ['La pila','Uno de los cables','El motor'], 2, 'El motor transforma energía eléctrica en movimiento.'),
-  () => ({...select('La bombilla funciona y el interruptor está cerrado. ¿Qué ocurre si abres el interruptor?', ['Se apaga','Brilla más','Sigue igual'], 0, 'Al abrir el interruptor se interrumpe el camino y deja de circular corriente.'), diagram: 'lamp', initiallyClosed: true}),
+  () => circuitAction('Apaga la bombilla sin quitar la pila.', 'open', 'Al abrir el interruptor se interrumpe el camino y deja de circular corriente.'),
   () => multi('Selecciona dos máquinas que usan un motor eléctrico para producir movimiento.', ['Ventilador eléctrico','Bombilla de linterna','Batidora eléctrica','Pila'], [0,2], 'El ventilador y la batidora usan motores para mover aspas o cuchillas.'),
   () => select('En un circuito sencillo, ¿qué pieza suministra la energía?', ['La lámpara','La pila','El interruptor'], 1, 'La pila suministra energía al circuito. El interruptor controla el paso de corriente.'),
   () => select('Un circuito tiene pila y bombilla en buen estado, pero los dos cables tocan el mismo borne de la pila. ¿Cómo lo corriges?', ['Giras la bombilla sin mover los cables','Quitas uno de los cables','Conectas un cable a cada borne, pasando por la bombilla'], 2, 'Para alimentar la bombilla, el camino debe unir los dos bornes de la pila a través de ella.')
@@ -30,7 +35,7 @@ const circuitQuestion=(level=23,round)=>{
   if(index<basicCircuits.length)return basicCircuits[index]();
   const r=num(), i=num(), t=num(), k=index-basicCircuits.length+1;
   const a=2*r,v=4*r*i;
-  const number=(prompt,value,unit,why)=>select(prompt,[value,value+r,value*2+r].map(x=>x+' '+unit),0,why);
+  const number=(prompt,value,unit,why)=>({mode:'circuit-number',prompt,value,unit,options:[],answer:[],explanation:why});
   switch(k){
 
     case 1:return number('Dos resistencias de '+r+' Ω y '+3*r+' Ω están en serie. ¿Cuál es la resistencia equivalente?',4*r,'Ω','En serie: R = '+r+' + '+3*r+' = '+4*r+' Ω.');
@@ -70,4 +75,4 @@ memory:()=>{const icons=mix(['🐟','🐝','🐸','🦋','🐢']);return {mode:'
 };
 export function newGame(id,level=23,round){const make=variants[id]||extraVariants[id]||advancedVariants[id];if(!make)return null;const g=make(level,round);return {...g,id,selected:[],position:g.start??0,steps:0,revealed:false,done:false,error:'',display:g.mode==='path'?range(g.options.length):mix(range(g.options.length))};}
 export function choose(g,i){if(g.done||!Number.isInteger(i)||i<0||i>=g.options.length||(g.mode==='memory'&&!g.revealed))return;if(g.mode==='path'){const d=Math.abs(i-g.position);const adjacent=d===3||(d===1&&Math.floor(i/3)===Math.floor(g.position/3));if(!adjacent||g.blocks.includes(i)){g.error='Escoge una casilla vecina libre.';return;}g.position=i;g.steps++;g.error='';return;}if(g.mode==='select')g.selected=[i];else if(g.mode==='multi'){g.selected=g.selected.includes(i)?g.selected.filter(x=>x!==i):[...g.selected,i];}else if(!g.selected.includes(i)&&g.selected.length<g.answer.length)g.selected.push(i);g.error='';}
-export function correct(g){if(g.mode==='path')return g.position===g.goal;if(g.id==='fraction')return g.selected.length===g.answer.length;const a=g.mode==='multi'?[...g.selected].sort((a,b)=>a-b):g.selected,b=g.mode==='multi'?[...g.answer].sort((a,b)=>a-b):g.answer;return a.length===b.length&&a.every((x,i)=>x===b[i]);}
+export function correct(g){if(g.mode==='path')return g.position===g.goal;if(g.mode==='circuit-action')return g.action==='open'?!g.closed:g.closed&&!g.broken;if(g.mode==='circuit-number'){const value=String(g.input??'').trim().replace(',','.');return value!==''&&Number.isFinite(Number(value))&&Math.abs(Number(value)-g.value)<1e-8;}if(g.id==='fraction')return g.selected.length===g.answer.length;const a=g.mode==='multi'?[...g.selected].sort((a,b)=>a-b):g.selected,b=g.mode==='multi'?[...g.answer].sort((a,b)=>a-b):g.answer;return a.length===b.length&&a.every((x,i)=>x===b[i]);}
