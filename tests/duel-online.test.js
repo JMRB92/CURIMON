@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advance,finish,validBuild,damage,abandonmentCoins} from '../js/duel-rules.js';
+import {advance,finish,validBuild,damage,abandonmentCoins,recommendedBuild} from '../js/duel-rules.js';
 
 const a={attack:8,defense:4,life:8}, b={attack:5,defense:6,life:9};
 const room=()=>({status:'playing',players:[{uid:'a',build:a},{uid:'b',build:b}],
@@ -53,4 +53,10 @@ test('Abandono: vida intacta da cero y se redondea hacia abajo',()=>{
   damaged.hp[1]=4;
   finish(damaged,'abandon','a',1);
   assert.deepEqual(damaged.coins,[5,0]);
+});
+
+test('Los cinco repartos iniciales son distintos y válidos',()=>{
+  const builds=[0,1,2,3,4].map(recommendedBuild);
+  assert.ok(builds.every(validBuild));
+  assert.equal(new Set(builds.map(build=>JSON.stringify(build))).size,5);
 });

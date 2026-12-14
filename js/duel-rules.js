@@ -4,6 +4,15 @@ export const questionDuration = 6000;
 export const maxQuestions = 10;
 export const maxHits = 10;
 
+const builds = [
+  {attack:8,defense:4,life:8},
+  {attack:5,defense:6,life:9},
+  {attack:9,defense:3,life:8},
+  {attack:6,defense:3,life:11},
+  {attack:7,defense:5,life:8}
+];
+export const recommendedBuild = shape => ({...(builds[shape]||builds[0])});
+
 export const validBuild = b => !!b && [b.attack,b.defense,b.life].every(Number.isInteger)
   && b.attack >= 5 && b.attack <= 9 && b.defense >= 2 && b.defense <= 6
   && b.life >= 5 && b.attack+b.defense+b.life === 20;

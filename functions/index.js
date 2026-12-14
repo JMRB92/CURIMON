@@ -115,8 +115,10 @@ export const creatures=onCall({region},async req=>{
 
 const questionPools=new Map();
 function makeQuestions(level){
-  const pool=questionPools.get(level)||content.filter(q=>allowed(q,level)&&q.type==='choice'
-    &&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.answer));
+  const pool=questionPools.get(level)||content.filter(q=>allowed(q,level)&&q.type==='choice'&&!q.visual
+    &&q.prompt.length<=150&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=4
+    &&q.options.every(option=>typeof option==='string'&&option.length<=65)
+    &&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);
   questionPools.set(level,pool);
   const picked=new Set(), questions=[];
   while(questions.length<maxQuestions&&picked.size<pool.length){

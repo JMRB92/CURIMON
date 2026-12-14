@@ -1,3 +1,4 @@
+import {recommendedBuild} from './duel-rules.js';
 import {onlineGame} from './online.js';
 import {INCUBATION_TARGET} from './incubation.js';
 import * as Q from './trials.js';
@@ -50,6 +51,7 @@ const online = onlineGame({
     show();
   },
   activePet:()=>p()&&!p().egg&&!p().reserve&&!p().hibernating?p().id:null,
+  build:()=>recommendedBuild(speciesFor(p())?.shape),
   history:()=>{const rows=state.onlineDuelHistory||[];return rows.slice(-10).reverse();},
   async award(id,result,coins){
     if(saveBlocked)throw Error('No se puede guardar el premio en este dispositivo.');

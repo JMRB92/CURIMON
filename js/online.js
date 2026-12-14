@@ -156,6 +156,11 @@ export function onlineGame(game) {
   function render(){
     if(!element?.isConnected)return;
     const status='<p role="status">'+safe(message)+'</p>';
+  const hit = room?.hit;
+  const fighters = room?.hp.length ? '<div class="grid">'+room.players.map((player,i)=>
+    '<div class="panel'+(hit?.defender===i&&(room.status==='finished'||hit.round===room.round-1)?' duel-hit':'')+'">'
+    +safe(player.name)+'<br><strong>'+room.hp[i]+'/'+player.build.life+' Vida</strong></div>').join('')+'</div>' : '';
+
     if(!enabled){
       element.innerHTML='<p>El acceso en línea está pendiente de configurar. Puedes seguir jugando en este dispositivo.</p>';
       return;
@@ -171,12 +176,12 @@ export function onlineGame(game) {
       return;
     }
     if(!room){
-      const history=game.history();
+      const history=game.history(), build=game.build();
       element.innerHTML=status+'<p>Sesión iniciada. Tu colección se sincroniza al jugar.</p>'
         + '<form data-online-form="room"><h2>Duelo en línea</h2><p>Reparte 20 puntos antes de jugar.</p>'
-        + '<div class="grid"><label>Ataque<input name="attack" type="number" min="5" max="9" value="8" required></label>'
-        + '<label>Defensa<input name="defense" type="number" min="2" max="6" value="4" required></label>'
-        + '<label>Vida<input name="life" type="number" min="5" max="13" value="8" required></label></div>'
+        + '<div class="grid"><label>Ataque<input name="attack" type="number" min="5" max="9" value="'+build.attack+'" required></label>'
+        + '<label>Defensa<input name="defense" type="number" min="2" max="6" value="'+build.defense+'" required></label>'
+        + '<label>Vida<input name="life" type="number" min="5" max="13" value="'+build.life+'" required></label></div>'
         + '<label>Código para unirte<input name="room" maxlength="6" placeholder="Solo si te invitan"></label>'
         + '<div class="split"><button name="mode" value="create" class="primary">Crear sala</button><button name="mode" value="join">Unirme</button></div></form>'
         + (history.length?'<details class="panel"><summary>Historial de este dispositivo</summary><ul>'+history.map(row=>'<li>'+safe(row.result)+' · '+row.coins+' monedas</li>').join('')+'</ul></details>':'')
@@ -192,7 +197,7 @@ export function onlineGame(game) {
     if(room.status==='finished'){
       const index=room.memberIds.indexOf(user.uid);
       element.innerHTML=status+'<div class="panel"><h2>'+ (room.outcome==='draw'?'Empate':room.winner===user.uid?'Victoria':'Derrota')
-        + '</h2><p>'+ (room.coins[index]||0)+' monedas</p>'
+        + '</h2>'+fighters+'<p>'+ (room.coins[index]||0)+' monedas</p>'
         + (collecting?'<p>Guardando resultado…</p>':message?button('retry-award','Guardar resultado')+button('done','Volver a la arena')
           :button('done','Volver a la arena'))+'</div>';
       return;
@@ -200,9 +205,8 @@ export function onlineGame(game) {
     const index=room.memberIds.indexOf(user.uid);
     element.innerHTML=status+'<div class="panel"><div class="row"><strong>Pregunta '+(room.round+1)+' de 10</strong><strong data-clock>'
       +number(Math.ceil((room.endsAt-Date.now())/1000),0,60)+' s</strong></div>'
-      +'<div class="grid">'+room.players.map((p,i)=>'<div class="panel'+(room.hit?.defender===i?' duel-hit':'')+'">'
-        +safe(p.name)+'<br><strong>'+room.hp[i]+'/'+p.build.life+' Vida</strong></div>').join('')+'</div>'
-      +(room.hit?'<p role="status">'+safe(room.players[room.hit.defender].name)+' pierde '+room.hit.points+' de vida.</p>':'')
+      +fighters
+      +(hit?.round===room.round-1?'<p role="status">'+safe(room.players[hit.defender].name)+' pierde '+hit.points+' de vida.</p>':'')
       +'<h3>'+safe(room.question?.prompt)+'</h3>'
       +(submitted||room.submitted[index]?'<p>Respuesta enviada. Esperando el resultado.</p>'
         :room.question.options.map((option,i)=>button('answer-'+i,safe(option))).join(''))
