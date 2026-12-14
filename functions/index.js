@@ -17,6 +17,7 @@ const otpKey=defineSecret('CURIMON_OTP_KEY');
 const mailKey=defineSecret('CURIMON_MAIL_KEY');
 const sender=defineString('CURIMON_MAIL_FROM');
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const codeLifetime=10*60*1000;
 const code = count => Array.from({length:count},()=>alphabet[randomInt(alphabet.length)]).join('');
 const hash = value => createHmac('sha256',otpKey.value()).update(value).digest('hex');
 const problem = (kind,message) => { throw new HttpsError(kind,message); };
@@ -35,9 +36,14 @@ export const requestCode=onCall({region,secrets:[otpKey,mailKey]},async req=>{
   await db.runTransaction(async tx=>{
     const [existing,ip]=await Promise.all([tx.get(otp),tx.get(limit)]);
     const old=ip.data(), active=old?.expiresAt>now;
-    if(existing.data()?.nextSend>now||(active&&old.count>=10))problem('resource-exhausted','Espera antes de pedir otro código.');
+    if(existing.data()?.nextSend>now){
+      const seconds=Math.ceil((existing.data().nextSend-now)/1000);
+      throw new HttpsError('resource-exhausted','Solo puedes pedir un código para este correo cada 10 minutos.',{retryAfterSeconds:seconds});
+    }
+    if(active&&old.count>=10)problem('resource-exhausted','Se han realizado demasiadas solicitudes. Inténtalo más tarde.');
     tx.set(limit,{count:active?old.count+1:1,expiresAt:active?old.expiresAt:now+600000});
-    tx.set(otp,{digest:hash(email+':'+token),expiresAt:now+600000,nextSend:now+60000,attempts:0});
+    const expiresAt=now+codeLifetime;
+    tx.set(otp,{digest:hash(email+':'+token),expiresAt,nextSend:expiresAt,attempts:0});
   });
   const result=await fetch('https://api.resend.com/emails',{
     method:'POST',headers:{Authorization:'Bearer '+mailKey.value(),'Content-Type':'application/json'},
@@ -54,9 +60,9 @@ export const verifyCode=onCall({region,secrets:[otpKey]},async req=>{
   const ref=collection('loginChallenges',hash(email));
   const valid=await db.runTransaction(async tx=>{
     const data=(await tx.get(ref)).data();
-    if(!data||data.expiresAt<=Date.now()||data.attempts>=5)return false;
+    if(!data?.digest||data.expiresAt<=Date.now()||data.attempts>=5)return false;
     const matches=timingSafeEqual(Buffer.from(data.digest,'hex'),Buffer.from(hash(email+':'+token),'hex'));
-    if(matches)tx.delete(ref);
+    if(matches)tx.set(ref,{expiresAt:data.expiresAt,nextSend:data.nextSend});
     else tx.update(ref,{attempts:data.attempts+1});
     return matches;
   });

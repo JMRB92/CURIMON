@@ -11,6 +11,7 @@ export function onlineGame(game) {
   let connection, user, syncing=false, ready=false, dirty=false, saving=null;
   let element, email='', message='', room=null, code='', stopWatching, timer, tickPending=false, collecting=false;
   let submitted=false, answerPending=false, resetOnLogin=false, lastSaved='', acknowledged='';
+  let resendAfter=0, resendTimer;
   const enabled=Boolean(onlineConfig?.enabled&&onlineConfig.projectId);
 
   async function connect(){
@@ -167,7 +168,8 @@ export function onlineGame(game) {
     }
     if(!user){
       element.innerHTML=status+(email
-        ? '<form data-online-form="verify"><p>Código enviado a '+safe(email)+'.</p><label>Código de seis caracteres<input name="code" maxlength="6" minlength="6" autocomplete="one-time-code" required></label><button class="primary full">Entrar</button></form>'+button('change-email','Cambiar correo')
+        ? '<form data-online-form="verify"><p>Código enviado a '+safe(email)+'.</p><label>Código de seis caracteres<input name="code" maxlength="6" minlength="6" autocomplete="one-time-code" required></label><button class="primary full">Entrar</button></form>'+ '<p>Puedes pedir otro código cuando pasen 10 minutos.</p><button type="button" class="full" data-online="resend-code"'
+          + (Date.now()<resendAfter?' disabled':'') + '>Pedir otro código</button>'+button('change-email','Cambiar correo')
         : '<form data-online-form="email"><label>Tu correo<input type="email" name="email" autocomplete="email" required></label><button class="primary full">Enviar código</button></form>');
       return;
     }
@@ -213,6 +215,18 @@ export function onlineGame(game) {
       +button('leave','Abandonar')+'</div>';
   }
 
+  async function sendCode(service, candidate){
+    await service.call('requestCode',{email:candidate});
+    email=candidate;
+    resendAfter=Date.now()+600000;
+    message='';
+    clearTimeout(resendTimer);
+    resendTimer=setTimeout(()=>{
+      const retry=element?.querySelector('[data-online="resend-code"]');
+      if(retry)retry.disabled=false;
+    },600000);
+  }
+
   async function submit(event){
     const form=event.target.closest('[data-online-form]');
     if(!form||!element.contains(form))return;
@@ -225,9 +239,7 @@ export function onlineGame(game) {
       const service=await connect();
       if(form.dataset.onlineForm==='email'){
         const candidate=String(fields.get('email')).trim();
-        await service.call('requestCode',{email:candidate});
-        email=candidate;
-        message='';
+        await sendCode(service,candidate);
       }else if(form.dataset.onlineForm==='verify'){
         const {token}=await service.call('verifyCode',{email,code:String(fields.get('code'))});
         resetOnLogin=true;
@@ -253,6 +265,10 @@ export function onlineGame(game) {
     if(!action)return;
     try{
       if(action==='change-email'){email='';message='';}
+      else if(action==='resend-code'){
+        if(!email||Date.now()<resendAfter)return;
+        await sendCode(await connect(),email);
+      }
       else if(action==='sign-out'){
         const service=await connect();
         if(saving)await saving;

@@ -20,7 +20,7 @@ npm --prefix functions run prepare:data
 npx --yes firebase-tools@15.39.0 emulators:exec --project demo-curimon --only auth,firestore "node functions/test-emulator.mjs"
 ```
 
-La prueba crea dos cuentas ficticias en Authentication, intercepta el correo en memoria, canjea y verifica los tokens, y usa Firestore con sus reglas reales. Comprueba el uso único del código, la recuperación de XP desde otro identificador de dispositivo, el acceso a la sala limitado a sus participantes y el abono y borrado en un duelo. Esta prueba no envía correos ni comprueba el proveedor real.
+La prueba crea dos cuentas ficticias en Authentication, intercepta el correo en memoria, canjea y verifica los tokens, y usa Firestore con sus reglas reales. Comprueba el uso único del código y el límite de un envío por correo cada 10 minutos, incluso después de usar el código, la recuperación de XP desde otro identificador de dispositivo, el acceso a la sala limitado a sus participantes y el abono y borrado en un duelo. Esta prueba no envía correos ni comprueba el proveedor real.
 
 ## Verificación con dos móviles o perfiles de navegador
 
@@ -32,7 +32,7 @@ La prueba crea dos cuentas ficticias en Authentication, intercepta el correo en 
 
 ## Datos
 
-Authentication mantiene el correo. Firestore guarda la colección por UID, XP acumulada, evoluciones, estado de huevo y reanimación y un marcador técnico por dispositivo para enviar XP sin duplicarla. Las salas y vistas de salas son temporales. Los retos de acceso y límites de envío caducan. Las monedas y el historial de duelos se guardan en la partida local.
+Authentication mantiene el correo. Firestore guarda la colección por UID, XP acumulada, evoluciones, estado de huevo y reanimación y un marcador técnico por dispositivo para enviar XP sin duplicarla. Las salas y vistas de salas son temporales. Cada correo solo puede solicitar un código por cada 10 minutos. Tras utilizarlo, se elimina el verificador y se conserva únicamente la caducidad para mantener el límite hasta que se cumpla el plazo. Las monedas y el historial de duelos se guardan en la partida local.
 
 Las reglas cierran por defecto las colecciones privadas. Las funciones validan el usuario y el reparto de puntos, resuelven rondas con hora de servidor y habilitan la lectura del duelo únicamente para sus participantes. Al estar las monedas en local, Firebase puede garantizar el resultado del combate, pero no certificar un saldo local manipulado.
 

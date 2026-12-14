@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {getFirestore} from 'firebase-admin/firestore';
 import {getAuth} from 'firebase-admin/auth';
+import {createHmac} from 'node:crypto';
 
 const project='demo-curimon';
 for (const name of ['FIRESTORE_EMULATOR_HOST','FIREBASE_AUTH_EMULATOR_HOST']) {
@@ -29,10 +30,22 @@ async function login(email){
   await f.requestCode.run(req({email}));
   const code=sent.get(email);
   assert.ok(code);
+  const blocked = error=>error.code==='resource-exhausted'&&error.details.retryAfterSeconds>590;
+  await assert.rejects(f.requestCode.run(req({email:email.toUpperCase()})),blocked);
+  const key=createHmac('sha256',process.env.CURIMON_OTP_KEY).update(email).digest('hex');
+  const challenge=await db.doc('loginChallenges/'+key).get();
+  assert.ok(challenge);
+  assert.equal(challenge.data().expiresAt,challenge.data().nextSend);
+
   const inactive=[...code].map((letter,i)=>i===0?(letter==='A'?'B':'A'):letter).join('');
   await assert.rejects(f.verifyCode.run(req({email,code:inactive})),error=>error.code==='permission-denied');
   const {token}=await f.verifyCode.run(req({email,code}));
   await assert.rejects(f.verifyCode.run(req({email,code})),error=>error.code==='permission-denied');
+  await assert.rejects(f.requestCode.run(req({email})),blocked);
+  assert.equal((await challenge.ref.get()).data().digest,undefined);
+  await challenge.ref.update({nextSend:Date.now()-1,expiresAt:Date.now()-1});
+  await f.requestCode.run(req({email}));
+  assert.ok((await challenge.ref.get()).data().expiresAt>Date.now());
   const response=await realFetch('http://'+process.env.FIREBASE_AUTH_EMULATOR_HOST+'/identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=emulator',{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,returnSecureToken:true})
   });
