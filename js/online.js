@@ -11,7 +11,7 @@ export function onlineGame(game) {
   let connection, user, syncing=false, ready=false, dirty=false, saving=null;
   let element, email='', message='', room=null, code='', stopWatching, timer, tickPending=false, collecting=false;
   let submitted=false, answerPending=false, resetOnLogin=false, lastSaved='', acknowledged='';
-  const enabled=Boolean(onlineConfig?.projectId);
+  const enabled=Boolean(onlineConfig?.enabled&&onlineConfig.projectId);
 
   async function connect(){
     if(!enabled)return null;

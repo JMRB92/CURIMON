@@ -1,5 +1,5 @@
 {
-  "functions": [{"source":"functions","codebase":"curimon","predeploy":["npm --prefix functions run prepare:data"],"ignore":["node_modules",".git"]}],
+  "functions": [{"source":"functions","codebase":"curimon","predeploy":["npm --prefix functions run prepare:data"],"ignore":["node_modules",".git","test-emulator.mjs"]}],
   "firestore": {"rules":"firestore.rules"},
   "emulators": {"auth":{"port":9099},"firestore":{"port":8080},"functions":{"port":5001}}
 }

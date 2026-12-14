@@ -1,14 +1,26 @@
 # CURIMON · Preparación del acceso y la arena
 
-Estado inicial: la web mantiene la partida local y ofrece el modo en línea cuando se completa el archivo de configuración. No se ha desplegado Firebase ni la web.
+Estado de pruebas: la configuración web pública de curimon-94262 está incorporada. La partida local sigue disponible y el acceso en línea está desactivado hasta que se verifiquen el backend y el correo. La rama de pruebas no se publica desde GitHub Pages.
 
 ## Configuración
 
-1. Crear un proyecto de Firebase para CURIMON, habilitar Authentication y crear Firestore en la región elegida. Las funciones se han preparado para `europe-west1`. El despliegue de Cloud Functions exige Blaze. Usar proyectos de pruebas y producción separados.
-2. Registrar una aplicación web en Firebase. Copiar su configuración pública en `js/online-config.js`, con esta forma: `export const onlineConfig = {projectId: 'ID', firebase: {apiKey: 'CLAVE_WEB', authDomain: 'DOMINIO_AUTH', projectId: 'ID', appId: 'ID_APP'}};`. En el emulador, añadir `emulator: true`. Conservar `null` en la versión local hasta configurar el proyecto.
+1. Abrir el proyecto `curimon-94262` en la consola con una cuenta autorizada. Verificar Authentication, crear Firestore en la región elegida y confirmar Blaze antes de desplegar funciones en `europe-west1`. Seleccionar el proyecto de forma explícita con `--project curimon-94262`.
+2. La configuración pública del navegador ya está en `js/online-config.js`. Mantener `enabled: false` hasta que estén probadas las funciones. Para usar la interfaz contra el emulador, crear una configuración temporal con `projectId: 'demo-curimon'` tanto en el objeto exterior como en `firebase`, `enabled: true` y `emulator: true`.
 3. Verificar el dominio de envío en Resend. Configurar como secretos de Functions `CURIMON_OTP_KEY` (valor aleatorio de al menos 32 bytes) y `CURIMON_MAIL_KEY` (clave de la API de correo). Configurar el parámetro `CURIMON_MAIL_FROM` con el remitente verificado. Mantener los secretos fuera del repositorio y de la PWA.
 4. Instalar dependencias de `functions`, copiar el banco con `npm --prefix functions run prepare:data` y ejecutar el emulador. El proveedor de correo requiere una clave de pruebas válida para comprobar la entrega real.
 5. Con el proyecto de pruebas seleccionado en Firebase CLI, desplegar `firestore:rules,functions`. Cargar la web de pruebas y verificar el recorrido siguiente antes de pasar a producción.
+
+## Prueba local con cuentas de demostración
+
+Ejecutar desde la raíz con Java instalado:
+
+```sh
+npm --prefix functions ci
+npm --prefix functions run prepare:data
+npx --yes firebase-tools@15.39.0 emulators:exec --project demo-curimon --only auth,firestore "node functions/test-emulator.mjs"
+```
+
+La prueba crea dos cuentas ficticias en Authentication, intercepta el correo en memoria, canjea y verifica los tokens, y usa Firestore con sus reglas reales. Comprueba el uso único del código, la recuperación de XP desde otro identificador de dispositivo, el acceso a la sala limitado a sus participantes y el abono y borrado en un duelo. Esta prueba no envía correos ni comprueba el proveedor real.
 
 ## Verificación con dos móviles o perfiles de navegador
 
