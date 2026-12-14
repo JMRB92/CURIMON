@@ -20,6 +20,11 @@ const moreActivities=()=>page.getByText('Más actividades',{exact:true}).click()
 const gameCatalog=async()=>{await act('nav','more');await page.locator('summary').getByText('Misiones y progreso',{exact:true}).click();await act('nav','games');};
 
 await page.goto(url);await page.locator('.welcome').waitFor();
+await act('nav','online');
+await page.getByText('El acceso en línea está pendiente de configurar.',{exact:false}).waitFor();
+await act('nav','welcome');
+await page.locator('.welcome').waitFor();
+
 const versionFooter = page.locator('#game-version');
 assert.match(await versionFooter.innerText(),/^Versión 1\.9\.2 · R\d+$/);
 assert.ok(await versionFooter.isVisible());

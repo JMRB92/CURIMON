@@ -92,3 +92,5 @@ main{padding-bottom:calc(112px + var(--version-footer-height))}
 .welcome{padding-bottom:calc(var(--version-footer-height) + 10px)}
 #toast{bottom:calc(85px + var(--version-footer-height))}
 dialog{max-height:calc(100vh - var(--version-footer-height) - var(--version-footer-height) - 24px);max-height:calc(100dvh - var(--version-footer-height) - var(--version-footer-height) - 24px)}
+
+#online-app button{margin-top:7px}#online-app input{width:100%}.duel-hit{animation:duel-hit .32s ease-out}@keyframes duel-hit{35%{transform:translateX(5px);background:#ffd8d1}70%{transform:translateX(-4px)}}@media(prefers-reduced-motion:reduce){.duel-hit{animation:none}}
