@@ -85,3 +85,10 @@ body.launching header,body.launching nav{display:none}
 body.launching #app{max-width:none;padding:0}
 .launch-screen{position:fixed;inset:0;overflow:hidden;background:#dceee2}
 .launch-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+:root{--version-footer-height:calc(24px + env(safe-area-inset-bottom))}
+#game-version{position:fixed;inset:auto 0 0;z-index:5;height:var(--version-footer-height);padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:#f5fbf7;color:#48665a;text-align:center;font-size:.6875rem;line-height:16px}
+#nav{bottom:var(--version-footer-height);padding-bottom:7px}
+main{padding-bottom:calc(112px + var(--version-footer-height))}
+.welcome{padding-bottom:calc(var(--version-footer-height) + 10px)}
+#toast{bottom:calc(85px + var(--version-footer-height))}
+dialog{max-height:calc(100vh - var(--version-footer-height) - var(--version-footer-height) - 24px);max-height:calc(100dvh - var(--version-footer-height) - var(--version-footer-height) - 24px)}

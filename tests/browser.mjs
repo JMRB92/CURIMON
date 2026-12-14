@@ -20,6 +20,10 @@ const moreActivities=()=>page.getByText('Más actividades',{exact:true}).click()
 const gameCatalog=async()=>{await act('nav','more');await page.locator('summary').getByText('Misiones y progreso',{exact:true}).click();await act('nav','games');};
 
 await page.goto(url);await page.locator('.welcome').waitFor();
+const versionFooter = page.locator('#game-version');
+assert.match(await versionFooter.innerText(),/^Versión 1\.9\.2 · R\d+$/);
+assert.ok(await versionFooter.isVisible());
+
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);
 for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
   await page.setViewportSize(viewport);
@@ -66,7 +70,7 @@ for(let i=0;i<5;i++){await answer();await act('trialNext');}assert.match(await p
 await act('trialExit');assert.match(await page.locator('#app').textContent(),/5\/5/);
 await page.locator('#nav button[data-id="home"]').click();await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:20000});await page.waitForFunction(()=>{try{const s=JSON.parse(localStorage.getItem('curimon_evolution_v2'));return s?.trialBest?.['6.º Primaria']===5&&Object.keys(s.challengeBonuses||{}).length===1;}catch{return false;}});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Desbordamiento horizontal móvil');
-const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));await context.setOffline(true);await page.reload();await page.locator('.welcome').waitFor();
+const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));await context.setOffline(true);await page.reload();await page.locator('.welcome').waitFor();assert.ok(await versionFooter.isVisible());
 const launchManifest = await page.evaluate(async () => {
   const url = document.querySelector('link[rel="manifest"]').href;
   const manifest = await (await fetch(url)).json();
@@ -95,6 +99,10 @@ const centered = await page.locator('.companion-grid').evaluate(grid => {
 assert.ok(centered, 'La criatura única queda centrada a 320 px');
 
 await page.setViewportSize({width:1280,height:800});
+assert.ok(await versionFooter.isVisible());
+assert.ok((await versionFooter.boundingBox()).y >= (await page.locator('#nav').boundingBox()).y
+  + (await page.locator('#nav').boundingBox()).height - 1);
+
 assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi criatura','🎮Aprender y jugar']);
 await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);
 assert.equal(await page.locator('#modal-body .mini-options').count(),0);
