@@ -1,0 +1,10 @@
+# CURIMON en Firebase Spark · pruebas privadas
+
+Esta variante usa el proyecto `curimon-94262`, Firebase Authentication con Google y la base de datos gratuita de Firestore. Mantener `enabled: false` en la rama hasta la prueba real. La rama no se publica desde GitHub Pages.
+
+1. En Firebase Console, confirmar **Spark** sin cuenta de facturación y activar el proveedor **Google** en Authentication. Usar un correo de soporte autorizado.
+2. Añadir solo el host que sirva la web de pruebas a **Authorized domains**. Para una prueba local, añadir `localhost` únicamente mientras haga falta y quitarlo al terminar. No activar correo con enlaces, SMS, Functions, TTL ni acceso anónimo para el modo Spark.
+3. Crear Firestore en región europea si no existe, con reglas cerradas inicialmente. Revisar las reglas activas: si hay otras colecciones, conservarlas y añadir solo el bloque de CURIMON. En un proyecto nuevo y vacío, desplegar exclusivamente `firestore.spark.rules` con `firebase deploy --config firebase.spark.json --only firestore:rules --project curimon-94262`. Nunca utilizar el comando de Functions de la otra rama.
+4. Probar primero en los emuladores con `demo-curimon` en los dos campos de ID del proyecto y `emulator: true`, luego con dos cuentas de prueba: titular que recupera su partida y cuenta distinta que no puede leerla ni escribirla. Confirmar recarga, juego sin conexión, recuperación tras borrar solo la copia local de prueba y compatibilidad móvil. No publicar la rama antes de estas pruebas.
+
+Authentication mantiene el correo. Firestore solo conserva ID de criatura, especie, nombre, XP, evoluciones, huevo e hibernación en una colección privada por UID. Monedas, historial y respuestas se quedan en el dispositivo. Entre dispositivos se conserva el mayor total de XP y se reúnen las evoluciones, sin sumar avances en paralelo. Los códigos de correo y los duelos con premios de la rama anterior siguen intactos allí; no se activan en Spark. El cliente no es juez fiable para un duelo que otorgue premios.

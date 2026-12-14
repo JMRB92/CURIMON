@@ -21,7 +21,7 @@ const gameCatalog=async()=>{await act('nav','more');await page.locator('summary'
 
 await page.goto(url);await page.locator('.welcome').waitFor();
 await act('nav','online');
-await page.getByText('El acceso en línea está pendiente de configurar.',{exact:false}).waitFor();
+await page.getByText('La copia en línea está en pruebas.',{exact:false}).waitFor();
 await act('nav','welcome');
 await page.locator('.welcome').waitFor();
 

@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function sparkOwner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+    function validSparkPet(p, id) {
+      return id.matches('[A-Za-z0-9][A-Za-z0-9_-]{0,79}')
+        && p.keys().hasOnly(['id','species','name','xp','egg','hibernating','evolutions'])
+        && p.keys().hasAll(['id','species','name','xp','egg','hibernating','evolutions'])
+        && p.id == id && p.species is string && p.species.size() > 0 && p.species.size() <= 80
+        && p.name is string && p.name.size() > 0 && p.name.size() <= 24
+        && p.xp is int && p.xp >= 0 && p.xp <= 662246 && p.egg is bool && p.hibernating is bool
+        && p.evolutions is list && p.evolutions.size() <= 5 && p.evolutions.hasOnly([20,40,60,80,99]);
+    }
+    match /curimonAccounts/{uid}/pets/{petId} {
+      allow get: if sparkOwner(uid);
+      allow list: if sparkOwner(uid) && request.query.limit <= 181;
+      allow create: if sparkOwner(uid) && validSparkPet(request.resource.data, petId);
+      allow update: if sparkOwner(uid) && validSparkPet(request.resource.data, petId)
+        && request.resource.data.species == resource.data.species
+        && request.resource.data.xp >= resource.data.xp
+        && (!request.resource.data.egg || resource.data.egg)
+        && request.resource.data.evolutions.hasAll(resource.data.evolutions);
+      allow delete: if false;
+    }
+  }
+}

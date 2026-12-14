@@ -66,7 +66,7 @@ const online = onlineGame({
 });
 let onlineReturn = 'welcome';
 function onlinePage(){
-  return '<h1>Cuenta y duelos</h1><section id="online-app" class="panel"></section>'
+  return '<h1>Cuenta y copia en línea</h1><section id="online-app" class="panel"></section>'
     +btn('nav', 'Volver', onlineReturn, 'soft full');
 }
 let missionAward = 0;
@@ -121,7 +121,7 @@ function welcome() {
     + '<div class="welcome-pet-info"><h1 id="welcome-title">' + esc(title) + '</h1>' + progress + '</div></div>'
     + '<div class="welcome-actions">'
     + btn('welcomePlay',hasAdventure?'Continuar aventura':'Nueva aventura','','primary full')
-    + btn('welcomeSettings','⚙ Ajustes y copias','','full') + btn('nav','Entrar con correo','online','full') + '</div></section>';
+    + btn('welcomeSettings','⚙ Ajustes y copias','','full') + btn('nav','Cuenta y recuperación','online','full') + '</div></section>';
 }
 
 function evolutionMission(a) {
@@ -260,7 +260,7 @@ function more() {
     ['Misiones y progreso', [['missions', 'Misiones'], ['progress', 'Mi progreso'], ['games', 'Catálogo de minijuegos']]],
     ['Ajustes', [['settings', 'Días de juego y ajustes'], ['profile', 'Perfil'], ['teacher', 'Profesorado']]]
   ];
-  return '<h1>Más</h1>'+btn('nav','Cuenta y duelos','online','full') + sections.map(([title, links]) =>
+  return '<h1>Más</h1>'+btn('nav','Cuenta y copia en línea','online','full') + sections.map(([title, links]) =>
     '<details class="panel"><summary>' + title + '</summary>'
     + links.map(([id, label]) => btn('nav', label, id, 'full')).join('')
     + '</details>'
@@ -436,7 +436,7 @@ function collection(){return `<h1>Álbum de criaturas</h1><p>${species.filter(f=
 function classroom(){const a=state.teacher.imported||[];const codes=[...new Set(a.map(x=>x.code))];return `<h1>Misiones de clase</h1><p class="muted">Importa el archivo del profesor. No necesitas una cuenta ni dar tu nombre.</p>${panel('Importar paquete','<input type="file" id="class-pack" accept=".json,application/json">'+btn('importClass','Incorporar misiones','','primary full'))}${a.map(x=>panel(esc(x.name),`<small>${esc(x.title)}</small><p>${state.teacher.completed.includes(x.id)?'✓ Completada':btn('classMission','Jugar',x.id,'primary full')}</p>`)).join('')}${codes.map(c=>btn('exportClassReport','Exportar progreso de '+esc(c),c,'full')).join('')}`;}
 
 
-function arenaPage(){let a=p(),l=E.level(a);return '<h1>⚔️ Arena</h1>'+btn('nav','Duelo en línea','online','full')+'<p class="muted">Supera retos para atacar, defenderte o recuperarte. No se pierde vida real. Primer triunfo: premio único. Entrada: 15 de energía.</p>'+B.bosses.map(b=>panel(b.icon+' '+esc(b.name),'<p>Nivel '+b.level+' · '+b.xp+' XP · '+b.coins+' CURICOINS '+(state.bossWins?.[b.id]?' · ✓ Vencido':'')+'</p>'+(l>=b.level?btn('boss','Combatir',b.id,'primary full')+(B.eligibleTeam(state,a,b).length>=2?btn('teamBoss','Combate por equipos',b.id,'full'):''):'<small>🔒 Bloqueado</small>'))).join('');}
+function arenaPage(){let a=p(),l=E.level(a);return '<h1>⚔️ Arena</h1>'+'<p class="muted">Supera retos para atacar, defenderte o recuperarte. No se pierde vida real. Primer triunfo: premio único. Entrada: 15 de energía.</p>'+B.bosses.map(b=>panel(b.icon+' '+esc(b.name),'<p>Nivel '+b.level+' · '+b.xp+' XP · '+b.coins+' CURICOINS '+(state.bossWins?.[b.id]?' · ✓ Vencido':'')+'</p>'+(l>=b.level?btn('boss','Combatir',b.id,'primary full')+(B.eligibleTeam(state,a,b).length>=2?btn('teamBoss','Combate por equipos',b.id,'full'):''):'<small>🔒 Bloqueado</small>'))).join('');}
 function renderBattle(explanation='',answered=null){if(!battle)return;let b=B.bosses.find(x=>x.id===battle.id),a=B.actor(state,battle);let html='<div class="battle-affinity">'+esc(B.stats(a).afinidad)+' · '+esc(B.stats(a).especialidad)+'</div><div class="battle-stage"><div class="battle-side"><div class="battle-portrait pet">'+petArt(a)+'</div><strong>'+esc(a?.name||'CURIMON')+'</strong><small>Vida de combate '+battle.hp+'/'+battle.maxHp+'</small>'+meter(100*battle.hp/battle.maxHp)+'</div><div class="battle-vs" aria-hidden="true">VS</div><div class="battle-side enemy"><div class="battle-portrait guardian" aria-hidden="true">'+b.icon+'</div><strong>'+esc(b.name)+'</strong><small>Vida rival '+battle.enemy+'/'+battle.enemyMax+'</small>'+meter(100*battle.enemy/battle.enemyMax)+'</div></div><p class="info">'+esc(battle.log)+'</p>'+(explanation?'<p>'+esc(explanation)+'</p>'+answerDetails(answered):'');if(battle.team)html+='<div class="team-roster">'+battle.team.map((m,i)=>{const a=state.pets.find(p=>p.id===m.id);return '<div><small>'+esc(a?.name||'Criatura')+' · '+m.hp+'/'+m.maxHp+'</small>'+(!battle.done&&i!==battle.member&&m.hp>0?btn('teamSwitch','Relevo',i,'soft'):'')+'</div>';}).join('')+'</div>';if(!battle.done)html+=(B.enemyIntent(battle)==='charge'?'<p class="notice">⚠️ El guardián prepara una carga. Defender puede bloquearla.</p>':'')+'<p>Turno '+(battle.round+1)+'/25</p><div class="actions">'+btn('battleAction','⚔️ Atacar','attack','primary')+btn('battleAction','🛡️ Defender','guard')+btn('battleAction','💚 Curar','heal')+(battle.specialCharge>=2?btn('battleAction','✨ '+B.specialSkill(state,battle).name,'special','primary'):'<small>Especial: '+(battle.specialCharge||0)+'/2</small>')+'</div>';html+=btn('battleExit',battle.done?'Terminar':'Abandonar','','full');open(battle.done?(battle.win?'¡Victoria!':'Fin del combate'):'Arena',html);}
 
 function bankOverview(){const bank=E.bank(state);return '<details class="panel"><summary>📊 Banco de preguntas por curso y materia</summary><p class="muted">Actividades disponibles, sin contar las retiradas de la progresión.</p>'+R.schoolYears.map(course=>{const pool=bank.filter(q=>q.course===course&&!q.retiredForProgression),counts=new Map(A.coverage(bank,course).map(m=>[m.name,m.count]));for(const q of pool){const area=A.displayArea(q);if(!counts.has(area))counts.set(area,pool.filter(x=>A.displayArea(x)===area).length);}return '<details><summary>'+esc(course)+' · '+pool.length+' preguntas</summary>'+[...counts].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([name,n])=>'<div class="list-item"><div class="row"><strong>'+esc(name)+'</strong><span>'+n+'</span></div></div>').join('')+'</details>';}).join('')+'</details>';}
