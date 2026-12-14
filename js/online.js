@@ -25,19 +25,19 @@ const key=p=>JSON.stringify(cleanPet(p));
 export function onlineGame(game){
  const enabled=cfg.enabled===true&&!!cfg.projectId;
  let duel=null;
- let connection,service,user,node,busy=false,signing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
+ let connection,service,user,node,busy=false,signing=false,syncing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
  const btn=(id,label)=>'<button type="button" class="full" data-spark="'+id+'">'+label+'</button>';
  function render(){
   if(!node?.isConnected)return;
   if(!enabled){node.innerHTML='<p>La copia en línea está en pruebas. Puedes seguir jugando sin conexión.</p>';return}
-  if(busy||signing){node.innerHTML='<p role="status">Conectando…</p>';return}
+  if(busy||signing||syncing){node.innerHTML='<p role="status">'+(syncing?'Sincronizando criaturas y XP…':'Conectando…')+'</p>';return}
   const info='<p role="status">'+safe(message)+'</p>';
-  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+btn('sync','Sincronizar ahora')+btn('logout','Cerrar sesión')+(cfg.duelsEnabled&&ready?'<section class="panel" data-spark-duels aria-label="Duelos en línea"></section>':''):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar')))+info;
+  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+btn('sync','Sincronizar ahora')+info+btn('logout','Cerrar sesión')+(cfg.duelsEnabled&&ready?'<section class="panel" data-spark-duels aria-label="Duelos en línea"></section>':''):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar'))+info);
   const arena=node.querySelector('[data-spark-duels]');
   if(arena&&service&&user){duel??=mountDuelFeature({...service,game});duel.mount(arena);}
  }
  const pets=(s,uid)=>s.f.collection(s.db,'curimonAccounts',uid,'pets');
- async function pull(s,current,token){
+ async function pull(s,current,token,{manual=false}={}){
   if(!game.canLink(current.uid)){message='Esta partida está vinculada a otra cuenta. Exporta una copia antes de cambiarla.';await s.a.signOut(s.auth);return}
   if(!navigator.onLine){message='Sin conexión. No se ha modificado la partida.';render();return}
   ready=false;busy=true;render();
@@ -52,8 +52,9 @@ export function onlineGame(game){
    await game.restore(current.uid,raw,game.owner()!==current.uid);
    if(token!==epoch||user?.uid!==current.uid)return;
    ready=true;dirty=true;message='';
+   return true;
   }catch{message='No se pudo recuperar la copia. Tu partida local sigue disponible.'}
-  finally{if(token===epoch){busy=false;render();void flush()}}
+  finally{if(token===epoch){busy=false;render();if(!manual)void flush()}}
  }
  async function connect(){
   if(!enabled)return;
@@ -77,8 +78,8 @@ export function onlineGame(game){
   if(saving||!service||!dirty||!ready||!user||busy||!navigator.onLine)return saving;
   const owner=user.uid, token=epoch, s=service;dirty=false;
   let all;
-  try{all=game.snapshot().pets.map(cleanPet)}catch{message='No se pudo copiar alguna criatura. La partida local sigue guardada.';render();return}
-  if(new Set([...saved.keys(),...all.map(p=>p.id)]).size>maxPets){message='La colección supera el límite de copia en línea. La partida local sigue guardada.';render();return}
+  try{all=game.snapshot().pets.map(cleanPet)}catch{message='No se pudo copiar alguna criatura. La partida local sigue guardada.';render();return false}
+  if(new Set([...saved.keys(),...all.map(p=>p.id)]).size>maxPets){message='La colección supera el límite de copia en línea. La partida local sigue guardada.';render();return false}
   const pending=all.filter(p=>saved.get(p.id)!==key(p));
   if(!pending.length)return;
   saving=s.f.runTransaction(s.db,async tx=>{
@@ -86,12 +87,12 @@ export function onlineGame(game){
    const docs=await Promise.all(refs.map(ref=>tx.get(ref)));
    if(epoch!==token||user?.uid!==owner)throw Error('Cuenta cambiada.');
    for(let i=0;i<refs.length;i++){const old=docs[i].data(),next=mergePet(old,pending[i]);if(!old||key(old)!==key(next))tx.set(refs[i],next)}
-  }).then(()=>{if(epoch===token){for(const p of pending)saved.set(p.id,key(p));message='Copia en línea actualizada.';render()}}).catch(()=>{if(epoch===token){dirty=true;message='La copia en línea sigue pendiente. La partida local está guardada.';render()}}).finally(()=>{saving=null});
+  }).then(()=>{if(epoch===token){for(const p of pending)saved.set(p.id,key(p));message='Copia en línea actualizada.';render();return true}return false}).catch(()=>{if(epoch===token){dirty=true;message='La copia en línea sigue pendiente. La partida local está guardada.';render()}return false}).finally(()=>{saving=null});
   return saving;
  }
  function changed(){if(enabled)dirty=true}
  async function click(e){
-  const action=e.target.closest('[data-spark]')?.dataset.spark;if(!action||busy||signing)return;
+  const action=e.target.closest('[data-spark]')?.dataset.spark;if(!action||busy||signing||syncing)return;
   if(action==='retry'){void connect();return}
   if(!service)return;
   try{
@@ -100,10 +101,22 @@ export function onlineGame(game){
     const provider=new service.a.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
     await service.a.signInWithPopup(service.auth,provider);
    }
-   if(action==='sync'&&user)await pull(service,user,epoch);
+   if(action==='sync'&&user){
+    const token=epoch;
+    syncing=true;render();
+    if(await pull(service,user,token,{manual:true})&&token===epoch){
+     if(!navigator.onLine)message='Se ha perdido la conexión. Tu partida local sigue guardada.';
+     else{
+      const result=await flush();
+      if(token===epoch&&result===undefined)message=game.snapshot().pets.length
+       ?'Tu copia en línea ya está al día.'
+       :'Aún no tienes ningún Curimon para copiar. Empieza tu aventura para conseguir el primero.';
+     }
+    }
+   }
    if(action==='logout'){const pending=flush();if(pending)await pending;await service.a.signOut(service.auth);message='Sesión cerrada. La partida se conserva en este dispositivo.'}
-  }catch{message='No se pudo completar la acción. Comprueba la conexión y permite las ventanas emergentes.'}
-  finally{signing=false;render()}
+  }catch{message=action==='sync'?'No se pudo sincronizar. Tu partida local sigue guardada.':'No se pudo completar la acción. Comprueba la conexión y permite las ventanas emergentes.'}
+  finally{signing=false;syncing=false;render()}
  }
  function mount(next){if(!next||node===next)return;node=next;node.addEventListener('click',click);render();if(enabled)void connect()}
  if(enabled){
