@@ -78,6 +78,38 @@ try{
  await assertFails(setDoc(petRef(a),{...pet,xp:50}));
  await assertFails(setDoc(petRef(a),{...pet,email:'nunca-en-firestore@example.test'}));
  console.log('Firestore: cuenta propia recupera y otras cuentas no tienen acceso.');
+
+ const promoData={code:'CURIMON2.0',coins:500,device:'emulator-device',claimedAt:serverTimestamp()};
+ async function expectPermissionDenied(operation,label){
+  try{await operation;}catch(error){
+   assert.equal(error.code,'permission-denied',label+': se esperaba permission-denied; recibido '+error.code+' '+error.message);
+   assert.doesNotMatch(error.message,/maximum of 1000 expressions/i,label+': agotamiento del presupuesto de reglas');
+   return;
+  }
+  assert.fail(label+': la operación debería haberse rechazado');
+ }
+ const promoRef=db=>doc(db,'curimonAccounts','alice','promoClaims','CURIMON2_0');
+ await assertSucceeds(setDoc(promoRef(a),promoData));
+ assert.equal((await assertSucceeds(getDocFromServer(promoRef(a)))).data().coins,500);
+ await expectPermissionDenied(getDocFromServer(promoRef(b)),'lectura de promo ajena');
+ await expectPermissionDenied(getDocsFromServer(collection(a,'curimonAccounts','alice','promoClaims')),'listado de promociones');
+ await expectPermissionDenied(updateDoc(promoRef(a),{coins:999}),'modificación de promo');
+ await expectPermissionDenied(deleteDoc(promoRef(a)),'borrado de promo');
+ const promoCases=[
+  ['promo-id','OTHER',{...promoData}],
+  ['promo-code','CURIMON2_0',{...promoData,code:'CURIMON1.0'}],
+  ['promo-coins','CURIMON2_0',{...promoData,coins:499}],
+  ['promo-device-empty','CURIMON2_0',{...promoData,device:''}],
+  ['promo-device-long','CURIMON2_0',{...promoData,device:'x'.repeat(81)}],
+  ['promo-time','CURIMON2_0',{...promoData,claimedAt:Timestamp.fromMillis(Date.now()-10000)}]
+ ];
+ for(const [uid,id,data] of promoCases){
+  const db=env.authenticatedContext(uid,google).firestore();
+  await expectPermissionDenied(setDoc(doc(db,'curimonAccounts',uid,'promoClaims',id),data),'alta promo inválida '+uid);
+ }
+ const promoOtherProvider=env.authenticatedContext('promo-provider',{...google,firebase:{sign_in_provider:'password'}}).firestore();
+ await expectPermissionDenied(setDoc(doc(promoOtherProvider,'curimonAccounts','promo-provider','promoClaims','CURIMON2_0'),promoData),'promo sin Google verificado');
+ console.log('Firestore: promoClaims valida código, importe, dispositivo, timestamp y privacidad; rechazos permission-denied.');
  const t=env.authenticatedContext('trainingPlayer',google).firestore();
  const u=env.authenticatedContext('rivalPlayer',google).firestore();
  const makePet=(db,uid,id,xp,evolutions=[])=>setDoc(doc(db,'curimonAccounts',uid,'pets',id),{...pet,id,xp,evolutions});
