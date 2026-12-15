@@ -290,13 +290,47 @@ service cloud.firestore {
           (request.auth.uid == old.guest && next.guestAck == true && next.diff(old).affectedKeys().hasOnly(['guestAck'])));
       }
       function play(old,next) {
-        return duelMember(old) && (duelV3(old) ?
-          (ack(old,next) || exitV3(old,next) || (duelLive(old) && (
-            confirmReady(old,next) ||
-            (old.guest != '' && old.outcome == '' && (duelAbandon(old,next) ||
-              (duelActive(old) && request.time >= duelV3Deadline(old) && duelV3Settle(code,old,next))))))) :
-          (ack(old,next) || (duelActive(old) && (request.time >= duelDeadline(old,old.processed) ?
-            duelSettle(code,old,next) : duelAbandon(old,next)))));
+        return duelMember(old) &&
+          (
+            (
+              duelV3(old) &&
+              (
+                ack(old,next) ||
+                exitV3(old,next) ||
+                (
+                  duelLive(old) &&
+                  (
+                    confirmReady(old,next) ||
+                    (
+                      old.guest != '' && old.outcome == '' &&
+                      (
+                        duelAbandon(old,next) ||
+                        (
+                          duelActive(old) &&
+                          request.time >= duelV3Deadline(old) &&
+                          duelV3Settle(code,old,next)
+                        )
+                      )
+                    )
+                  )
+                )
+              )
+            ) ||
+            (
+              !duelV3(old) &&
+              (
+                ack(old,next) ||
+                (
+                  duelActive(old) &&
+                  (
+                    request.time >= duelDeadline(old,old.processed)
+                    ? duelSettle(code,old,next)
+                    : duelAbandon(old,next)
+                  )
+                )
+              )
+            )
+          );
       }
       allow get: if duelMember(resource.data) && (duelV3(resource.data) || duelLive(resource.data));
       allow list: if false;
