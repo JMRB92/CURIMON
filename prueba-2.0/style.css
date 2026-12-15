@@ -141,3 +141,5 @@ button.is-selected,button[aria-pressed="true"],#nav button[aria-current="page"]{
 .inventory-categories button{flex:1 1 43%;max-width:230px}
 
 .store-headgear{display:inline-block;width:clamp(58px,18vw,82px);height:45px}.store-headgear svg{display:block;width:100%;height:100%}
+
+.wardrobe-categories{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wardrobe-categories button{min-width:0;padding:7px 5px}

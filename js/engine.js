@@ -1,10 +1,10 @@
-import {decorZone} from './customization.js?v=habitacion';
+import {decorZone,wearableSlot} from './customization.js?v=vestuario';
 import {displayArea} from './academy.js';
 import {INCUBATION_TARGET,incubationQuestions} from './incubation.js';
 import * as G from './goals.js';
 import * as M from './mastery.js';
 import * as R from './evolution.js';
-import {speciesFor,species} from './species.js';import {families,needs,items,stages,worlds,missions,subjects,courses,affinityMap,games} from './catalog.js?v=habitacion';import {content} from './content.js';
+import {speciesFor,species} from './species.js';import {families,needs,items,stages,worlds,missions,subjects,courses,affinityMap,games} from './catalog.js?v=vestuario';import {content} from './content.js';
 export const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clamp=n=>Math.min(100,Math.max(0,Number(n)||0));export const freshNeeds=()=>Object.fromEntries(Object.keys(needs).map(k=>[k,100]));
 export const fresh=()=>({schema:2,progressionVersion:2,profile:{name:'',course:'Cultura general',subjects:[],difficulty:1},settings:{mode:'daily',configured:false,paused:false,pending:null,days:[0,6],start:0,end:24,minutes:10},coins:0,pets:[],active:null,inventory:{},discoveries:{},learning:{},claimed:[],stats:{cares:0,games:0,worldVisits:0,hatched:0,discoveries:0},visited:[],teacher:{groups:[],questions:[],assignments:[],completed:[]},last:Date.now(),sessionSeconds:0,day:new Date().toDateString()});
@@ -30,19 +30,29 @@ export const missionRows=s=>{const counts=G.academicCounts(s),claimed=new Set(s.
 export const bank=s=>s.teacher.questions.length?[...content,...s.teacher.questions]:content;
 export function pick(s,{subject,type,exclude=[],care=false,item=null,area=null,gate=false,actor=null,challenge=false,topic=null,excludeConcepts=[],xpQuiz=false}={}){const p=actor||pet(s),l=level(p),excluded=new Set(exclude),concepts=new Set(excludeConcepts);let pool=bank(s).filter(q=>R.allowed(q,l)&&!excluded.has(q.id)&&!concepts.has(M.conceptKey(q))&&(!xpQuiz||!xpQuestionMissed(s,q))&&(!subject||q.subject===subject)&&(!type||q.type===type)&&(!area||displayArea(q)===area||q.area===area)&&(!topic||q.topic===topic)&&(!challenge||['choice','boolean','number','text','order','match','multi'].includes(q.type)));if(!pool.length)return undefined;if(gate){const records=p?.gateTopics?.[l]||[];const unused=pool.filter(q=>!records.some(r=>r.key===M.conceptKey(q)));if(unused.length)pool=unused;const subjectsUsed=new Set(records.map(r=>r.subject));const other=pool.filter(q=>!subjectsUsed.has(q.subject));if(other.length&&subjectsUsed.size<M.requiredSubjects(l))pool=other;}if(challenge){const fresh=pool.filter(q=>!s.challengeBonuses?.[M.conceptKey(q)]&&(!s.learning[q.id]?.lastReward||Date.now()-s.learning[q.id].lastReward>=86400000));if(fresh.length)pool=fresh;}if(item){const day=R.dayKey(Date.now());pool=pool.filter(q=>s.learning[q.id]?.careAttemptDay!==day&&s.learning[q.id]?.careRewards?.[item]!==day);if(!pool.length)return undefined;const tier=R.careDifficulty(item);if(tier){const distance=Math.min(...pool.map(q=>Math.abs((q.difficulty||1)-tier)));pool=pool.filter(q=>Math.abs((q.difficulty||1)-tier)===distance);}}let eligible=pool.filter(q=>!s.learning[q.id]?.lastReward||Date.now()-s.learning[q.id].lastReward>=86400000);if(eligible.length)pool=eligible;if(!subject&&!area){const groupOf=gate?q=>q.subject:displayArea;const groups=[...new Set(pool.map(groupOf))];const chosen=groups[Math.floor(Math.random()*groups.length)];pool=pool.filter(q=>groupOf(q)===chosen);}const now=Date.now(),desired=M.desiredDifficulty(s,p);const preferred=pool.filter(q=>!s.learning[q.id]||s.learning[q.id].due<=now);if(preferred.length)pool=preferred;const grouped=new Map(),day=R.dayKey(now);for(const q of pool){const key=M.conceptKey(q),t=s.learning[q.id],history=p?.academic?.[key];let score=M.questionScore(q,t,now)+Math.abs((q.difficulty||1)-desired)*1.3+(history?.last===day?2:0)+Math.min(2,history?.correct||0)*.35;const prev=grouped.get(key);if(!prev||score<prev.score||score===prev.score&&Math.random()<.5)grouped.set(key,{q,score});}let bestScore=Infinity;for(const v of grouped.values())bestScore=Math.min(bestScore,v.score);const best=[...grouped.values()].filter(v=>v.score<=bestScore+.7);return best[Math.floor(Math.random()*best.length)]?.q;}
 export function reward(s,p,q,context){discover(s,q);const r=s.learning[q.id]||(s.learning[q.id]={attempts:1,correct:1,streak:1,due:Date.now()});if(!R.dayActive(s.settings,Date.now()))return 'Visita de descanso: aprendizaje sin recompensas.';if(!p||p.reserve)return 'Activa una criatura para obtener recompensas.';if(context.kind==='egg'&&p.egg){p.incubated??=[];if(p.incubated.includes(q.id)||!incubationQuestions.some(x=>x.id===q.id))return 'Elige otra actividad.';p.incubated.push(q.id);p.cracks++;if(p.cracks>=INCUBATION_TARGET){p.egg=false;p.xp=0;s.stats.hatched++;return '¡Ha nacido '+p.name+'!';}return 'Huevo: '+p.cracks+'/'+INCUBATION_TARGET+' aciertos';}if(p.egg)return 'Incuba primero el huevo.';if(p.hibernating)return 'Aprueba el examen para revivir a tu criatura.';if(context.kind==='gate'){if(!R.gateReady(p)||p.needs.health<60)return 'Necesitas experiencia y al menos 60 de vida.';let l=level(p);p.gateAnswers??={};let a=p.gateAnswers[l]??=[];if(!a.includes(q.id)&&R.allowed(q,l)){a.push(q.id);M.gateRecord(p,l,q);}if(a.length>=R.gateCount(l)&&M.gatesSatisfied(p,l)){p.evolutions??=[];p.evolutions.push(l);let spec=R.specialization(p);p.branch=spec.route;p.specialization=spec.subject;const bonusCoins=rewardLevelAdvance(s,p,l);return '¡Evolución desbloqueada! Nivel '+level(p)+(bonusCoins?' · +'+bonusCoins+' CURICOINS':'');}return 'Misión evolutiva '+a.length+'/'+R.gateCount(l)+' · '+M.gateSubjects(p,l)+'/'+M.requiredSubjects(l)+' materias · '+(p.gateTopics?.[l]||[]).length+'/'+M.gateTopicMinimum(l)+' conceptos';}if(!R.allowed(q,level(p)))return context.kind==='review'&&R.canReview(q,level(p))?'Repaso de un curso anterior registrado. No concede XP ni monedas.':'Práctica de otro nivel: sin recompensa.';let eligible=!r.lastReward||Date.now()-r.lastReward>=86400000;let v=R.rewardFor(q);let msg='Repaso sin XP ni monedas.';if(eligible){r.lastReward=Date.now();const coins=['learn','challenge','review'].includes(context.kind)?v.coins:0;let bonus=0;if(context.kind==='challenge'&&context.firstAttempt===true&&!R.needsBelowXpMinimum(p).length){s.challengeBonuses??={};const key=M.conceptKey(q);if(!s.challengeBonuses[key]){const l=level(p);bonus=l>=81?80:l>=61?60:l>=41?30:l>=16?20:10;s.challengeBonuses[key]=true;s.stats.challengeConcepts=Object.keys(s.challengeBonuses).length;}}const beforeXP=p.xp,beforeCoins=s.coins;const levelMsg=gain(s,p,v.xp+bonus,coins,q.subject);const earnedXP=p.xp-beforeXP,earnedCoins=s.coins-beforeCoins;msg='+'+earnedXP+' XP'+(earnedCoins?' · +'+earnedCoins+' CURICOINS':'')+(bonus&&earnedXP>=v.xp+bonus?' · '+bonus+' XP extra por concepto demostrado sin pistas.':'')+(R.needsBelowXpMinimum(p).length?' · Sube alimentación, hidratación y felicidad al '+R.xpNeedMinimum(level(p))+' % para ganar XP.':earnedXP<v.xp+bonus?' · Límite de evolución alcanzado.':'')+(levelMsg?' '+levelMsg:'');}if(context.kind==='care'){let i=items.find(x=>x.id===context.item);if(!i||!R.careRules[i.id])return msg;p.careProgress??={};let key=i.id;let a=p.careProgress[key]??=[];r.careRewards??={};const day=R.dayKey(Date.now());if(r.careRewards[key]===day)return msg+' · Ya has utilizado este reto para este recurso hoy.';if(!a.includes(q.id)){r.careRewards[key]=day;a.push(q.id);if(a.length>=i.tasks){s.inventory[key]=(s.inventory[key]||0)+1;p.careProgress[key]=[];context.earned=true;const before=p.needs[i.need];const used=useItem(s,p,key);msg=(used?i.name+' aplicado: +'+(p.needs[i.need]-before)+' de '+needs[i.need].name.toLowerCase()+'. ':i.name+' guardado en la mochila. ')+msg;}else msg=i.name+': '+a.length+'/'+i.tasks+' aciertos. '+msg;}}if(context.kind==='assignment'&&!s.teacher.completed.includes(context.id))s.teacher.completed.push(context.id);return msg;}
-export function wearableOwner(s,id){return s.pets.find(creature=>!creature.egg&&creature.clothes===id)||null;}
+export const equippedWearables=creature=>creature?.egg?[]:
+ Array.isArray(creature?.outfit)?creature.outfit:creature?.clothes?[creature.clothes]:[];
+function saveOutfit(creature,ids){
+ creature.outfit=ids;
+ // Keep the old field as a mirror for existing exports and older clients.
+ creature.clothes=ids[0]||null;
+}
+export function wearableOwner(s,id){return s.pets.find(creature=>equippedWearables(creature).includes(id))||null;}
 export function equipWearable(s,id,petId){
  const i=items.find(x=>x.id===id&&x.type==='clothes');
  const creature=s.pets.find(x=>x.id===petId&&!x.egg);
  if(!i||!creature||!(s.inventory[id]>0))return false;
  const owner=wearableOwner(s,id);
  if(owner&&owner!==creature)return false;
- creature.clothes=id;return true;
+ const slot=wearableSlot(id);
+ saveOutfit(creature,[...equippedWearables(creature).filter(old=>wearableSlot(old)!==slot),id]);
+ return true;
 }
 export function unequipWearable(s,id){
  const owner=wearableOwner(s,id);
  if(!owner)return false;
- owner.clothes=null;return true;
+ saveOutfit(owner,equippedWearables(owner).filter(old=>old!==id));
+ return true;
 }
 export function roomDecorations(creature,zone){
  const ids=Array.isArray(creature?.roomItems)?creature.roomItems:(creature?.decor?[creature.decor]:[]);
@@ -91,10 +101,16 @@ function reconcileWearables(s){
  const first=s.pets.find(pet=>pet.id===s.active);
  for(const id of ids)if(Object.hasOwn(s.inventory,id))s.inventory[id]=s.inventory[id]>0?1:0;
  for(const creature of [...(first?[first]:[]),...s.pets.filter(pet=>pet!==first)]){
-  const id=creature.clothes;
-  if(!id)continue;
-  if(creature.egg||!ids.has(id)||!(s.inventory[id]>0)||worn.has(id)){creature.clothes=null;continue;}
-  worn.add(id);
+   const slots=new Set(),valid=[];
+   for(const id of equippedWearables(creature)){
+    if(typeof id!=='string'||!ids.has(id)||!(s.inventory[id]>0)||worn.has(id))continue;
+    const slot=wearableSlot(id);
+    if(slots.has(slot))continue;
+    valid.push(id);worn.add(id);slots.add(slot);
+   }
+   // Keep old saves lazy until they actually have an outfit, including explicit removals.
+   if(valid.length||Array.isArray(creature.outfit))saveOutfit(creature,valid);
+   else creature.clothes=null;
  }
 }
 export function useItem(s,p,id){const i=items.find(x=>x.id===id);if(!p||p.egg||p.reserve||!i||!(s.inventory[id]>0))return false;if(i.type==='care'){if(!R.dayActive(s.settings,Date.now())||p.hibernating||p.needs[i.need]>=100)return false;p.needs[i.need]=clamp(p.needs[i.need]+i.value);s.inventory[id]--;s.stats.cares++;}else if(i.type==='clothes')return equipWearable(s,id,p.id);else if(i.type==='decor')return placeDecor(s,id,p.id);return true;}

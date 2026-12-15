@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
 import {items,families} from '../js/catalog.js';
-import {headgearIds,headgearSkin} from '../js/customization.js';
-import {creatureArt} from '../js/art.js';
+import {headgearIds,headgearSkin,wearableSlot,glassesStyles,audioStyles} from '../js/customization.js';
+import {creatureArt,headgearThumbnail} from '../js/art.js';
 
 function setup(){
  const s=E.fresh();E.setSchedule(s,'daily');s.coins=600;
@@ -46,4 +46,38 @@ test('cada gorrito tiene SVG propio sobre el Curimon nacido, no sobre un huevo',
  assert.equal(new Set(rendered).size,10);
  const egg={...a,egg:true};
  assert.equal(creatureArt(egg,family,1,'Huevo','',headgearIds[0]),creatureArt(egg,family,1,'Huevo',''));
+});
+
+test('un gorro, unas gafas y unos auriculares se conservan juntos al guardar y cambiar una pieza',()=>{
+ let {s,a,b}=setup();
+ s.inventory.cap=1;a.clothes='cap'; // save from before outfits
+ s=E.normalize(JSON.parse(JSON.stringify(s)));
+ a=s.pets.find(x=>x.id===a.id);
+ assert.deepEqual(E.equippedWearables(a),['cap']);
+ for(const id of ['round-glasses','gaming-headphones','ski-goggles','bike-helmet']){
+  assert.ok(E.buy(s,id));assert.ok(E.equipWearable(s,id,a.id));
+  assert.equal(E.equipWearable(s,id,b.id),false);
+ }
+ s=E.normalize(JSON.parse(JSON.stringify(s)));a=s.pets.find(x=>x.id===a.id);
+ assert.deepEqual(E.equippedWearables(a),['cap','ski-goggles','bike-helmet']);
+ assert.equal(E.wearableOwner(s,'round-glasses'),null);
+ assert.equal(s.inventory['round-glasses'],1);
+ assert.ok(E.equipWearable(s,'round-glasses',b.id));
+ const family=families.find(x=>x.id===a.family);
+ const rendered=creatureArt(a,family,1,'Cría','','',E.equippedWearables(a).map(id=>({id:headgearSkin(id)})));
+ for(const id of ['cap','ski-goggles','bike-helmet'])assert.ok(rendered.includes('data-headgear="'+id+'"'));
+ assert.ok(E.unequipWearable(s,'ski-goggles'));
+ assert.deepEqual(E.equippedWearables(a),['cap','bike-helmet']);
+});
+test('hay cuatro gafas y cuatro cascos o auriculares nuevos, todos con dibujo propio',()=>{
+ for(const [styles,slot] of [[glassesStyles,'eyes'],[audioStyles,'audio']]){
+  assert.equal(Object.keys(styles).length,4);
+  const pictures=Object.keys(styles).map(id=>{
+   assert.equal(items.filter(x=>x.id===id&&x.type==='clothes').length,1);
+   assert.equal(wearableSlot(id),slot);
+   return headgearThumbnail(id);
+  });
+  assert.equal(new Set(pictures).size,4);
+  assert.ok(pictures.every(x=>x.startsWith('<svg')));
+ }
 });

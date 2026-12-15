@@ -90,7 +90,7 @@ try{
   const fitted=await browser.newContext({viewport:{width:360,height:720}});
   const profile=E.fresh();E.setSchedule(profile,'daily');
   const bit=E.addEgg(profile,'tech','tech-0');Object.assign(bit,{egg:false,name:'Bit',clothes:'headphones'});
-  for(const id of ['headphones','sunglasses','helmet','mask'])profile.inventory[id]=1;
+  for(const id of ['headphones','sunglasses','helmet','mask','beanie','rose-glasses','gaming-headphones'])profile.inventory[id]=1;
   const key=preview?'curimon2_preview_evolution_v2':'curimon_evolution_v2';
   await fitted.addInitScript(({key,profile})=>{
    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(profile));
@@ -108,25 +108,42 @@ try{
    await mobile.locator('.sprite-body').first().evaluate(node=>node.closest('svg').parentElement.classList.add('fit-capture'));
    await mobile.locator('.fit-capture').screenshot({path:'/tmp/curimon-bit-auriculares.png'});
   }
-  for(const [id,title,zone] of [['sunglasses','Gafas de sol','eyes'],['helmet','Casco','shell'],['mask','Máscara de carnaval','eyes']]){
+  for(const [id,title,zone,tab] of [
+   ['beanie','Gorro de lana',null,'Gorros'],['sunglasses','Gafas de sol','eyes','Gafas'],
+   ['rose-glasses','Gafas de corazón','eyes','Gafas'],['gaming-headphones','Auriculares gamer','ears','Cascos y auriculares'],
+   ['helmet','Casco','shell','Cascos y auriculares'],['mask','Máscara de carnaval','eyes','Gafas']]){
    await mobile.locator('#nav [data-id="shop"]').click();
    await mobile.getByRole('button',{name:'Mochila',exact:true}).click();
    await mobile.getByRole('button',{name:'Complementos',exact:true}).click();
+   const category=mobile.getByRole('button',{name:tab,exact:true});await category.click();
+   assert.equal(await category.getAttribute('aria-pressed'),'true');
    const target=mobile.locator('.tile').filter({has:mobile.getByRole('heading',{name:title,exact:true})});
    assert.equal(await target.locator('.store-headgear svg').count(),1);
    await target.getByRole('button',{name:'Equipar',exact:true}).click();
    await mobile.getByRole('button',{name:'Confirmar',exact:true}).click();
    await mobile.locator('#nav [data-id="creature"]').click();
-   assert.equal(await piece(id).getAttribute('data-fit-zone'),zone);
+   assert.equal(await piece(id==='beanie'?'wool-beanie':id).getAttribute('data-fit-zone'),zone);
+   assert.ok(await piece('wool-beanie').isVisible());
+   if(id==='sunglasses')assert.ok(await piece('headphones').isVisible());
+   if(id==='rose-glasses')assert.equal(await piece('sunglasses').count(),0);
+   if(id==='gaming-headphones'){
+    assert.equal(await piece('headphones').count(),0);
+    assert.ok(await piece('rose-glasses').isVisible());
+   }
+   if(id==='helmet')assert.ok(await piece('rose-glasses').isVisible());
    if(zone==='eyes'){
     const bounds=await piece(id).locator('[data-fit-part="lens"]').evaluate(lens=>{const b=lens.getBBox();return {x:b.x,y:b.y,bottom:b.y+b.height,right:b.x+b.width}});
     assert.ok(bounds.x<74&&bounds.right>126&&bounds.y<96&&bounds.bottom>96);
    }
-   if(process.env.CURIMON_FIT_SCREENSHOT&&preview){
+   if(process.env.CURIMON_FIT_SCREENSHOT&&preview&&id!=='beanie'){
     await piece(id).evaluate(node=>node.closest('svg').parentElement.classList.add('fit-capture'));
     await mobile.locator('.fit-capture').screenshot({path:'/tmp/curimon-bit-'+id+'.png'});
    }
   }
+  await mobile.reload();
+  await mobile.getByRole('button',{name:'Continuar aventura',exact:true}).click();
+  await mobile.locator('#nav [data-id="creature"]').click();
+  for(const id of ['wool-beanie','helmet','mask'])await piece(id).waitFor();
   await fitted.close();
  }
  console.log('Tienda, Mochila e Inicio en Chromium: 10 sombreros, compra única, miniaturas, techo y suelo, colección y navegación.');

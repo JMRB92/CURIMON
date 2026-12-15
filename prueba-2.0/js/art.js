@@ -1,5 +1,6 @@
 // Original procedural vector sprites: independent silhouettes, no external assets.
 import {anatomy,speciesFor} from './species.js';
+import {glassesStyles,audioStyles} from './customization.js?v=vestuario';
 const shapes={nature:'<path d="M100 61Q65 15 79 15Q106 21 100 61M100 61Q137 16 151 29Q139 58 100 61" fill="#79be70"/>',tech:'<rect x="48" y="46" width="104" height="99" rx="25" fill="COLOR" stroke="EDGE" stroke-width="4"/><path d="M100 46V22" stroke="EDGE" stroke-width="5"/><circle cx="100" cy="19" r="8" fill="#ffe186"/>',mystery:'<path d="M45 75Q24 7 59 22L83 65M117 65L141 22Q176 7 155 75" fill="COLOR" stroke="EDGE" stroke-width="3"/>',fire:'<path d="M50 92Q28 65 64 42Q59 75 84 54Q102 21 96 10Q143 39 134 69Q152 62 159 43Q185 82 149 108" fill="#ff9e59" stroke="EDGE" stroke-width="3"/>',ancient:'<path d="M46 70L56 30H144L154 70L165 125H35Z" fill="#e9bd73" stroke="EDGE" stroke-width="3"/><path d="M56 45H144M49 60H151" stroke="#587d9e" stroke-width="8"/>',ocean:'<path d="M42 101Q8 74 9 121Q15 143 49 128M158 101Q194 74 191 121Q185 143 151 128" fill="COLOR" stroke="EDGE" stroke-width="3"/><path d="M82 61Q100 29 118 61" fill="#e1ffff" stroke="EDGE" stroke-width="3"/>',space:'<ellipse cx="100" cy="96" rx="90" ry="31" transform="rotate(-20 100 96)" fill="none" stroke="#f8d987" stroke-width="9"/><path d="M100 56L109 34L116 56" fill="#ffe186"/>',art:'<path d="M53 82Q25 37 60 40Q73 8 100 40Q135 8 145 45Q180 40 148 83" fill="COLOR" stroke="EDGE" stroke-width="3"/><circle cx="73" cy="46" r="9" fill="#ffcb58"/><circle cx="120" cy="43" r="8" fill="#79c9e8"/>',logic:'<path d="M100 15L169 75L150 145H50L31 75Z" fill="COLOR" stroke="EDGE" stroke-width="4"/><path d="M100 15V75L31 75M100 75L169 75" fill="none" stroke="EDGE" stroke-width="3"/>',sound:'<path d="M52 80Q20 11 43 23Q68 39 81 63M119 63Q137 25 159 23Q178 20 148 80" fill="COLOR" stroke="EDGE" stroke-width="3"/><path d="M29 63V40L44 36V57" fill="none" stroke="EDGE" stroke-width="4"/>',travel:'<path d="M44 74L53 40Q100 6 147 40L156 74Z" fill="#d5a866" stroke="EDGE" stroke-width="3"/><path d="M25 73H175" stroke="EDGE" stroke-width="9" stroke-linecap="round"/>',legend:'<path d="M53 84Q10 19 41 22L80 62M120 62L159 22Q190 19 147 84" fill="COLOR" stroke="EDGE" stroke-width="3"/><path d="M100 54L87 29L100 6L113 29Z" fill="#ffe7a0" stroke="EDGE" stroke-width="3"/>'};
 
 const headgearShapes={
@@ -15,7 +16,7 @@ const headgearShapes={
  ,'explorer-hat':'<path d="M66 56c3-24 15-37 34-37s31 13 34 37Z" fill="#d9b678" stroke="#765635" stroke-width="3"/><path d="M71 48q29 8 58 0l4 7q-33 10-66 0Z" fill="#8a6a40"/><path d="M67 54q33 7 66 0l22 10c-12 14-98 14-110 0Z" fill="#edd09b" stroke="#765635" stroke-width="3"/><circle cx="92" cy="35" r="2" fill="#866541"/><circle cx="108" cy="35" r="2" fill="#866541"/>'
 };
 // These items share the face coordinates used by the sprite, not the hat anchor.
-const fittedHeadgear=new Set(['sunglasses','headphones','helmet','mask']);
+const fittedHeadgear=new Set(['sunglasses','headphones','helmet','mask',...Object.keys(glassesStyles),...Object.keys(audioStyles)]);
 const headTop={nature:58,tech:64,mystery:57,fire:57,ancient:65,ocean:65,space:57,art:59,logic:56,sound:61,travel:62,legend:56};
 const headSide={nature:58,tech:58,mystery:56,fire:47,ancient:54,ocean:61,space:57,art:58,logic:55,sound:56,travel:56,legend:51};
 function fitHead(p,f,l){
@@ -29,19 +30,45 @@ function fitHead(p,f,l){
 function facePiece(id,{top,side}){
  // Eyes are fixed at x=74 and 126 in all species and stages.
  const left=100-side,right=100+side;
+ if(Object.hasOwn(glassesStyles,id)){
+  const [ink,frame,tint,cut]=glassesStyles[id];
+  const rim=`fill="${tint}" fill-opacity="${cut==='visor'?.82:.35}" stroke="${frame}" stroke-width="4" stroke-linejoin="round"`;
+  let lenses;
+  if(cut==='round')lenses=`<circle cx="74" cy="96" r="17" ${rim}/><circle cx="126" cy="96" r="17" ${rim}/>`;
+  else if(cut==='square')lenses=`<rect x="55" y="81" width="38" height="30" rx="8" ${rim}/><rect x="107" y="81" width="38" height="30" rx="8" ${rim}/>`;
+  else if(cut==='heart'){
+   const heart='M74 111C60 104 52 96 55 88Q61 76 74 87Q87 76 93 88C96 96 88 104 74 111Z';
+   lenses=`<path d="${heart}" ${rim}/><path d="${heart}" transform="translate(52 0)" ${rim}/>`;
+  }else lenses=`<path d="M53 85Q100 74 147 85l-4 18q-6 10-19 10h-11q-13-15-26 0H76q-13 0-19-10Z" ${rim}/>`;
+  return `<path d="M57 89L${left} 85M143 89L${right} 85M91 93q9-8 18 0" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>
+   <g data-fit-part="lens">${lenses}</g>
+   <path d="m62 91 8-7m43 7 8-7" stroke="white" opacity=".7" stroke-width="2.5" stroke-linecap="round"/>`;
+ }
+ const [audioInk,audioMid,audioLight,audioCut]=Object.hasOwn(audioStyles,id)?audioStyles[id]:['#212e4a','#6b8eb2','#51aeae','classic'];
+ if(audioCut==='buds'){
+  const bud=(x,flip)=>`<g transform="translate(${x} 99) scale(${flip} 1)" data-fit-part="earcup"><path d="M-8-7q4-6 11-2 5 3 2 10l-2 13q-1 4-6 2l1-15q-9 0-6-8Z" fill="${audioLight}" stroke="${audioInk}" stroke-width="2.5"/><path d="M-4-6h5" stroke="${audioMid}" stroke-width="2.5" stroke-linecap="round"/></g>`;
+  return bud(left,1)+bud(right,-1);
+ }
  if(id==='sunglasses')return `<path d="M56 87L${left} 84M144 87L${right} 84M91 91q9-7 18 0" fill="none" stroke="#293350" stroke-width="4" stroke-linecap="round"/>
  <path data-fit-part="lens" d="M53 85q21-8 40 0l-2 14q-2 14-17 14T54 101ZM107 85q19-8 40 0l-1 16q-5 12-20 12t-17-14Z" fill="#2c3d60" stroke="#1b2440" stroke-width="2.8" stroke-linejoin="round"/>
  <path d="m60 87 15-3-13 18-3-5Zm53 0 15-3-13 18-2-5Z" fill="#7fc7ec" opacity=".65"/>`;
  if(id==='mask')return `<path d="M56 89L${left} 87M144 89L${right} 87" fill="none" stroke="#70397f" stroke-width="3" stroke-linecap="round"/>
  <path fill-rule="evenodd" data-fit-part="lens" d="M51 83q20-10 37-1l12 9 12-9q17-9 37 1l-4 19q-12 21-35 4l-10-6-10 6q-23 17-35-4Zm10 5q14-7 27 9-12 13-25 3Zm78 0q-14-7-27 9 12 13 25 3Z" fill="#a457b9" stroke="#623475" stroke-width="2" stroke-linejoin="round"/>
  <path d="M97 91l3 5 3-5" fill="none" stroke="#ffdf94" stroke-width="2" stroke-linecap="round"/>`;
- if(id==='headphones'){
+ if(id==='headphones'||audioCut==='gaming'||audioCut==='sport'){
+  const sport=audioCut==='sport';
   const arch=`M${left} 92C${left} ${top+3} ${left+15} ${top-10} 100 ${top-10}S${right} ${top+3} ${right} 92`;
-  const cup=(x,mirror)=>`<g transform="translate(${x} 97) scale(${mirror} 1)" data-fit-part="earcup"><rect x="-7" y="-17" width="13" height="34" rx="6" fill="#30456b" stroke="#212e4a" stroke-width="3"/><rect x="-9" y="-13" width="8" height="26" rx="4" fill="#51aeae" stroke="#25536d" stroke-width="2"/><path d="M3-9v18" stroke="#93d8db" stroke-width="2" stroke-linecap="round"/></g>`;
-  return `<path data-fit-part="band" d="${arch}" fill="none" stroke="#212e4a" stroke-width="9" stroke-linecap="round"/><path d="${arch}" fill="none" stroke="#6b8eb2" stroke-width="4" stroke-linecap="round"/>${cup(left,1)}${cup(right,-1)}`;
+  const cup=(x,mirror)=>`<g transform="translate(${x} 97) scale(${mirror} 1)" data-fit-part="earcup"><rect x="-7" y="${sport?-12:-17}" width="13" height="${sport?24:34}" rx="${sport?7:6}" fill="${audioMid}" stroke="${audioInk}" stroke-width="3"/><rect x="-9" y="${sport?-8:-13}" width="8" height="${sport?16:26}" rx="4" fill="${audioLight}" stroke="${audioInk}" stroke-width="1.8"/></g>`;
+  const mic=audioCut==='gaming'?`<path d="M${right-1} 110q-5 17-28 15" fill="none" stroke="${audioInk}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${right-29}" cy="125" r="3.5" fill="${audioLight}" stroke="${audioInk}" stroke-width="1.5"/>`:'';
+  return `<path data-fit-part="band" d="${arch}" fill="none" stroke="${audioInk}" stroke-width="${sport?6:9}" stroke-linecap="round"/><path d="${arch}" fill="none" stroke="${audioMid}" stroke-width="${sport?2.5:4}" stroke-linecap="round"/>${cup(left,1)}${cup(right,-1)}${mic}`;
  }
+
  // Open-face helmet: shell wraps the sides; eyes, cheeks and mouth stay visible.
  const shell=`M${left-4} 103L${left-6} 85C${left-5} ${top-6} 73 ${top-13} 100 ${top-13}S${right+5} ${top-6} ${right+6} 85L${right+4} 103L${right-6} 101L${right-9} 82Q${right-22} 76 100 76Q${left+22} 76 ${left+9} 82L${left+6} 101Z`;
+ if(audioCut==='bike')return `<path data-fit-part="shell" d="${shell}" fill="${audioMid}" stroke="${audioInk}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M${left+5} 80Q100 65 ${right-5} 80Q137 86 100 82Q63 86 ${left+5} 80Z" fill="${audioLight}" stroke="${audioInk}" stroke-width="1.5"/>
+ <path d="M81 ${top+1}l-9 12m28-16v14m19-10 9 10" stroke="${audioInk}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M${left} 99l5 18m${2*side-5}-18-5 18" fill="none" stroke="${audioInk}" stroke-width="3" stroke-linecap="round"/>`;
  return `<path data-fit-part="shell" d="${shell}" fill="#f3bd55" stroke="#784c29" stroke-width="3" stroke-linejoin="round"/>
  <path d="M${left+2} 80Q100 ${Math.min(49,top-5)} ${right-2} 80Q100 68 ${left+2} 80Z" fill="#ffda7c"/>
  <path d="M96 ${top-11}h8l5 23H91Z" fill="#feeb9d"/><path d="M${left+7} 82Q100 68 ${right-7} 82" fill="none" stroke="#b37a35" stroke-width="3" stroke-linecap="round"/>
@@ -49,15 +76,15 @@ function facePiece(id,{top,side}){
 }
 
 export function headgearThumbnail(id){
- if(fittedHeadgear.has(id))return '<svg viewBox="22 38 156 85" focusable="false" aria-hidden="true">'+facePiece(id,{top:60,side:57})+'</svg>';
+ if(fittedHeadgear.has(id))return '<svg viewBox="17 36 166 94" focusable="false" aria-hidden="true">'+facePiece(id,{top:60,side:57})+'</svg>';
  if(!Object.hasOwn(headgearShapes,id))return '';
  return '<svg viewBox="17 -8 166 100" focusable="false" aria-hidden="true">'+headgearShapes[id]+'</svg>';
 }
-function renderHeadgear(id,p,f,l,icon){
+function renderHeadgear(id,p,f,l,icon,overShell=false){
  if(p.egg)return '';
  const fit=fitHead(p,f,l);
  if(fittedHeadgear.has(id)){
-  const zone=id==='headphones'?'ears':id==='helmet'?'shell':'eyes';
+  const zone=['helmet','bike-helmet'].includes(id)?'shell':id==='headphones'||Object.hasOwn(audioStyles,id)?'ears':'eyes';
   return '<g aria-hidden="true" data-headgear="'+id+'" data-fit-zone="'+zone+'">'+facePiece(id,fit)+'</g>';
  }
  if(!Object.hasOwn(headgearShapes,id)){
@@ -70,14 +97,25 @@ function renderHeadgear(id,p,f,l,icon){
    ['wizard','graduate'].includes(id)?[100,fit.top-8,43]:
    ['sports','kimono','coat','dress','shirt'].includes(id)?[100,133,48]:
    ['scarf','ribbon','medal','gem'].includes(id)?[100,128,34]:[127,133,23];
-  return `<text aria-hidden="true" data-accessory="fitted" x="${x}" y="${y}" font-size="${size}" text-anchor="middle" dominant-baseline="central">${glyph}</text>`;
+  return `<text aria-hidden="true" data-accessory="fitted" x="${x}" y="${y-(overShell&&['wizard','graduate','bow','flower','leaf','star'].includes(id)?10:0)}" font-size="${size}" text-anchor="middle" dominant-baseline="central">${glyph}</text>`;
  }
  const y=fit.top+2;
  const sx=l>=81?1.09:l>=41?1.05:1;
- return '<g aria-hidden="true" data-headgear="'+id+'" transform="translate(100 '+Math.max(-13,Math.min(11,y-63))+') scale('+sx+' 1) translate(-100 0)">'+headgearShapes[id]+'</g>';
+ return '<g aria-hidden="true" data-headgear="'+id+'" transform="translate(100 '+(Math.max(-13,Math.min(11,y-63))-(overShell?10:0))+') scale('+sx+' 1) translate(-100 0)">'+headgearShapes[id]+'</g>';
 }
 
-export function creatureArt(p,f,l,stage,accessory='',headgearId=''){const hat=renderHeadgear(headgearId,p,f,l,accessory);const c=f.color,e=f.accent;const substitute=s=>s.replaceAll('COLOR',c).replaceAll('EDGE',e);const mood=(p.sleep||p.hibernating)?'sleep':Math.min(...Object.values(p.needs||{}))<35?'sad':'happy';const branchColors={Ciencia:'#567cda',Tecnología:'#329ca6',Arte:'#c56ab4',Naturaleza:'#65a85e',Exploración:'#d49b43',Humanidades:'#9d72be',Deporte:'#e18957',Generalista:'#d6a649'};const branchColor=branchColors[p.branch]||'#f7cb63';const branchShapes={Ciencia:'<path d="M37 106 18 80 36 42 57 78Z M163 106 182 80 164 42 143 78Z" fill="#9db9fb"/>',Tecnología:'<path d="M21 88H52V145H29L13 127Z M179 88H148V145H171L187 127Z" fill="#8acbd1" stroke="#286c7a" stroke-width="3"/>',Arte:'<path d="M48 120Q-1 116 10 54Q40 29 62 76M152 120Q201 116 190 54Q160 29 138 76" fill="#e6a3d8" stroke="#a9539a" stroke-width="3"/>',Humanidades:'<path d="M46 69 14 43 23 115 56 141M154 69 186 43 177 115 144 141" fill="#c6a9ec" stroke="#7557a8" stroke-width="3"/>',Naturaleza:'<path d="M48 128Q-4 107 15 38Q68 57 48 128M152 128Q204 107 185 38Q132 57 152 128" fill="#8dcb84" stroke="#4b9061" stroke-width="3"/>',Exploración:'<path d="M46 118 4 88 17 51 58 79M154 118 196 88 183 51 142 79" fill="#e8b86c"/>',Deporte:'<path d="M48 112 7 125 23 77 48 88M152 112 193 125 177 77 152 88" fill="#f2a574" stroke="#a95335" stroke-width="3"/>',Generalista:'<path d="M48 122 10 82 40 56 59 86M152 122 190 82 160 56 141 86" fill="#f3d37e"/>'};const routeBody=l>=41?(branchShapes[p.branch]||branchShapes.Generalista):'';
+function outfitLayer(id){
+ if(['helmet','bike-helmet'].includes(id))return 1;
+ if(id==='headphones'||Object.hasOwn(audioStyles,id))return 2;
+ if(id==='sunglasses'||id==='mask'||Object.hasOwn(glassesStyles,id))return 4;
+ return Object.hasOwn(headgearShapes,id)||['wizard','graduate','bow','flower','star','leaf'].includes(id)?3:0;
+}
+export function creatureArt(p,f,l,stage,accessory='',headgearId='',outfit){
+ const selected=Array.isArray(outfit)?[...outfit]:[{id:headgearId,icon:accessory}];
+ const shell=selected.some(item=>outfitLayer(item.id)===1);
+ const hat=selected.sort((a,b)=>outfitLayer(a.id)-outfitLayer(b.id))
+  .map(({id,icon})=>renderHeadgear(id,p,f,l,icon,shell&&outfitLayer(id)===3)).join('');
+ const c=f.color,e=f.accent;const substitute=s=>s.replaceAll('COLOR',c).replaceAll('EDGE',e);const mood=(p.sleep||p.hibernating)?'sleep':Math.min(...Object.values(p.needs||{}))<35?'sad':'happy';const branchColors={Ciencia:'#567cda',Tecnología:'#329ca6',Arte:'#c56ab4',Naturaleza:'#65a85e',Exploración:'#d49b43',Humanidades:'#9d72be',Deporte:'#e18957',Generalista:'#d6a649'};const branchColor=branchColors[p.branch]||'#f7cb63';const branchShapes={Ciencia:'<path d="M37 106 18 80 36 42 57 78Z M163 106 182 80 164 42 143 78Z" fill="#9db9fb"/>',Tecnología:'<path d="M21 88H52V145H29L13 127Z M179 88H148V145H171L187 127Z" fill="#8acbd1" stroke="#286c7a" stroke-width="3"/>',Arte:'<path d="M48 120Q-1 116 10 54Q40 29 62 76M152 120Q201 116 190 54Q160 29 138 76" fill="#e6a3d8" stroke="#a9539a" stroke-width="3"/>',Humanidades:'<path d="M46 69 14 43 23 115 56 141M154 69 186 43 177 115 144 141" fill="#c6a9ec" stroke="#7557a8" stroke-width="3"/>',Naturaleza:'<path d="M48 128Q-4 107 15 38Q68 57 48 128M152 128Q204 107 185 38Q132 57 152 128" fill="#8dcb84" stroke="#4b9061" stroke-width="3"/>',Exploración:'<path d="M46 118 4 88 17 51 58 79M154 118 196 88 183 51 142 79" fill="#e8b86c"/>',Deporte:'<path d="M48 112 7 125 23 77 48 88M152 112 193 125 177 77 152 88" fill="#f2a574" stroke="#a95335" stroke-width="3"/>',Generalista:'<path d="M48 122 10 82 40 56 59 86M152 122 190 82 160 56 141 86" fill="#f3d37e"/>'};const routeBody=l>=41?(branchShapes[p.branch]||branchShapes.Generalista):'';
 const armor = evolvedArmor(f.id, l, c, e, branchColor);
 const branchMark=l>=21?`<g><circle cx="100" cy="132" r="15" fill="${branchColor}" stroke="white" stroke-width="2"/><path d="M100 121l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="white"/></g>`:'';const aura=l>=41?'<path d="M28 140 Q6 85 43 40 M172 140 Q194 85 157 40" stroke="'+branchColor+'" stroke-width="5" fill="none" opacity=".65" stroke-linecap="round"/>':'';const sigils={Ciencia:'✦',Tecnología:'⚙',Arte:'♫',Humanidades:'✒',Deporte:'⚡',Generalista:'✧',Naturaleza:'❋'};const glyph=l>=41?'<text x="100" y="137" text-anchor="middle" font-size="20" fill="white">'+(sigils[p.branch]||'✧')+'</text>':'';const face=mood==='sleep'?'<path d="M63 99q11 11 22 0M115 99q11 11 22 0" stroke="#263e38" stroke-width="4" fill="none" stroke-linecap="round"/>':l>=41
   ? '<path d="M62 88l25 7q-2 17-13 17T62 88m51 7 25-7q1 24-12 24-11 0-13-17" fill="#263e38"/><circle cx="74" cy="97" r="3" fill="white"/><circle cx="126" cy="97" r="3" fill="white"/>'

@@ -49,6 +49,23 @@ export const roomDecorCatalog={
 const ceilingIds=new Set([...roomDecorCatalog.ceiling,'clock','picture','map','painting','birdhouse']);
 export const decorZone=id=>ceilingIds.has(id)?'ceiling':'floor';
 export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party','french-beret','bucket-hat','explorer-hat'];
+export const wearableCategories=[['hats','Gorros'],['eyes','Gafas'],['audio','Cascos y auriculares'],['other','Otros']];
+const hatItems=new Set([...headgearIds,'wizard','graduate','bow','flower','star','leaf']);
+export const glassesStyles={
+ 'round-glasses':['#6a4330','#d3ad69','#f8eab9','round'],
+ 'study-glasses':['#27395e','#668ac7','#d8ebff','square'],
+ 'rose-glasses':['#823449','#e6809f','#e99abc','heart'],
+ 'ski-goggles':['#28456f','#457fcd','#66b0d7','visor']
+};
+export const audioStyles={
+ 'gaming-headphones':['#30224c','#734ab5','#e08cff','gaming'],
+ 'sport-headphones':['#183b41','#38a399','#a4edc8','sport'],
+ 'wireless-earbuds':['#39516b','#b0d4ea','#f5fbff','buds'],
+ 'bike-helmet':['#294866','#61aadd','#b9efff','bike']
+};
+export const wearableSlot=id=>hatItems.has(id)?'hats':
+ Object.hasOwn(glassesStyles,id)||['sunglasses','mask'].includes(id)?'eyes':
+ Object.hasOwn(audioStyles,id)||['helmet','headphones'].includes(id)?'audio':'other';
 export const headgearSkin=id=>id==='beanie'?'wool-beanie':id==='crown'?'royal-crown':id;
 clothing.push(
   ['ibex-horns','Cuernos de cabra montesa','🐐',45],
@@ -57,6 +74,14 @@ clothing.push(
   ['french-beret','Boina','👨‍🎨',25],
   ['bucket-hat','Sombrero de pescador','🎣',30],
   ['explorer-hat','Sombrero de explorador','🧭',45],
+  ['round-glasses','Gafas redondas','👓',22],
+  ['study-glasses','Gafas de estudio','👓',24],
+  ['rose-glasses','Gafas de corazón','💗',30],
+  ['ski-goggles','Gafas de nieve','🥽',38],
+  ['gaming-headphones','Auriculares gamer','🎧',45],
+  ['sport-headphones','Auriculares deportivos','🎧',30],
+  ['wireless-earbuds','Auriculares inalámbricos','🎧',35],
+  ['bike-helmet','Casco de ciclismo','⛑️',40],
   ...newClothing
 );
 roomThemes.push(...[['lab','Laboratorio',13],['math','Reino geométrico',15],['languages','Biblioteca viajera',17],['green','Jardín sostenible',19],['digital','Mundo digital',21],['invent','Taller de inventos',23]].map(([id,name,level])=>({id,name,level})));
