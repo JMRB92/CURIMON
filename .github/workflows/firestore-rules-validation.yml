@@ -6,6 +6,7 @@ on:
     paths:
       - 'firestore.spark.rules'
       - 'firebase.json'
+      - 'tests/spark-rules.integration.mjs'
       - '.github/workflows/firestore-rules-validation.yml'
   workflow_dispatch:
 permissions:
@@ -24,5 +25,9 @@ jobs:
           node-version: '22'
       - name: Install Firebase CLI
         run: npm install --global firebase-tools
-      - name: Compile Firestore rules in the Emulator
-        run: firebase emulators:exec --only firestore --project demo-curimon "echo Firestore rules compiled successfully"
+      - name: Install Firestore rules test dependencies
+        run: npm install --no-save --package-lock=false firebase @firebase/rules-unit-testing
+      - name: Compile Firestore rules and execute authorization integration tests
+        env:
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+        run: firebase emulators:exec --only firestore --project demo-curimon "node tests/spark-rules.integration.mjs"
