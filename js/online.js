@@ -1,10 +1,12 @@
+import {promoFor} from './promos.js';
 import {onlineConfig as cfg} from './online-config.js?v=potencia2';
 import {gates,thresholds} from './evolution.js';
-import {mountDuelFeature} from './duel-spark-view.js?v=sala-rapida';
+import {mountDuelFeature} from './duel-spark-view.js?v=r158';
 
 const sdk='https://www.gstatic.com/firebasejs/11.10.0/';
 const validId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
 const maxPets=180;
+const withTimeout=(promise,ms,message)=>{let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms);})]).finally(()=>clearTimeout(timer));};
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 export function cleanPet(p){
  const id=String(p?.id||''),species=String(p?.species||'');
@@ -75,6 +77,7 @@ export function onlineGame(game){
   finally{registering.delete(uid)}
  }
 
+ let authReadyResolve;const authReady=new Promise(resolve=>{authReadyResolve=resolve;});
  let connection,service,user,node,mode='account',busy=false,signing=false,syncing=false,ready=false,dirty=false,saving,epoch=0,message='',saved=new Map();
  let duelVisit=-1,duelSync=null,duelSyncedVisit=-1,duelSyncedEpoch=-1,duelSyncFailed=false;
  const duelFront=()=>mode==='duels'&&node?.isConnected;
@@ -141,7 +144,7 @@ export function onlineGame(game){
   try{
    if(saving)await saving;
    const q=s.f.query(pets(s,current.uid),s.f.limit(maxPets+1));
-   const docs=await s.f.getDocsFromServer(q);
+   const docs=await withTimeout(s.f.getDocsFromServer(q),12000,'La conexión ha tardado demasiado. La partida local sigue disponible.');
    if(docs.size>maxPets)throw Error('La colección supera el límite de recuperación.');
    if(token!==epoch||user?.uid!==current.uid)return;
    const raw=docs.docs.map(d=>cleanPet(d.data()));
@@ -150,20 +153,20 @@ export function onlineGame(game){
    if(token!==epoch||user?.uid!==current.uid)return;
    ready=true;dirty=true;message='';void registerPlayer(s,current,token);
    return true;
-  }catch{message='No se pudo recuperar la copia. Tu partida local sigue disponible.'}
+  }catch(error){message=error?.message||'No se pudo recuperar la copia. Tu partida local sigue disponible.'}
   finally{if(token===epoch){busy=false;render();if(!manual){void flush();if(duelFront())syncDuel();}}}
  }
  async function connect(){
   if(!enabled)return;
   if(connection)return connection;
-  connection=Promise.all(['app','auth','firestore'].map(n=>import(sdk+'firebase-'+n+'.js'))).then(async([app,a,f])=>{
+  connection=withTimeout(Promise.all(['app','auth','firestore'].map(n=>withTimeout(import(sdk+'firebase-'+n+'.js'),10000,'Firebase no ha respondido. Puedes seguir jugando sin conexión.'))),12000,'Firebase no ha respondido. Puedes seguir jugando sin conexión.').then(async([app,a,f])=>{
    const instance=app.initializeApp(cfg.firebase,'curimon-spark');const auth=a.getAuth(instance),db=f.getFirestore(instance);
    if(cfg.emulator){a.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});f.connectFirestoreEmulator(db,'127.0.0.1',8080)}
-   await a.setPersistence(auth,a.browserLocalPersistence);
+   await withTimeout(a.setPersistence(auth,a.browserLocalPersistence),10000,'La autenticación ha tardado demasiado.');
    service={a,f,auth,db};
    a.onAuthStateChanged(auth,current=>{
     if(user?.uid!==current?.uid){duel?.close();duel=null;}
-    const token=++epoch;user=current;ready=false;busy=false;saved=new Map();
+    const token=++epoch;user=current;authReadyResolve(current);ready=false;busy=false;saved=new Map();
     if(current&&duelFront())syncDuel();
     else if(current)void pull(service,current,token).catch(()=>{message='No se pudo comprobar la cuenta.';render()});
     else render();
@@ -180,12 +183,12 @@ export function onlineGame(game){
   if(new Set([...saved.keys(),...all.map(p=>p.id)]).size>maxPets){message='La colección supera el límite de copia en línea. La partida local sigue guardada.';render();return false}
   const pending=all.filter(p=>saved.get(p.id)!==key(p));
   if(!pending.length)return;
-  saving=s.f.runTransaction(s.db,async tx=>{
+  saving=withTimeout(s.f.runTransaction(s.db,async tx=>{
    const refs=pending.map(p=>s.f.doc(pets(s,owner),p.id));
    const docs=await Promise.all(refs.map(ref=>tx.get(ref)));
    if(epoch!==token||user?.uid!==owner)throw Error('Cuenta cambiada.');
    for(let i=0;i<refs.length;i++){const old=docs[i].data(),next=mergePet(old,pending[i]);if(!old||key(old)!==key(next))tx.set(refs[i],next)}
-  }).then(()=>{if(epoch===token){for(const p of pending)saved.set(p.id,key(p));message='Copia en línea actualizada.';render();return true}return false}).catch(()=>{if(epoch===token){dirty=true;message='La copia en línea sigue pendiente. La partida local está guardada.';render()}return false}).finally(()=>{saving=null});
+  }),12000,'La sincronización tardó demasiado. Tu partida local sigue guardada.').then(()=>{if(epoch===token){for(const p of pending)saved.set(p.id,key(p));message='Copia en línea actualizada.';render();return true}return false}).catch(()=>{if(epoch===token){dirty=true;message='La copia en línea sigue pendiente. La partida local está guardada.';render()}return false}).finally(()=>{saving=null});
   return saving;
  }
  function changed(){if(enabled)dirty=true}
@@ -217,6 +220,24 @@ export function onlineGame(game){
   }catch{message=action==='sync'?'No se pudo sincronizar. Tu partida local sigue guardada.':'No se pudo completar la acción. Comprueba la conexión y permite las ventanas emergentes.'}
   finally{signing=false;syncing=false;render()}
  }
+ async function redeemPromo(rawCode,device){
+  const code=String(rawCode||'').trim().toUpperCase(),promo=promoFor(code);
+  if(!promo)throw Error('Código promocional no válido.');
+  if(!device||typeof device!=='string'||device.length>80)throw Error('Identificador de dispositivo no válido.');
+  if(!service)await connect();
+  if(!service)throw Error('No se pudo conectar con Firebase. Tu partida local sigue disponible.');
+  const current=user||await withTimeout(authReady,10000,'La cuenta aún se está comprobando. Inténtalo de nuevo.');
+  if(!current)throw Error('Vincula primero una cuenta Google desde «Cuenta y copia en línea».');
+  const owner=current.uid,token=epoch,s=service,ref=s.f.doc(s.db,'curimonAccounts',owner,'promoClaims',promo.id);
+  const outcome=await withTimeout(s.f.runTransaction(s.db,async tx=>{
+   const existing=await tx.get(ref);
+   if(token!==epoch||user?.uid!==owner)throw Error('La cuenta ha cambiado. Vuelve a intentarlo.');
+   if(existing.exists())return existing.data()?.device===device?'recovered':'used';
+   tx.set(ref,{code,coins:promo.coins,device,claimedAt:s.f.serverTimestamp()});
+   return 'granted';
+  }),12000,'No se ha podido confirmar el canje. La solicitud se puede recuperar sin duplicar monedas.');
+  return {uid:owner,granted:outcome==='granted',recovered:outcome==='recovered',alreadyClaimed:outcome==='used'};
+ }
  function mount(next,nextMode='account',visit=-1){
   if(!next||node===next)return;
   node=next;mode=nextMode;
@@ -229,5 +250,5 @@ export function onlineGame(game){
   window.addEventListener('offline',()=>{duelSyncedVisit=-1;if(duelFront())render()});
   window.addEventListener('online',()=>{void readCount();if(duelFront()){render();if(service&&user)syncDuel();else void connect();return;}if(ready&&service&&user)void registerPlayer(service,user,epoch);if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
  }
- return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,needsDuelStay:()=>duel?.needsStay()===true,resignDuel:async()=>{if(!duel?.needsStay())return;await duel.resignAndExit();},init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
+ return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,redeemPromo,needsDuelStay:()=>duel?.needsStay()===true,resignDuel:async()=>{if(!duel?.needsStay())return;await duel.resignAndExit();},init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
 }

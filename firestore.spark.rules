@@ -15,6 +15,18 @@ service cloud.firestore {
         && p.xp is int && p.xp >= 0 && p.xp <= 662246 && p.egg is bool && p.hibernating is bool
         && p.evolutions is list && p.evolutions.size() <= 5 && p.evolutions.hasOnly([20,40,60,80,99]);
     }
+    match /curimonAccounts/{uid}/promoClaims/{claimId} {
+      allow get: if sparkOwner(uid);
+      allow list: if false;
+      allow create: if sparkOwner(uid) && claimId == 'CURIMON2_0'
+        && request.resource.data.keys().hasOnly(['code','coins','device','claimedAt'])
+        && request.resource.data.code == 'CURIMON2.0'
+        && request.resource.data.coins == 500
+        && request.resource.data.device is string
+        && request.resource.data.device.size() > 0 && request.resource.data.device.size() <= 80
+        && request.resource.data.claimedAt == request.time;
+      allow update, delete: if false;
+    }
     match /curimonAccounts/{uid}/pets/{petId} {
       allow get: if sparkOwner(uid);
       allow list: if sparkOwner(uid) && request.query.limit <= 181;
