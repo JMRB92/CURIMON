@@ -21,6 +21,7 @@ try{
  const a=E.addEgg(s,'nature','nature-0');Object.assign(a,{egg:false,name:'Curimon uno'});
  const b={...a,id:a.id+'-2',name:'Curimon dos',needs:E.freshNeeds(),reserve:true};
  s.pets.push(b);
+ for(const id of ['potted-plant','ceiling-bulb','rug','moonlamp'])s.inventory[id]=1;
  await context.addInitScript(saved=>{
   if(!localStorage.getItem('curimon_evolution_v2'))localStorage.setItem('curimon_evolution_v2',JSON.stringify(saved));
  },s);
@@ -34,7 +35,7 @@ try{
  assert.equal(await nav.nth(3).getAttribute('data-id'),'shop');
  await page.getByRole('heading',{name:'Tienda y mochila',exact:true}).waitFor();
  await page.getByRole('button',{name:'Complementos',exact:true}).click();
- const headgear=['Gorro de lana','Gorra','Cuernos de cabra montesa','Desatascador de WC','Corona','Gorro de cowboy','Gorrito de cumpleaños'];
+ const headgear=['Gorro de lana','Gorra','Cuernos de cabra montesa','Desatascador de WC','Corona','Gorro de cowboy','Gorrito de cumpleaños','Boina','Sombrero de pescador','Sombrero de explorador'];
  for(const h of headgear)assert.ok(await page.getByRole('heading',{name:h,exact:true}).isVisible());
  const tile=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Desatascador de WC',exact:true})});
  await tile.getByRole('button',{name:'Comprar',exact:true}).click();
@@ -60,5 +61,29 @@ try{
  }),{coins:95,holders:['Curimon dos'],copies:1});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Tienda y mochila a 320 px');
  assert.deepEqual(errors,[]);
- console.log('Tienda y mochila en Chromium: 7 accesorios, compra única, SVG equipado, traslado sin duplicados y guardado.');
+ await page.getByRole('button',{name:'Habitación',exact:true}).click();
+ assert.equal(await page.getByRole('button',{name:'Habitación',exact:true}).getAttribute('aria-pressed'),'true');
+ const plant=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Maceta de interior',exact:true})});
+ await plant.getByRole('button',{name:'Colocar',exact:true}).click();
+ await page.locator('#wearable-pet').selectOption({label:'Curimon uno · 0/2 ocupados'});
+ await page.getByRole('button',{name:'Confirmar',exact:true}).click();
+ await plant.getByText('Curimon uno',{exact:true}).waitFor();
+ assert.equal(await plant.locator('.object-wearer-pet svg').count(),1);
+ await page.getByRole('button',{name:'Techo',exact:true}).click();
+ const lamp=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Bombilla colgante',exact:true})});
+ await lamp.getByRole('button',{name:'Colocar',exact:true}).click();
+ await page.getByRole('button',{name:'Confirmar',exact:true}).click();
+ await page.locator('#nav [data-id="creature"]').click();
+ await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"]').waitFor();
+ assert.ok(await page.locator('.room-display-floor [data-room-prop="potted-plant"]').isVisible());
+ await page.locator('#nav [data-id="shop"]').click();
+ await page.getByRole('button',{name:'Mochila',exact:true}).click();
+ await page.getByRole('button',{name:'Cambiar el fondo y ver la decoración'}).click();
+ await page.getByRole('button',{name:'← Volver a Tienda y mochila'}).waitFor();
+ await page.locator('#nav [data-id="home"]').click();
+ await page.getByRole('button',{name:'Colección de Curimon',exact:false}).click();
+ await page.getByRole('heading',{name:'Colección de Curimon',exact:true}).waitFor();
+ assert.ok(await page.locator('.collection-specimen.is-owned').first().isVisible());
+ assert.ok(await page.getByText('Aún no lo tienes',{exact:true}).first().isVisible());
+ console.log('Tienda, Mochila e Inicio en Chromium: 10 sombreros, compra única, miniaturas, techo y suelo, colección y navegación.');
 }finally{await browser?.close();server.close()}

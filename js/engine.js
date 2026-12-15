@@ -1,9 +1,10 @@
+import {decorZone} from './customization.js?v=habitacion';
 import {displayArea} from './academy.js';
 import {INCUBATION_TARGET,incubationQuestions} from './incubation.js';
 import * as G from './goals.js';
 import * as M from './mastery.js';
 import * as R from './evolution.js';
-import {speciesFor,species} from './species.js';import {families,needs,items,stages,worlds,missions,subjects,courses,affinityMap,games} from './catalog.js?v=mochila';import {content} from './content.js';
+import {speciesFor,species} from './species.js';import {families,needs,items,stages,worlds,missions,subjects,courses,affinityMap,games} from './catalog.js?v=habitacion';import {content} from './content.js';
 export const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clamp=n=>Math.min(100,Math.max(0,Number(n)||0));export const freshNeeds=()=>Object.fromEntries(Object.keys(needs).map(k=>[k,100]));
 export const fresh=()=>({schema:2,progressionVersion:2,profile:{name:'',course:'Cultura general',subjects:[],difficulty:1},settings:{mode:'daily',configured:false,paused:false,pending:null,days:[0,6],start:0,end:24,minutes:10},coins:0,pets:[],active:null,inventory:{},discoveries:{},learning:{},claimed:[],stats:{cares:0,games:0,worldVisits:0,hatched:0,discoveries:0},visited:[],teacher:{groups:[],questions:[],assignments:[],completed:[]},last:Date.now(),sessionSeconds:0,day:new Date().toDateString()});
@@ -43,6 +44,48 @@ export function unequipWearable(s,id){
  if(!owner)return false;
  owner.clothes=null;return true;
 }
+export function roomDecorations(creature,zone){
+ const ids=Array.isArray(creature?.roomItems)?creature.roomItems:(creature?.decor?[creature.decor]:[]);
+ return [...new Set(ids)].filter(id=>id&&decorZone(id)===zone).slice(0,2);
+}
+export function decorOwner(s,id){
+ const zone=decorZone(id);
+ return s.pets.find(creature=>!creature.egg&&roomDecorations(creature,zone).includes(id))||null;
+}
+export function placeDecor(s,id,petId){
+ const item=items.find(x=>x.type==='decor'&&x.id===id);
+ const creature=s.pets.find(x=>x.id===petId&&!x.egg);
+ if(!item||!creature||!(s.inventory[id]>0))return false;
+ const owner=decorOwner(s,id);
+ if(owner)return owner===creature;
+ const currentZone=roomDecorations(creature,decorZone(id));
+ if(currentZone.length>=2)return false;
+ creature.roomItems=[...roomDecorations(creature,'ceiling'),...roomDecorations(creature,'floor'),id];
+ creature.decor=creature.roomItems[0]||null;
+ return true;
+}
+export function removeDecor(s,id){
+ const owner=decorOwner(s,id);
+ if(!owner)return false;
+ owner.roomItems=[...roomDecorations(owner,'ceiling'),...roomDecorations(owner,'floor')].filter(x=>x!==id);
+ owner.decor=owner.roomItems[0]||null;
+ return true;
+}
+function reconcileDecor(s){
+ const ids=new Set(items.filter(item=>item.type==='decor').map(item=>item.id)),used=new Set();
+ const first=s.pets.find(pet=>pet.id===s.active);
+ for(const id of ids)if(Object.hasOwn(s.inventory,id))s.inventory[id]=s.inventory[id]>0?1:0;
+ for(const creature of [...(first?[first]:[]),...s.pets.filter(pet=>pet!==first)]){
+  const before=Array.isArray(creature.roomItems)?creature.roomItems:(creature.decor?[creature.decor]:[]);
+  const next=[];const counts={ceiling:0,floor:0};
+  if(!creature.egg)for(const id of before){
+   const zone=decorZone(id);
+   if(!ids.has(id)||!(s.inventory[id]>0)||used.has(id)||counts[zone]>=2)continue;
+   counts[zone]++;used.add(id);next.push(id);
+  }
+  creature.roomItems=next;creature.decor=next[0]||null;
+ }
+}
 function reconcileWearables(s){
  const ids=new Set(items.filter(item=>item.type==='clothes').map(item=>item.id)),worn=new Set();
  const first=s.pets.find(pet=>pet.id===s.active);
@@ -54,7 +97,7 @@ function reconcileWearables(s){
   worn.add(id);
  }
 }
-export function useItem(s,p,id){const i=items.find(x=>x.id===id);if(!p||p.egg||p.reserve||!i||!(s.inventory[id]>0))return false;if(i.type==='care'){if(!R.dayActive(s.settings,Date.now())||p.hibernating||p.needs[i.need]>=100)return false;p.needs[i.need]=clamp(p.needs[i.need]+i.value);s.inventory[id]--;s.stats.cares++;}else if(i.type==='clothes')return equipWearable(s,id,p.id);else if(i.type==='decor'){p.decor=id;p.roomItems??=[];if(!p.roomItems.includes(id)){if(p.roomItems.length>=3)p.roomItems.shift();p.roomItems.push(id);}}return true;}
+export function useItem(s,p,id){const i=items.find(x=>x.id===id);if(!p||p.egg||p.reserve||!i||!(s.inventory[id]>0))return false;if(i.type==='care'){if(!R.dayActive(s.settings,Date.now())||p.hibernating||p.needs[i.need]>=100)return false;p.needs[i.need]=clamp(p.needs[i.need]+i.value);s.inventory[id]--;s.stats.cares++;}else if(i.type==='clothes')return equipWearable(s,id,p.id);else if(i.type==='decor')return placeDecor(s,id,p.id);return true;}
 export function buy(s,id){const i=items.find(x=>x.id===id);if(!i||s.coins<i.price||!R.dayActive(s.settings,Date.now()))return false;if(i.type!=='care'&&s.inventory[id])return false;if(id==='medicine'&&s.inventory[id])return false;s.coins-=i.price;s.inventory[id]=(s.inventory[id]||0)+1;return true;}
 export function claim(s,id){const m=missionMap.get(id);if(!R.dayActive(s.settings,Date.now())||!m||s.claimed.includes(id)||G.goalProgress(s,m)<m.target)return false;s.claimed.push(id);s.coins+=m.coins;return true;}
 export function visit(s,p,id){const w=worlds.find(x=>x.id===id);if(!p||p.egg||p.reserve||p.hibernating||!w||level(p)<w.level||!R.dayActive(s.settings,Date.now()))return false;if(p.world===id&&s.visited.includes(id))return true;if(p.needs.energy<10)return false;p.needs.energy-=10;p.world=id;if(!s.visited.includes(id)){s.visited.push(id);s.stats.worldVisits=s.visited.length;}return true;}
@@ -96,7 +139,7 @@ export function restore(p, correct, total) {
   return true;
 }
 
-export function normalize(raw){if(!raw||raw.schema!==2||!Array.isArray(raw.pets)||!raw.profile||!raw.settings||!raw.teacher||!raw.stats||!raw.inventory||!raw.learning||!raw.discoveries)throw Error('Copia no compatible');const object=v=>v&&typeof v==='object'&&!Array.isArray(v);for(const key of ['profile','settings','teacher','stats','inventory','learning','discoveries'])if(!object(raw[key]))throw Error('Copia no compatible');const base=fresh();const s={...base,...raw,profile:{...base.profile,...raw.profile},settings:{...base.settings,...raw.settings},stats:{...base.stats,...raw.stats},teacher:{...base.teacher,...raw.teacher}};if(!Array.isArray(s.profile.subjects)||!Array.isArray(s.settings.days)||!Array.isArray(s.teacher.questions)||!Array.isArray(s.teacher.groups)||!Array.isArray(s.teacher.assignments)||!Array.isArray(s.teacher.completed)||!Array.isArray(s.claimed)||!Array.isArray(s.visited))throw Error('Copia incompleta');if(!s.pets.every(p=>p&&families.some(f=>f.id===p.family)&&typeof p.id==='string'&&typeof p.name==='string'&&p.needs&&p.knowledge&&typeof p.knowledge==='object'&&!Array.isArray(p.knowledge)))throw Error('Criaturas no válidas');if(new Set(s.pets.map(p=>p.id)).size!==s.pets.length)throw Error('IDs duplicados');if(!s.teacher.questions.every(validQuestion))throw Error('Actividades no válidas');if(!s.pets.some(p=>p.id===s.active))s.active=s.pets[0]?.id||null;s.coins=Math.max(0,Math.floor(Number.isFinite(Number(s.coins))?Number(s.coins):0));for(const key of ['inventory','learning','discoveries'])for(const id of ['__proto__','constructor','prototype'])delete s[key][id];s.settings.configured=Boolean(s.settings.configured);s.settings.paused=Boolean(s.settings.paused);s.profile.subjects=s.profile.subjects.filter(x=>subjects.includes(x));if(!courses.includes(s.profile.course))s.profile.course='Cultura general';s.profile.difficulty=Math.max(1,Math.min(3,Number(s.profile.difficulty)||1));if(!['daily','weekend','school'].includes(s.settings.mode))s.settings.mode='daily';s.settings.days=s.settings.days.filter(x=>Number.isInteger(x)&&x>=0&&x<=6);s.settings.start=Math.max(0,Math.min(23,Number(s.settings.start)||0));s.settings.end=Math.max(s.settings.start+1,Math.min(24,Number(s.settings.end)||24));for(const [id,n] of Object.entries(s.inventory))s.inventory[id]=Number.isFinite(Number(n))?Math.max(0,Math.floor(Number(n))):0;reconcileWearables(s);for(const [id,r] of Object.entries(s.learning))if(!object(r)||!Number.isFinite(r.attempts)||!Number.isFinite(r.correct)||!Number.isFinite(r.streak)||!Number.isFinite(r.due))delete s.learning[id];for(const [id,r] of Object.entries(s.discoveries))if(!object(r))delete s.discoveries[id];for(const p of s.pets){p.xp=Math.max(0,Number(p.xp)||0);p.cracks=Math.max(0,Math.min(p.egg?INCUBATION_TARGET:Math.max(INCUBATION_TARGET,Number(p.cracks)||0),Math.floor(Number(p.cracks)||0)));p.incubated=Array.isArray(p.incubated)?p.incubated:[];p.species=speciesFor(p).id;for(const k of Object.keys(needs))p.needs[k]=clamp(p.needs[k]);if(!p.egg&&(p.hibernating||!p.needs.health)){p.hibernating=true;p.needs.health=0;}}if(raw.progressionVersion!==2){for(const p of s.pets)R.migrateProgress(p);s.progressionVersion=2;}for(const p of s.pets){p.levelRewardThrough=Math.max(level(p),coinLevelValue(p.levelRewardThrough));p.levelRewardsEarned=Math.min(99,coinLevelValue(p.levelRewardsEarned));}s.last=Number.isFinite(raw.last)?raw.last:Date.now();s.challengeBonuses=object(s.challengeBonuses)?s.challengeBonuses:{};s.stats.challengeConcepts=Object.keys(s.challengeBonuses).length;for(const p of s.pets){p.academic??={};p.gateTopics??={};for(const [l,ids] of Object.entries(p.gateAnswers||{})){const map=new Set(ids);for(const q of bank(s))if(map.has(q.id))M.gateRecord(p,Number(l),q);}}return s;}
+export function normalize(raw){if(!raw||raw.schema!==2||!Array.isArray(raw.pets)||!raw.profile||!raw.settings||!raw.teacher||!raw.stats||!raw.inventory||!raw.learning||!raw.discoveries)throw Error('Copia no compatible');const object=v=>v&&typeof v==='object'&&!Array.isArray(v);for(const key of ['profile','settings','teacher','stats','inventory','learning','discoveries'])if(!object(raw[key]))throw Error('Copia no compatible');const base=fresh();const s={...base,...raw,profile:{...base.profile,...raw.profile},settings:{...base.settings,...raw.settings},stats:{...base.stats,...raw.stats},teacher:{...base.teacher,...raw.teacher}};if(!Array.isArray(s.profile.subjects)||!Array.isArray(s.settings.days)||!Array.isArray(s.teacher.questions)||!Array.isArray(s.teacher.groups)||!Array.isArray(s.teacher.assignments)||!Array.isArray(s.teacher.completed)||!Array.isArray(s.claimed)||!Array.isArray(s.visited))throw Error('Copia incompleta');if(!s.pets.every(p=>p&&families.some(f=>f.id===p.family)&&typeof p.id==='string'&&typeof p.name==='string'&&p.needs&&p.knowledge&&typeof p.knowledge==='object'&&!Array.isArray(p.knowledge)))throw Error('Criaturas no válidas');if(new Set(s.pets.map(p=>p.id)).size!==s.pets.length)throw Error('IDs duplicados');if(!s.teacher.questions.every(validQuestion))throw Error('Actividades no válidas');if(!s.pets.some(p=>p.id===s.active))s.active=s.pets[0]?.id||null;s.coins=Math.max(0,Math.floor(Number.isFinite(Number(s.coins))?Number(s.coins):0));for(const key of ['inventory','learning','discoveries'])for(const id of ['__proto__','constructor','prototype'])delete s[key][id];s.settings.configured=Boolean(s.settings.configured);s.settings.paused=Boolean(s.settings.paused);s.profile.subjects=s.profile.subjects.filter(x=>subjects.includes(x));if(!courses.includes(s.profile.course))s.profile.course='Cultura general';s.profile.difficulty=Math.max(1,Math.min(3,Number(s.profile.difficulty)||1));if(!['daily','weekend','school'].includes(s.settings.mode))s.settings.mode='daily';s.settings.days=s.settings.days.filter(x=>Number.isInteger(x)&&x>=0&&x<=6);s.settings.start=Math.max(0,Math.min(23,Number(s.settings.start)||0));s.settings.end=Math.max(s.settings.start+1,Math.min(24,Number(s.settings.end)||24));for(const [id,n] of Object.entries(s.inventory))s.inventory[id]=Number.isFinite(Number(n))?Math.max(0,Math.floor(Number(n))):0;reconcileWearables(s);reconcileDecor(s);for(const [id,r] of Object.entries(s.learning))if(!object(r)||!Number.isFinite(r.attempts)||!Number.isFinite(r.correct)||!Number.isFinite(r.streak)||!Number.isFinite(r.due))delete s.learning[id];for(const [id,r] of Object.entries(s.discoveries))if(!object(r))delete s.discoveries[id];for(const p of s.pets){p.xp=Math.max(0,Number(p.xp)||0);p.cracks=Math.max(0,Math.min(p.egg?INCUBATION_TARGET:Math.max(INCUBATION_TARGET,Number(p.cracks)||0),Math.floor(Number(p.cracks)||0)));p.incubated=Array.isArray(p.incubated)?p.incubated:[];p.species=speciesFor(p).id;for(const k of Object.keys(needs))p.needs[k]=clamp(p.needs[k]);if(!p.egg&&(p.hibernating||!p.needs.health)){p.hibernating=true;p.needs.health=0;}}if(raw.progressionVersion!==2){for(const p of s.pets)R.migrateProgress(p);s.progressionVersion=2;}for(const p of s.pets){p.levelRewardThrough=Math.max(level(p),coinLevelValue(p.levelRewardThrough));p.levelRewardsEarned=Math.min(99,coinLevelValue(p.levelRewardsEarned));}s.last=Number.isFinite(raw.last)?raw.last:Date.now();s.challengeBonuses=object(s.challengeBonuses)?s.challengeBonuses:{};s.stats.challengeConcepts=Object.keys(s.challengeBonuses).length;for(const p of s.pets){p.academic??={};p.gateTopics??={};for(const [l,ids] of Object.entries(p.gateAnswers||{})){const map=new Set(ids);for(const q of bank(s))if(map.has(q.id))M.gateRecord(p,Number(l),q);}}return s;}
 export function validQuestion(q){return q&&typeof q.id==='string'&&!['__proto__','constructor','prototype'].includes(q.id)&&q.id.length<=200&&subjects.includes(q.subject)&&typeof q.fact==='string'&&typeof q.prompt==='string'&&typeof q.explanation==='string'&&typeof q.source==='string'&&['choice','boolean','number','text','order','match','memory','multi'].includes(q.type)&&Array.isArray(q.options)&&q.options.every(x=>typeof x==='string')&&(q.type==='number'?Number.isFinite(q.answer):q.type==='text'?typeof q.answer==='string':['choice','boolean'].includes(q.type)?Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length:Array.isArray(q.answer)&&(q.type==='multi'?q.answer.length>0&&q.answer.length<q.options.length:q.answer.length===q.options.length)&&q.answer.every(a=>Number.isInteger(a)&&a>=0&&a<q.options.length)&&new Set(q.answer).size===q.answer.length&&(q.type!=='match'||Array.isArray(q.pairs)&&q.pairs.length===q.options.length&&q.pairs.every(x=>typeof x==='string')));}
 
 export function affinity(p){const totals={};for(const [s,n] of Object.entries(p?.knowledge||{})){const k=affinityMap[s]||'Exploración';totals[k]=(totals[k]||0)+n;}return Object.entries(totals).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0]||'Exploración';}

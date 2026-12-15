@@ -123,3 +123,21 @@ dialog{max-height:calc(100vh - var(--version-footer-height) - var(--version-foot
 #nav button{line-height:1.15;font-size:clamp(.65rem,2.4vw,.9rem)}
 #nav button span{font-size:clamp(1.05rem,4vw,1.42rem)}
 #wearable-pet{width:100%}
+
+/* La habitación de Mi Curimon: los adornos se pintan detrás y no se comen el espacio de juego. */
+.room-stage{position:relative;isolation:isolate;min-height:clamp(150px,34vw,220px);display:grid;place-items:center;margin:0 auto;width:min(100%,520px)}
+.room-stage .room-character{position:relative;z-index:2;margin:0 auto}
+.room-display-zone{position:absolute;inset-inline:clamp(4px,4vw,36px);display:flex;justify-content:space-between;pointer-events:none;z-index:1}
+.room-display-ceiling{top:0;padding:13px 10px 0}
+.room-display-floor{bottom:4px;padding:0 10px}
+.room-display-prop{position:relative;display:grid;place-items:center;font-size:clamp(1.7rem,8vw,3rem);line-height:1;width:1.55em;height:1.35em;filter:drop-shadow(0 3px 4px #203b3340)}
+.room-display-ceiling .room-display-prop::before{content:'';position:absolute;top:-12px;height:13px;left:50%;border-left:2px solid #536a60;opacity:.72}
+.room-display-floor .room-display-prop{background:radial-gradient(ellipse at 50% 91%,#29423934 7%,transparent 55%)}
+.object-wearer{display:flex;align-items:center;gap:7px;text-align:left;background:#e4f5ea;color:#20523b;border:1px solid #80b49a;border-radius:10px;padding:4px 7px;margin:6px 0;min-width:0}
+.object-wearer b,.object-wearer small{display:block;overflow-wrap:anywhere;line-height:1.2}
+.object-wearer-pet{flex:0 0 42px}.object-wearer-pet svg{display:block;width:42px;height:42px}
+button.is-selected,button[aria-pressed="true"],#nav button[aria-current="page"]{background:#216b4f!important;color:#fff!important;border-color:#1a5b42!important}
+.collection-specimen.is-owned{background:#e5f5e9;border-color:#80b49a}
+.inventory-categories button{flex:1 1 43%;max-width:230px}
+
+.store-headgear{display:inline-block;width:clamp(58px,18vw,82px);height:45px}.store-headgear svg{display:block;width:100%;height:100%}

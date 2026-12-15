@@ -8,6 +8,7 @@ palettes.push(
   {id:'noche',name:'Noche polar',color:'#8994bc',accent:'#334269',price:45}
 );
 const paidKey=palette=>'palette:'+palette.id;
+export const ownsPalette=(state,index)=>!!palettes[index]?.price&&state?.inventory?.[paidKey(palettes[index])]>0;
 export function canEquipPalette(state, level, index){
   if(!Number.isInteger(index)||index<0)return false;
   const palette=palettes[index];
@@ -30,12 +31,32 @@ export const roomThemes=[{id:'forest',name:'Bosque',level:1},{id:'ocean',name:'O
 // Expanded selection of practical room objects and outfits. Variants are explicitly cosmetic.
 const newFurniture=[['desk','Escritorio','🪑',35],['painting','Lienzo','🎨',35],['violin','Violín','🎻',45],['guitar','Guitarra','🎸',40],['drum','Tambor','🥁',40],['microscope','Microscopio','🔬',55],['flask','Matraz decorativo','⚗️',30],['robotFig','Robot de juguete','🤖',50],['rocketFig','Maqueta de cohete','🚀',55],['trainFig','Tren de juguete','🚂',40],['shell','Concha','🐚',15],['bonsai','Bonsái','🌳',40],['flowers','Jarrón de flores','💐',25],['sunflower','Girasol','🌻',20],['trophy','Trofeo','🏆',65],['map','Mapa mural','🗺️',35],['book','Libro abierto','📖',20],['abacus','Ábaco','🧮',30],['puzzle','Rompecabezas','🧩',25],['camera','Cámara','📷',45],['compass','Brújula decorativa','🧭',30],['hourglass','Reloj de arena','⏳',25],['lantern','Farol','🏮',30],['umbrella','Sombrilla','⛱️',30],['kite','Cometa','🪁',25],['basket','Cesta','🧺',15],['globeSnow','Bola de nieve','🔮',45],['palm','Palmera','🌴',35],['herb','Hierbas aromáticas','🌿',20],['birdhouse','Casita de pájaros','🏡',35]];
 const newClothing=[['schoolbag','Cartera escolar','🎒',25],['graduate','Birrete','🎓',55],['beanie','Gorro de lana','🧶',20],['sports','Camiseta deportiva','👕',25],['kimono','Kimono','👘',45],['coat','Abrigo','🧥',35],['dress','Vestido','👗',35],['shirt','Camisa','👔',30],['boots','Botas de lluvia','🥾',30],['sneakers','Zapatillas','👟',30],['sunglasses','Gafas de sol','😎',25],['mask','Máscara de carnaval','🎭',35],['butterfly','Broche mariposa','🦋',25],['rainbow','Broche arcoíris','🌈',30],['moon','Broche lunar','🌙',30],['sun','Broche solar','☀️',30],['planet','Broche planeta','🪐',40],['gem','Colgante de cristal','💎',55],['music','Broche musical','🎼',25],['science','Insignia científica','🔬',35],['compassBadge','Insignia exploradora','🧭',35],['artBadge','Insignia artística','🎨',35],['natureBadge','Insignia naturalista','🌿',35],['bookBadge','Insignia lectora','📚',35],['heart','Broche corazón','💗',20],['snow','Broche de nieve','❄️',25],['clover','Trébol','🍀',20],['sailor','Insignia marinera','⚓',30],['lightning','Broche relámpago','⚡',35],['medal','Medalla dorada','🥇',60]];
-furniture.push(...newFurniture);export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party'];
+furniture.push(...newFurniture);
+furniture.push(
+ ['potted-plant','Maceta de interior','🪴',20],
+ ['ceiling-bulb','Bombilla colgante','💡',20],
+ ['ceiling-stars','Guirnalda de estrellas','✨',25],
+ ['ceiling-cloud','Nube colgante','☁️',25],
+ ['ceiling-garland','Banderines','🎏',25],
+ ['ceiling-planets','Móvil de planetas','🪐',45],
+ ['ceiling-windchime','Campanillas de viento','🎐',35],
+ ['ceiling-paperball','Globo colgante','🎈',30]
+);
+export const roomDecorCatalog={
+ floor:['potted-plant','rug','cushion','chest','books','aquarium','globe','telescope','basket','robotFig'],
+ ceiling:['ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud','ceiling-garland','kite','ceiling-planets','ceiling-windchime','ceiling-paperball']
+};
+const ceilingIds=new Set([...roomDecorCatalog.ceiling,'clock','picture','map','painting','birdhouse']);
+export const decorZone=id=>ceilingIds.has(id)?'ceiling':'floor';
+export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party','french-beret','bucket-hat','explorer-hat'];
 export const headgearSkin=id=>id==='beanie'?'wool-beanie':id==='crown'?'royal-crown':id;
 clothing.push(
   ['ibex-horns','Cuernos de cabra montesa','🐐',45],
   ['wc-plunger','Desatascador de WC','🪠',25],
   ['cowboy-hat','Gorro de cowboy','🤠',35],
+  ['french-beret','Boina','👨‍🎨',25],
+  ['bucket-hat','Sombrero de pescador','🎣',30],
+  ['explorer-hat','Sombrero de explorador','🧭',45],
   ...newClothing
 );
 roomThemes.push(...[['lab','Laboratorio',13],['math','Reino geométrico',15],['languages','Biblioteca viajera',17],['green','Jardín sostenible',19],['digital','Mundo digital',21],['invent','Taller de inventos',23]].map(([id,name,level])=>({id,name,level})));

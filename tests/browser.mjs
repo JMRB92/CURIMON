@@ -248,3 +248,5 @@ assert.notEqual(await page.locator('#modal-body h3').textContent(),xpMissed.prom
 await answer();await page.getByText('¡Bien hecho!', {exact:true}).waitFor();
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
+
+await import('./wardrobe-browser.mjs');

@@ -12,9 +12,9 @@ function setup(){
  s.pets.push(b);
  return {s,a,b};
 }
-test('hay siete accesorios distintos, se compran una vez y siguen en stock al equiparlos',()=>{
+test('hay diez accesorios distintos, se compran una vez y siguen en stock al equiparlos',()=>{
  const {s,a,b}=setup();
- assert.equal(new Set(headgearIds).size,7);
+ assert.equal(new Set(headgearIds).size,10);
  assert.deepEqual(new Set(items.filter(i=>i.type==='care').map(i=>i.need)),new Set(['food','water','joy','energy','health']));
  for(const id of headgearIds){
   const item=items.find(i=>i.id===id);
@@ -43,7 +43,7 @@ test('el armario corrige duplicados de partidas anteriores sin quitar el objeto 
 test('cada gorrito tiene SVG propio sobre el Curimon nacido, no sobre un huevo',()=>{
  const {a}=setup(), family=families.find(x=>x.id===a.family);
  const rendered=headgearIds.map(id=>creatureArt(a,family,1,'Cría','',headgearSkin(id)));
- assert.equal(new Set(rendered).size,7);
+ assert.equal(new Set(rendered).size,10);
  const egg={...a,egg:true};
  assert.equal(creatureArt(egg,family,1,'Huevo','',headgearIds[0]),creatureArt(egg,family,1,'Huevo',''));
 });
