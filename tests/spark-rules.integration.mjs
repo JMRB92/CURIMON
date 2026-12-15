@@ -22,11 +22,9 @@ const response=(db,round,uid,id=code)=>doc(room(db,id),'rounds','r'+round,'answe
 const base={host:'alice',guest:'',startedAt:null,deck:'a',hostBuild:build,guestBuild:null,processed:0,
  hpHost:8,hpGuest:0,outcome:'',winner:-1,leftBy:'',hostAward:0,guestAward:0,hostAck:false,guestAck:false};
 async function allocate(db,uid,id=code,join=false){
- const batch=writeBatch(db),stamp=serverTimestamp();
- if(join)batch.update(room(db,id),{guest:uid,startedAt:stamp,guestBuild:build,hpGuest:8});
- else batch.set(room(db,id),{...base,host:uid,deck:id[0],createdAt:stamp});
- batch.set(slot(db,uid),{code:id,createdAt:stamp});
- return batch.commit();
+ await setDoc(slot(db,uid),{code:id,createdAt:serverTimestamp()});
+ if(join)return updateDoc(room(db,id),{guest:uid,startedAt:serverTimestamp(),guestBuild:build,hpGuest:8});
+ return setDoc(room(db,id),{...base,host:uid,deck:id[0],createdAt:serverTimestamp()});
 }
 async function seedState(id,{elapsed,createdAgo=elapsed+4000,...rest}){
  await env.withSecurityRulesDisabled(async context=>{
@@ -114,12 +112,10 @@ try{
  const u=env.authenticatedContext('rivalPlayer',google).firestore();
  const makePet=(db,uid,id,xp,evolutions=[])=>setDoc(doc(db,'curimonAccounts',uid,'pets',id),{...pet,id,xp,evolutions});
  const trainedInvite='a1'.repeat(16);
- function allocateTrained(db,uid,id,power,join=false){
-  const batch=writeBatch(db),stamp=serverTimestamp();
-  if(join)batch.update(room(db,trainedInvite),{guest:uid,guestPet:id,startedAt:stamp,guestBuild:power,hpGuest:power.life});
-  else batch.set(room(db,trainedInvite),{...base,host:uid,hostPet:id,guestPet:'',hostBuild:power,hpHost:power.life,createdAt:stamp});
-  batch.set(slot(db,uid),{code:trainedInvite,createdAt:stamp});
-  return batch.commit();
+ async function allocateTrained(db,uid,id,power,join=false){
+  await setDoc(slot(db,uid),{code:trainedInvite,createdAt:serverTimestamp()});
+  if(join)return updateDoc(room(db,trainedInvite),{guest:uid,guestPet:id,startedAt:serverTimestamp(),guestBuild:power,hpGuest:power.life});
+  return setDoc(room(db,trainedInvite),{...base,host:uid,hostPet:id,guestPet:'',hostBuild:power,hpHost:power.life,createdAt:serverTimestamp()});
  }
  const type21={attack:9,defense:4,life:8},type40={attack:16,defense:11,life:13};
  await makePet(t,'trainingPlayer','rank5',166);
