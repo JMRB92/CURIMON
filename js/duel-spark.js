@@ -67,7 +67,8 @@ export function makeDuelClient({f,db,auth}){
    const {build,id,look}=fighter;
    const code=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
    await this.deck(code[0]);
-   await f.setDoc(f.doc(db,'sparkDuelEligibility',uid),{pet:id,build,look,validatedAt:f.serverTimestamp()});
+   await f.setDoc(f.doc(db,'sparkDuelEligibility',uid),{pet:id,build,validatedAt:f.serverTimestamp()});
+   await f.setDoc(f.doc(db,'sparkDuelLooks',uid),{pet:id,build,look,validatedAt:f.serverTimestamp()});
    const stamp=f.serverTimestamp(),slotRef=f.doc(db,'sparkDuelSlots',uid);
    await f.setDoc(slotRef,{code,createdAt:stamp});
    await f.setDoc(roomRef(code),{host:uid,guest:'',createdAt:f.serverTimestamp(),startedAt:null,deck:code[0],
@@ -90,7 +91,8 @@ export function makeDuelClient({f,db,auth}){
    }
    const stamp=f.serverTimestamp();
    try{
-    await f.setDoc(f.doc(db,'sparkDuelEligibility',uid),{pet:id,build,look,validatedAt:f.serverTimestamp()});
+    await f.setDoc(f.doc(db,'sparkDuelEligibility',uid),{pet:id,build,validatedAt:f.serverTimestamp()});
+    await f.setDoc(f.doc(db,'sparkDuelLooks',uid),{pet:id,build,look,validatedAt:f.serverTimestamp()});
     await f.setDoc(slotRef,{code,createdAt:stamp});
     await f.updateDoc(roomRef(code),{guest:uid,guestPet:id,guestLook:look,guestBuild:build,hpGuest:build.life,joinedAt:f.serverTimestamp()});
    }catch(error){
