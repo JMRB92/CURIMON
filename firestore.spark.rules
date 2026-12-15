@@ -106,16 +106,19 @@ service cloud.firestore {
         b.attack >= 5 && b.attack <= 9 && b.defense >= 2 && b.defense <= 6 &&
         b.life >= 5 && b.attack+b.defense+b.life == 20;
     }
+    function duelRequiredEvolutions(bonus) {
+      return bonus >= 20 ? [20,40,60,80,99] :
+        bonus >= 17 ? [20,40,60,80] :
+        bonus >= 13 ? [20,40,60] :
+        bonus >= 9 ? [20,40] :
+        bonus >= 5 ? [20] : [];
+    }
     function duelHasProgress(uid,id,bonus) {
       let pet = get(/databases/$(database)/documents/curimonAccounts/$(uid)/pets/$(id)).data;
       let milestones = [0,166,586,1366,2596,4396,6946,10346,14746,20546,28346,
                         38546,51746,70246,97496,135496,187246,257246,352246,482246,662246];
       return !pet.egg && !pet.hibernating && pet.xp >= milestones[bonus]
-        && (bonus < 5 || 20 in pet.evolutions)
-        && (bonus < 9 || 40 in pet.evolutions)
-        && (bonus < 13 || 60 in pet.evolutions)
-        && (bonus < 17 || 80 in pet.evolutions)
-        && (bonus < 20 || 99 in pet.evolutions);
+        && pet.evolutions.hasAll(duelRequiredEvolutions(bonus));
     }
     function duelTrainedBuild(uid,id,b) {
       let bonus = b.attack+b.defense+b.life-20;
@@ -169,11 +172,7 @@ service cloud.firestore {
         && look.level is int && look.level >= 1 && look.level <= 100
         && math.floor(look.level / 5.0) == bonus
         && !pet.egg && !pet.hibernating && pet.xp >= milestones[bonus]
-        && (bonus < 5 || 20 in pet.evolutions)
-        && (bonus < 9 || 40 in pet.evolutions)
-        && (bonus < 13 || 60 in pet.evolutions)
-        && (bonus < 17 || 80 in pet.evolutions)
-        && (bonus < 20 || 99 in pet.evolutions);
+        && pet.evolutions.hasAll(duelRequiredEvolutions(bonus));
     }
     function duelPick(code,n,uid) {
       let round = duelRoundKey(n);
