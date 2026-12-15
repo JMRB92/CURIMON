@@ -250,3 +250,5 @@ await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
 
 await import('./wardrobe-browser.mjs');
+
+await import('./preview-promo-browser.mjs');
