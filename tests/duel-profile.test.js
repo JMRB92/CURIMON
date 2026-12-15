@@ -32,7 +32,7 @@ test('Perfil del huevo: estable, variado, mejora cada cinco niveles y conserva t
 test('Invitación privada: conserva el token largo, quita parámetros ajenos y se representa como QR local',()=>{
  const token='abcd1234'.repeat(4);
  const invite=duelInvite(token,'https://jmrb92.github.io/CURIMON/prueba-2.0/?v=2.0');
- assert.equal(invite,'https://jmrb92.github.io/CURIMON/prueba-2.0/#duelo='+token);
+ assert.equal(invite,'https://jmrb92.github.io/CURIMON/prueba-2.0/?v=sala-rapida#duelo='+token);
  assert.equal(duelInviteCode(invite),token);
  assert.equal(duelInviteCode(token.toUpperCase()),token);
  assert.equal(duelInviteCode('A1BCD'),'');

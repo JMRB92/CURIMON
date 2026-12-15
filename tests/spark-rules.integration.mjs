@@ -131,6 +131,9 @@ try{
  });
  const agreed=await clientA.create({id:'colossus',build:{attack:29,defense:2,life:9},look:{species:pet.species,level:100}});
  await clientB.join(agreed,{id:'rookie',build:{attack:9,defense:6,life:5},look:{species:pet.species,level:1}});
+ const rejoined=await clientB.join(agreed,{id:'rookie',build:{attack:9,defense:6,life:5},look:{species:pet.species,level:1}});
+ assert.equal(rejoined.guest,'ready-b');
+ await assert.rejects(clientA.join(agreed,{id:'colossus',build:{attack:29,defense:2,life:9},look:{species:pet.species,level:100}}),/cuenta de Google distinta/);
  assert.equal((await clientA.read(agreed)).startedAt,null);
  await assertFails(clientA.answer(agreed,0,0));
  await clientA.ready(agreed);
@@ -144,11 +147,13 @@ try{
  assert.ok(started.startedAt&&started.hostReady&&started.guestReady);
  const seedRoundAt=elapsed=>env.withSecurityRulesDisabled(context=>
   updateDoc(room(context.firestore(),agreed),{roundAt:Timestamp.fromMillis(Date.now()-elapsed)}));
+ assert.equal(started.answerSeconds,10);
+ assert.equal(started.feedbackSeconds,4);
  const worn=[3,1,0];
  for(let round=0;round<3;round++){
   if(round){
    await assertFails(clientA.answer(agreed,round,0));
-   await seedRoundAt(8500);
+   await seedRoundAt(6000);
   }
   await clientA.answer(agreed,round,1);
   await clientA.answer(agreed,round,0);
@@ -156,7 +161,7 @@ try{
   await clientB.answer(agreed,round,1);
   await assertFails(getDocFromServer(response(readyB,round,'ready-a',agreed)));
   await assertFails(updateDoc(response(readyB,round,'ready-a',agreed),{option:3}));
-  await seedRoundAt(round?30000:24000);
+  await seedRoundAt(round?18500:14500);
   await assertFails(clientA.answer(agreed,round,2));
   await clientA.settle(agreed,await clientA.read(agreed));
   const settled=await clientB.read(agreed);
@@ -173,7 +178,7 @@ try{
  await clientA.acknowledge(agreed,finalRoom);
  await clientA.exit(agreed,await clientA.read(agreed));
  await assertFails(clientA.cleanup(agreed,await clientA.read(agreed)));
- await env.withSecurityRulesDisabled(context=>updateDoc(room(context.firestore(),agreed),{createdAt:Timestamp.fromMillis(Date.now()-620000)}));
+ await env.withSecurityRulesDisabled(context=>updateDoc(room(context.firestore(),agreed),{createdAt:Timestamp.fromMillis(Date.now()-920000)}));
  const late=await clientB.read(agreed);
  assert.equal(late.history.length,3);
  assert.equal(late.hostExit,true);
@@ -181,6 +186,13 @@ try{
  await clientB.exit(agreed,await clientB.read(agreed));
  await clientB.cleanup(agreed,await clientB.read(agreed));
  await assertFails(getDocFromServer(room(readyB,agreed)));
+ const past='ad'.repeat(16);
+ await env.withSecurityRulesDisabled(context=>setDoc(room(context.firestore(),past),{
+  ...finalRoom,createdAt:Timestamp.fromMillis(Date.now()-1210000),hostExit:false,guestExit:false
+ }));
+ await clientB.cleanup(past,await clientB.read(past));
+ await assertFails(getDocFromServer(room(readyB,past)));
+
  console.log('Firestore v3: consentimiento mutuo, respuesta mutable, seguimiento de tres rondas y resumen conservado hasta ambas salidas.');
 
 
@@ -209,7 +221,8 @@ try{
  await assertSucceeds(setDoc(response(b,0,'bob'),{option:1}));
  await assertFails(getDocFromServer(response(b,0,'alice')));
  await assertFails(updateDoc(room(a),duelAfterRound(opened,true,false)));
- await seedState(code,{elapsed:9500});
+ await seedState(code,{elapsed:19000});
+ await getDocFromServer(room(b));
  await assertSucceeds(getDocFromServer(response(b,0,'alice')));
  let current=(await getDocFromServer(room(a))).data();
  await assertFails(updateDoc(room(a),duelAfterRound(current,false,true)));

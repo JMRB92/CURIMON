@@ -119,3 +119,7 @@ dialog{max-height:calc(100vh - var(--version-footer-height) - var(--version-foot
 
 .duel-fighter-art svg{display:block;width:100%;height:auto;max-height:120px}
 .duel-combat-life .duel-fighter{overflow-wrap:anywhere}
+
+#nav button{line-height:1.15;font-size:clamp(.65rem,2.4vw,.9rem)}
+#nav button span{font-size:clamp(1.05rem,4vw,1.42rem)}
+#wearable-pet{width:100%}

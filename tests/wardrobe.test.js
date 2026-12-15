@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as E from '../js/engine.js';
+import {items,families} from '../js/catalog.js';
+import {headgearIds,headgearSkin} from '../js/customization.js';
+import {creatureArt} from '../js/art.js';
+
+function setup(){
+ const s=E.fresh();E.setSchedule(s,'daily');s.coins=600;
+ const a=E.addEgg(s,'nature','nature-0');Object.assign(a,{egg:false,name:'Primero'});
+ const b={...a,id:a.id+'-2',name:'Segundo',needs:E.freshNeeds(),reserve:true};
+ s.pets.push(b);
+ return {s,a,b};
+}
+test('hay siete accesorios distintos, se compran una vez y siguen en stock al equiparlos',()=>{
+ const {s,a,b}=setup();
+ assert.equal(new Set(headgearIds).size,7);
+ assert.deepEqual(new Set(items.filter(i=>i.type==='care').map(i=>i.need)),new Set(['food','water','joy','energy','health']));
+ for(const id of headgearIds){
+  const item=items.find(i=>i.id===id);
+  assert.equal(item.type,'clothes');
+  const before=s.coins;
+  assert.ok(E.buy(s,id));assert.equal(s.coins,before-item.price);
+  assert.equal(E.buy(s,id),false);assert.equal(s.coins,before-item.price);
+  assert.ok(E.equipWearable(s,id,a.id));
+  assert.equal(E.equipWearable(s,id,b.id),false);
+  assert.equal(E.wearableOwner(s,id).id,a.id);
+  assert.ok(E.unequipWearable(s,id));
+  assert.ok(E.equipWearable(s,id,b.id));
+  assert.equal(E.wearableOwner(s,id).id,b.id);
+  assert.equal(s.inventory[id],1);
+  assert.ok(E.unequipWearable(s,id));
+ }
+});
+test('el armario corrige duplicados de partidas anteriores sin quitar el objeto ni cobrar',()=>{
+ let {s,a,b}=setup();
+ s.inventory.cap=2;a.clothes=b.clothes='cap';s.active=b.id;
+ const coins=s.coins;
+ s=E.normalize(JSON.parse(JSON.stringify(s)));
+ assert.equal(s.inventory.cap,1);assert.equal(s.coins,coins);
+ assert.deepEqual(s.pets.map(x=>x.clothes),[null,'cap']);
+});
+test('cada gorrito tiene SVG propio sobre el Curimon nacido, no sobre un huevo',()=>{
+ const {a}=setup(), family=families.find(x=>x.id===a.family);
+ const rendered=headgearIds.map(id=>creatureArt(a,family,1,'Cría','',headgearSkin(id)));
+ assert.equal(new Set(rendered).size,7);
+ const egg={...a,egg:true};
+ assert.equal(creatureArt(egg,family,1,'Huevo','',headgearIds[0]),creatureArt(egg,family,1,'Huevo',''));
+});

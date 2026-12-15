@@ -1,6 +1,6 @@
 import {onlineConfig as cfg} from './online-config.js?v=potencia2';
 import {gates,thresholds} from './evolution.js';
-import {mountDuelFeature} from './duel-spark-view.js?v=duelo-rondas';
+import {mountDuelFeature} from './duel-spark-view.js?v=sala-rapida';
 
 const sdk='https://www.gstatic.com/firebasejs/11.10.0/';
 const validId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
@@ -116,12 +116,13 @@ export function onlineGame(game){
      +lockedDuelActions+(duelSyncFailed?btn('duelRetry','Reintentar sincronización'):'');
    }else{
     duel??=mountDuelFeature({...service,game:{...game,prepareFighter:async()=>{
-     const fighter=game.fighter?.();
-     if(!fighter)throw Error('Elige un Curimon activo y despierto.');
+     if(!game.fighter?.())throw Error('Elige un Curimon activo y despierto.');
      const who=user?.uid, token=epoch;
      if(!who||!duelReady())throw Error('Necesitas una sincronización correcta para jugar.');
      if(saving)await saving;
      if(await flush()===false||!duelReady()||token!==epoch||user?.uid!==who)throw Error('No se pudo guardar la XP de tu Curimon. Sincroniza y vuelve a intentar.');
+     const fighter=game.fighter?.();
+     if(!fighter)throw Error('Elige un Curimon activo y despierto.');
      return fighter;
     }}});duel.mount(node);duel.refresh();
    }
@@ -228,5 +229,5 @@ export function onlineGame(game){
   window.addEventListener('offline',()=>{duelSyncedVisit=-1;if(duelFront())render()});
   window.addEventListener('online',()=>{void readCount();if(duelFront()){render();if(service&&user)syncDuel();else void connect();return;}if(ready&&service&&user)void registerPlayer(service,user,epoch);if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
  }
- return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
+ return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,needsDuelStay:()=>duel?.needsStay()===true,resignDuel:async()=>{if(!duel?.needsStay())return;await duel.resignAndExit();},init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
 }

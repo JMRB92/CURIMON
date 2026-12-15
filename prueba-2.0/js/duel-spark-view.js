@@ -1,5 +1,5 @@
-import {duelInvite,duelInviteCode,duelQR} from './duel-invite.js?v=potencia2';
-import {isDuelCode,makeDuelClient,ROUND_MS,FEEDBACK_MS,ROOM_MS,ROUND_COUNT} from './duel-spark.js?v=duelo-rondas';
+import {duelInvite,duelInviteCode,duelQR} from './duel-invite.js?v=sala-rapida';
+import {isDuelCode,makeDuelClient,duelTiming,roomLifetimeMs,ROUND_COUNT} from './duel-spark.js?v=sala-rapida';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const time=t=>t?.toMillis?.()??0;
@@ -9,8 +9,9 @@ const phaseAt=(room,now=Date.now())=>{
  if(!room?.guest||!room.startedAt||room.outcome)return 'lobby';
  const t=time(room.roundAt),i=room.processed;
  if(!t||!Number.isInteger(i)||i>=ROUND_COUNT)return 'settling';
- const opens=t+(i>0?FEEDBACK_MS:0);
- return now<opens?(i>0?'feedback':'starting'):now<opens+ROUND_MS?'answer':'settling';
+ const {answerMs,feedbackMs}=duelTiming(room);
+ const opens=t+(i>0?feedbackMs:0);
+ return now<opens?(i>0?'feedback':'starting'):now<opens+answerMs?'answer':'settling';
 };
 const statusMark=(good,chosen)=>{
  if(good)return ' style="background:#e5f4e9;color:#175436;border:2px solid #43805b"';
@@ -21,19 +22,29 @@ const statusMark=(good,chosen)=>{
 export function mountDuelFeature({f,db,auth,game}){
  const client=makeDuelClient({f,db,auth});
  const uid=client.uid();
- let target,code='',room=null,deck=null,form='',busy=false,ticking=false,stop=null,revision=0,painted='',notice='',awarded=false,retryAt=0,remembered=false,closed=false;
+ let target,code='',room=null,deck=null,form='',busy=false,ticking=false,stop=null,revision=0,painted='',notice='',awarded=false,retryAt=0,closed=false,lastInvite='',detectedInvite='',busyAction='';
  let qrLink='',qrMarkup='',hitSide='',selectedRound=-1,selectedOption=-1,checkedRound=-1,expired=false,collecting=null;
  let answerWrite=0,confirmedRound=-1,confirmedOption=-1,confirmedSeq=0;
  const selectInvite=()=>new URLSearchParams(location.hash.slice(1)).get('duelo')||'';
+ function syncInvite(){
+  if(room||busy)return;
+  const invite=selectInvite();
+  if(!isDuelCode(invite)||invite===lastInvite)return;
+  lastInvite=invite;detectedInvite=invite;form=invite;notice='';
+ }
  const currentRound=()=>Number.isInteger(room?.processed)?room.processed:0;
  const hostSide=()=>room?.host===uid;
+ const isExpired=r=>time(r?.createdAt)>0&&Date.now()>=time(r.createdAt)+roomLifetimeMs(r);
+ const needsStay=()=>!closed&&!expired&&!!room?.guest&&!room.outcome&&!isExpired(room)
+  &&(room.host===uid||room.guest===uid);
  const ownAck=r=>r.host===uid?r.hostAck:r.guestAck;
  const ownExit=r=>r.host===uid?r.hostExit:r.guestExit;
  const pickText=(q,i)=>Number.isInteger(i)&&i>=0&&i<q?.options?.length?q.options[i]:'Sin respuesta';
  const clockValue=(mode)=>{
   const t=time(room?.roundAt);
-  const opens=t+(currentRound()>0?FEEDBACK_MS:0);
-  const end=mode==='answer'?opens+ROUND_MS:opens;
+  const {answerMs,feedbackMs}=duelTiming(room);
+  const opens=t+(currentRound()>0?feedbackMs:0);
+  const end=mode==='answer'?opens+answerMs:opens;
   return Math.max(0,Math.ceil((end-Date.now())/1000))+' s';
  };
  const resultText=()=>{
@@ -107,8 +118,9 @@ export function mountDuelFeature({f,db,auth,game}){
  }
  function render(force=false){
   if(closed||!target?.isConnected)return;
+  syncInvite();
   const round=currentRound(),phase=phaseAt(room);
-  const stamp=JSON.stringify([code,round,phase,room?.outcome,room?.guest,room?.hostReady,room?.guestReady,room?.hostAck,room?.guestAck,room?.hostExit,room?.guestExit,notice,busy,Boolean(deck),selectedRound,selectedOption,awarded,expired]);
+  const stamp=JSON.stringify([code,round,phase,room?.outcome,room?.guest,room?.hostReady,room?.guestReady,room?.hostAck,room?.guestAck,room?.hostExit,room?.guestExit,notice,busy,busyAction,form,detectedInvite,Boolean(deck),selectedRound,selectedOption,awarded,expired]);
   if(!force&&stamp===painted){
    const clock=target.querySelector('[data-round-time]');if(clock)clock.textContent=clockValue(phase);return;
   }
@@ -117,9 +129,12 @@ export function mountDuelFeature({f,db,auth,game}){
   const disabled=busy?' disabled':'';
   if(!room){
    const ready=!!game.activePet?.();
-   target.innerHTML='<h2>⚔️ Duelos en línea</h2><p>Salas privadas, hasta '+ROUND_COUNT+' preguntas y 20 segundos por respuesta. Firebase valida los premios.</p>'+n+(busy?'<p>Conectando…</p>':ready?
+   const recognized=detectedInvite&&form===detectedInvite&&!notice?
+    '<p role="status">Invitación detectada. '+(ready?'Pulsa «Unirme a una sala».':'Elige un Curimon para poder unirte.')+'</p>':'';
+   const connecting=busyAction==='join'?'Uniéndote a la sala…':'Conectando…';
+   target.innerHTML='<h2>⚔️ Duelos en línea</h2><p>Salas privadas, hasta '+ROUND_COUNT+' preguntas. Las salas nuevas tienen 10 segundos para responder y 4 para revisar. Firebase valida los premios.</p>'+n+recognized+(busy?'<p role="status">'+connecting+'</p>':ready?
     control('create','Crear sala')+'<label for="duel-code-input">Enlace de invitación</label><input id="duel-code-input" data-duel-code maxlength="512" value="'+esc(form)+'" autocomplete="off" placeholder="Pega el enlace o escanea el QR con tu cámara">'+control('join','Unirme a una sala')+control('resume','Retomar un duelo abierto')
-    :'<p>Necesitas un Curimon nacido, despierto y en tu equipo para crear una sala.</p><button type="button" class="full" disabled>Crear sala</button>'+control('resume','Retomar un duelo abierto'));
+    :'<p>Necesitas un Curimon nacido, despierto y en tu equipo para crear una sala o unirte.</p><button type="button" class="full" disabled>Crear sala</button>'+control('resume','Retomar un duelo abierto'));
    return;
   }
   if(room.outcome){
@@ -131,7 +146,7 @@ export function mountDuelFeature({f,db,auth,game}){
     +control('exit',expired?'Volver a Duelos':'Salir de la sala',disabled);
    return;
   }
-  if(expired){target.innerHTML='<h2>Sala caducada</h2><p>La invitación dura 10 minutos. Puedes crear una nueva sala.</p>'+control('exit','Volver a Duelos');return;}
+  if(expired){target.innerHTML='<h2>Sala caducada</h2><p>La sala se cierra al caducar. Puedes crear una nueva.</p>'+control('exit','Volver a Duelos');return;}
   if(room.protocol!==3){
    target.innerHTML='<h2>Sala de una versión anterior</h2><p>Cierra esta invitación y crea otra para jugar con las rondas nuevas.</p>'
     +(!room.guest?control('cancel','Cerrar invitación',disabled):control('return','Volver a Duelos'));return;
@@ -139,7 +154,7 @@ export function mountDuelFeature({f,db,auth,game}){
   if(!room.guest){
    const invite=duelInvite(code,location.href);
    if(qrLink!==invite){qrLink=invite;qrMarkup=duelQR(invite);}
-   target.innerHTML='<h2>Esperando rival</h2><p>Comparte el enlace o deja que la otra persona escanee el QR. La sala caduca a los 10 minutos.</p>'
+   target.innerHTML='<h2>Esperando rival</h2><p>Comparte el enlace o deja que la otra persona escanee el QR. Debe unirse antes de que caduque la sala y mientras quede tiempo para jugar el duelo.</p>'
     +'<div class="duel-qr" role="img" aria-label="Código QR de la invitación privada">'+qrMarkup+'</div>'
     +n+control('copy','Copiar enlace privado',disabled)+control('cancel','Cerrar invitación',disabled);return;
   }
@@ -208,16 +223,8 @@ export function mountDuelFeature({f,db,auth,game}){
   const rev=revision,promise=collectOnce().finally(()=>{if(collecting?.rev===rev)collecting=null;});
   collecting={rev,promise};return promise;
  }
- async function leave(){
-  if(expired&&!room?.outcome){
-   const id=code;
-   if(room?.guest&&room.protocol===3){
-    await client.exit(id,room);
-    const latest=await client.read(id).catch(()=>null);
-    if(latest?.hostExit&&latest?.guestExit)await client.cleanup(id,latest).catch(()=>{});
-   }else if(!room?.guest){await client.cleanup(id,room).catch(()=>{});}
-   reset();notice='Sala caducada.';return;
-  }
+ async function leave({requireReceipt=false}={}){
+  if(expired&&!requireReceipt){reset();notice='Sala caducada.';return;}
   const rev=revision,id=code;
   if(!await collect()||revision!==rev||closed)throw Error('Todavía no se pudo guardar el resultado. Vuelve a intentarlo.');
   const saved=await client.read(id);
@@ -228,9 +235,32 @@ export function mountDuelFeature({f,db,auth,game}){
   if(latest?.hostExit&&latest?.guestExit)await client.cleanup(id,latest).catch(()=>{});
   if(revision===rev){reset();notice=latest&&!(latest.hostExit&&latest.guestExit)?'Has salido. El rival todavía puede revisar su resultado.':'Has salido de la sala. Resultado guardado.';}
  }
+ async function resignAndExit(){
+  if(!needsStay())return;
+  if(busy)throw Error('Espera a que termine la acción en curso.');
+  const rev=revision,id=code;
+  busy=true;busyAction='abandon';notice='';render(true);
+  try{
+   const fresh=await client.read(id);
+   if(revision!==rev||!fresh||closed)throw Error('Ya no se pudo abrir la sala para registrar la rendición.');
+   if(!fresh.outcome)await client.abandon(id,fresh);
+   const finished=await client.read(id);
+   if(revision!==rev||!finished?.outcome||closed)throw Error('La rendición aún no está confirmada. Inténtalo otra vez.');
+   room=finished;await leave({requireReceipt:true});
+  }catch(error){
+   if(revision===rev&&!closed)notice=error?.message||'No se pudo registrar la rendición.';
+   throw error;
+  }finally{busy=false;busyAction='';render(true);void tick();}
+ }
  async function tick(){
   if(closed||!target?.isConnected||!room)return;
-  if(!expired&&!room.outcome&&time(room.createdAt)>0&&Date.now()>=time(room.createdAt)+ROOM_MS){expired=true;stop?.();stop=null;notice='La sala ha caducado.';render(true);}
+  if(!expired&&!busy&&isExpired(room)){
+   const lasted=room,id=code;
+   expired=true;stop?.();stop=null;notice='La sala ha caducado.';render(true);
+   // Leave the last screen mounted; an expired room no longer waits for both players.
+   const receipt=lasted.outcome&&!ownAck(lasted)?collect().catch(()=>false):Promise.resolve(true);
+   void receipt.then(()=>client.cleanup(id,lasted)).catch(()=>{});
+  }
   render();
   if(expired||room.protocol!==3||ticking||busy||Date.now()<retryAt)return;
   ticking=true;
@@ -259,7 +289,7 @@ export function mountDuelFeature({f,db,auth,game}){
   const button=e.target.closest('[data-duel]'),action=button?.dataset.duel;
   if(!action||busy)return;
   const selected=action.startsWith('answer-')?Number(action.slice(7)):null,round=currentRound();
-  if(ticking&&selected===null&&!['exit','result','abandon','ready'].includes(action))return;
+  if(room&&ticking&&selected===null&&!['exit','result','abandon','ready'].includes(action))return;
   if(selected!==null&&(!room||expired||phaseAt(room)!=='answer'||round>=ROUND_COUNT||(selectedRound===round&&selectedOption===selected)))return;
   const rev=revision,id=code;
   if(selected!==null){
@@ -281,15 +311,15 @@ export function mountDuelFeature({f,db,auth,game}){
    }finally{if(rev===revision){render(true);void tick();}}
    return;
   }
-  busy=true;notice='';render(true);
+  busy=true;busyAction=action;notice='';render(true);
   try{
    if(action==='create'){
     if(!game.activePet?.())throw Error('Activa un Curimon antes de crear un duelo.');
     await start(await client.create(await game.prepareFighter()));
    }else if(action==='join'){
-    if(!game.activePet?.())throw Error('Activa un Curimon antes de unirte.');
     const invited=duelInviteCode(form);
-    if(!invited)throw Error('Pega el enlace privado completo o escanea su QR.');
+    if(!invited)throw Error('Para unirte, pega un enlace de invitación válido o escanea el QR del anfitrión.');
+    if(!game.activePet?.())throw Error('Elige un Curimon nacido y despierto antes de unirte.');
     const joined=await client.join(invited,await game.prepareFighter());await start(invited,joined);
    }else if(action==='resume'){
     const existing=await client.current();const available=existing?await client.read(existing).catch(()=>null):null;
@@ -308,16 +338,17 @@ export function mountDuelFeature({f,db,auth,game}){
    else if(action==='return')reset();
   }catch(error){notice=error?.code==='permission-denied'?'Firebase no permitió esa acción. Comprueba que sigues dentro del plazo y que las reglas de duelos están actualizadas.':error.message||'No se pudo completar esa acción.';}
   finally{
-   busy=false;render(true);
+   busy=false;busyAction='';render(true);
    void tick();
   }
  }
  const interval=setInterval(()=>void tick(),250);
+ const hashChanged=()=>{if(!room)render(true);};
+ window.addEventListener('hashchange',hashChanged);
  const detach=()=>{target?.removeEventListener('click',click);target?.removeEventListener('input',change);};
  return {mount(node){
-  if(closed||!node||target===node)return;
-  detach();target=node;node.addEventListener('click',click);node.addEventListener('input',change);
-  if(!remembered){const invite=selectInvite();if(isDuelCode(invite))form=invite;remembered=true;}
+  if(closed||!node)return;
+  if(target!==node){detach();target=node;node.addEventListener('click',click);node.addEventListener('input',change);if(!room)void client.pruneCurrent().catch(()=>{});}
   render(true);
- },refresh(){render(true)},close(){closed=true;detach();clearInterval(interval);reset();}};
+ },refresh(){render(true)},needsStay,resignAndExit,close(){closed=true;window.removeEventListener('hashchange',hashChanged);detach();clearInterval(interval);reset();}};
 }

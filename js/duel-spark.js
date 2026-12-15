@@ -1,11 +1,18 @@
 import {damage,validTrainedBuild} from './duel-rules.js?v=potencia2';
 
-export const ROUND_MS=20000, FEEDBACK_MS=5000, ROUND_COUNT=10, ROOM_MS=600000;
-const legacyRoundMs=6000;
+export const ROUND_MS=10000, FEEDBACK_MS=4000, ROUND_COUNT=10, ROOM_MS=1200000;
+export const roomLifetimeMs=room=>room?.protocol===3?ROOM_MS:600000;
+export function duelTiming(room){
+ if(!room)return {answerMs:ROUND_MS,feedbackMs:FEEDBACK_MS};
+ return room.protocol===3
+  ?{answerMs:Number.isInteger(room.answerSeconds)?1000*room.answerSeconds:20000,
+    feedbackMs:Number.isInteger(room.feedbackSeconds)?1000*room.feedbackSeconds:5000}
+  :{answerMs:6000,feedbackMs:0};
+}
 export function roundWindow(room){
- const v3=room.protocol===3;
- const opens=v3?ms(room.roundAt)+(room.processed?FEEDBACK_MS:0):ms(room.startedAt)+room.processed*legacyRoundMs;
- return {opens,deadline:opens+(v3?ROUND_MS:legacyRoundMs)};
+ const {answerMs,feedbackMs}=duelTiming(room);
+ const opens=room.protocol===3?ms(room.roundAt)+(room.processed?feedbackMs:0):ms(room.startedAt)+room.processed*answerMs;
+ return {opens,deadline:opens+answerMs};
 }
 const ROOM_ID=/^[0-9a-f]{32}$/;
 export function isDuelCode(value){return typeof value==='string'&&ROOM_ID.test(value);}
@@ -51,7 +58,10 @@ export function makeDuelClient({f,db,auth}){
  const now=()=>Date.now();
  return {
   uid:self,read,
-  async current(){const snap=await f.getDocFromServer(f.doc(db,'sparkDuelSlots',self()));const code=snap.data()?.code;return isDuelCode(code)?code:null;},
+  async current(){
+   const snap=await f.getDocFromServer(f.doc(db,'sparkDuelSlots',self()));
+   const code=snap.data()?.code;return isDuelCode(code)?code:null;
+  },
   async create(fighter){
    const uid=self();if(!validFighter(fighter))throw Error('El Curimon no tiene un perfil de combate válido.');
    const {build,id,look}=fighter;
@@ -59,7 +69,7 @@ export function makeDuelClient({f,db,auth}){
    await this.deck(code[0]);
    const stamp=f.serverTimestamp(),batch=f.writeBatch(db);
    batch.set(roomRef(code),{host:uid,guest:'',createdAt:stamp,startedAt:null,deck:code[0],
-    protocol:3,joinedAt:null,roundAt:null,hostReady:false,guestReady:false,hostExit:false,guestExit:false,history:[],
+    protocol:3,answerSeconds:ROUND_MS/1000,feedbackSeconds:FEEDBACK_MS/1000,joinedAt:null,roundAt:null,hostReady:false,guestReady:false,hostExit:false,guestExit:false,history:[],
     hostLook:look,guestLook:null,hostPet:id,guestPet:'',hostBuild:build,guestBuild:null,processed:0,hpHost:build.life,hpGuest:0,outcome:'',winner:-1,leftBy:'',
     hostAward:0,guestAward:0,hostAck:false,guestAck:false});
    batch.set(f.doc(db,'sparkDuelSlots',uid),{code,createdAt:stamp});
@@ -68,10 +78,27 @@ export function makeDuelClient({f,db,auth}){
   async join(code,fighter){
    if(!validFighter(fighter))throw Error('El Curimon no tiene un perfil de combate válido.');
    const {build,id,look}=fighter;
-   const uid=self(),stamp=f.serverTimestamp(),batch=f.writeBatch(db);
+   const uid=self(),slotRef=f.doc(db,'sparkDuelSlots',uid);
+   const prior=(await f.getDocFromServer(slotRef)).data();
+   if(isDuelCode(prior?.code)){
+    const oldRoom=await read(prior.code).catch(()=>null);
+    if(prior.code===code&&oldRoom?.guest===uid)return oldRoom;
+    if(prior.code===code&&oldRoom?.host===uid)throw Error('Esta sala la creaste tú. La otra persona tiene que entrar con una cuenta de Google distinta.');
+    if(prior.code!==code&&oldRoom&&!oldRoom.outcome&&now()<ms(oldRoom.createdAt)+roomLifetimeMs(oldRoom))
+     throw Error('Ya tienes otra sala abierta. Usa «Retomar un duelo abierto» para volver a ella.');
+   }
+   const stamp=f.serverTimestamp(),batch=f.writeBatch(db);
    batch.update(roomRef(code),{guest:uid,guestPet:id,guestLook:look,guestBuild:build,hpGuest:build.life,joinedAt:stamp});
-   batch.set(f.doc(db,'sparkDuelSlots',uid),{code,createdAt:stamp});
-   await batch.commit();return read(code);
+   batch.set(slotRef,{code,createdAt:stamp});
+   try{await batch.commit();}catch(error){
+    if(error.code!=='permission-denied')throw error;
+    const existing=await read(code).catch(()=>null);
+    if(existing?.guest===uid)return existing;
+    const delay=10-Math.floor((now()-ms(prior?.createdAt))/1000);
+    if(prior?.code&&delay>0)throw Error('Espera '+delay+' s antes de unirte a otra sala.');
+    throw Error('No se puede entrar. Pide al anfitrión una invitación nueva y comprueba que usáis cuentas distintas.');
+   }
+   return read(code);
   },
   async ready(code){
    const uid=self(),ref=roomRef(code);
@@ -120,6 +147,12 @@ export function makeDuelClient({f,db,auth}){
    if(uid!==room.host&&uid!==room.guest)throw Error('No participas en el duelo.');
    if(room.protocol!==3)return;
    await f.updateDoc(roomRef(code),{[uid===room.host?'hostExit':'guestExit']:true});
+  },
+  async pruneCurrent(){
+   const code=await this.current();
+   if(!code)return;
+   const room=await read(code).catch(()=>null);
+   if(room&&room.protocol===3&&now()>=ms(room.createdAt)+roomLifetimeMs(room))await this.cleanup(code,room);
   },
   async cleanup(code,room){
    self();

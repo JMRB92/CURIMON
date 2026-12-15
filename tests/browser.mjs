@@ -129,7 +129,7 @@ assert.ok(await versionFooter.isVisible());
 assert.ok((await versionFooter.boundingBox()).y >= (await page.locator('#nav').boundingBox()).y
   + (await page.locator('#nav').boundingBox()).height - 1);
 
-assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi Curimon','🎮Aprender y jugar','⚔️Duelos']);
+assert.deepEqual(await page.locator('#nav button').allTextContents(),['🏠Inicio','🐾Mi Curimon','🎮Aprender y jugar','🛍️Tienda y mochila','⚔️Duelos']);
 await act('nav','discover');await act('playArea','Conocimiento del Medio Natural, Social y Cultural');await act('game','circuit');await page.locator('#modal-body svg[role="img"]').waitFor();await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito cerrado/);await act('miniSwitch');assert.match(await page.locator('#modal-body').textContent(),/Circuito abierto/);
 assert.equal(await page.locator('#modal-body .mini-options').count(),0);
 await act('miniSwitch');

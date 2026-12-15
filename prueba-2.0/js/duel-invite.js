@@ -4,7 +4,7 @@ import {isDuelCode} from './duel-spark.js?v=potencia2';
 export function duelInvite(code,pageURL){
  if(!isDuelCode(code))throw Error('Invitación no válida.');
  const link=new URL(pageURL);
- link.search='';
+ link.search='?v=sala-rapida';
  link.hash='duelo='+code;
  return link.href;
 }
