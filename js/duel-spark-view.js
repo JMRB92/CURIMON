@@ -21,6 +21,9 @@ const statusMark=(good,chosen)=>{
 
 export function mountDuelFeature({f,db,auth,game}){
  const client=makeDuelClient({f,db,auth});
+ const withTimeout=(promise,ms=12000)=>{let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Firebase no ha respondido. La partida local sigue disponible; puedes reintentar.')),ms);})]).finally(()=>clearTimeout(timer));};
+ const timedMethods=new Set(['read','acknowledge','exit','cleanup','abandon','deck','readAnswer','settle','answer','create','join','current','ready']);
+ client=new Proxy(client,{get(target,key){const value=target[key];if(!timedMethods.has(key)||typeof value!=='function')return value;return (...args)=>withTimeout(Promise.resolve().then(()=>value.apply(target,args)));}});
  const uid=client.uid();
  let target,code='',room=null,deck=null,form='',busy=false,ticking=false,stop=null,revision=0,painted='',notice='',awarded=false,retryAt=0,closed=false,lastInvite='',detectedInvite='',busyAction='';
  let qrLink='',qrMarkup='',hitSide='',selectedRound=-1,selectedOption=-1,checkedRound=-1,expired=false,collecting=null;
@@ -177,12 +180,12 @@ export function mountDuelFeature({f,db,auth,game}){
     +control('abandon','Abandonar duelo',disabled);return;
   }
   const chosen=selectedRound===round?selectedOption:-1;
-  target.innerHTML='<h2>Duelo privado</h2>'+life()+'<p>Pregunta '+(round+1)+'/'+ROUND_COUNT+' · <span data-round-time>'+clockValue(phase)+'</span></p>'+n
-   +(q?'<p><strong>'+esc(q.prompt)+'</strong></p>':'<p>Cargando preguntas…</p>')
+  target.innerHTML='<div class="duel-question-overlay" role="dialog" aria-modal="true" aria-labelledby="duel-question-title"><section class="duel-question-window"><h2 id="duel-question-title">⚔️ Duelo privado</h2>'+life()+'<p class="duel-question-clock">Pregunta '+(round+1)+'/'+ROUND_COUNT+' · <span data-round-time>'+clockValue(phase)+'</span></p>'+n
+   +(q?'<p class="duel-question-prompt"><strong>'+esc(q.prompt)+'</strong></p>':'<p>Cargando preguntas…</p>')
    +(q?q.options.map((a,j)=>control('answer-'+j,esc(a)+(j===chosen?' · Seleccionada':''),
     ' aria-pressed="'+(j===chosen)+'"'+statusMark(j===chosen,false)+disabled)).join(''):'')
    +(chosen>=0?'<p>Puedes cambiar tu elección hasta que se acabe el tiempo.</p>':'')
-   +control('abandon','Abandonar duelo',disabled);
+   +control('abandon','Abandonar duelo',disabled)+'</section></div>';
   hitSide='';
  }
  function reset(){

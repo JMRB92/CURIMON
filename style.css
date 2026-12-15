@@ -143,3 +143,15 @@ button.is-selected,button[aria-pressed="true"],#nav button[aria-current="page"]{
 .store-headgear{display:inline-block;width:clamp(58px,18vw,82px);height:45px}.store-headgear svg{display:block;width:100%;height:100%}
 
 .wardrobe-categories{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wardrobe-categories button{min-width:0;padding:7px 5px}
+
+/* R158: combat questions stay in a fixed viewport layer; only the question card may scroll. */
+body.dialog-open,body:has(.duel-question-overlay){overflow:hidden;overscroll-behavior:none}
+dialog.battle-question{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:min(94vw,560px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable}
+dialog.battle-question [data-act="close"]{display:none}
+.duel-question-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#142b22b8;overscroll-behavior:contain;touch-action:pan-y}
+.duel-question-window{width:min(100%,560px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 70px #10271d66}
+.duel-question-window h2{position:sticky;top:-16px;z-index:2;margin:-16px -16px 10px;padding:14px 16px;background:var(--paper);border-bottom:1px solid var(--line);border-radius:22px 22px 0 0}
+.duel-question-clock{position:sticky;top:42px;z-index:2;background:#fff6dc;border-radius:10px;padding:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.duel-question-prompt{font-size:1.08rem;line-height:1.45;margin:12px 0}
+.duel-question-window [data-duel^="answer-"]{width:100%;min-height:54px;margin:5px 0;text-align:left;white-space:normal}
+@media(max-width:380px){.duel-question-window{padding:12px}.duel-question-window h2{top:-12px;margin:-12px -12px 8px;padding:12px}.duel-question-clock{top:40px}}

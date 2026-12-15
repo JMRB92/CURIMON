@@ -246,6 +246,18 @@ assert.ok(missedXpSave.learning[xpMissed.id].xpMissDay);
 await act('xpNext');
 assert.notEqual(await page.locator('#modal-body h3').textContent(),xpMissed.prompt);
 await answer();await page.getByText('¡Bien hecho!', {exact:true}).waitFor();
+await act('close');
+await act('nav','wallet');
+await page.locator('#promo-form').waitFor();
+assert.equal(await page.locator('#promo-form input[name="code"]').getAttribute('placeholder'),'Introduce tu código');
+const fixedLayers=await page.evaluate(()=>{
+ const dialog=document.querySelector('#modal');dialog.classList.add('battle-question');
+ const battlePosition=getComputedStyle(dialog).position;dialog.classList.remove('battle-question');
+ const overlay=document.createElement('div');overlay.className='duel-question-overlay';document.body.append(overlay);
+ const duelPosition=getComputedStyle(overlay).position;overlay.remove();
+ return {battlePosition,duelPosition};
+});
+assert.deepEqual(fixedLayers,{battlePosition:'fixed',duelPosition:'fixed'});
 await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
 
