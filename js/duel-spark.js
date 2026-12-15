@@ -67,13 +67,13 @@ export function makeDuelClient({f,db,auth}){
    const {build,id,look}=fighter;
    const code=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
    await this.deck(code[0]);
-   const stamp=f.serverTimestamp(),batch=f.writeBatch(db);
-   batch.set(roomRef(code),{host:uid,guest:'',createdAt:stamp,startedAt:null,deck:code[0],
+   const stamp=f.serverTimestamp(),slotRef=f.doc(db,'sparkDuelSlots',uid);
+   await f.setDoc(slotRef,{code,createdAt:stamp});
+   await f.setDoc(roomRef(code),{host:uid,guest:'',createdAt:f.serverTimestamp(),startedAt:null,deck:code[0],
     protocol:3,answerSeconds:ROUND_MS/1000,feedbackSeconds:FEEDBACK_MS/1000,joinedAt:null,roundAt:null,hostReady:false,guestReady:false,hostExit:false,guestExit:false,history:[],
     hostLook:look,guestLook:null,hostPet:id,guestPet:'',hostBuild:build,guestBuild:null,processed:0,hpHost:build.life,hpGuest:0,outcome:'',winner:-1,leftBy:'',
     hostAward:0,guestAward:0,hostAck:false,guestAck:false});
-   batch.set(f.doc(db,'sparkDuelSlots',uid),{code,createdAt:stamp});
-   await batch.commit();return code;
+   return code;
   },
   async join(code,fighter){
    if(!validFighter(fighter))throw Error('El Curimon no tiene un perfil de combate válido.');
@@ -87,10 +87,11 @@ export function makeDuelClient({f,db,auth}){
     if(prior.code!==code&&oldRoom&&!oldRoom.outcome&&now()<ms(oldRoom.createdAt)+roomLifetimeMs(oldRoom))
      throw Error('Ya tienes otra sala abierta. Usa «Retomar un duelo abierto» para volver a ella.');
    }
-   const stamp=f.serverTimestamp(),batch=f.writeBatch(db);
-   batch.update(roomRef(code),{guest:uid,guestPet:id,guestLook:look,guestBuild:build,hpGuest:build.life,joinedAt:stamp});
-   batch.set(slotRef,{code,createdAt:stamp});
-   try{await batch.commit();}catch(error){
+   const stamp=f.serverTimestamp();
+   try{
+    await f.setDoc(slotRef,{code,createdAt:stamp});
+    await f.updateDoc(roomRef(code),{guest:uid,guestPet:id,guestLook:look,guestBuild:build,hpGuest:build.life,joinedAt:f.serverTimestamp()});
+   }catch(error){
     if(error.code!=='permission-denied')throw error;
     const existing=await read(code).catch(()=>null);
     if(existing?.guest===uid)return existing;
