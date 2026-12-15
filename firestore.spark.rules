@@ -154,11 +154,25 @@ service cloud.firestore {
          next.processed == 10 ? duelAwardResult(next,duelHp(hh-1),duelHp(hg-1),'draw',-1,2,2) :
          duelAwardResult(next,hh,hg,'',-1,0,0));
     }
-    function duelLook(id,look,build) {
-      let pet = get(/databases/$(database)/documents/curimonAccounts/$(request.auth.uid)/pets/$(id)).data;
-      return look is map && look.keys().hasOnly(['species','level']) && look.species == pet.species
+    function duelTrainedProfile(uid,id,b,look) {
+      let bonus = b.attack+b.defense+b.life-20;
+      let pet = get(/databases/$(database)/documents/curimonAccounts/$(uid)/pets/$(id)).data;
+      let milestones = [0,166,586,1366,2596,4396,6946,10346,14746,20546,28346,
+                        38546,51746,70246,97496,135496,187246,257246,352246,482246,662246];
+      return id is string && id.matches('[A-Za-z0-9][A-Za-z0-9_-]{0,79}')
+        && b is map && b.keys().hasOnly(['attack','defense','life'])
+        && b.attack is int && b.defense is int && b.life is int
+        && b.attack >= 5 && b.attack <= 29 && b.defense >= 2 && b.defense <= 26
+        && b.life >= 5 && b.life <= 31 && bonus >= 0 && bonus <= 20
+        && look is map && look.keys().hasOnly(['species','level']) && look.species == pet.species
         && look.level is int && look.level >= 1 && look.level <= 100
-        && math.floor(look.level / 5.0) == build.attack+build.defense+build.life-20;
+        && math.floor(look.level / 5.0) == bonus
+        && !pet.egg && !pet.hibernating && pet.xp >= milestones[bonus]
+        && (bonus < 5 || 20 in pet.evolutions)
+        && (bonus < 9 || 40 in pet.evolutions)
+        && (bonus < 13 || 60 in pet.evolutions)
+        && (bonus < 17 || 80 in pet.evolutions)
+        && (bonus < 20 || 99 in pet.evolutions);
     }
     function duelPick(code,n,uid) {
       let round = duelRoundKey(n);
@@ -242,10 +256,12 @@ service cloud.firestore {
         return duelGoogle() && code.matches('[0-9a-f]{32}') && exact(next) && next.host == request.auth.uid &&
           next.guest == '' && next.createdAt == request.time && next.startedAt == null &&
           next.deck is string && next.deck.matches('[0-9a-f]') && code.matches(next.deck + '[0-9a-f]{31}') &&
-          (next.keys().hasAll(['hostPet','guestPet']) ? next.guestPet == '' &&
-            duelTrainedBuild(request.auth.uid,next.hostPet,next.hostBuild) : duelValidBuild(next.hostBuild)) &&
+          (next.keys().hasAll(['hostPet','guestPet']) ?
+            (next.guestPet == '' && (duelV3(next) ?
+              duelTrainedProfile(request.auth.uid,next.hostPet,next.hostBuild,next.hostLook) :
+              duelTrainedBuild(request.auth.uid,next.hostPet,next.hostBuild))) : duelValidBuild(next.hostBuild)) &&
           (!duelV3(next) || (next.keys().hasAll(['hostPet','guestPet']) &&
-            duelLook(next.hostPet,next.hostLook,next.hostBuild) && next.guestLook == null &&
+            next.guestLook == null &&
             (!duelTimed(next) || (next.answerSeconds is int && next.answerSeconds >= 8 && next.answerSeconds <= 30 &&
               next.feedbackSeconds is int && next.feedbackSeconds >= 3 && next.feedbackSeconds <= 8)) &&
             next.joinedAt == null && next.roundAt == null && next.history == [] &&
@@ -264,8 +280,10 @@ service cloud.firestore {
         let remaining = v3 ? duelReserve(old) : 120;
         return old.guest == '' && request.auth.uid != old.host && request.time + duration.value(remaining,'s') <= duelExpiry(old) &&
           next.diff(old).affectedKeys().hasOnly(keys) && next.guest == request.auth.uid &&
-          (roster ? duelTrainedBuild(request.auth.uid,next.guestPet,next.guestBuild) : duelValidBuild(next.guestBuild)) &&
-          (v3 ? next.joinedAt == request.time && duelLook(next.guestPet,next.guestLook,next.guestBuild) : next.startedAt == request.time) &&
+          (roster ? (v3 ?
+            duelTrainedProfile(request.auth.uid,next.guestPet,next.guestBuild,next.guestLook) :
+            duelTrainedBuild(request.auth.uid,next.guestPet,next.guestBuild)) : duelValidBuild(next.guestBuild)) &&
+          (v3 ? next.joinedAt == request.time : next.startedAt == request.time) &&
           next.hpGuest == next.guestBuild.life && duelSlotMatches(request.auth.uid,code);
       }
       function confirmReady(old,next) {
