@@ -41,3 +41,11 @@ jobs:
         run: node tests/browser.mjs
       - name: Educational quality triage
         run: node scripts/quality-triage.mjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+      - name: Compile Firestore rules in the Emulator
+        run: firebase emulators:exec --only firestore --project demo-curimon "echo Firestore rules compiled successfully"
