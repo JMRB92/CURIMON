@@ -353,55 +353,35 @@ service cloud.firestore {
           (request.auth.uid == old.guest && next.guestAck == true && next.diff(old).affectedKeys().hasOnly(['guestAck'])));
       }
       function play(old,next) {
-        return duelMember(old) &&
-          (
-            (
-              duelV3(old) &&
-              (
-                ack(old,next) ||
-                exitV3(old,next) ||
-                (
-                  duelLive(old) &&
-                  (
-                    confirmReady(old,next) ||
-                    (
-                      old.guest != '' && old.outcome == '' &&
-                      (
-                        duelAbandon(old,next) ||
-                        (
-                          duelActive(old) &&
-                          request.time >= duelV3Deadline(old) &&
-                          duelV3Settle(code,old,next)
-                        )
-                      )
-                    )
-                  )
-                )
-              )
-            ) ||
-            (
-              !duelV3(old) &&
-              (
-                ack(old,next) ||
-                (
-                  duelActive(old) &&
-                  (
-                    request.time >= duelDeadline(old,old.processed)
-                    ? duelSettle(code,old,next)
-                    : duelAbandon(old,next)
-                  )
-                )
-              )
-            )
-          );
+        let changed = next.diff(old).affectedKeys();
+        return duelMember(old) && (
+          duelV3(old) ? (
+            (changed.hasAny(['hostAck','guestAck']) && ack(old,next)) ||
+            (changed.hasAny(['hostExit','guestExit']) && exitV3(old,next)) ||
+            (changed.hasAny(['hostReady','guestReady']) && duelLive(old) && confirmReady(old,next)) ||
+            (changed.hasAny(['leftBy']) && old.guest != '' && old.outcome == '' && duelAbandon(old,next)) ||
+            (changed.hasAny(['processed']) && duelActive(old) &&
+              request.time >= duelV3Deadline(old) && duelV3Settle(code,old,next))
+          ) : (
+            (changed.hasAny(['hostAck','guestAck']) && ack(old,next)) ||
+            (changed.hasAny(['processed']) && duelActive(old) &&
+              request.time >= duelDeadline(old,old.processed) && duelSettle(code,old,next)) ||
+            (changed.hasAny(['leftBy']) && duelActive(old) &&
+              request.time < duelDeadline(old,old.processed) && duelAbandon(old,next))
+          )
+        );
       }
       allow get: if duelMember(resource.data) && (duelV3(resource.data) || duelLive(resource.data));
       allow list: if false;
       allow create: if start(request.resource.data);
-      allow update: if duelGoogle() && exact(request.resource.data) &&
-        (duelV3(resource.data) || duelLive(resource.data)) &&
-        ((duelLive(resource.data) && join(resource.data,request.resource.data)) ||
-         upgradeToV3(resource.data,request.resource.data) || play(resource.data,request.resource.data));
+      allow update: if duelGoogle() && (duelV3(resource.data) || duelLive(resource.data)) &&
+        (
+          (request.resource.data.diff(resource.data).affectedKeys().hasAny(['guest']) &&
+            duelLive(resource.data) && exact(request.resource.data) && join(resource.data,request.resource.data)) ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasAny(['protocol']) &&
+            !duelV3(resource.data) && exact(request.resource.data) && upgradeToV3(resource.data,request.resource.data)) ||
+          (exact(request.resource.data) && play(resource.data,request.resource.data))
+        );
       allow delete: if duelDelete(resource.data);
       match /rounds/{roundId}/answers/{uid} {
         function room() { return get(duelRoomPath(code)).data; }
