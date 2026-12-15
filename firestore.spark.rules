@@ -207,20 +207,22 @@ service cloud.firestore {
     }
     match /sparkDuelSlots/{uid} {
       function own() { return duelGoogle() && request.auth.uid == uid; }
-      function validSlot() {
-        let next = request.resource.data;
-        let room = getAfter(duelRoomPath(next.code)).data;
-        return next.keys().hasOnly(['code','createdAt']) && next.code is string && next.code.matches('[0-9a-f]{32}') &&
-          next.createdAt == request.time && room.outcome == '' &&
-          ((room.host == uid && room.createdAt == request.time) ||
-           (room.guest == uid && (duelV3(room) ? room.joinedAt == request.time : room.startedAt == request.time)));
+      function validSlotShape(next) {
+        return next.keys().hasOnly(['code','createdAt']) && next.keys().hasAll(['code','createdAt']) &&
+          next.code is string && next.code.matches('[0-9a-f]{32}') && next.createdAt == request.time;
+      }
+      function expiredPreviousSlot() {
+        let previousRoom = duelRoomPath(resource.data.code);
+        return request.time >= resource.data.createdAt + duration.value(10,'s') &&
+          (!exists(previousRoom) || !duelLive(get(previousRoom).data) || get(previousRoom).data.outcome != '');
       }
       allow get: if own();
       allow list, delete: if false;
-      allow create: if own() && validSlot();
-      allow update: if own() && validSlot() && request.time >= resource.data.createdAt + duration.value(10,'s') &&
-        (!exists(duelRoomPath(resource.data.code)) || !duelLive(get(duelRoomPath(resource.data.code)).data) ||
-          get(duelRoomPath(resource.data.code)).data.outcome != '');
+      // Slot creation validates only owner + shape. The room validates the after-state slot.
+      // This one-way dependency avoids recursive getAfter(room) <-> getAfter(slot) evaluation.
+      allow create: if own() && validSlotShape(request.resource.data);
+      // Replacing a stale slot checks only the previous room, never the room being created/joined.
+      allow update: if own() && validSlotShape(request.resource.data) && expiredPreviousSlot();
     }
     match /sparkDuelDecks/{deck} { allow get: if duelGoogle() && deck.matches('[0-9a-f]'); allow list, write: if false; }
     match /sparkDuelKeys/{deck} { allow read, write: if false; }
