@@ -71,10 +71,14 @@ export function makeDuelClient({f,db,auth}){
    await f.setDoc(f.doc(db,'sparkDuelLooks',uid),{pet:id,build,look,validatedAt:f.serverTimestamp()});
    const stamp=f.serverTimestamp(),slotRef=f.doc(db,'sparkDuelSlots',uid);
    await f.setDoc(slotRef,{code,createdAt:stamp});
-   await f.setDoc(roomRef(code),{host:uid,guest:'',createdAt:f.serverTimestamp(),startedAt:null,deck:code[0],
-    protocol:3,answerSeconds:ROUND_MS/1000,feedbackSeconds:FEEDBACK_MS/1000,joinedAt:null,roundAt:null,hostReady:false,guestReady:false,hostExit:false,guestExit:false,history:[],
-    hostLook:look,guestLook:null,hostPet:id,guestPet:'',hostBuild:build,guestBuild:null,processed:0,hpHost:build.life,hpGuest:0,outcome:'',winner:-1,leftBy:'',
+   const shellBuild={attack:8,defense:4,life:8};
+   const room=roomRef(code);
+   await f.setDoc(room,{host:uid,guest:'',createdAt:f.serverTimestamp(),startedAt:null,deck:code[0],
+    hostBuild:shellBuild,guestBuild:null,processed:0,hpHost:shellBuild.life,hpGuest:0,outcome:'',winner:-1,leftBy:'',
     hostAward:0,guestAward:0,hostAck:false,guestAck:false});
+   await f.updateDoc(room,{protocol:3,answerSeconds:ROUND_MS/1000,feedbackSeconds:FEEDBACK_MS/1000,
+    joinedAt:null,roundAt:null,hostReady:false,guestReady:false,hostExit:false,guestExit:false,history:[],
+    hostLook:look,guestLook:null,hostPet:id,guestPet:'',hostBuild:build,hpHost:build.life});
    return code;
   },
   async join(code,fighter){
