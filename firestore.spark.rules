@@ -281,26 +281,24 @@ service cloud.firestore {
           r.processed is int && r.hpHost is int && r.hpGuest is int &&
           r.winner is int && r.hostAward is int && r.guestAward is int;
       }
+      // A room is created only as a minimal legacy-compatible shell.
+      // V3 roster, trained build and appearance are added by the separately validated upgradeToV3().
       function start(next) {
         let deck = next.deck;
-        return duelGoogle() && code.matches('[0-9a-f]{32}') && exact(next) && next.host == request.auth.uid &&
-          next.guest == '' && next.createdAt == request.time && next.startedAt == null &&
+        let fields = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest',
+          'outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck'];
+        return duelGoogle() && code.matches('[0-9a-f]{32}') &&
+          next.keys().hasOnly(fields) && next.keys().hasAll(fields) &&
+          next.host == request.auth.uid && next.guest == '' &&
+          next.createdAt == request.time && next.startedAt == null &&
           next.deck is string && next.deck.matches('[0-9a-f]') && code.matches(next.deck + '[0-9a-f]{31}') &&
-          (next.keys().hasAll(['hostPet','guestPet']) ?
-            (next.guestPet == '' && (duelV3(next) ?
-              duelEligibilityMatches(request.auth.uid,next.hostPet,next.hostBuild,next.hostLook) :
-              duelTrainedBuild(request.auth.uid,next.hostPet,next.hostBuild))) : duelValidBuild(next.hostBuild)) &&
-          (!duelV3(next) || (next.keys().hasAll(['hostPet','guestPet']) &&
-            next.guestLook == null &&
-            (!duelTimed(next) || (next.answerSeconds is int && next.answerSeconds >= 8 && next.answerSeconds <= 30 &&
-              next.feedbackSeconds is int && next.feedbackSeconds >= 3 && next.feedbackSeconds <= 8)) &&
-            next.joinedAt == null && next.roundAt == null && next.history == [] &&
-            next.hostReady == false && next.guestReady == false && next.hostExit == false && next.guestExit == false)) &&
-          next.guestBuild == null && next.processed == 0 &&
-          next.hpHost == next.hostBuild.life && next.hpGuest == 0 && next.outcome == '' && next.winner == -1 &&
-          next.leftBy == '' && next.hostAward == 0 && next.guestAward == 0 && next.hostAck == false && next.guestAck == false &&
+          duelValidBuild(next.hostBuild) && next.guestBuild == null && next.processed == 0 &&
+          next.hpHost == next.hostBuild.life && next.hpGuest == 0 &&
+          next.outcome == '' && next.winner == -1 && next.leftBy == '' &&
+          next.hostAward == 0 && next.guestAward == 0 && next.hostAck == false && next.guestAck == false &&
           exists(/databases/$(database)/documents/sparkDuelDecks/$(deck)) &&
-          exists(/databases/$(database)/documents/sparkDuelKeys/$(deck)) && duelSlotMatches(request.auth.uid,code);
+          exists(/databases/$(database)/documents/sparkDuelKeys/$(deck)) &&
+          duelSlotMatches(request.auth.uid,code);
       }
       function upgradeToV3(old,next) {
         return !duelV3(old) && old.guest == '' && old.startedAt == null && old.outcome == '' &&
