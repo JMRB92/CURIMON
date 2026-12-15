@@ -74,6 +74,7 @@ service cloud.firestore {
     }
     function duelRoomPath(code) { return /databases/$(database)/documents/sparkDuelRooms/$(code); }
     function duelSlotPath(uid) { return /databases/$(database)/documents/sparkDuelSlots/$(uid); }
+    function duelEligibilityPath(uid) { return /databases/$(database)/documents/sparkDuelEligibility/$(uid); }
     function duelMember(r) { return duelGoogle() && (request.auth.uid == r.host || request.auth.uid == r.guest); }
     function duelV3(r) { return r.keys().hasAny(['protocol']) && r.protocol == 3; }
     function duelExpiry(r) { return r.createdAt + duration.value(duelV3(r) ? 20 : 10,'m'); }
@@ -119,6 +120,24 @@ service cloud.firestore {
                         38546,51746,70246,97496,135496,187246,257246,352246,482246,662246];
       return !pet.egg && !pet.hibernating && pet.xp >= milestones[bonus]
         && pet.evolutions.hasAll(duelRequiredEvolutions(bonus));
+    }
+    function duelEligibilityMatches(uid,id,b,look) {
+      let profile = get(duelEligibilityPath(uid)).data;
+      return profile.pet == id && profile.build == b && profile.look == look &&
+        profile.validatedAt is timestamp && request.time >= profile.validatedAt &&
+        request.time < profile.validatedAt + duration.value(10,'s');
+    }
+    match /sparkDuelEligibility/{uid} {
+      function own() { return duelGoogle() && request.auth.uid == uid; }
+      function validEligibility() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['pet','build','look','validatedAt']) &&
+          data.keys().hasAll(['pet','build','look','validatedAt']) &&
+          data.validatedAt == request.time && duelTrainedProfile(uid,data.pet,data.build,data.look);
+      }
+      allow get: if own();
+      allow list, delete: if false;
+      allow create, update: if own() && validEligibility();
     }
     function duelTrainedBuild(uid,id,b) {
       let bonus = b.attack+b.defense+b.life-20;
@@ -258,7 +277,7 @@ service cloud.firestore {
           next.deck is string && next.deck.matches('[0-9a-f]') && code.matches(next.deck + '[0-9a-f]{31}') &&
           (next.keys().hasAll(['hostPet','guestPet']) ?
             (next.guestPet == '' && (duelV3(next) ?
-              duelTrainedProfile(request.auth.uid,next.hostPet,next.hostBuild,next.hostLook) :
+              duelEligibilityMatches(request.auth.uid,next.hostPet,next.hostBuild,next.hostLook) :
               duelTrainedBuild(request.auth.uid,next.hostPet,next.hostBuild))) : duelValidBuild(next.hostBuild)) &&
           (!duelV3(next) || (next.keys().hasAll(['hostPet','guestPet']) &&
             next.guestLook == null &&
@@ -281,7 +300,7 @@ service cloud.firestore {
         return old.guest == '' && request.auth.uid != old.host && request.time + duration.value(remaining,'s') <= duelExpiry(old) &&
           next.diff(old).affectedKeys().hasOnly(keys) && next.guest == request.auth.uid &&
           (roster ? (v3 ?
-            duelTrainedProfile(request.auth.uid,next.guestPet,next.guestBuild,next.guestLook) :
+            duelEligibilityMatches(request.auth.uid,next.guestPet,next.guestBuild,next.guestLook) :
             duelTrainedBuild(request.auth.uid,next.guestPet,next.guestBuild)) : duelValidBuild(next.guestBuild)) &&
           (v3 ? next.joinedAt == request.time : next.startedAt == request.time) &&
           next.hpGuest == next.guestBuild.life && duelSlotMatches(request.auth.uid,code);
