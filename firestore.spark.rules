@@ -269,14 +269,17 @@ service cloud.firestore {
     match /sparkDuelKeys/{deck} { allow read, write: if false; }
     match /sparkDuelRooms/{code} {
       function exact(r) {
-        let fields = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest','outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck'];
-        let roster = r.keys().hasAny(['hostPet','guestPet']);
-        let base = roster ? fields.concat(['hostPet','guestPet']) : fields;
-        let phaseFields = duelV3(r) ? base.concat(['protocol','joinedAt','roundAt','hostReady','guestReady','hostExit','guestExit','history','hostLook','guestLook']) : base;
-        let schema = duelV3(r) && duelTimed(r) ? phaseFields.concat(['answerSeconds','feedbackSeconds']) : phaseFields;
-        return r.keys().hasOnly(schema) && r.keys().hasAll(schema) &&
-          r.processed is int && r.hpHost is int && r.hpGuest is int
-          && r.winner is int && r.hostAward is int && r.guestAward is int;
+        let fields = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest','outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck',
+          'hostPet','guestPet','protocol','joinedAt','roundAt','hostReady','guestReady','hostExit','guestExit','history','hostLook','guestLook','answerSeconds','feedbackSeconds'];
+        let base = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest','outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck'];
+        let v3 = ['protocol','joinedAt','roundAt','hostReady','guestReady','hostExit','guestExit','history','hostLook','guestLook'];
+        let timed = ['answerSeconds','feedbackSeconds'];
+        return r.keys().hasOnly(fields) && r.keys().hasAll(base) &&
+          (r.keys().hasAny(['hostPet','guestPet']) ? r.keys().hasAll(['hostPet','guestPet']) : !duelV3(r)) &&
+          (duelV3(r) ? r.keys().hasAll(v3) : !r.keys().hasAny(v3)) &&
+          (duelTimed(r) ? r.keys().hasAll(timed) : !r.keys().hasAny(timed)) &&
+          r.processed is int && r.hpHost is int && r.hpGuest is int &&
+          r.winner is int && r.hostAward is int && r.guestAward is int;
       }
       function start(next) {
         let deck = next.deck;
