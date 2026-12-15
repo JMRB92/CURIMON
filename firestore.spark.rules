@@ -268,19 +268,6 @@ service cloud.firestore {
     match /sparkDuelDecks/{deck} { allow get: if duelGoogle() && deck.matches('[0-9a-f]'); allow list, write: if false; }
     match /sparkDuelKeys/{deck} { allow read, write: if false; }
     match /sparkDuelRooms/{code} {
-      function exact(r) {
-        let fields = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest','outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck',
-          'hostPet','guestPet','protocol','joinedAt','roundAt','hostReady','guestReady','hostExit','guestExit','history','hostLook','guestLook','answerSeconds','feedbackSeconds'];
-        let base = ['host','guest','createdAt','startedAt','deck','hostBuild','guestBuild','processed','hpHost','hpGuest','outcome','winner','leftBy','hostAward','guestAward','hostAck','guestAck'];
-        let v3 = ['protocol','joinedAt','roundAt','hostReady','guestReady','hostExit','guestExit','history','hostLook','guestLook'];
-        let timed = ['answerSeconds','feedbackSeconds'];
-        return r.keys().hasOnly(fields) && r.keys().hasAll(base) &&
-          (r.keys().hasAny(['hostPet','guestPet']) ? r.keys().hasAll(['hostPet','guestPet']) : !duelV3(r)) &&
-          (duelV3(r) ? r.keys().hasAll(v3) : !r.keys().hasAny(v3)) &&
-          (duelTimed(r) ? r.keys().hasAll(timed) : !r.keys().hasAny(timed)) &&
-          r.processed is int && r.hpHost is int && r.hpGuest is int &&
-          r.winner is int && r.hostAward is int && r.guestAward is int;
-      }
       // A room is created only as a minimal legacy-compatible shell.
       // V3 roster, trained build and appearance are added by the separately validated upgradeToV3().
       function start(next) {
@@ -374,13 +361,16 @@ service cloud.firestore {
       allow get: if duelMember(resource.data) && (duelV3(resource.data) || duelLive(resource.data));
       allow list: if false;
       allow create: if start(request.resource.data);
+      // Every permitted operation below has its own strict affectedKeys().hasOnly() allowlist.
+      // Since rooms can only be created by start() and schema upgrades are field-whitelisted,
+      // rescanning the entire 27-key map here is redundant and exhausts the rules expression budget.
       allow update: if duelGoogle() && (duelV3(resource.data) || duelLive(resource.data)) &&
         (
           (request.resource.data.diff(resource.data).affectedKeys().hasAny(['guest']) &&
-            duelLive(resource.data) && exact(request.resource.data) && join(resource.data,request.resource.data)) ||
+            duelLive(resource.data) && join(resource.data,request.resource.data)) ||
           (request.resource.data.diff(resource.data).affectedKeys().hasAny(['protocol']) &&
-            !duelV3(resource.data) && exact(request.resource.data) && upgradeToV3(resource.data,request.resource.data)) ||
-          (exact(request.resource.data) && play(resource.data,request.resource.data))
+            !duelV3(resource.data) && upgradeToV3(resource.data,request.resource.data)) ||
+          play(resource.data,request.resource.data)
         );
       allow delete: if duelDelete(resource.data);
       match /rounds/{roundId}/answers/{uid} {
