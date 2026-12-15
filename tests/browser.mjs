@@ -95,7 +95,7 @@ await course.locator('summary').click();
 assert.ok(await course.locator('li').first().isVisible());
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Monedero móvil');
 await act('nav','home');
-const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));await context.setOffline(true);await page.reload();await page.locator('.welcome').waitFor();assert.ok(await versionFooter.isVisible());
+const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.locator('.welcome').waitFor();assert.ok(await versionFooter.isVisible());
 const launchManifest = await page.evaluate(async () => {
   const url = document.querySelector('link[rel="manifest"]').href;
   const manifest = await (await fetch(url)).json();
@@ -251,4 +251,4 @@ await context.close();
 
 await import('./wardrobe-browser.mjs');
 
-await import('./preview-promo-browser.mjs');
+await import('./release-preview-browser.mjs');

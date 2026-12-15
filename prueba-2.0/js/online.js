@@ -101,8 +101,8 @@ export function onlineGame(game){
  function render(){
   if(!node?.isConnected)return;
   if(mode==='duels'){
-   if(game.previewPromoActive?.()){
-    node.innerHTML='<h2>Partida con bono de prueba</h2><p>El bono y las criaturas obtenidas con él son locales. No se pueden usar en duelos en línea.</p>';
+   if(game.legacyTestSave?.()){
+    node.innerHTML='<h2>Partida local de pruebas</h2><p>Esta partida recibió monedas de prueba. Puedes seguir jugando aquí, pero no usarla en duelos en línea.</p>';
     return;
    }
    if(!enabled||!cfg.duelsEnabled){
@@ -135,12 +135,12 @@ export function onlineGame(game){
   if(!enabled){node.innerHTML='<p>La copia en línea está en pruebas. Puedes seguir jugando sin conexión.</p>';return}
   if(busy||signing||syncing){node.innerHTML='<p role="status">'+(syncing?'Sincronizando criaturas y XP…':'Conectando…')+'</p>';return}
   const info='<p role="status">'+safe(message)+'</p>';
-  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+(game.previewPromoActive?.()?'<p>La partida con el bono de prueba no se sincroniza.</p>':btn('sync','Sincronizar ahora'))+info+btn('logout','Cerrar sesión'):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar'))+info);
+  node.innerHTML=(user?'<p>'+safe(user.email)+'</p>'+(ready?'<p>La cuenta conserva criaturas y XP; monedas e historial se quedan aquí.</p>':'<p>Falta conectar con la copia en línea. Tu partida local sigue intacta.</p>')+(game.legacyTestSave?.()?'<p>Esta partida local de pruebas no se sincroniza.</p>':btn('sync','Sincronizar ahora'))+info+btn('logout','Cerrar sesión'):'<p>Vincula tu partida a Google para recuperarla en otro dispositivo. Puedes jugar sin cuenta.</p>'+(service?btn('login','Entrar con Google'):btn('retry','Conectar'))+info);
  }
  const pets=(s,uid)=>s.f.collection(s.db,'curimonAccounts',uid,'pets');
  async function pull(s,current,token,{manual=false}={}){
   if(!game.canLink(current.uid)){message='Esta partida está vinculada a otra cuenta. Exporta una copia antes de cambiarla.';await s.a.signOut(s.auth);return}
-  if(game.previewPromoActive?.()){ready=false;message='';render();return false;}
+  if(game.legacyTestSave?.()){ready=false;message='';render();return false;}
   if(!navigator.onLine){message='Sin conexión. No se ha modificado la partida.';render();return}
   ready=false;busy=true;render();
   try{
@@ -178,7 +178,7 @@ export function onlineGame(game){
   return connection;
  }
  function flush(){
-  if(game.previewPromoActive?.())return;
+  if(game.legacyTestSave?.())return;
   if(saving||!service||!dirty||!ready||!user||busy||!navigator.onLine)return saving;
   const owner=user.uid, token=epoch, s=service;dirty=false;
   let all;
@@ -235,5 +235,5 @@ export function onlineGame(game){
   window.addEventListener('offline',()=>{duelSyncedVisit=-1;if(duelFront())render()});
   window.addEventListener('online',()=>{void readCount();if(duelFront()){render();if(service&&user)syncDuel();else void connect();return;}if(ready&&service&&user)void registerPlayer(service,user,epoch);if(!service&&!game.owner()&&!node?.isConnected)return;if(service&&user&&!ready&&!busy)void pull(service,user,epoch);else{void connect();void flush()}});
  }
- return {promoAccount:()=>user?.emailVerified&&user.uid===game.owner()?{email:user.email,verified:true}:null,duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,needsDuelStay:()=>duel?.needsStay()===true,resignDuel:async()=>{if(!duel?.needsStay())return;await duel.resignAndExit();},init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
+ return {duelsEnabled:enabled&&cfg.duelsEnabled===true,mount,changed,needsDuelStay:()=>duel?.needsStay()===true,resignDuel:async()=>{if(!duel?.needsStay())return;await duel.resignAndExit();},init:()=>{void readCount();if(enabled&&game.owner())void connect()}};
 }
