@@ -85,5 +85,49 @@ try{
  await page.getByRole('heading',{name:'Colección de Curimon',exact:true}).waitFor();
  assert.ok(await page.locator('.collection-specimen.is-owned').first().isVisible());
  assert.ok(await page.getByText('Aún no lo tienes',{exact:true}).first().isVisible());
+ // Reproduce the mobile screenshot with Bit, in the real test and public entry points.
+ for(const preview of [false,true]){
+  const fitted=await browser.newContext({viewport:{width:360,height:720}});
+  const profile=E.fresh();E.setSchedule(profile,'daily');
+  const bit=E.addEgg(profile,'tech','tech-0');Object.assign(bit,{egg:false,name:'Bit',clothes:'headphones'});
+  for(const id of ['headphones','sunglasses','helmet','mask'])profile.inventory[id]=1;
+  const key=preview?'curimon2_preview_evolution_v2':'curimon_evolution_v2';
+  await fitted.addInitScript(({key,profile})=>{
+   if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(profile));
+  },{key,profile});
+  await fitted.route('https://firestore.googleapis.com/**',r=>r.abort());
+  const mobile=await fitted.newPage();
+  await mobile.goto('http://127.0.0.1:'+server.address().port+'/'+(preview?'prueba-2.0/':''));
+  await mobile.getByRole('button',{name:'Continuar aventura',exact:true}).click();
+  await mobile.locator('#nav [data-id="creature"]').click();
+  const piece=id=>mobile.locator('.sprite-body [data-headgear="'+id+'"]').first();
+  const cups=await piece('headphones').locator('[data-fit-part="earcup"]').evaluateAll(parts=>parts.map(part=>part.getAttribute('transform')));
+  assert.deepEqual(cups,['translate(42 97) scale(1 1)','translate(158 97) scale(-1 1)']);
+  assert.equal(await mobile.locator('.sprite-body + .accessory, .accessory').count(),0);
+  if(process.env.CURIMON_FIT_SCREENSHOT&&preview){
+   await mobile.locator('.sprite-body').first().evaluate(node=>node.closest('svg').parentElement.classList.add('fit-capture'));
+   await mobile.locator('.fit-capture').screenshot({path:'/tmp/curimon-bit-auriculares.png'});
+  }
+  for(const [id,title,zone] of [['sunglasses','Gafas de sol','eyes'],['helmet','Casco','shell'],['mask','Máscara de carnaval','eyes']]){
+   await mobile.locator('#nav [data-id="shop"]').click();
+   await mobile.getByRole('button',{name:'Mochila',exact:true}).click();
+   await mobile.getByRole('button',{name:'Complementos',exact:true}).click();
+   const target=mobile.locator('.tile').filter({has:mobile.getByRole('heading',{name:title,exact:true})});
+   assert.equal(await target.locator('.store-headgear svg').count(),1);
+   await target.getByRole('button',{name:'Equipar',exact:true}).click();
+   await mobile.getByRole('button',{name:'Confirmar',exact:true}).click();
+   await mobile.locator('#nav [data-id="creature"]').click();
+   assert.equal(await piece(id).getAttribute('data-fit-zone'),zone);
+   if(zone==='eyes'){
+    const bounds=await piece(id).locator('[data-fit-part="lens"]').evaluate(lens=>{const b=lens.getBBox();return {x:b.x,y:b.y,bottom:b.y+b.height,right:b.x+b.width}});
+    assert.ok(bounds.x<74&&bounds.right>126&&bounds.y<96&&bounds.bottom>96);
+   }
+   if(process.env.CURIMON_FIT_SCREENSHOT&&preview){
+    await piece(id).evaluate(node=>node.closest('svg').parentElement.classList.add('fit-capture'));
+    await mobile.locator('.fit-capture').screenshot({path:'/tmp/curimon-bit-'+id+'.png'});
+   }
+  }
+  await fitted.close();
+ }
  console.log('Tienda, Mochila e Inicio en Chromium: 10 sombreros, compra única, miniaturas, techo y suelo, colección y navegación.');
 }finally{await browser?.close();server.close()}
