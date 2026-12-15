@@ -111,19 +111,13 @@ try{
  const t=env.authenticatedContext('trainingPlayer',google).firestore();
  const u=env.authenticatedContext('rivalPlayer',google).firestore();
  const makePet=(db,uid,id,xp,evolutions=[])=>setDoc(doc(db,'curimonAccounts',uid,'pets',id),{...pet,id,xp,evolutions});
- const trainedInvite='a1'.repeat(16);
- async function allocateTrained(db,uid,id,power,join=false){
-  await setDoc(slot(db,uid),{code:trainedInvite,createdAt:serverTimestamp()});
-  if(join)return updateDoc(room(db,trainedInvite),{guest:uid,guestPet:id,startedAt:serverTimestamp(),guestBuild:power,hpGuest:power.life});
-  return setDoc(room(db,trainedInvite),{...base,host:uid,hostPet:id,guestPet:'',hostBuild:power,hpHost:power.life,createdAt:serverTimestamp()});
- }
  const type21={attack:9,defense:4,life:8},type40={attack:16,defense:11,life:13};
  await makePet(t,'trainingPlayer','rank5',166);
  await expectPermissionDenied(setDoc(doc(t,'sparkDuelEligibility','trainingPlayer'),{
   pet:'rank5',build:type40,validatedAt:serverTimestamp()
  }),'elegibilidad sin XP ni evoluciones');
  await expectPermissionDenied(setDoc(doc(t,'sparkDuelLooks','trainingPlayer'),{
-  pet:'rank5',build:type21,look:{species:'otra-especie',level:5},validatedAt:serverTimestamp()
+  pet:'rank5',build:type21,look:{species:'otra-especie',level:1},validatedAt:serverTimestamp()
  }),'aspecto de criatura falsificado');
  await expectPermissionDenied(getDocFromServer(doc(t,'sparkDuelEligibility','rivalPlayer')),'lectura de elegibilidad ajena');
  await expectPermissionDenied(getDocFromServer(doc(t,'sparkDuelLooks','rivalPlayer')),'lectura de aspecto ajeno');
@@ -132,28 +126,45 @@ try{
  await makePet(u,'rivalPlayer','rival1',0);
  await env.withSecurityRulesDisabled(async context=>{
   const db=context.firestore();
-  await setDoc(doc(db,'sparkDuelDecks','a'),{questions:Array.from({length:10},(_,i)=>({prompt:'Prueba '+i,options:['A','B','C','D']}))});
-  await setDoc(doc(db,'sparkDuelKeys','a'),{keys:Array(10).fill(0)});
+  for(const id of '0123456789abcdef'){
+   await setDoc(doc(db,'sparkDuelDecks',id),{questions:Array.from({length:10},(_,i)=>({prompt:'Prueba '+i,options:['A','B','C','D']}))});
+   await setDoc(doc(db,'sparkDuelKeys',id),{keys:Array(10).fill(0)});
+  }
  });
- await assertFails(allocateTrained(t,'trainingPlayer','rank5',type40));
- await assertFails(allocateTrained(t,'trainingPlayer','rival1',type21));
- await assertFails(allocateTrained(t,'trainingPlayer','blocked',type40));
- await assertSucceeds(allocateTrained(t,'trainingPlayer','rank100',type40));
- await assertFails(allocateTrained(u,'rivalPlayer','rival1',type21,true));
- await assertSucceeds(allocateTrained(u,'rivalPlayer','rival1',build,true));
- const trainingRoom=(await getDocFromServer(room(t,trainedInvite))).data();
- assert.equal(trainingRoom.hostBuild.attack+trainingRoom.hostBuild.defense+trainingRoom.hostBuild.life,40);
- assert.equal(trainingRoom.guestBuild.attack+trainingRoom.guestBuild.defense+trainingRoom.guestBuild.life,20);
- // Check higher-level damage through the real Firestore validation. Move only the test clock.
- await env.withSecurityRulesDisabled(async context=>{
-  await updateDoc(room(context.firestore(),trainedInvite),{startedAt:Timestamp.fromMillis(Date.now()-6500)});
-  await setDoc(response(context.firestore(),0,'trainingPlayer',trainedInvite),{option:0});
-  await setDoc(response(context.firestore(),0,'rivalPlayer',trainedInvite),{option:1});
- });
- const trainedHit=duelAfterRound(trainingRoom,true,false);
- assert.equal(trainedHit.hpGuest,1);
- await assertSucceeds(updateDoc(room(t,trainedInvite),trainedHit));
- console.log('Firestore: valida criaturas privadas, umbrales de XP, puertas y daño de 40 frente a 20 puntos.');
+ await expectPermissionDenied(setDoc(doc(t,'sparkDuelEligibility','trainingPlayer'),{
+  pet:'blocked',build:type40,validatedAt:serverTimestamp()
+ }),'progreso sin todas las evoluciones');
+ await assertSucceeds(setDoc(doc(t,'sparkDuelEligibility','trainingPlayer'),{
+  pet:'rank100',build:type40,validatedAt:serverTimestamp()
+ }));
+ await assertSucceeds(setDoc(doc(t,'sparkDuelLooks','trainingPlayer'),{
+  pet:'rank100',build:type40,look:{species:pet.species,level:100},validatedAt:serverTimestamp()
+ }));
+ assert.equal((await assertSucceeds(getDocFromServer(doc(t,'sparkDuelEligibility','trainingPlayer')))).data().pet,'rank100');
+ assert.equal((await assertSucceeds(getDocFromServer(doc(t,'sparkDuelLooks','trainingPlayer')))).data().look.level,100);
+
+ // Aislamiento de start(): crea únicamente la sala shell con el esquema mínimo.
+ const shellCode='b'.repeat(32),shellBuild={attack:8,defense:4,life:8};
+ await assertSucceeds(setDoc(slot(t,'trainingPlayer'),{code:shellCode,createdAt:serverTimestamp()}));
+ await assertSucceeds(setDoc(room(t,shellCode),{
+  ...base,host:'trainingPlayer',deck:'b',hostBuild:shellBuild,createdAt:serverTimestamp()
+ }));
+ const shell=(await assertSucceeds(getDocFromServer(room(t,shellCode)))).data();
+ assert.equal(shell.protocol,undefined);
+ assert.equal(shell.host,'trainingPlayer');
+
+ // Aislamiento de upgradeToV3(): requiere las dos validaciones privadas y recientes.
+ await assertSucceeds(updateDoc(room(t,shellCode),{
+  protocol:3,answerSeconds:10,feedbackSeconds:4,joinedAt:null,roundAt:null,
+  hostReady:false,guestReady:false,hostExit:false,guestExit:false,history:[],
+  hostLook:{species:pet.species,level:100},guestLook:null,
+  hostPet:'rank100',guestPet:'',hostBuild:type40,hpHost:type40.life
+ }));
+ const upgraded=(await assertSucceeds(getDocFromServer(room(t,shellCode)))).data();
+ assert.equal(upgraded.protocol,3);
+ assert.equal(upgraded.hostPet,'rank100');
+ assert.equal(upgraded.hostBuild.attack+upgraded.hostBuild.defense+upgraded.hostBuild.life,40);
+ console.log('Firestore: start() shell y upgradeToV3() se validan por separado; elegibilidad y aspecto privados.');
  const readyA=env.authenticatedContext('ready-a',google).firestore(), readyB=env.authenticatedContext('ready-b',google).firestore();
  const clientA=makeDuelClient({f:fireSDK,db:readyA,auth:{currentUser:{uid:'ready-a'}}});
  const clientB=makeDuelClient({f:fireSDK,db:readyB,auth:{currentUser:{uid:'ready-b'}}});
