@@ -15,11 +15,24 @@ Comprueba los escenarios con `node scripts/economy-scenarios.mjs`. Son simulacio
 | 15 min / 80 % | 2 | 8 | 47 | 162 | 588 | 2.084 |
 | 20 min / 90 % | 1 | 5 | 27 | 94 | 338 | 1.193 |
 
-Comprar las 59 especies restantes tras el primer huevo común gratis cuesta **114.500 monedas** a los precios actuales. Los hitos de nivel suman **120.000**, sin contar otras fuentes ni compras opcionales. No hay un déficit de monedas al completar la progresión; el desbloqueo por nivel, especialmente en las etapas altas, representa el mayor cuello de botella de estos escenarios.
+## Precios y recompensas
+
+| Rango de huevo | Precio | Especies | Desbloqueo del rango |
+| --- | ---: | ---: | --- |
+| Común | 80 | 30 | Inicio (primer huevo gratis) |
+| Raro | 180 | 20 | Nivel 20 |
+| Épico | 420 | 5 | Nivel 40 |
+| Legendario | 850 | 5 | Nivel 80 |
+
+Las 59 especies de pago cuestan **12.270 monedas** en total. Los hitos de nivel 10, 20, 40, 80 y 100 aportan **35, 65, 140, 260 y 450** respectivamente: **950** entre todos (menos del 8 % del coste). No se vuelven a abonar los hitos ya cobrados; los saldos, objetos y colores existentes se conservan.
+
+- El saldo habitualmente viene de jugar: 1/2/4 por pregunta elegible, 3 por minijuego premiado, 5 por prueba de dominio, 5 por nivel nuevo, 5–85 por primera finalización de expedición y 10/2/0 por resultado normal de duelo. Se conserva la compensación proporcional por abandono rival. La arena y los objetivos académicos modestos se mantienen; se reducen las misiones generales acumulativas más altas (tope de 100).
+- Ropa y decoración vuelven a sus precios base (**15–80**); los cinco colores originales siguen gratis por nivel y pueden comprarse cuatro colores alternativos por 20–45 monedas (compra única, solo estética). Cuidados de tienda a 3/6/12; los cuidados jugando no requieren compra.
+- Para 15 minutos y 80 % de acierto, el escenario conservador produce unas 64 monedas brutas por día activo de media a lo largo de la progresión, antes de gastos. Es una media de todo el recorrido, no el saldo de un día concreto ni una promesa de ritmo. En una prueba de financiación se puede comprar toda la colección aun modelando solo 1 moneda de actividad por 50 XP, verificando los costes, los premios únicos y la conservación del inventario y saldo tras recargar.
 
 ## Qué probar después
 
-No se cambia la curva ni se revalúa XP ya ganada. Primero conviene contrastar un lote de sesiones completas y voluntarias, incluyendo caminos distintos (aprendizaje, retos, expediciones y arena). Medir minutos de cuidado, XP efectiva por minuto y tiempo hasta puertas. Solo si se confirma una etapa desproporcionada, simular ajustes focalizados de XP tardía y probar una migración que conserve nivel, avance porcentual y puertas ya superadas. No modificar precios ni premios de colección por estos resultados solos.
+No se cambia la curva ni se revalúa XP ya ganada. Primero conviene contrastar un lote de sesiones completas y voluntarias, incluyendo caminos distintos (aprendizaje, retos, expediciones y arena). Medir minutos de cuidado, XP efectiva por minuto y tiempo hasta puertas. Solo si se confirma una etapa desproporcionada, simular ajustes focalizados de XP tardía y probar una migración que conserve nivel, avance porcentual y puertas ya superadas.
 
 ## Revisión pedagógica y visual de este lote
 

@@ -24,15 +24,15 @@ export const dayKey=t=>{let d=new Date(t);return [d.getFullYear(),String(d.getMo
 export function nextMonday(t){let d=new Date(t);d.setDate(d.getDate()+((8-d.getDay())%7||7));return dayKey(d);}
 export function dayActive(settings,t){let d=new Date(t).getDay();return !settings.paused&&(settings.mode==='daily'||settings.mode==='school'&&d>=1&&d<=5||settings.mode==='weekend'&&(d===0||d===6));}
 export const activeLimit=l=>Math.min(6,1+Math.floor(l/20));
-export const prices={Común:500,Rara:1500,Épica:4000,Legendaria:10000};
+export const prices=Object.freeze({Común:80,Rara:180,Épica:420,Legendaria:850});
 export const rarityLevels={Común:0,Rara:20,Épica:40,Legendaria:80};
-// Account-wide rewards cover all species at the current egg prices.
+// Collection milestones supplement, rather than replace, normal play income.
 export const collectionRewards = [
-  {level: 10, coins: 15000},
-  {level: 20, coins: 30000},
-  {level: 40, coins: 20000},
-  {level: 80, coins: 50000},
-  {level: 100, coins: 5000}
+  {level: 10, coins: 35},
+  {level: 20, coins: 65},
+  {level: 40, coins: 140},
+  {level: 80, coins: 260},
+  {level: 100, coins: 450}
 ];
 const basicCare = [5, 3, 1];
 const intermediateCare = [10, 6, 2];

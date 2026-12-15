@@ -163,26 +163,42 @@ test('Los cinco cuidados aplican +5, +10 y +20 tras 1, 2 y 4 aciertos', () => {
   }
 });
 
-test('Los premios de colección permiten obtener las 60 especies y se abonan una vez', () => {
+test('La colección se financia jugando, con hitos moderados y sin repetir premios', () => {
   const s = E.fresh();
   E.setSchedule(s, 'daily');
   const first = E.addEgg(s, 'nature');
   first.egg = false;
-  first.xp = R.thresholds[100];
-  first.evolutions = [...R.gates];
-  s.coins = 0;
-  const rewards = E.claimAll(s).filter(reward => reward.id.startsWith('collection-level-'));
-  assert.equal(rewards.length, 5);
-  assert.equal(s.coins, 120000);
-  assert.equal(E.claimAll(s).length, 0);
-  for (const entry of species.filter(entry => entry.id !== first.species)) {
-    assert.equal(E.addEgg(s, entry.family, entry.id).species, entry.id);
+  const wanted = species.filter(entry => entry.id !== first.species);
+  const collectionCost = wanted.reduce((sum, entry) =>
+    sum + R.prices[families.find(family => family.id === entry.family).rarity], 0);
+  const milestoneCoins = R.collectionRewards.reduce((sum, reward) => sum + reward.coins, 0);
+  assert.equal(collectionCost, 12270);
+  assert.equal(milestoneCoins, 950);
+  assert.ok(milestoneCoins < collectionCost / 10);
+
+  // Simulate a deliberately lean income (1 coin per 50 XP of activity versus
+  // 1/5, 2/10 or 4/20 on an eligible correct academic question).
+  while (E.level(first) < 100) {
+    if (R.gateReady(first)) first.evolutions.push(E.level(first));
+    else E.gain(s, first, 50, 1);
   }
+  assert.ok(s.coins >= collectionCost);
+  assert.equal(E.claimAll(s).filter(reward => reward.id.startsWith('collection-level-')).length, 5);
+  assert.equal(E.claimAll(s).length, 0);
+  for (const entry of wanted) assert.equal(E.addEgg(s, entry.family, entry.id).species, entry.id);
   assert.equal(new Set(s.pets.map(pet => pet.species)).size, 60);
-  assert.equal(s.coins, 5500);
+  const before = s.coins;
+  assert.ok(E.buy(s, 'leaf'));
+  assert.ok(E.buy(s, 'plant'));
+  const paid = items.filter(item => ['leaf','plant'].includes(item.id)).reduce((sum,item) => sum+item.price,0);
+  assert.equal(s.coins, before-paid);
   const loaded = E.normalize(JSON.parse(JSON.stringify(s)));
+  assert.equal(loaded.coins, before-paid);
+  assert.equal(loaded.inventory.leaf, 1);
+  assert.equal(loaded.inventory.plant, 1);
   assert.equal(E.claimAll(loaded).length, 0);
-  assert.equal(loaded.coins, 5500);
+  assert.equal(E.buy(loaded, 'leaf'), false);
+  assert.equal(loaded.coins, before-paid);
 });
 
 test('El refuerzo visual empieza en nivel 41 y distingue las cuatro formas superiores', () => {

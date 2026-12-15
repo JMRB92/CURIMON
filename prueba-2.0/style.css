@@ -116,3 +116,6 @@ dialog{max-height:calc(100vh - var(--version-footer-height) - var(--version-foot
 .duel-combat-life{display:flex;gap:10px;justify-content:space-between}
 .duel-combat-life span{border-radius:8px;padding:4px 8px;background:var(--soft)}
 .duel-preview-link{display:inline-block;margin:4px 0;color:var(--accent);font-weight:700}
+
+.duel-fighter-art svg{display:block;width:100%;height:auto;max-height:120px}
+.duel-combat-life .duel-fighter{overflow-wrap:anywhere}

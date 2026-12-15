@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
 import {collection,doc,getDocFromServer,getDocsFromServer,limit,query,setDoc,writeBatch,runTransaction,updateDoc,deleteDoc,serverTimestamp,Timestamp} from 'firebase/firestore';
-import {duelAfterRound,duelAbandonment} from '../js/duel-spark.js';
+import {duelAfterRound,duelAbandonment,makeDuelClient} from '../js/duel-spark.js';
+import * as fireSDK from 'firebase/firestore';
 
 const endpoint=process.env.FIRESTORE_EMULATOR_HOST||'127.0.0.1:8983';
 if(!/^127\.0\.0\.1:[0-9]+$/.test(endpoint))throw Error('Esta prueba solo funciona con el emulador local.');
@@ -117,6 +118,71 @@ try{
  assert.equal(trainedHit.hpGuest,1);
  await assertSucceeds(updateDoc(room(t,trainedInvite),trainedHit));
  console.log('Firestore: valida criaturas privadas, umbrales de XP, puertas y daño de 40 frente a 20 puntos.');
+ const readyA=env.authenticatedContext('ready-a',google).firestore(), readyB=env.authenticatedContext('ready-b',google).firestore();
+ const clientA=makeDuelClient({f:fireSDK,db:readyA,auth:{currentUser:{uid:'ready-a'}}});
+ const clientB=makeDuelClient({f:fireSDK,db:readyB,auth:{currentUser:{uid:'ready-b'}}});
+ await makePet(readyA,'ready-a','colossus',662246,[20,40,60,80,99]);
+ await makePet(readyB,'ready-b','rookie',0);
+ await env.withSecurityRulesDisabled(async context=>{
+  for(const id of '0123456789abcdef'){
+   await setDoc(doc(context.firestore(),'sparkDuelDecks',id),{questions:Array.from({length:10},(_,i)=>({prompt:'Prueba '+i,options:['A','B','C','D']}))});
+   await setDoc(doc(context.firestore(),'sparkDuelKeys',id),{keys:Array(10).fill(0)});
+  }
+ });
+ const agreed=await clientA.create({id:'colossus',build:{attack:29,defense:2,life:9},look:{species:pet.species,level:100}});
+ await clientB.join(agreed,{id:'rookie',build:{attack:9,defense:6,life:5},look:{species:pet.species,level:1}});
+ assert.equal((await clientA.read(agreed)).startedAt,null);
+ await assertFails(clientA.answer(agreed,0,0));
+ await clientA.ready(agreed);
+ const waiting=await clientA.read(agreed);
+ assert.equal(waiting.hostReady,true);
+ assert.equal(waiting.guestReady,false);
+ assert.equal(waiting.startedAt,null);
+ await assertFails(clientB.answer(agreed,0,1));
+ await Promise.all([clientA.ready(agreed),clientB.ready(agreed)]);
+ const started=await clientA.read(agreed);
+ assert.ok(started.startedAt&&started.hostReady&&started.guestReady);
+ const seedRoundAt=elapsed=>env.withSecurityRulesDisabled(context=>
+  updateDoc(room(context.firestore(),agreed),{roundAt:Timestamp.fromMillis(Date.now()-elapsed)}));
+ const worn=[3,1,0];
+ for(let round=0;round<3;round++){
+  if(round){
+   await assertFails(clientA.answer(agreed,round,0));
+   await seedRoundAt(8500);
+  }
+  await clientA.answer(agreed,round,1);
+  await clientA.answer(agreed,round,0);
+  assert.equal(await clientA.readAnswer(agreed,round),0);
+  await clientB.answer(agreed,round,1);
+  await assertFails(getDocFromServer(response(readyB,round,'ready-a',agreed)));
+  await assertFails(updateDoc(response(readyB,round,'ready-a',agreed),{option:3}));
+  await seedRoundAt(round?30000:24000);
+  await assertFails(clientA.answer(agreed,round,2));
+  await clientA.settle(agreed,await clientA.read(agreed));
+  const settled=await clientB.read(agreed);
+  assert.equal(settled.processed,round+1);
+  assert.equal(settled.hpGuest,worn[round]);
+  assert.deepEqual(settled.history[round],{round,correct:0,hostPick:0,guestPick:1,damageToHost:0,damageToGuest:round===2?1:2,hpHost:9,hpGuest:worn[round]});
+  await assertFails(updateDoc(room(readyB,agreed),{history:[]}));
+  assert.equal(settled.outcome,round===2?'win':'');
+ }
+ const finalRoom=await clientA.read(agreed);
+ assert.equal(finalRoom.hostAward,10);
+ assert.equal(finalRoom.guestAward,0);
+ await assertFails(clientA.exit(agreed,finalRoom));
+ await clientA.acknowledge(agreed,finalRoom);
+ await clientA.exit(agreed,await clientA.read(agreed));
+ await assertFails(clientA.cleanup(agreed,await clientA.read(agreed)));
+ await env.withSecurityRulesDisabled(context=>updateDoc(room(context.firestore(),agreed),{createdAt:Timestamp.fromMillis(Date.now()-620000)}));
+ const late=await clientB.read(agreed);
+ assert.equal(late.history.length,3);
+ assert.equal(late.hostExit,true);
+ await clientB.acknowledge(agreed,late);
+ await clientB.exit(agreed,await clientB.read(agreed));
+ await clientB.cleanup(agreed,await clientB.read(agreed));
+ await assertFails(getDocFromServer(room(readyB,agreed)));
+ console.log('Firestore v3: consentimiento mutuo, respuesta mutable, seguimiento de tres rondas y resumen conservado hasta ambas salidas.');
+
 
 
  await env.withSecurityRulesDisabled(async context=>{

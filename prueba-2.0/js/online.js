@@ -1,6 +1,6 @@
 import {onlineConfig as cfg} from './online-config.js?v=potencia2';
 import {gates,thresholds} from './evolution.js';
-import {mountDuelFeature} from './duel-spark-view.js?v=potencia2';
+import {mountDuelFeature} from './duel-spark-view.js?v=duelo-rondas';
 
 const sdk='https://www.gstatic.com/firebasejs/11.10.0/';
 const validId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;

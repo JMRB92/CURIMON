@@ -53,20 +53,20 @@ items.push(
   {id:'bandage',name:'Venda',icon:'🩹',type:'care',need:'health'},
   {id:'potion',name:'Poción',icon:'🧪',type:'care',need:'health'}
 );
-for(let i=items.length-1;i>=0;i--)if(items[i].type==='care'&&!careRules[items[i].id])items.splice(i,1);for(const i of items){if(careRules[i.id]){[i.value,i.price,i.tasks]=careRules[i.id];}else i.price=Math.max(i.type==='clothes'?50:150,i.price*3);}for(const m of missions)m.coins=Math.min(100,Math.max(5,Math.round(m.coins/3)));
+for(let i=items.length-1;i>=0;i--)if(items[i].type==='care'&&!careRules[items[i].id])items.splice(i,1);for(const i of items){if(careRules[i.id]){[i.value,i.price,i.tasks]=careRules[i.id];}}for(const m of missions)m.coins=Math.min(100,Math.max(5,Math.round(m.coins/3)));
 worlds.push(...[
 ['orchard','Huerto de los saberes','🍎','Biología',5],['words','Valle de las palabras','✍️','Lengua',8],['rhythm','Isla de los ritmos','🎵','Música',12],['geometry','Templo de las formas','📐','Matemáticas',18],
 ['maps','Archipiélago de los mapas','🗺️','Geografía',25],['library','Biblioteca perdida','📚','Lengua',30],['energy','Central de energía','⚡','Física',36],['ecosystem','Reserva de los ecosistemas','🌱','Biología',40],
 ['citadel','Ciudadela histórica','🏰','Historia',45],['logicworld','Laberinto lógico','🧩','Filosofía',50],['chemworld','Cavernas moleculares','🧬','Química',55],['finance','Mercado de las ideas','📈','Economía',60],
 ['academy','Academia de ingeniería','🛠️','Tecnología',65],['artworld','Galería de las vanguardias','🎨','Educación Plástica',70],['philosophy','Ágora de filósofos','🏛️','Filosofía',75],['cosmos','Observatorio del cosmos','🔭','Física',82],['matworld','Dimensión matemática','♾️','Matemáticas',90],['finalworld','Santuario del conocimiento','👑','Cultura general',99]
 ].map(([id,name,icon,subject,level])=>({id,name,icon,subject,level})));
-missions.push(...[1,3,5,10,15,21].map(target=>({id:'boss-win-'+target,name:'Vence a '+target+' guardianes distintos',kind:'bossWins',target,coins:target*12})));
+missions.push(...[1,3,5,10,15,21].map(target=>({id:'boss-win-'+target,name:'Vence a '+target+' guardianes distintos',kind:'bossWins',target,coins:Math.min(100,target*6)})));
 
-for(const [kind,label,targets] of [['correct','Respuestas correctas',[25,50,100,250,500,1000,2500,5000,10000]],['concepts','Conceptos aprendidos',[5,10,25,50,100,200,500]],['bossWins','Guardianes vencidos',[25,30,40,50]],['expeditions','Expediciones completadas',[5,15,30,60,100,200,300,500]]])for(const target of targets)missions.push({id:'academy-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(250,Math.max(5,Math.round(target/4)))});
+for(const [kind,label,targets] of [['correct','Respuestas correctas',[25,50,100,250,500,1000,2500,5000,10000]],['concepts','Conceptos aprendidos',[5,10,25,50,100,200,500]],['bossWins','Guardianes vencidos',[25,30,40,50]],['expeditions','Expediciones completadas',[5,15,30,60,100,200,300,500]]])for(const target of targets)missions.push({id:'academy-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(100,Math.max(5,Math.round(target/5)))});
 
 games.push(...advancedGames);
 
-for(const [kind,label,targets] of [['captures','Huevos salvajes encontrados',[1,3,5,10,15,20,25,30]],['raidWins','Guardianes vencidos por equipos',[1,3,5,10,20,30,50]]])for(const target of targets)missions.push({id:'mastery-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(250,10*target)});
+for(const [kind,label,targets] of [['captures','Huevos salvajes encontrados',[1,3,5,10,15,20,25,30]],['raidWins','Guardianes vencidos por equipos',[1,3,5,10,20,30,50]]])for(const target of targets)missions.push({id:'mastery-'+kind+'-'+target,name:target+' '+label.toLowerCase(),kind,target,coins:Math.min(100,6*target)});
 
 for(const target of [1,3,5,10,20,50,100])missions.push({id:'trial15-'+target,name:target+' pruebas de dominio superadas',kind:'trials',target,coins:Math.min(50,target*2)});
 

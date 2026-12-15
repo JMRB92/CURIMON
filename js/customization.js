@@ -1,5 +1,29 @@
+import {dayActive} from './evolution.js';
 // Deterministic variant palette; five variants per family, all cosmetic.
 export const palettes=[{name:'Clásica',color:null,accent:null},{name:'Aurora',color:'#b9b4f4',accent:'#746eb7'},{name:'Sol',color:'#ffd59a',accent:'#c78d4b'},{name:'Menta',color:'#a9e3cb',accent:'#4d9d81'},{name:'Coral',color:'#f4b1bf',accent:'#c46b84'}];
+palettes.push(
+  {id:'bruma',name:'Bruma',color:'#b2d8ea',accent:'#3c728f',price:20},
+  {id:'cobre',name:'Cobre',color:'#e4ae92',accent:'#88513d',price:30},
+  {id:'amatista',name:'Amatista',color:'#d2afe6',accent:'#754e8c',price:35},
+  {id:'noche',name:'Noche polar',color:'#8994bc',accent:'#334269',price:45}
+);
+const paidKey=palette=>'palette:'+palette.id;
+export function canEquipPalette(state, level, index){
+  if(!Number.isInteger(index)||index<0)return false;
+  const palette=palettes[index];
+  return !!palette&&(palette.price ? state?.inventory?.[paidKey(palette)]>0 : level>=1+index*2);
+}
+export function buyPalette(state,index,now=Date.now()){
+  const palette=Number.isInteger(index)&&palettes[index];
+  if(!palette?.price||!state.settings.configured||!dayActive(state.settings,now)
+    ||!Number.isSafeInteger(state.coins)||state.coins<palette.price
+    ||canEquipPalette(state,1,index))return false;
+  state.inventory??={};
+  state.coins-=palette.price;
+  state.inventory[paidKey(palette)]=1;
+  return true;
+}
+
 export const furniture=[['rug','Alfombra','🟪',25],['books','Estantería','📚',35],['clock','Reloj','🕰️',20],['telescope','Telescopio','🔭',55],['globe','Globo terrestre','🌐',40],['aquarium','Acuario','🐠',45],['picture','Cuadro','🖼️',30],['cactus','Cactus','🌵',15],['piano','Piano','🎹',65],['chest','Cofre','🧰',30],['moonlamp','Lámpara lunar','🌙',40],['cushion','Cojín','🛋️',20]];
 export const clothing=[['bow','Lazo','🎀',15],['scarf','Bufanda','🧣',20],['cap','Gorra','🧢',20],['helmet','Casco','⛑️',30],['party','Sombrero de fiesta','🥳',25],['ribbon','Medalla','🏅',35],['backpack','Mochila','🎒',30],['headphones','Auriculares','🎧',35],['flower','Flor','🌸',15],['wizard','Sombrero de mago','🧙',45],['star','Estrella','⭐',50],['leaf','Hoja','🍃',15]];
 export const roomThemes=[{id:'forest',name:'Bosque',level:1},{id:'ocean',name:'Océano',level:3},{id:'space',name:'Espacio',level:5},{id:'desert',name:'Desierto',level:7},{id:'city',name:'Ciudad',level:9},{id:'museum',name:'Museo',level:11}];

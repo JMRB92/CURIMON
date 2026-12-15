@@ -39,10 +39,11 @@ function sim(minutes, accuracy, seed){
  }
  return {marks,coins,care,questions,gates};
 }
-const cost=species.reduce((sum,s)=>sum+R.prices[families.find(f=>f.id===s.family).rarity],0)-500;
+const cost=species.reduce((sum,s)=>sum+R.prices[families.find(f=>f.id===s.family).rarity],0)-R.prices.Común;
 console.log({cost,grants:R.collectionRewards.reduce((a,b)=>a+b.coins,0)});
 for(const cfg of [[10,.7],[15,.8],[20,.9]]){
  const outcomes=Array.from({length:15},(_,i)=>sim(...cfg,2301+i*7137));
  const med=k=>outcomes.map(x=>x.marks[k]??Infinity).sort((a,b)=>a-b)[7];
- console.log(cfg,Object.fromEntries([10,20,40,60,80,100].map(k=>[k,med(k)])),outcomes[7]);
+ const medianCoins = outcomes.map(x=>x.coins).sort((a,b)=>a-b)[7];
+ console.log(cfg,Object.fromEntries([10,20,40,60,80,100].map(k=>[k,med(k)])),{medianCoins,coinsOverCollection:medianCoins-cost});
 }
