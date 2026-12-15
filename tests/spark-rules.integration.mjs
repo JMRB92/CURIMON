@@ -120,9 +120,13 @@ try{
  const type21={attack:9,defense:4,life:8},type40={attack:16,defense:11,life:13};
  await makePet(t,'trainingPlayer','rank5',166);
  await expectPermissionDenied(setDoc(doc(t,'sparkDuelEligibility','trainingPlayer'),{
-  pet:'rank5',build:type40,look:{species:pet.species,level:100},validatedAt:serverTimestamp()
+  pet:'rank5',build:type40,validatedAt:serverTimestamp()
  }),'elegibilidad sin XP ni evoluciones');
+ await expectPermissionDenied(setDoc(doc(t,'sparkDuelLooks','trainingPlayer'),{
+  pet:'rank5',build:type21,look:{species:'otra-especie',level:5},validatedAt:serverTimestamp()
+ }),'aspecto de criatura falsificado');
  await expectPermissionDenied(getDocFromServer(doc(t,'sparkDuelEligibility','rivalPlayer')),'lectura de elegibilidad ajena');
+ await expectPermissionDenied(getDocFromServer(doc(t,'sparkDuelLooks','rivalPlayer')),'lectura de aspecto ajeno');
  await makePet(t,'trainingPlayer','blocked',662246,[20,40,60,80]);
  await makePet(t,'trainingPlayer','rank100',662246,[20,40,60,80,99]);
  await makePet(u,'rivalPlayer','rival1',0);
@@ -163,7 +167,9 @@ try{
  });
  const agreed=await clientA.create({id:'colossus',build:{attack:29,defense:2,life:9},look:{species:pet.species,level:100}});
  assert.equal((await assertSucceeds(getDocFromServer(doc(readyA,'sparkDuelEligibility','ready-a')))).data().pet,'colossus');
+ assert.equal((await assertSucceeds(getDocFromServer(doc(readyA,'sparkDuelLooks','ready-a')))).data().look.level,100);
  await expectPermissionDenied(getDocFromServer(doc(readyB,'sparkDuelEligibility','ready-a')),'lectura de elegibilidad rival');
+ await expectPermissionDenied(getDocFromServer(doc(readyB,'sparkDuelLooks','ready-a')),'lectura de aspecto rival');
  await clientB.join(agreed,{id:'rookie',build:{attack:9,defense:6,life:5},look:{species:pet.species,level:1}});
  const rejoined=await clientB.join(agreed,{id:'rookie',build:{attack:9,defense:6,life:5},look:{species:pet.species,level:1}});
  assert.equal(rejoined.guest,'ready-b');
