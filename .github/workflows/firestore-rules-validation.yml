@@ -30,4 +30,11 @@ jobs:
       - name: Compile Firestore rules and execute authorization integration tests
         env:
           FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
-        run: firebase emulators:exec --only firestore --project demo-curimon "node tests/spark-rules.integration.mjs"
+        shell: bash
+        run: |
+          set -o pipefail
+          firebase emulators:exec --only firestore --project demo-curimon "node tests/spark-rules.integration.mjs" 2>&1 | tee "$RUNNER_TEMP/firestore-emulator.log"
+          if grep -Eiq 'maximum of 1000 expressions|Unable to evaluate the expression' "$RUNNER_TEMP/firestore-emulator.log"; then
+            echo "::error::Firestore rules agotó el presupuesto de evaluación; un permission-denied no se considera un rechazo legítimo."
+            exit 1
+          fi
