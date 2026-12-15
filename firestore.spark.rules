@@ -75,6 +75,7 @@ service cloud.firestore {
     function duelRoomPath(code) { return /databases/$(database)/documents/sparkDuelRooms/$(code); }
     function duelSlotPath(uid) { return /databases/$(database)/documents/sparkDuelSlots/$(uid); }
     function duelEligibilityPath(uid) { return /databases/$(database)/documents/sparkDuelEligibility/$(uid); }
+    function duelLookPath(uid) { return /databases/$(database)/documents/sparkDuelLooks/$(uid); }
     function duelMember(r) { return duelGoogle() && (request.auth.uid == r.host || request.auth.uid == r.guest); }
     function duelV3(r) { return r.keys().hasAny(['protocol']) && r.protocol == 3; }
     function duelExpiry(r) { return r.createdAt + duration.value(duelV3(r) ? 20 : 10,'m'); }
@@ -122,22 +123,38 @@ service cloud.firestore {
         && pet.evolutions.hasAll(duelRequiredEvolutions(bonus));
     }
     function duelEligibilityMatches(uid,id,b,look) {
-      let profile = get(duelEligibilityPath(uid)).data;
-      return profile.pet == id && profile.build == b && profile.look == look &&
-        profile.validatedAt is timestamp && request.time >= profile.validatedAt &&
-        request.time < profile.validatedAt + duration.value(10,'s');
+      let trained = get(duelEligibilityPath(uid)).data;
+      let visual = get(duelLookPath(uid)).data;
+      return trained.pet == id && trained.build == b &&
+        trained.validatedAt is timestamp && request.time >= trained.validatedAt &&
+        request.time < trained.validatedAt + duration.value(10,'s') &&
+        visual.pet == id && visual.build == b && visual.look == look &&
+        visual.validatedAt is timestamp && request.time >= visual.validatedAt &&
+        request.time < visual.validatedAt + duration.value(10,'s');
     }
     match /sparkDuelEligibility/{uid} {
       function own() { return duelGoogle() && request.auth.uid == uid; }
       function validEligibility() {
         let data = request.resource.data;
-        return data.keys().hasOnly(['pet','build','look','validatedAt']) &&
-          data.keys().hasAll(['pet','build','look','validatedAt']) &&
-          data.validatedAt == request.time && duelTrainedProfile(uid,data.pet,data.build,data.look);
+        return data.keys().hasOnly(['pet','build','validatedAt']) &&
+          data.keys().hasAll(['pet','build','validatedAt']) &&
+          data.validatedAt == request.time && duelTrainedBuild(uid,data.pet,data.build);
       }
       allow get: if own();
       allow list, delete: if false;
       allow create, update: if own() && validEligibility();
+    }
+    match /sparkDuelLooks/{uid} {
+      function own() { return duelGoogle() && request.auth.uid == uid; }
+      function validLook() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['pet','build','look','validatedAt']) &&
+          data.keys().hasAll(['pet','build','look','validatedAt']) &&
+          data.validatedAt == request.time && duelLook(uid,data.pet,data.look,data.build);
+      }
+      allow get: if own();
+      allow list, delete: if false;
+      allow create, update: if own() && validLook();
     }
     function duelTrainedBuild(uid,id,b) {
       let bonus = b.attack+b.defense+b.life-20;
@@ -177,21 +194,12 @@ service cloud.firestore {
          next.processed == 10 ? duelAwardResult(next,duelHp(hh-1),duelHp(hg-1),'draw',-1,2,2) :
          duelAwardResult(next,hh,hg,'',-1,0,0));
     }
-    function duelTrainedProfile(uid,id,b,look) {
-      let bonus = b.attack+b.defense+b.life-20;
+    function duelLook(uid,id,look,build) {
       let pet = get(/databases/$(database)/documents/curimonAccounts/$(uid)/pets/$(id)).data;
-      let milestones = [0,166,586,1366,2596,4396,6946,10346,14746,20546,28346,
-                        38546,51746,70246,97496,135496,187246,257246,352246,482246,662246];
       return id is string && id.matches('[A-Za-z0-9][A-Za-z0-9_-]{0,79}')
-        && b is map && b.keys().hasOnly(['attack','defense','life'])
-        && b.attack is int && b.defense is int && b.life is int
-        && b.attack >= 5 && b.attack <= 29 && b.defense >= 2 && b.defense <= 26
-        && b.life >= 5 && b.life <= 31 && bonus >= 0 && bonus <= 20
         && look is map && look.keys().hasOnly(['species','level']) && look.species == pet.species
         && look.level is int && look.level >= 1 && look.level <= 100
-        && math.floor(look.level / 5.0) == bonus
-        && !pet.egg && !pet.hibernating && pet.xp >= milestones[bonus]
-        && pet.evolutions.hasAll(duelRequiredEvolutions(bonus));
+        && math.floor(look.level / 5.0) == build.attack+build.defense+build.life-20;
     }
     function duelPick(code,n,uid) {
       let round = duelRoundKey(n);
