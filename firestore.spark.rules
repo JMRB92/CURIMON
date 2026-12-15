@@ -96,8 +96,9 @@ service cloud.firestore {
          (r.outcome != '' && r.hostAck && r.guestAck)));
     }
     function duelSlotMatches(uid, code) {
-      let slot = getAfter(duelSlotPath(uid)).data;
-      return slot.code == code && slot.createdAt == request.time;
+      let slot = get(duelSlotPath(uid)).data;
+      return slot.code == code && slot.createdAt is timestamp &&
+        request.time >= slot.createdAt && request.time < slot.createdAt + duration.value(10,'s');
     }
     function duelValidBuild(b) {
       return b is map && b.keys().hasOnly(['attack','defense','life']) &&
