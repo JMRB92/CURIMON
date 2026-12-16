@@ -40,10 +40,10 @@ for(const q of bank){
   const answerKey=Array.isArray(q.answer)?q.answer.map(i=>normOption(q.options?.[i])).join('>'):normOption(q.answer);
   const contextKey=q.visual?JSON.stringify(q.visual):String(q.image||q.media||'');
   const optionsKey=(q.options||[]).map(normOption).sort().join('|');
-  const promptKey=q.course+'|'+norm(q.prompt)+'|'+norm(q.fact)+'|'+optionsKey+'|'+answerKey+'|'+contextKey;
+  const promptKey=q.course+'|'+normOption(q.prompt)+'|'+normOption(q.fact)+'|'+optionsKey+'|'+answerKey+'|'+contextKey;
   if(prompts.has(promptKey))add(q,'prompt-duplicate','Coincide con '+prompts.get(promptKey));
   else prompts.set(promptKey,q.id);
-  const sig=q.course+'|'+norm(q.prompt)+'|'+norm(q.fact)+'|'+(q.options||[]).map(normOption).sort().join('|')+'|'+answerKey+'|'+contextKey;
+  const sig=q.course+'|'+normOption(q.prompt)+'|'+normOption(q.fact)+'|'+(q.options||[]).map(normOption).sort().join('|')+'|'+answerKey+'|'+contextKey;
   if(signatures.has(sig)&&signatures.get(sig)!==q.id)add(q,'item-duplicate','Coincide con '+signatures.get(sig));
   else signatures.set(sig,q.id);
   const explanation=norm(q.explanation),answer=Array.isArray(q.answer)?q.answer.map(i=>norm(q.options?.[i])).join(' '):typeof q.answer==='number'&&q.type!=='number'?norm(q.options?.[q.answer]):norm(q.answer);
