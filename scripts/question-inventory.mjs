@@ -42,7 +42,16 @@ const reviewedHistoricalEdits = new Map([
   ['intensive-bach1-analysis-m-271', {
     fact:'El timbre permite distinguir fuentes sonoras incluso con igual altura e intensidad; depende de la composición espectral y de la evolución temporal del sonido.',
     explanation:'El timbre es la cualidad que distingue fuentes sonoras con la misma altura e intensidad. Depende del espectro y de cómo evoluciona el sonido en el tiempo.'
-  }]
+  }],
+  ['phy01',{course:'2.º ESO'}],
+  ['phy02',{course:'2.º ESO'}],
+  ['chem01',{course:'2.º ESO'}],
+  ['tech01',{course:'2.º ESO'}],
+  ['tech02',{course:'2.º ESO'}],
+  ['tech03',{course:'2.º ESO'}],
+  ['eco01',{course:'4.º ESO'}],
+  ['fil01',{course:'4.º ESO'}],
+  ['gen01',{course:'Cultura general'}]
 ]);
 const key = (course, area) => course + '|' + area;
 const newQuestions = content.filter(question => !historical.has(question.id));
