@@ -7,7 +7,7 @@ import {curriculumSources} from '../js/evolution.js';
 
 const bank=[...content.filter(q=>!q.retiredForProgression),...incubationQuestions];
 const norm=v=>String(v??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const normOption=v=>String(v??'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const normOption=v=>String(v??'').normalize('NFC').toLowerCase().replace(/\s+/gu,' ').trim();
 const curriculumCourses=new Set(catalog.map(x=>x.course));
 const rows=[], flags={};
 const add=(q,kind,detail)=>{rows.push({id:q.id,course:q.course,subject:q.subject,area:displayArea(q),topic:q.topic||'',difficulty:q.difficulty||0,type:q.type,kind,detail});flags[kind]=(flags[kind]||0)+1;};
@@ -18,7 +18,8 @@ for(const q of bank){
   if(!validQuestion(q))add(q,'invalid-schema','El motor rechaza la estructura o la respuesta.');
   if(courseStage(q.course)==='unknown')add(q,'course-unknown','Etapa o curso no reconocido.');
   if(!subjects.includes(q.subject))add(q,'subject-unknown','Materia ausente del catálogo.');
-  if(curriculumCourses.has(q.course)&&!catalogKeys.has(q.course+'|'+assignArea(q)))add(q,'curriculum-route','Curso y área no enlazan con el catálogo curricular.');
+  const shownArea=displayArea(q),resolvedArea=catalogKeys.has(q.course+'|'+shownArea)?shownArea:assignArea({...q,area:undefined});
+  if(curriculumCourses.has(q.course)&&!catalogKeys.has(q.course+'|'+resolvedArea))add(q,'curriculum-route','Curso y área no enlazan con el catálogo curricular.');
   if(!String(q.prompt||'').trim()||norm(q.prompt).length<12)add(q,'prompt-clarity','Enunciado vacío o excesivamente breve; requiere lectura humana.');
   if(!String(q.fact||'').trim()||!String(q.explanation||'').trim()||!String(q.source||'').trim())add(q,'pedagogical-metadata','Falta hecho, explicación o referencia declarada.');
   if(!Number.isInteger(q.difficulty)||q.difficulty<1||q.difficulty>3)add(q,'difficulty-range','Dificultad fuera de 1–3.');
@@ -33,13 +34,15 @@ for(const q of bank){
   }
   if(q.type==='number'){
     if(!Number.isFinite(q.answer))add(q,'numeric-answer','Respuesta numérica no finita.');
-    if(/\b(distancia|masa|temperatura|velocidad|corriente|tensi[oó]n|resistencia|energ[ií]a|[aá]rea|volumen|presi[oó]n|fuerza|longitud|superficie|potencia|densidad|altura|radio|per[ií]metro|tiempo|peso)\b/i.test(q.prompt+' '+q.fact)&&!/(\bcm\b|\bm\b|\bkm\b|\bmm\b|\bkg\b|\bg\b|\bmg\b|\bs\b|\bmin\b|\bh\b|\bA\b|\bV\b|\bΩ\b|\bJ\b|\bW\b|\bcm²\b|\bm²\b|\bcm³\b|\bm³\b|\b€\b|\b%\b|\bº\b|\b°\b)/i.test(q.prompt+' '+q.fact))add(q,'unit-review','Posible magnitud sin unidad explícita; requiere revisión contextual.');
+    if(/\b(distancia|masa|temperatura|velocidad|corriente|tensi[oó]n|resistencia|energ[ií]a|[aá]rea|volumen|presi[oó]n|fuerza|longitud|superficie|potencia|densidad|altura|radio|per[ií]metro|tiempo|peso)\b/i.test(q.prompt+' '+q.fact)&&!/(\b(?:cm|m|km|mm|kg|g|mg|s|min|h|A|V|J|W|cm²|m²|cm³|m³)\b|Ω|€|%|°C|°)/i.test(q.prompt+' '+q.fact))add(q,'unit-review','Posible magnitud sin unidad explícita; requiere revisión contextual.');
   }
   if(/\b(seg[uú]n|observa|mira)\s+(la imagen|el texto|la tabla|el gr[aá]fico|el fragmento)\b/i.test(q.prompt)&&!q.visual&&!q.image&&!q.media&&!q.context)add(q,'missing-context','El enunciado parece depender de un recurso no declarado.');
-  const promptKey=q.course+'|'+norm(q.prompt);
+  const answerKey=Array.isArray(q.answer)?q.answer.map(i=>normOption(q.options?.[i])).join('>'):normOption(q.answer);
+  const contextKey=q.visual?JSON.stringify(q.visual):String(q.image||q.media||'');
+  const promptKey=q.course+'|'+norm(q.prompt)+'|'+norm(q.fact)+'|'+answerKey+'|'+contextKey;
   if(prompts.has(promptKey))add(q,'prompt-duplicate','Coincide con '+prompts.get(promptKey));
   else prompts.set(promptKey,q.id);
-  const sig=q.course+'|'+norm(q.prompt)+'|'+(q.options||[]).map(norm).sort().join('|');
+  const sig=q.course+'|'+norm(q.prompt)+'|'+norm(q.fact)+'|'+(q.options||[]).map(normOption).sort().join('|')+'|'+answerKey+'|'+contextKey;
   if(signatures.has(sig)&&signatures.get(sig)!==q.id)add(q,'item-duplicate','Coincide con '+signatures.get(sig));
   else signatures.set(sig,q.id);
   const explanation=norm(q.explanation),answer=Array.isArray(q.answer)?q.answer.map(i=>norm(q.options?.[i])).join(' '):typeof q.answer==='number'&&q.type!=='number'?norm(q.options?.[q.answer]):norm(q.answer);
