@@ -29,7 +29,7 @@ export const missions=[{id:'first',name:'Primer descubrimiento',kind:'discoverie
 
 
 export const affinities=['Ciencia','Tecnología','Arte','Naturaleza','Exploración','Humanidades'];
-export const affinityMap={'Matemáticas':'Ciencia','Física':'Ciencia','Química':'Ciencia','Tecnología':'Tecnología','Digitalización':'Tecnología','Inteligencia artificial':'Tecnología','Música':'Arte','Educación Plástica':'Arte','Biología':'Naturaleza','Geología':'Naturaleza','Educación Física':'Naturaleza','Geografía':'Exploración','Cultura general':'Exploración','Historia':'Humanidades','Lengua':'Humanidades','Inglés':'Humanidades','Filosofía':'Humanidades','Economía':'Humanidades'};
+export const affinityMap={'Matemáticas':'Ciencia','Física':'Ciencia','Química':'Ciencia','Tecnología':'Tecnología','Digitalización':'Tecnología','Inteligencia artificial':'Tecnología','Música':'Arte','Educación Plástica':'Arte','Biología':'Naturaleza','Geología':'Naturaleza','Educación Física':'Naturaleza','Geografía':'Exploración','Cultura general':'Exploración','Historia':'Humanidades','Lengua':'Humanidades','Inglés':'Humanidades','Francés':'Humanidades','Filosofía':'Humanidades','Economía':'Humanidades'};
 
 
 items.push(...furniture.map(([id,name,icon,price])=>({id,name,icon,price,type:'decor'})),...clothing.map(([id,name,icon,price])=>({id,name,icon,price,type:'clothes'})));
