@@ -34,7 +34,7 @@ for(const q of bank){
   }
   if(q.type==='number'){
     if(!Number.isFinite(q.answer))add(q,'numeric-answer','Respuesta numérica no finita.');
-    if(/\b(distancia|masa|temperatura|velocidad|corriente|tensi[oó]n|resistencia|energ[ií]a|[aá]rea|volumen|presi[oó]n|fuerza|longitud|superficie|potencia|densidad|altura|radio|per[ií]metro|tiempo|peso)\b/i.test(q.prompt+' '+q.fact)&&!/(\b(?:cm|m|km|mm|kg|g|mg|s|min|h|A|V|J|W|mol|L|mL|Hz|rpm|Pa|kPa|N|K|C|F|mA|mV|kW|kWh|Wh|m\/s|m\/s²|N\/C|g\/L|mol\/L|cm²|m²|cm³|m³)\b|Ω|€|%|°C|°)/i.test(q.prompt+' '+q.fact))add(q,'unit-review','Posible magnitud sin unidad explícita; requiere revisión contextual.');
+    if(q.type==='number'&&['Física','Química','Tecnología'].includes(q.subject)&&/\b(distancia|masa|temperatura|velocidad|corriente|tensi[oó]n|resistencia|energ[ií]a|[aá]rea|volumen|presi[oó]n|fuerza|longitud|superficie|potencia|densidad|altura|radio|per[ií]metro|tiempo|peso|concentraci[oó]n)\b/i.test(q.prompt+' '+q.fact)&&!/(\b(?:cm|m|km|mm|kg|g|mg|s|min|h|A|V|J|W|mol|L|mL|Hz|rpm|Pa|kPa|N|K|C|F|mA|mV|kW|kWh|Wh|m\/s|m\/s²|N\/C|g\/L|mol\/L|cm²|m²|cm³|m³)\b|Ω|€|%|°C|°)/i.test(q.prompt+' '+q.fact))add(q,'unit-review','Posible magnitud sin unidad explícita; requiere revisión contextual.');
   }
   if(/\b(seg[uú]n|observa|mira)\s+(la imagen|el texto|la tabla|el gr[aá]fico|el fragmento)\b/i.test(q.prompt)&&!q.visual&&!q.image&&!q.media&&!q.context)add(q,'missing-context','El enunciado parece depender de un recurso no declarado.');
   const answerKey=Array.isArray(q.answer)?q.answer.map(i=>normOption(q.options?.[i])).join('>'):normOption(q.answer);
