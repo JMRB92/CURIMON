@@ -115,6 +115,10 @@ test('Matemáticas B: 186 preguntas con respuestas tipadas y ocho bloques temát
   assert.equal(new Set(fourthEsoMathB.map(q => q.topic)).size, 8);
   assert.equal(fourthEsoMathB.filter(q => q.difficulty === 2).length, 42);
   assert.equal(fourthEsoMathB.filter(q => q.difficulty === 3).length, 144);
+  const ladder = fourthEsoMathB.find(q => q.id === 'intensive-eso4-mathb-b-105');
+  assert.match(ladder.prompt,/3 m de altura/);
+  assert.match(ladder.prompt,/en metros/);
+  assert.equal(ladder.answer,5);
   for (const q of fourthEsoMathB) {
     assert.equal(q.course, '4.º ESO', q.id);
     assert.equal(q.area, 'Matemáticas B', q.id);
