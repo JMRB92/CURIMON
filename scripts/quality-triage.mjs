@@ -13,7 +13,7 @@ for(const q of bank){
  if(/segun (la imagen|el texto|la tabla|el grafico|el fragmento)/.test(p)&&p.length<90){counts.context++;flags.push('context');}
  const sig=q.course+'|'+p+'|'+q.options.map(norm).sort().join('|');if(signatures.has(sig)){counts.duplicate++;flags.push('duplicate');}else signatures.set(sig,q.id);
  rows.set(key,counts);
- for(const flag of flags){const list=samples.get(flag)||[];if(list.length<30)list.push({id:q.id,prompt:q.prompt,explanation:q.explanation});samples.set(flag,list);}
+ for(const flag of flags){const list=samples.get(flag)||[];list.push({id:q.id,course:q.course,subject:q.subject,area:displayArea(q),topic:q.topic,type:q.type,difficulty:q.difficulty,prompt:q.prompt,options:q.options,answer:q.answer,explanation:q.explanation});samples.set(flag,list);}
 }
 console.log('Active questions scanned:',bank.length);
 for(const [key,c] of rows)console.log(key,JSON.stringify(c));
