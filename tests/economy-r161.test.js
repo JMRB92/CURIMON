@@ -33,6 +33,8 @@ test('R161: la política de compra mantiene necesidades y aplica los gastos real
   assert.equal(snapshot.needs.joy,100);
   assert.equal(snapshot.carePurchaseCost,snapshot.activeDays*27);
   assert.equal(snapshot.gameCoins,snapshot.activeDays*9);
+  assert.equal(snapshot.incubationQuestionsRequired,snapshot.eggsUnlocked*5);
+  assert.equal(snapshot.netAfterCareAndEggs,snapshot.coinsGross-snapshot.carePurchaseCost-snapshot.eggPurchaseCostAllUnlocked);
  }
 });
 
