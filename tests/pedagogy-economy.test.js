@@ -7,6 +7,9 @@ import {simulateProgression, collectionEconomy} from '../scripts/economy-simulat
 import {thirdEsoFrG} from '../js/final-eso3-fr-g.js';
 import {fourthEsoFrK} from '../js/final-eso4-fr-k.js';
 import {fourthEsoMathB} from '../js/final-eso4-mathb-b.js';
+import {regional} from '../js/regional-content.js';
+import {firstBachBioG} from '../js/final-bach1-bio-g.js';
+import {firstBachAnalysisM} from '../js/final-bach1-analysis-m.js';
 import {fresh, answerCare, miniReward, claimAll, buy, answerCorrect, validQuestion} from '../js/engine.js';
 import {content} from '../js/content.js';
 import {incubationQuestions} from '../js/incubation.js';
@@ -184,4 +187,21 @@ test('Banco completo: estructura válida, respuesta aceptada y opciones no dupli
     if (q.type === 'number') assert.ok(Number.isFinite(q.answer), q.id);
     if (q.type === 'text') assert.equal(typeof q.answer, 'string', q.id);
   }
+});
+
+
+test('Optativa de francés: materia correcta en los cuatro cursos de ESO', () => {
+  const french = regional.filter(q => q.area === 'Segunda Lengua Extranjera');
+  assert.equal(french.length,4);
+  assert.deepEqual(french.map(q => q.course),['1.º ESO','2.º ESO','3.º ESO','4.º ESO']);
+  for (const q of french) assert.equal(q.subject,'Francés',q.id);
+});
+
+test('Biología y Música: explicaciones científicas y acústicas suficientes', () => {
+  const viroid = firstBachBioG.find(q => q.id === 'intensive-bach1-bio-g-178');
+  assert.match(viroid.explanation,/ARN infecciosos sin cápside/i);
+  assert.match(viroid.explanation,/planta hospedadora/i);
+  const timbre = firstBachAnalysisM.find(q => q.id === 'intensive-bach1-analysis-m-271');
+  assert.match(timbre.explanation,/misma altura e intensidad/i);
+  assert.match(timbre.explanation,/espectro/i);
 });
