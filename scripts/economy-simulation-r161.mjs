@@ -71,11 +71,15 @@ function missionRewards(counters,claimed,tracker){
  return {coins,count};
 }
 function careQuestionValue(){return Math.min(...careItemOptions('food').map(x=>x.value).filter(Number.isFinite));}
-function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFactor=1,carePolicy='buy',horizon=365}){
+function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFactor=1,carePolicy='buy',sideActivityShare=0,horizon=365}){
+ if(!Number.isFinite(sideActivityShare)||sideActivityShare<0||sideActivityShare>1)throw new RangeError('sideActivityShare debe estar entre 0 y 1');
  const reward=rewardFor({difficulty}),staticAudit=optionalAudit(),careValue=careQuestionValue();
  let xp=0,coins=0,activeDays=0,calendarDays=0,gateIndex=0,gateProgress=0,gateDays=0,gateAnswers=0;
  let food=100,water=100,joy=100,health=100,uniqueConcepts=0,careQuestions=0,carePurchases=0,careCoins=0;
  let questionCoins=0,gameCoins=0,missionCoins=0,collectionCoins=0,careItemsEarned=0,careItemsBought=0;
+ let sideQuestions=0,bossQuestions=0,bossWins=0,bossCoins=0,bossXP=0,expeditionQuestionsUsed=0,expeditionsCompleted=0,expeditionCoins=0,expeditionXP=0;
+ let currentBossId=null,currentBossProgress=0;
+ const claimedBosses=new Set(),claimedExpeditions=new Set(),expeditionProgress=new Map();
  let discoveries=0,correct=0,concepts=0,gamesPlayed=0,cares=0,worldVisits=0,groupCursor=0;
  const learnedByGroup=new Map();
  const markConcept=(l,preferNew=true)=>{const groups=conceptGroups(l);if(!groups.length)return null;for(let offset=0;offset<groups.length;offset++){const group=groups[(groupCursor+offset)%groups.length];let learned=learnedByGroup.get(group.key);if(!learned)learnedByGroup.set(group.key,learned=new Set());const candidate=preferNew?group.questions.find(key=>!learned.has(key)):group.questions.find(key=>learned.has(key));if(candidate){if(!learned.has(candidate)){learned.add(candidate);concepts++;}groupCursor=(groupCursor+offset+1)%groups.length;return {group:group.key,key:candidate};}}return null;};
@@ -87,7 +91,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
  const snapshotsAt=day=>{
   const l=level(),gross=coins,careSpend=careCoins;
   const eggsUnlocked=speciesUnlocked(l),eggCost=speciesCostUnlocked(l),optional=optionalActivityCeiling(l);
-  snapshots[day]={calendarDays:day,activeDays,level:l,xp:Math.round(xp),coinsGross:Math.round(gross),questionCoins,gameCoins,missionCoins,collectionCoins,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),netAfterCarePurchases:Math.round(gross-careSpend),eggsUnlocked,incubationQuestionsRequired:eggsUnlocked*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:eggCost,netAfterCareAndEggs:Math.round(gross-careSpend-eggCost),optionalActivity:optional,optionalCoinsIfAllClaimed:optional.bossCoins+optional.expeditionCoins,optionalXPIfAllClaimed:optional.bossXP+optional.expeditionXP,netIfAllOptionalClaimed:Math.round(gross-careSpend-eggCost+optional.bossCoins+optional.expeditionCoins),needs:{food,water,joy,health},gateDays};
+  snapshots[day]={calendarDays:day,activeDays,level:l,xp:Math.round(xp),coinsGross:Math.round(gross),questionCoins,gameCoins,missionCoins,collectionCoins,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),sideQuestions,bossQuestions,bossWins,bossCoins,bossXP,expeditionQuestionsUsed,expeditionsCompleted,expeditionCoins,expeditionXP,netAfterCarePurchases:Math.round(gross-careSpend),eggsUnlocked,incubationQuestionsRequired:eggsUnlocked*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:eggCost,netAfterCareAndEggs:Math.round(gross-careSpend-eggCost),optionalActivity:optional,optionalCoinsIfAllClaimed:optional.bossCoins+optional.expeditionCoins,optionalXPIfAllClaimed:optional.bossXP+optional.expeditionXP,netIfAllOptionalClaimed:Math.round(gross-careSpend-eggCost+optional.bossCoins+optional.expeditionCoins),needs:{food,water,joy,health},gateDays};
  };
  while(calendarDays<horizon){
   const day=calendarDays;calendarDays++;
@@ -98,13 +102,46 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   else if(food===0||water===0||joy===0)health=Math.max(0,health-(food===0?10:0)-(water===0?15:0)-(joy===0?5:0));
   // Three actual daily minigame rewards: +3 coins and +30 joy each.
   for(let i=0;i<3;i++){gamesPlayed++;gameCoins+=3;coins+=3;joy=Math.min(100,joy+30);addXP(15);}
-  let budget=questionsPerDay,earnedCareToday=0;
+  let budget=questionsPerDay,earnedCareToday=0,energy=100;
   // Gate answers consume questions but grant no XP or coins; diversity gates are met by assumption.
   while(budget>0&&gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
    const l=gates[gateIndex],need=gateCount(l)-gateProgress,take=Math.min(budget,need);
    budget-=take;gateProgress+=take;gateAnswers+=take;gateDays++;correct+=take;discoveries+=take;for(let i=0;i<take;i++)markConcept(level(),true);
    if(gateProgress>=gateCount(l)){
     gateIndex++;gateProgress=0;
+   }
+  }
+  // Side activities consume a configurable share of the same daily question quota.
+  // Boss encounters and expedition steps persist as progress in this deterministic model.
+  let sideLeft=Math.min(budget,Math.floor(questionsPerDay*sideActivityShare));
+  while(sideLeft>0){
+   const l=level();
+   const boss=bosses.find(b=>!claimedBosses.has(b.id)&&b.level<=l);
+   if(boss){
+    if(currentBossId!==boss.id){
+     if(energy<15)break;
+     energy-=15;currentBossId=boss.id;currentBossProgress=0;
+    }
+    const required=Math.ceil(boss.hp/2),take=Math.min(sideLeft,required-currentBossProgress);
+    currentBossProgress+=take;sideLeft-=take;budget-=take;sideQuestions+=take;bossQuestions+=take;
+    if(currentBossProgress>=required){
+     claimedBosses.add(boss.id);bossWins++;bossCoins+=boss.coins;bossXP+=boss.xp;
+     coins+=boss.coins;addXP(boss.xp);currentBossId=null;currentBossProgress=0;
+    }
+    continue;
+   }
+   const expedition=expeditions.find(e=>!claimedExpeditions.has(e.id)
+    &&(worlds.find(w=>w.id===e.world)?.level||Infinity)<=l
+    &&(!e.previous||claimedExpeditions.has(e.previous)));
+   if(!expedition)break;
+   const progress=expeditionProgress.get(expedition.id)||0;
+   const take=Math.min(sideLeft,expedition.target-progress);
+   expeditionProgress.set(expedition.id,progress+take);
+   sideLeft-=take;budget-=take;sideQuestions+=take;expeditionQuestionsUsed+=take;
+   if(progress+take>=expedition.target){
+    claimedExpeditions.add(expedition.id);expeditionsCompleted++;
+    expeditionCoins+=expedition.coins;expeditionXP+=expedition.xp;
+    coins+=expedition.coins;addXP(expedition.xp);
    }
   }
   // Food and water decay totals 45 points per active day. Care questions earn one
@@ -137,9 +174,8 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   // Mission and account-collection claims are one-time, exactly as claimAll().
   const highest=level();
   // Visit every newly unlocked world while energy allows, as the real visit() action does.
-  let energy=100;
   for(const w of worlds)if(w.level<=highest&&!visitedWorlds.has(w.id)&&energy>=10){visitedWorlds.add(w.id);energy-=10;worldVisits++;}
-  const counters={discoveries,cares,games:gamesPlayed,hatched:0,worldVisits,correct,concepts,academic:learnedByGroup,bossWins:0,expeditions:0,raidWins:0,trials:0,challengeConcepts:uniqueConcepts,captures:0};
+  const counters={discoveries,cares,games:gamesPlayed,hatched:0,worldVisits,correct,concepts,academic:learnedByGroup,bossWins,expeditions:expeditionsCompleted,raidWins:0,trials:0,challengeConcepts:uniqueConcepts,captures:0};
   const mr=missionRewards(counters,claimed,missionTracker);missionCoins+=mr.coins;coins+=mr.coins;
   for(const milestone of collectionRewards)if(highest>=milestone.level&&!collectionClaimed.has(milestone.level)){
    collectionClaimed.add(milestone.level);collectionCoins+=milestone.coins;coins+=milestone.coins;
@@ -151,7 +187,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   if(horizon>365&&milestones[100]!==null)break;
  }
  const careSpend=careCoins;
- return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),eggsUnlocked:speciesUnlocked(level()),incubationQuestionsRequired:speciesUnlocked(level())*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:speciesCostUnlocked(level()),netAfterCareAndEggs:Math.round(coins-careSpend-speciesCostUnlocked(level())),optionalActivity:optionalActivityCeiling(level()),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
+ return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,sideActivityShare,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),sideQuestions,bossQuestions,bossWins,bossCoins,bossXP,expeditionQuestionsUsed,expeditionsCompleted,expeditionCoins,expeditionXP,eggsUnlocked:speciesUnlocked(level()),incubationQuestionsRequired:speciesUnlocked(level())*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:speciesCostUnlocked(level()),netAfterCareAndEggs:Math.round(coins-careSpend-speciesCostUnlocked(level())),optionalActivity:optionalActivityCeiling(level()),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
 }
 export function compareR161(){
  const rows=[];
@@ -166,9 +202,22 @@ export function compareR161(){
    }
  return rows;
 }
+export function compareR161Activities(){
+ const rows=[];
+ for(const [questionsPerDay,difficulty] of [[5,1],[10,2],[20,3]])
+  for(const curveFactor of CURVES){
+   const year=runScenario({questionsPerDay,difficulty,curveFactor,carePolicy:'buy',sideActivityShare:.2,uniqueConceptRate:.5,horizon:365});
+   const long=runScenario({questionsPerDay,difficulty,curveFactor,carePolicy:'buy',sideActivityShare:.2,uniqueConceptRate:.5,horizon:6000});
+   year.daysToLevel100=long.milestones[100]?.activeDays??null;
+   year.calendarDaysToLevel100=long.milestones[100]?.calendarDays??null;
+   rows.push(year);
+  }
+ return rows;
+}
 export {optionalAudit,runScenario};
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
  const rows=compareR161();
  const compact=rows.map(x=>({questionsPerDay:x.questionsPerDay,difficulty:x.difficulty,curveFactor:x.curveFactor,carePolicy:x.carePolicy,activeDays:x.activeDays,calendarDays:x.calendarDays,level:x.level,xp:x.xp,daysToLevel100:x.daysToLevel100,calendarDaysToLevel100:x.calendarDaysToLevel100,gateAnswers:x.gateAnswers,careQuestions:x.careQuestions,carePurchaseCost:x.carePurchaseCost,eggsUnlocked:x.eggsUnlocked,incubationQuestionsRequired:x.incubationQuestionsRequired,eggPurchaseCostAllUnlocked:x.eggPurchaseCostAllUnlocked,netAfterCareAndEggs:x.netAfterCareAndEggs,optionalActivity:x.optionalActivity,coins:x.coins,horizons:x.horizonSnapshot}));
- console.log(JSON.stringify({static:optionalAudit(),scenarios:compact,modelBoundary:'Jefes y expediciones se publican como bolsa opcional exacta; no se suman al progreso principal porque su presupuesto de preguntas y frecuencia dependen del jugador.'},null,2));
+ const activityRows=compareR161Activities().map(x=>({questionsPerDay:x.questionsPerDay,difficulty:x.difficulty,curveFactor:x.curveFactor,sideActivityShare:x.sideActivityShare,level:x.level,daysToLevel100:x.daysToLevel100,calendarDaysToLevel100:x.calendarDaysToLevel100,sideQuestions:x.sideQuestions,bossWins:x.bossWins,bossCoins:x.bossCoins,bossXP:x.bossXP,expeditionsCompleted:x.expeditionsCompleted,expeditionQuestionsUsed:x.expeditionQuestionsUsed,expeditionCoins:x.expeditionCoins,expeditionXP:x.expeditionXP,coins:x.coins}));
+ console.log(JSON.stringify({static:optionalAudit(),scenarios:compact,activityScenarios:activityRows,modelBoundary:'Jefes y expediciones se publican como bolsa opcional exacta; no se suman al progreso principal porque su presupuesto de preguntas y frecuencia dependen del jugador.'},null,2));
 }
