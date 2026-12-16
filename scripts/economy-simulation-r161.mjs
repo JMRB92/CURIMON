@@ -1,0 +1,140 @@
+import {thresholds,gates,gateCount,rewardFor,collectionRewards,careRules,prices,needsBelowXpMinimum,xpNeedMinimum} from '../js/evolution.js';
+import {items,games,worlds,families,missions,subjects} from '../js/catalog.js';
+import {species} from '../js/species.js';
+import {allMissions} from '../js/engine.js';
+import {gateTopicMinimum,requiredSubjects} from '../js/mastery.js';
+import {bosses} from '../js/battle.js';
+import {expeditions} from '../js/exploration.js';
+import {INCUBATION_TARGET} from '../js/incubation.js';
+
+const CURVES=[1,.65,.4,.25],HORIZONS=[30,90,180,365];
+const bonusAt=l=>l>=81?80:l>=61?60:l>=41?30:l>=16?20:10;
+const round=n=>Math.round(n*100)/100;
+const rawLevel=(xp,factor)=>{let l=1;while(l<100&&xp>=Math.round(thresholds[l+1]*factor))l++;return l;};
+const schoolDay=day=>day%7<5;
+const careItemOptions=need=>items.filter(i=>i.type==='care'&&i.need===need&&Number.isFinite(i.value)&&i.value>0&&Number.isFinite(i.price)&&i.price>=0);
+function minPurchase(need,points){
+ const options=careItemOptions(need),dp=Array(points+1).fill(Infinity);dp[0]=0;
+ for(let p=1;p<=points;p++)for(const item of options)if(p>=item.value)dp[p]=Math.min(dp[p],dp[p-item.value]+item.price);
+ for(let p=points;p<dp.length;p++)if(Number.isFinite(dp[p]))return {cost:dp[p],points:p};
+ return {cost:0,points:0};
+}
+const careCostForDailyNeeds=()=>['food','water'].reduce((sum,need)=>sum+minPurchase(need,need==='food'?20:25).cost,0);
+const allMissionCoins=allMissions.reduce((n,m)=>n+m.coins,0);
+const optionalAudit=()=>{
+ const speciesByFamily=new Map(families.map(f=>[f.id,f]));
+ const speciesCosts=species.reduce((n,s)=>n+(prices[speciesByFamily.get(s.family)?.rarity||'Común']||0),0)-prices.Común;
+ return {
+  activeSpecies:species.length,eggPurchaseCostAllSpecies:speciesCosts,collectionRewards:collectionRewards.reduce((n,x)=>n+x.coins,0),
+  collectionNetIfAllSpeciesBought:collectionRewards.reduce((n,x)=>n+x.coins,0)-speciesCosts,
+  incubationCorrectAnswers:INCUBATION_TARGET,
+  careItems:careItemOptions('food').concat(careItemOptions('water')).map(i=>({id:i.id,need:i.need,value:i.value,price:i.price,tasks:i.tasks??careRules[i.id]?.[2]})),
+  dailyNeedDecay:{food:20,water:25,joy:15},minigamesPerDay:3,minigameCoins:3,minigameXP:15,minigameJoy:30,
+  dailyCarePurchaseCost:careCostForDailyNeeds(),minigameDailyCoins:9,minigameDailyXP:45,
+  totalGames:games.length,worlds:worlds.length,bosses:bosses.length,expeditions:expeditions.length,
+  expeditionQuestions:expeditions.reduce((n,e)=>n+e.target,0),expeditionCoins:expeditions.reduce((n,e)=>n+e.coins,0),
+  expeditionXP:expeditions.reduce((n,e)=>n+e.xp,0),bossCoins:bosses.reduce((n,b)=>n+b.coins,0),
+  bossXP:bosses.reduce((n,b)=>n+b.xp,0),missionCount:allMissions.length,missionRewardCeiling:allMissionCoins
+ };
+};
+function missionRewards(counters,claimed){
+ let coins=0,count=0;
+ for(const m of allMissions){
+  if(claimed.has(m.id))continue;
+  const progress=counters[m.kind]||0;
+  if(progress>=m.target){claimed.add(m.id);coins+=m.coins;count++;}
+ }
+ return {coins,count};
+}
+function careQuestionValue(){return Math.min(...careItemOptions('food').map(x=>x.value).filter(Number.isFinite));}
+function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFactor=1,carePolicy='buy',horizon=365}){
+ const reward=rewardFor({difficulty}),staticAudit=optionalAudit(),careValue=careQuestionValue();
+ let xp=0,coins=0,activeDays=0,calendarDays=0,gateIndex=0,gateProgress=0,gateDays=0,gateAnswers=0;
+ let food=100,water=100,joy=100,health=100,uniqueConcepts=0,careQuestions=0,carePurchases=0,careCoins=0;
+ let questionCoins=0,gameCoins=0,missionCoins=0,collectionCoins=0,careItemsEarned=0,careItemsBought=0;
+ let discoveries=0,correct=0,concepts=0,gamesPlayed=0,cares=0,worldVisits=0;
+ const claimed=new Set(),collectionClaimed=new Set(),seenConcepts=new Set(),visitedWorlds=new Set(),bossClaimed=new Set(),expeditionClaimed=new Set();
+ const snapshots={},milestones={10:null,20:null,40:null,60:null,80:null,100:null};
+ const xpLimit=()=>gateIndex<gates.length?Math.round(thresholds[gates[gateIndex]+1]*curveFactor):Math.round(thresholds[100]*curveFactor);
+ const level=()=>Math.min(rawLevel(xp,curveFactor),gateIndex<gates.length?gates[gateIndex]:100);
+ const addXP=amount=>{if(food<xpNeedMinimum(level())||water<xpNeedMinimum(level())||joy<xpNeedMinimum(level())||health<=0)return 0;const before=xp;xp=Math.min(xpLimit(),xp+amount);return xp-before;};
+ const snapshotsAt=day=>{
+  const l=level(),gross=coins,careSpend=careCoins;
+  snapshots[day]={calendarDays:day,activeDays,level:l,xp:Math.round(xp),coinsGross:Math.round(gross),questionCoins,gameCoins,missionCoins,collectionCoins,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),netAfterCarePurchases:Math.round(gross-careSpend),needs:{food,water,joy,health},gateDays};
+ };
+ while(calendarDays<horizon){
+  const day=calendarDays;calendarDays++;
+  if(!schoolDay(day))continue;
+  activeDays++;
+  food=Math.max(0,food-20);water=Math.max(0,water-25);joy=Math.max(0,joy-15);
+  if(food>50&&water>50&&joy>50)health=Math.min(100,health+5);
+  else if(food===0||water===0||joy===0)health=Math.max(0,health-(food===0?10:0)-(water===0?15:0)-(joy===0?5:0));
+  // Three actual daily minigame rewards: +3 coins and +30 joy each.
+  for(let i=0;i<3;i++){gamesPlayed++;gameCoins+=3;coins+=3;joy=Math.min(100,joy+30);addXP(15);}
+  let budget=questionsPerDay,earnedCareToday=0;
+  // Gate answers consume questions but grant no XP or coins; diversity gates are met by assumption.
+  while(budget>0&&gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
+   const l=gates[gateIndex],need=gateCount(l)-gateProgress,take=Math.min(budget,need);
+   budget-=take;gateProgress+=take;gateAnswers+=take;gateDays++;correct+=take;
+   if(gateProgress>=gateCount(l)){
+    const topics=gateTopicMinimum(l),subjectsNeeded=requiredSubjects(l);
+    gateIndex++;gateProgress=0;
+   }
+  }
+  // Food and water decay totals 45 points per active day. Care questions earn one
+  // basic 5-point item each; any remaining deficit is bought at catalog prices.
+  const needPoints=Math.max(0,100-food)+Math.max(0,100-water);
+  if(carePolicy==='hybrid'&&budget>0){
+   const needed=Math.ceil(needPoints/careValue),take=Math.min(budget,needed);
+   for(let i=0;i<take;i++){
+    const target=food<100?'food':'water';
+    if(target==='food')food=Math.min(100,food+careValue);else water=Math.min(100,water+careValue);
+    budget--;earnedCareToday++;careQuestions++;careItemsEarned++;cares++;correct++;
+    addXP(reward.xp);
+   }
+  }
+  const remainingFood=100-food,remainingWater=100-water;
+  for(const [need,points] of [['food',remainingFood],['water',remainingWater]]){
+   if(points<=0)continue;
+   const purchase=minPurchase(need,points);careCoins+=purchase.cost;carePurchases+=purchase.cost;careItemsBought+=Math.ceil(purchase.points/Math.max(1,careValue));
+   if(need==='food')food=Math.min(100,food+purchase.points);else water=Math.min(100,water+purchase.points);
+  }
+  // Remaining ordinary questions award the exact difficulty reward and coins.
+  const fresh=Math.min(Math.round(budget*uniqueConceptRate),Math.max(0,Math.round((activeDays)*questionsPerDay*uniqueConceptRate)-uniqueConcepts));
+  let bonusRemaining=fresh;
+  for(let i=0;i<budget;i++){
+   const l=level(),bonus=bonusRemaining>0?bonusAt(l):0;
+   if(bonusRemaining>0){bonusRemaining--;uniqueConcepts++;concepts++;discoveries++;correct++;addXP(reward.xp+bonus);}
+   else {correct++;discoveries++;addXP(reward.xp);}
+   questionCoins+=reward.coins;coins+=reward.coins;
+  }
+  // Mission and account-collection claims are one-time, exactly as claimAll().
+  const counters={discoveries,cares,games:gamesPlayed,hatched:0,worldVisits,correct,concepts,bossWins:0,expeditions:0,raidWins:0,trials:0,challengeConcepts:uniqueConcepts,captures:0};
+  const mr=missionRewards(counters,claimed);missionCoins+=mr.coins;coins+=mr.coins;
+  const highest=level();
+  for(const milestone of collectionRewards)if(highest>=milestone.level&&!collectionClaimed.has(milestone.level)){
+   collectionClaimed.add(milestone.level);collectionCoins+=milestone.coins;coins+=milestone.coins;
+  }
+  // Visiting unlocked worlds is an optional action, limited by the actual 100 energy/day.
+  let energy=100;
+  for(const w of worlds)if(w.level<=highest&&!visitedWorlds.has(w.id)&&energy>=10){visitedWorlds.add(w.id);energy-=10;worldVisits++;}
+  // Record level milestones after gates have been completed.
+  for(const t of Object.keys(milestones).map(Number))if(milestones[t]===null&&highest>=t)milestones[t]={activeDays,calendarDays};
+  if(HORIZONS.includes(calendarDays))snapshotsAt(calendarDays);
+ }
+ const careSpend=careCoins;
+ return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
+}
+export function compareR161(){
+ const rows=[];
+ for(const [questionsPerDay,difficulty] of [[5,1],[10,2],[20,3]])
+  for(const curveFactor of CURVES)
+   for(const carePolicy of ['buy','hybrid'])
+    rows.push(runScenario({questionsPerDay,difficulty,curveFactor,carePolicy,uniqueConceptRate:.5,horizon:365}));
+ return rows;
+}
+export {optionalAudit,runScenario};
+if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
+ console.log(JSON.stringify({static:optionalAudit(),scenarios:compareR161()},null,2));
+ console.log('Model boundary: bosses and expeditions are reported as exact optional reward pools; they are not added to core progression because their extra question budget and play frequency are user-dependent.');
+}
