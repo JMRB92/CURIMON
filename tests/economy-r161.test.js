@@ -20,6 +20,7 @@ test('R161: la auditoría económica usa las reglas reales de cuidado, minijuego
  assert.ok(a.missionCount>0&&a.missionRewardCeiling>0);
  assert.equal(gates.reduce((n,l)=>n+gateCount(l),0),80);
  assert.equal(a.collectionRewards,120000);
+ assert.ok(a.gateRequirements.every(g=>g.feasible),JSON.stringify(a.gateRequirements));
 });
 
 test('R161: la política de compra mantiene necesidades y aplica los gastos reales',()=>{
