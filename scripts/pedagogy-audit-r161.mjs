@@ -7,7 +7,7 @@ import {curriculumSources} from '../js/evolution.js';
 
 const bank=[...content.filter(q=>!q.retiredForProgression),...incubationQuestions];
 const norm=v=>String(v??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const normOption=v=>String(v??'').normalize('NFC').toLowerCase().replace(/\s+/gu,' ').trim();
+const normOption=v=>String(v??'').normalize('NFC').replace(/\s+/gu,' ').trim();
 const curriculumCourses=new Set(catalog.map(x=>x.course));
 const rows=[], flags={};
 const add=(q,kind,detail)=>{rows.push({id:q.id,course:q.course,subject:q.subject,area:displayArea(q),topic:q.topic||'',difficulty:q.difficulty||0,type:q.type,prompt:q.prompt,options:q.options,answer:q.answer,fact:q.fact,explanation:q.explanation,kind,detail});flags[kind]=(flags[kind]||0)+1;};
