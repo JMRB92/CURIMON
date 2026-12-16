@@ -4,7 +4,7 @@ function add(subject,area,topic,fact,prompt,answer,options=[],explanation=fact,d
 const mat=(t,f,p,a,e,d=2)=>add('Matemáticas','Matemáticas',t,f,p,a,[],e,d);
 for(let n=1;n<=24;n++){let a=n+3,b=n%7+3,c=n%4+2,total=20*a;
 mat('Porcentajes','El porcentaje expresa una parte de cien.','Una mochila cuesta '+total+' €. Tiene un descuento del 25 %. ¿Cuál es su precio final en euros?',15*a,total+' − '+5*a+' = '+15*a,3);
-mat('Fracciones','Para calcular una fracción de una cantidad, divide por el denominador y multiplica por el numerador.','Un depósito contiene '+(a*b*5)+' L. Se usan 3/5 de su contenido. ¿Cuántos litros quedan?',2*a*b,'Quedan 2/5: '+(a*b*5)+' ÷ 5 × 2 = '+2*a*b,3);
+const fractionB=n===17?7:n===21?4:b;mat('Fracciones','Para calcular una fracción de una cantidad, divide por el denominador y multiplica por el numerador.','Un depósito contiene '+(a*fractionB*5)+' L. Se usan 3/5 de su contenido. ¿Cuántos litros quedan?',2*a*fractionB,'Quedan 2/5: '+(a*fractionB*5)+' ÷ 5 × 2 = '+2*a*fractionB,3);
 mat('Proporcionalidad','En una relación directamente proporcional se mantiene el precio por unidad.','Si '+b+' cuadernos cuestan '+(a*b)+' €, ¿cuánto cuestan '+(b+c)+' cuadernos?',a*(b+c),'Precio unitario '+a+' €. Total '+a+' × '+(b+c)+' = '+a*(b+c),3);
 mat('Medida','El volumen de un prisma rectangular es largo × ancho × alto.','Una caja mide '+a+' cm por '+b+' cm por '+c+' cm. Calcula su volumen en cm³.',a*b*c,'V = '+a+' × '+b+' × '+c+' = '+a*b*c);
 mat('Estadística','La media aritmética se obtiene al sumar los datos y dividir por su número.','Las temperaturas medidas son '+a+', '+(a+2)+', '+(a+4)+' y '+(a+6)+' °C. Calcula la media.',a+3,'Media = '+(4*a+12)+' ÷ 4 = '+(a+3));
