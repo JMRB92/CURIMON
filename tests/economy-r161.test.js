@@ -56,4 +56,6 @@ test('R161: compara 24 escenarios y nunca modifica umbrales ni reglas persistida
  assert.deepEqual(thresholds,before);
  assert.equal(JSON.stringify(careRules),rules);
  assert.ok(rows.every(x=>x.horizonSnapshot[365].activeDays===261));
+ assert.ok(rows.some(x=>x.questionsPerDay===20&&x.curveFactor===.25&&x.daysToLevel100!==null));
+ assert.ok(rows.every(x=>x.daysToLevel100===null||x.calendarDaysToLevel100>=x.daysToLevel100));
 });
