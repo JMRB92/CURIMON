@@ -1,8 +1,9 @@
 import {content} from '../js/content.js';
 import {incubationQuestions} from '../js/incubation.js';
 import {subjects,courses} from '../js/catalog.js';
-import {displayArea,catalog} from '../js/academy.js';
+import {displayArea,assignArea,catalog} from '../js/academy.js';
 import {validQuestion} from '../js/engine.js';
+import {curriculumSources} from '../js/evolution.js';
 
 const bank=[...content.filter(q=>!q.retiredForProgression),...incubationQuestions];
 const norm=v=>String(v??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -10,21 +11,21 @@ const rows=[], flags={};
 const add=(q,kind,detail)=>{rows.push({id:q.id,course:q.course,subject:q.subject,area:displayArea(q),topic:q.topic||'',difficulty:q.difficulty||0,type:q.type,kind,detail});flags[kind]=(flags[kind]||0)+1;};
 const prompts=new Map(),signatures=new Map();
 const catalogKeys=new Set(catalog.map(x=>x.course+'|'+x.name));
-const courseStage=c=>c==='6.º Primaria'?'Primaria':c==='Cultura general'?'General':c?.includes('ESO')?'ESO':c?.includes('Bachillerato')?'Bachillerato':'unknown';
+const courseStage=c=>/infantil/i.test(c||'')?'Infantil':/primaria/i.test(c||'')?'Primaria':c==='Cultura general'?'General':c?.includes('ESO')?'ESO':c?.includes('Bachillerato')?'Bachillerato':'unknown';
 for(const q of bank){
   if(!validQuestion(q))add(q,'invalid-schema','El motor rechaza la estructura o la respuesta.');
-  if(!courses.includes(q.course)&&q.course!=='Cultura general')add(q,'course-unknown','Curso ausente del catálogo de progresión.');
+  if(courseStage(q.course)==='unknown')add(q,'course-unknown','Etapa o curso no reconocido.');
   if(!subjects.includes(q.subject))add(q,'subject-unknown','Materia ausente del catálogo.');
-  if(!catalogKeys.has(q.course+'|'+displayArea(q)))add(q,'curriculum-route','Curso y área no enlazan con el catálogo curricular.');
+  if(curriculumCourses.has(q.course)&&!catalogKeys.has(q.course+'|'+assignArea(q)))add(q,'curriculum-route','Curso y área no enlazan con el catálogo curricular.');
   if(!String(q.prompt||'').trim()||norm(q.prompt).length<12)add(q,'prompt-clarity','Enunciado vacío o excesivamente breve; requiere lectura humana.');
   if(!String(q.fact||'').trim()||!String(q.explanation||'').trim()||!String(q.source||'').trim())add(q,'pedagogical-metadata','Falta hecho, explicación o referencia declarada.');
   if(!Number.isInteger(q.difficulty)||q.difficulty<1||q.difficulty>3)add(q,'difficulty-range','Dificultad fuera de 1–3.');
   if(['choice','boolean','multi','order','match','memory'].includes(q.type)){
-    const opts=q.options.map(norm);
+    const opts=q.options.map(normOption);
     if(new Set(opts).size!==opts.length)add(q,'duplicate-distractor','Opciones repetidas tras normalizar.');
     if(q.type==='choice'||q.type==='boolean'){
       if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)add(q,'answer-index','Índice de respuesta fuera de rango.');
-      else if(q.options.filter(x=>norm(x)===norm(q.options[q.answer])).length!==1)add(q,'answer-ambiguous','La opción correcta no es única.');
+      else if(q.options.filter(x=>normOption(x)===normOption(q.options[q.answer])).length!==1)add(q,'answer-ambiguous','La opción correcta no es única.');
     }
     if(q.type==='boolean'&&(q.options.length!==2||new Set(q.options.map(norm)).size!==2))add(q,'boolean-format','Verdadero/falso no presenta dos opciones diferenciadas.');
   }
@@ -41,7 +42,7 @@ for(const q of bank){
   else signatures.set(sig,q.id);
   const explanation=norm(q.explanation),answer=Array.isArray(q.answer)?q.answer.map(i=>norm(q.options?.[i])).join(' '):typeof q.answer==='number'&&q.type!=='number'?norm(q.options?.[q.answer]):norm(q.answer);
   if(explanation&& (explanation===norm(q.prompt)||explanation===answer||/responde a la situacion planteada|es el aspecto principal/.test(explanation)))add(q,'explanation-review','Explicación posiblemente tautológica o que repite la respuesta.');
-  if(courseStage(q.course)==='unknown')add(q,'curriculum-stage','Etapa curricular no reconocida.');
+  if(courseStage(q.course)==='unknown'||!curriculumSources[courseStage(q.course)]&&courseStage(q.course)!=='General')add(q,'curriculum-stage','Etapa sin referencia curricular configurada.');
 }
 const grouped=new Map();
 for(const q of bank){const k=q.course+'|'+q.subject;const r=grouped.get(k)||{course:q.course,subject:q.subject,total:0,topics:new Set(),types:new Set(),levels:new Set()};r.total++;if(q.topic)r.topics.add(q.topic);r.types.add(q.type);r.levels.add(q.difficulty);grouped.set(k,r);}
@@ -50,6 +51,8 @@ const result={active:bank.length,activeContent:content.filter(q=>!q.retiredForPr
 export {result,rows};
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
  const counts=Object.entries(flags).sort((a,b)=>b[1]-a[1]);
- console.log(JSON.stringify({active:result.active,flags:Object.fromEntries(counts),flaggedRecords:result.flaggedRecords,diversityWarnings:diversity.length,findings:rows.slice(0,250),diversity},null,2));
+ const samplesByKind=Object.fromEntries(counts.map(([kind])=>[kind,rows.filter(x=>x.kind===kind).slice(0,15)]));
+ const courseCounts={};for(const row of rows){const key=row.course+' | '+row.kind;courseCounts[key]=(courseCounts[key]||0)+1;}
+ console.log(JSON.stringify({active:result.active,flags:Object.fromEntries(counts),flaggedRecords:result.flaggedRecords,reviewedRecords:result.reviewedRecords,diversityWarnings:diversity.length,samplesByKind,courseCounts,diversity},null,2));
  console.log('Automated screening only. No item is certified or auto-rewritten.');
 }
