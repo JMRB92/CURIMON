@@ -10,6 +10,8 @@ import {fourthEsoMathB} from '../js/final-eso4-mathb-b.js';
 import {fresh, answerCare, miniReward, claimAll, buy} from '../js/engine.js';
 import {content} from '../js/content.js';
 import {thresholds} from '../js/evolution.js';
+import {subjects,affinityMap} from '../js/catalog.js';
+import {routes} from '../js/evolution.js';
 
 test('Infantil: enunciados visuales con artículo correcto y respuestas/IDs intactos', () => {
   const expected = [
@@ -95,6 +97,9 @@ test('Segunda Lengua Extranjera: francés correctamente identificado en 3.º y 4
       assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.id);
     }
   }
+  assert.ok(subjects.includes('Francés'));
+  assert.equal(affinityMap.Francés, 'Humanidades');
+  assert.equal(routes.Francés, 'Humanidades');
   const short = thirdEsoFrG.find(q => q.id === 'intensive-eso3-fr-g-108');
   assert.equal(short.prompt, 'Cette robe est ___.');
   assert.equal(short.options[short.answer], 'verte');
@@ -104,6 +109,8 @@ test('Matemáticas B: 186 preguntas con respuestas tipadas y ocho bloques temát
   assert.equal(fourthEsoMathB.length, 186);
   assert.equal(new Set(fourthEsoMathB.map(q => q.id)).size, 186);
   assert.equal(new Set(fourthEsoMathB.map(q => q.topic)).size, 8);
+  assert.equal(fourthEsoMathB.filter(q => q.difficulty === 2).length, 42);
+  assert.equal(fourthEsoMathB.filter(q => q.difficulty === 3).length, 144);
   for (const q of fourthEsoMathB) {
     assert.equal(q.course, '4.º ESO', q.id);
     assert.equal(q.area, 'Matemáticas B', q.id);
