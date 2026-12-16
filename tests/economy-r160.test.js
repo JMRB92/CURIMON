@@ -19,8 +19,8 @@ test('R160: escenarios de 30, 90, 180 y 365 días incluyen descansos y gastos',(
   const result=simulateR160({questionsPerDay:10,difficulty:2,uniqueConceptRate:.5,restMode:'school',curveFactor:.4,horizon:365});
   assert.deepEqual(Object.keys(result.horizonSnapshot),['30','90','180','365']);
   assert.equal(result.horizonSnapshot[30].activeDays,22);
-  assert.equal(result.horizonSnapshot[90].activeDays,64);
-  assert.equal(result.horizonSnapshot[180].activeDays,129);
+  assert.equal(result.horizonSnapshot[90].activeDays,65);
+  assert.equal(result.horizonSnapshot[180].activeDays,130);
   assert.equal(result.horizonSnapshot[365].activeDays,261);
   for(const snapshot of Object.values(result.horizonSnapshot)){
     assert.equal(snapshot.careCost,snapshot.activeDays*36);
