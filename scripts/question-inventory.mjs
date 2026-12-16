@@ -38,6 +38,10 @@ const reviewedHistoricalEdits = new Map([
   ['intensive-bach1-bio-g-178', {
     fact:'Un viroide es una molécula pequeña de ARN infeccioso circular, sin cápside, que infecta principalmente plantas y utiliza la maquinaria de sus células para replicarse.',
     explanation:'Los viroides son ARN infecciosos sin cápside; dependen de la maquinaria celular de la planta hospedadora para replicarse.'
+  }],
+  ['intensive-bach1-analysis-m-271', {
+    fact:'El timbre permite distinguir fuentes sonoras incluso con igual altura e intensidad; depende de la composición espectral y de la evolución temporal del sonido.',
+    explanation:'El timbre es la cualidad que distingue fuentes sonoras con la misma altura e intensidad. Depende del espectro y de cómo evoluciona el sonido en el tiempo.'
   }]
 ]);
 const key = (course, area) => course + '|' + area;
