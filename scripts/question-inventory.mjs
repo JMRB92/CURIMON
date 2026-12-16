@@ -13,6 +13,20 @@ const [{content: before}, {incubationQuestions: beforeIncubation}, {displayArea:
   await Promise.all(['js/content.js', 'js/incubation.js', 'js/academy.js'].map(fromBaseline));
 
 const historical = new Map(before.map(question => [question.id, question]));
+// Explicitly reviewed language-only corrections. IDs, options, answers, facts and all
+// other historical fields remain byte-for-byte equivalent to the baseline.
+const reviewedHistoricalEdits = new Map([
+  ['ev-school-1', {prompt:'¿Dónde está la manzana?'}],
+  ['ev-school-2', {prompt:'¿Dónde está el gato?'}],
+  ['ev-school-3', {prompt:'¿Dónde está el sol?'}],
+  ['ev-school-4', {prompt:'¿Dónde está el círculo?'}],
+  ['ev-school-5', {prompt:'¿Dónde está el pez?'}],
+  ['ev-school-6', {prompt:'¿Dónde está la bicicleta?'}],
+  ...Array.from({length:10}, (_, index) => {
+    const count = index + 1;
+    return ['ev-school-' + (count + 6), {explanation:'Hay ' + count + (count === 1 ? ' punto.' : ' puntos.')}];
+  })
+]);
 const key = (course, area) => course + '|' + area;
 const newQuestions = content.filter(question => !historical.has(question.id));
 const catalogKeys = new Set(catalog.map(row => key(row.course, row.name)));
@@ -21,7 +35,8 @@ function verifyBank() {
   const current = new Map(content.map(question => [question.id, question]));
   assert.equal(current.size, content.length, 'Identificadores duplicados en el banco educativo');
   for (const [id, question] of historical) {
-    assert.deepEqual(current.get(id), question, 'Pregunta histórica modificada: ' + id);
+    const approved = reviewedHistoricalEdits.get(id) || {};
+    assert.deepEqual(current.get(id), {...question, ...approved}, 'Pregunta histórica modificada fuera de la lista revisada: ' + id);
   }
   assert.deepEqual(incubationQuestions, beforeIncubation);
   assert.equal(incubationQuestions.length, 100);
