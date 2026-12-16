@@ -10,7 +10,7 @@ const norm=v=>String(v??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLow
 const normOption=v=>String(v??'').normalize('NFC').toLowerCase().replace(/\s+/gu,' ').trim();
 const curriculumCourses=new Set(catalog.map(x=>x.course));
 const rows=[], flags={};
-const add=(q,kind,detail)=>{rows.push({id:q.id,course:q.course,subject:q.subject,area:displayArea(q),topic:q.topic||'',difficulty:q.difficulty||0,type:q.type,kind,detail});flags[kind]=(flags[kind]||0)+1;};
+const add=(q,kind,detail)=>{rows.push({id:q.id,course:q.course,subject:q.subject,area:displayArea(q),topic:q.topic||'',difficulty:q.difficulty||0,type:q.type,prompt:q.prompt,options:q.options,answer:q.answer,fact:q.fact,explanation:q.explanation,kind,detail});flags[kind]=(flags[kind]||0)+1;};
 const prompts=new Map(),signatures=new Map();
 const catalogKeys=new Set(catalog.map(x=>x.course+'|'+x.name));
 const courseStage=c=>/infantil/i.test(c||'')?'Infantil':/primaria/i.test(c||'')?'Primaria':c==='Cultura general'?'General':c?.includes('ESO')?'ESO':c?.includes('Bachillerato')?'Bachillerato':'unknown';
