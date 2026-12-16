@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {thresholds,careRules,gateCount,gates} from '../js/evolution.js';
-import {optionalAudit,runScenario,compareR161} from '../scripts/economy-simulation-r161.mjs';
+import {optionalAudit,runScenario,compareR161,compareR161Activities} from '../scripts/economy-simulation-r161.mjs';
 
 test('R161: la auditoría económica usa las reglas reales de cuidado, minijuegos, jefes y expediciones',()=>{
  const a=optionalAudit();
@@ -71,4 +71,28 @@ test('R161: compara 24 escenarios y nunca modifica umbrales ni reglas persistida
  assert.equal(full.optionalActivity.bossQuestionsMin+full.optionalActivity.expeditionQuestions,5240);
  assert.equal(full.netIfAllOptionalClaimed,full.netAfterCareAndEggs+45923);
  assert.ok(rows.every(x=>x.daysToLevel100===null||x.calendarDaysToLevel100>=x.daysToLevel100));
+});
+
+test('R161: los escenarios completos reservan preguntas para combates y expediciones reales',()=>{
+ const before=[...thresholds];
+ const rows=compareR161Activities();
+ assert.equal(rows.length,12);
+ assert.deepEqual([...new Set(rows.map(x=>x.curveFactor))],[1,.65,.4,.25]);
+ assert.deepEqual([...new Set(rows.map(x=>x.questionsPerDay))],[5,10,20]);
+ for(const row of rows){
+  assert.equal(row.sideActivityShare,.2);
+  assert.ok(row.sideQuestions>0);
+  assert.ok(row.bossWins>0&&row.bossQuestions>0&&row.bossCoins>0&&row.bossXP>0);
+  assert.ok(row.expeditionsCompleted>0&&row.expeditionQuestionsUsed>0&&row.expeditionCoins>0&&row.expeditionXP>0);
+  assert.equal(row.sideQuestions,row.bossQuestions+row.expeditionQuestionsUsed);
+  assert.ok(row.sideQuestions<=row.questionsPerDay*row.activeDays);
+  assert.ok(row.daysToLevel100!==null);
+  assert.ok(row.calendarDaysToLevel100>=row.daysToLevel100);
+ }
+ assert.deepEqual(thresholds,before);
+ const baseline=runScenario({questionsPerDay:10,difficulty:2,curveFactor:.25,carePolicy:'buy',horizon:365});
+ const side=runScenario({questionsPerDay:10,difficulty:2,curveFactor:.25,carePolicy:'buy',sideActivityShare:.2,horizon:365});
+ assert.equal(baseline.sideQuestions,0);
+ assert.ok(side.sideQuestions>0);
+ assert.ok(side.coins.gross>=baseline.coins.gross);
 });
