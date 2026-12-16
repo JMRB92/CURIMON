@@ -101,7 +101,7 @@ function simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,
 }
 export function compareR160Curves(){
   const profiles=[[5,1],[10,2],[20,3]];
-  return profiles.flatMap(([questionsPerDay,difficulty])=>[1,.65,.4].map(curveFactor=>
+  return profiles.flatMap(([questionsPerDay,difficulty])=>[1,.65,.4,.25].map(curveFactor=>
     simulateR160({questionsPerDay,difficulty,uniqueConceptRate:.5,curveFactor,horizon:365})));
 }
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
