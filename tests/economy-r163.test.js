@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
 import * as R from '../js/evolution.js';
 import {species} from '../js/species.js';
-import {games} from '../js/catalog.js';
+import {games,items} from '../js/catalog.js';
 
 function hatchOne(){
   const s=E.fresh();
@@ -44,7 +44,8 @@ test('R163: libro de monedas real concilia aprendizaje, misión, compra y cuidad
   p.needs.food=40;
   const beforeBuy=s.coins;
   assert.equal(E.buy(s,'apple'),true);
-  assert.equal(beforeBuy-s.coins,8);
+  const applePrice=items.find(item=>item.id==='apple').price;
+  assert.equal(beforeBuy-s.coins,applePrice);
   assert.equal(s.inventory.apple,1);
   assert.equal(E.useItem(s,p,'apple'),true);
   assert.equal(p.needs.food,70);
@@ -52,9 +53,9 @@ test('R163: libro de monedas real concilia aprendizaje, misión, compra y cuidad
   assert.equal(s.stats.cares,1);
   assert.equal(E.useItem(s,p,'apple'),false);
 
-  const expected=questionIncome+missionCoins-8;
+  const expected=questionIncome+missionCoins-applePrice;
   assert.equal(s.coins,expected);
-  assert.equal(s.coins,beforeBuy-8);
+  assert.equal(s.coins,beforeBuy-applePrice);
 });
 
 test('R163: hitos de colección se abonan una sola vez y no alteran XP ni umbrales',()=>{
@@ -131,11 +132,11 @@ test('R163: los cuidados ganados consumen el reto, aplican la necesidad y no imp
   const q=E.pick(s,{type:'choice',actor:p,item:'apple'});
   assert.ok(q);
   const before={coins:s.coins,food:p.needs.food};
-  const result=E.answerCare(s,p,q,q.options[q.answer],'apple');
+  const result=E.answerCare(s,p,q,q.answer,'apple');
   assert.ok(result?.correct&&result.earned);
   assert.equal(p.needs.food,80);
   assert.equal(s.inventory.apple||0,0);
   assert.equal(s.stats.cares,1);
   assert.equal(s.coins,before.coins);
-  assert.equal(E.answerCare(s,p,q,q.options[q.answer],'apple'),null);
+  assert.equal(E.answerCare(s,p,q,q.answer,'apple'),null);
 });
