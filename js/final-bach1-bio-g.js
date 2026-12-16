@@ -3731,8 +3731,8 @@ export const firstBachBioG = [
       "Procariota completo"
     ],
     "answer": 0,
-    "fact": "Depende de funciones celulares.",
-    "explanation": "Depende de funciones celulares.",
+    "fact": "Un viroide es una molécula pequeña de ARN infeccioso circular, sin cápside, que infecta principalmente plantas y utiliza la maquinaria de sus células para replicarse.",
+    "explanation": "Los viroides son ARN infecciosos sin cápside; dependen de la maquinaria celular de la planta hospedadora para replicarse.",
     "type": "choice",
     "difficulty": 2,
     "source": "Elaboración propia · Decreto 109/2022 de Extremadura y modificaciones",
