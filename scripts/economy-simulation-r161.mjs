@@ -66,7 +66,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
  };
  while(calendarDays<horizon){
   const day=calendarDays;calendarDays++;
-  if(!schoolDay(day))continue;
+  if(!schoolDay(day)){if(HORIZONS.includes(calendarDays))snapshotsAt(calendarDays);continue;}
   activeDays++;
   food=Math.max(0,food-20);water=Math.max(0,water-25);joy=Math.max(0,joy-15);
   if(food>50&&water>50&&joy>50)health=Math.min(100,health+5);
