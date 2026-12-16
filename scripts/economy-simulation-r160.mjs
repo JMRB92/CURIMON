@@ -38,6 +38,7 @@ export function simulateR160({questionsPerDay,difficulty,uniqueConceptRate=.5,re
     const active=activeOn(calendarDays,restMode);calendarDays++;
     if(!active)continue;
     activeDays++;
+    gameCoins+=9; coins+=9;
     if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
       const needed=gateCount(gates[gateIndex])-gateProgress;
       const answered=Math.min(questionsPerDay,needed);
@@ -49,22 +50,21 @@ export function simulateR160({questionsPerDay,difficulty,uniqueConceptRate=.5,re
     const level=rawLevel(xp,curveFactor);
     const newConcepts=Math.round(questionsPerDay*uniqueConceptRate);
     const availableBonus=Math.min(newConcepts,Math.max(0,Math.round(questionsPerDay*uniqueConceptRate*activeDays)-uniqueConcepts));
-    const base=questionsPerDay*reward.xp;
+    const base=questionsPerDay*reward.xp+45; // tres minijuegos académicos, 15 XP cada uno
     const bonus=availableBonus*bonusAt(level);
     uniqueConcepts+=availableBonus;
     const nextGate=gates[gateIndex];
     const xpLimit=nextGate===undefined?xpThresholds[100]:xpThresholds[nextGate+1];
     xp=Math.min(xpLimit,xp+base+bonus);
     questionCoins+=questionsPerDay*reward.coins;
-    gameCoins+=9;
-    coins+=questionsPerDay*reward.coins+9;
+    coins+=questionsPerDay*reward.coins;
     for(const t of targets)if(milestones[t]===null&&rawLevel(xp,curveFactor)>=t&&(t!==100||gateIndex>=gates.length))milestones[t]={activeDays,calendarDays};
   }
   const staticAudit=economyStaticAudit();
   const careCost=activeDays*staticAudit.dailyCareCost;
   return {questionsPerDay,difficulty,uniqueConceptRate,restMode,curveFactor,activeDays,calendarDays,gateDays,
     reachedLevel:rawLevel(xp,curveFactor),xp,coins:{questions:questionCoins,minigames:gameCoins,gross:coins,
-      careCost:round2(careCost),netBeforeEggsAndDecor:round2(coins-careCost)},
+      careCost:round2(careCost),netAfterPurchasedCare:round2(coins-careCost),netWithEarnedCare:round2(coins)},
     milestones:Object.fromEntries(Object.entries(milestones).map(([k,v])=>[k,v||null])),
     horizonSnapshot:simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,curveFactor,horizon,staticAudit})};
 }
@@ -74,6 +74,7 @@ function simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,
   for(let day=0;day<horizon;day++){
     if(activeOn(day,restMode)){
       activeDays++;
+      coins+=9; // hasta tres minijuegos diarios
       if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
         gateProgress+=Math.min(questionsPerDay,gateCount(gates[gateIndex])-gateProgress);
         if(gateProgress>=gateCount(gates[gateIndex])){gateIndex++;gateProgress=0;}
@@ -82,14 +83,14 @@ function simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,
         const fresh=Math.min(count,Math.max(0,Math.round(questionsPerDay*uniqueConceptRate*activeDays)-unique));
         unique+=fresh;
         const next=gates[gateIndex],limit=next===undefined?Math.round(thresholds[100]*curveFactor):Math.round(thresholds[next+1]*curveFactor);
-        xp=Math.min(limit,xp+questionsPerDay*reward.xp+fresh*bonusAt(rawLevel(xp,curveFactor)));
-        coins+=questionsPerDay*reward.coins+9;
+        xp=Math.min(limit,xp+questionsPerDay*reward.xp+45+fresh*bonusAt(rawLevel(xp,curveFactor)));
+        coins+=questionsPerDay*reward.coins;
       }
     }
     if([30,90,180,365].includes(day+1)){
       const gross=coins,care=activeDays*staticAudit.dailyCareCost;
       const visibleLevel=gateIndex<gates.length?Math.min(rawLevel(xp,curveFactor),gates[gateIndex]):rawLevel(xp,curveFactor);
-      snapshots[day+1]={activeDays,level:visibleLevel,xp,coinsGross:gross,careCost:round2(care),netBeforeEggsAndDecor:round2(gross-care)};
+      snapshots[day+1]={activeDays,level:visibleLevel,xp,coinsGross:gross,careCost:round2(care),netAfterPurchasedCare:round2(gross-care),netWithEarnedCare:round2(gross)};
     }
   }
   return snapshots;
