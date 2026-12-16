@@ -96,7 +96,13 @@ if (process.argv.includes('--diagnose')) {
     prompts.set(k,q);
     if(!historical.has(q.id) && (!validQuestion(q)||!catalogKeys.has(key(q.course,displayArea(q)))||!q.topic?.trim()||!q.explanation?.trim()||!q.fact?.trim()||!q.source?.trim()||new Set(q.options).size!==q.options.length)) console.log('INVALID',q.id);
   }
-  for(const [id,q] of historical) if(JSON.stringify(ids.get(id))!==JSON.stringify(q)) console.log('HISTORICAL_CHANGE',id);
+  for(const [id,q] of historical) {
+    const currentQuestion=ids.get(id);
+    if(JSON.stringify(currentQuestion)!==JSON.stringify(q)){
+      const fields=[...new Set([...Object.keys(q||{}),...Object.keys(currentQuestion||{})])].filter(field=>JSON.stringify(q?.[field])!==JSON.stringify(currentQuestion?.[field]));
+      console.log('HISTORICAL_CHANGE',id,'FIELDS',fields.join(','));
+    }
+  }
 }
 if (!process.argv.includes('--inventory-only') && !process.argv.includes('--diagnose')) verifyBank();
 
