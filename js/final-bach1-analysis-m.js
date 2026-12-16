@@ -5684,8 +5684,8 @@ export const firstBachAnalysisM = [
       "Duración total de una obra"
     ],
     "answer": 0,
-    "fact": "Depende de espectro, ataque y evolución sonora.",
-    "explanation": "Depende de espectro, ataque y evolución sonora.",
+    "fact": "El timbre permite distinguir fuentes sonoras incluso con igual altura e intensidad; depende de la composición espectral y de la evolución temporal del sonido.",
+    "explanation": "El timbre es la cualidad que distingue fuentes sonoras con la misma altura e intensidad. Depende del espectro y de cómo evoluciona el sonido en el tiempo.",
     "type": "choice",
     "difficulty": 2,
     "source": "Elaboración propia · Decreto 109/2022 de Extremadura",
