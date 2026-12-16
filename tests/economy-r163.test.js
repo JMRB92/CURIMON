@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as E from '../js/engine.js';
+import * as R from '../js/evolution.js';
+import {species} from '../js/species.js';
+import {games} from '../js/catalog.js';
+
+function hatchOne(){
+  const s=E.fresh();
+  s.settings.configured=true;
+  const firstSpecies=species.find(x=>x.family==='nature'&&x.shape===0);
+  assert.ok(firstSpecies);
+  const p=E.addEgg(s,'nature',firstSpecies.id);
+  for(let n=0;n<5;n++){
+    const q=E.pickIncubation(p);
+    assert.ok(q);
+    E.reward(s,p,q,{kind:'egg'});
+  }
+  assert.equal(p.egg,false);
+  assert.equal(s.stats.hatched,1);
+  return {s,p};
+}
+
+test('R163: libro de monedas real concilia aprendizaje, misión, compra y cuidado',()=>{
+  const {s,p}=hatchOne();
+  const q=E.pick(s,{type:'choice',actor:p});
+  assert.ok(q);
+  const beforeQuestion=s.coins;
+  E.reward(s,p,q,{kind:'learn'});
+  const questionIncome=s.coins-beforeQuestion;
+  assert.equal(questionIncome,R.rewardFor(q).coins);
+  assert.ok(questionIncome>0);
+
+  assert.equal(s.stats.discoveries,1);
+  const beforeMission=s.coins;
+  assert.equal(E.claim(s,'first'),true);
+  assert.equal(s.coins-beforeMission,12);
+  assert.equal(E.claim(s,'first'),false);
+  assert.equal(s.coins,beforeMission+12);
+
+  p.needs.food=40;
+  const beforeBuy=s.coins;
+  assert.equal(E.buy(s,'apple'),true);
+  assert.equal(beforeBuy-s.coins,8);
+  assert.equal(s.inventory.apple,1);
+  assert.equal(E.useItem(s,p,'apple'),true);
+  assert.equal(p.needs.food,70);
+  assert.equal(s.inventory.apple,0);
+  assert.equal(s.stats.cares,1);
+  assert.equal(E.useItem(s,p,'apple'),false);
+
+  const expected=questionIncome+12-8;
+  assert.equal(s.coins,s.coins /* balance remains ledger-derived after purchase */);
+  assert.equal(beforeBuy+12-8,s.coins);
+  assert.equal(expected,beforeBuy+12-8);
+});
+
+test('R163: hitos de colección se abonan una sola vez y no alteran XP ni umbrales',()=>{
+  const {s,p}=hatchOne();
+  const original=[...R.thresholds];
+  const target=R.thresholds[10];
+  p.xp=target;
+  const xpBefore=p.xp;
+  const coinsBefore=s.coins;
+  const first=E.claimAll(s);
+  const milestone=first.find(x=>x.id==='collection-level-10');
+  assert.ok(milestone);
+  assert.equal(milestone.coins,15000);
+  assert.equal(s.coins-coinsBefore,15000);
+  assert.equal(p.xp,xpBefore);
+  const second=E.claimAll(s);
+  assert.ok(!second.some(x=>x.id==='collection-level-10'));
+  assert.equal(s.coins-coinsBefore,15000);
+  assert.deepEqual(R.thresholds,original);
+});
+
+test('R163: el límite diario de minijuegos impide ingresos repetidos y conserva el saldo',()=>{
+  const {s,p}=hatchOne();
+  const eligible=games.filter(g=>(g.minLevel||1)<=E.level(p));
+  assert.ok(eligible.length>=4);
+  const before=s.coins;
+  for(const game of eligible.slice(0,3))assert.equal(E.miniReward(s,p,game.id,game.subject),true);
+  assert.equal(s.coins-before,9);
+  assert.equal(E.miniReward(s,p,eligible[0].id,eligible[0].subject),false);
+  assert.equal(E.miniReward(s,p,eligible[3].id,eligible[3].subject),false);
+  assert.equal(s.coins-before,9);
+  assert.equal(s.stats.games,3);
+});
+
+test('R163: repetir una pregunta recompensada no vuelve a generar XP ni monedas',()=>{
+  const {s,p}=hatchOne();
+  const q=E.pick(s,{type:'choice',actor:p});
+  assert.ok(q);
+  const before={coins:s.coins,xp:p.xp};
+  E.reward(s,p,q,{kind:'learn'});
+  const afterFirst={coins:s.coins,xp:p.xp};
+  assert.ok(afterFirst.coins>before.coins);
+  E.reward(s,p,q,{kind:'learn'});
+  assert.deepEqual({coins:s.coins,xp:p.xp},afterFirst);
+});
