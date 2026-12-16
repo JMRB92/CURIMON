@@ -133,6 +133,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   // Record level milestones after gates have been completed.
   for(const t of Object.keys(milestones).map(Number))if(milestones[t]===null&&highest>=t)milestones[t]={activeDays,calendarDays};
   if(HORIZONS.includes(calendarDays))snapshotsAt(calendarDays);
+  if(horizon>365&&milestones[100]!==null)break;
  }
  const careSpend=careCoins;
  return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),eggsUnlocked:speciesUnlocked(level()),incubationQuestionsRequired:speciesUnlocked(level())*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:speciesCostUnlocked(level()),netAfterCareAndEggs:Math.round(coins-careSpend-speciesCostUnlocked(level())),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
