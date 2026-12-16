@@ -65,7 +65,14 @@ function verifyBank() {
   assert.equal(current.size, content.length, 'Identificadores duplicados en el banco educativo');
   for (const [id, question] of historical) {
     const approved = reviewedHistoricalEdits.get(id) || {};
-    assert.deepEqual(current.get(id), {...question, ...approved}, 'Pregunta histórica modificada fuera de la lista revisada: ' + id);
+    const expected = {...question, ...approved};
+    const actual = current.get(id);
+    // "area" is derived from the curriculum catalogue by assignArea(); compare it
+    // through the explicit catalogue route checks below, not as user-authored data.
+    delete expected.area;
+    const stableActual = actual && {...actual};
+    if (stableActual) delete stableActual.area;
+    assert.deepEqual(stableActual, expected, 'Pregunta histórica modificada fuera de la lista revisada: ' + id);
   }
   assert.deepEqual(incubationQuestions, beforeIncubation);
   assert.equal(incubationQuestions.length, 100);
