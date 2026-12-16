@@ -33,7 +33,7 @@ export function coverage(bank,course){return catalog.filter(m=>m.course===course
 // Display aliases leave stored questions and historical mastery keys intact.
 const displayAliases={
   '1.º ESO':{'Digitalización':'Digitalización Básica'},
-  '4.º ESO':{'Física':'Física y Química','Química':'Física y Química','Biología':'Biología y Geología','Geología':'Biología y Geología','Economía':'Economía y Emprendimiento'},
+  '4.º ESO':{'Física':'Física y Química','Química':'Física y Química','Biología':'Biología y Geología','Geología':'Biología y Geología','Economía':'Economía y Emprendimiento','Filosofía':'Introducción a la Filosofía'},
   '1.º Bachillerato':{'Inteligencia artificial':'Inteligencia Artificial'},
   '2.º Bachillerato':{'Matemáticas Aplicadas a las CCSS II':'Matemáticas Aplicadas a las Ciencias Sociales II'}
 };
