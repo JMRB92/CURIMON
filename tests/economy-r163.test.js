@@ -50,9 +50,8 @@ test('R163: libro de monedas real concilia aprendizaje, misión, compra y cuidad
   assert.equal(E.useItem(s,p,'apple'),false);
 
   const expected=questionIncome+12-8;
-  assert.equal(s.coins,s.coins /* balance remains ledger-derived after purchase */);
-  assert.equal(beforeBuy+12-8,s.coins);
-  assert.equal(expected,beforeBuy+12-8);
+  assert.equal(s.coins,expected);
+  assert.equal(s.coins,beforeBuy-8);
 });
 
 test('R163: hitos de colección se abonan una sola vez y no alteran XP ni umbrales',()=>{
