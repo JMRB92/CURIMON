@@ -1,6 +1,6 @@
 import {content} from '../js/content.js';
 import {incubationQuestions} from '../js/incubation.js';
-import {subjects,courses} from '../js/catalog.js';
+import {subjects} from '../js/catalog.js';
 import {displayArea,assignArea,catalog} from '../js/academy.js';
 import {validQuestion} from '../js/engine.js';
 import {curriculumSources} from '../js/evolution.js';
@@ -53,12 +53,12 @@ for(const q of bank){
 const grouped=new Map();
 for(const q of bank){const k=q.course+'|'+q.subject;const r=grouped.get(k)||{course:q.course,subject:q.subject,total:0,topics:new Set(),types:new Set(),levels:new Set()};r.total++;if(q.topic)r.topics.add(q.topic);r.types.add(q.type);r.levels.add(q.difficulty);grouped.set(k,r);}
 const diversity=[...grouped.values()].map(x=>({course:x.course,subject:x.subject,total:x.total,topics:x.topics.size,types:x.types.size,difficulties:x.levels.size})).filter(x=>x.total>=10&&(x.topics<2||x.types<2||x.difficulties<2));
-const result={active:bank.length,activeContent:content.filter(q=>!q.retiredForProgression).length,incubation:incubationQuestions.length,flags,screenedWithoutFlags:bank.length-new Set(rows.map(x=>x.id)).size,flaggedRecords:new Set(rows.map(x=>x.id)).size,diversityWarnings:diversity.length,diversity,findings:rows};
+const result={active:bank.length,activeContent:content.filter(q=>!q.retiredForProgression).length,incubation:incubationQuestions.length,screenedRecords:bank.length,humanReviewedRecords:0,flags,screenedWithoutFlags:bank.length-new Set(rows.map(x=>x.id)).size,flaggedRecords:new Set(rows.map(x=>x.id)).size,diversityWarnings:diversity.length,diversity,findings:rows};
 export {result,rows};
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
  const counts=Object.entries(flags).sort((a,b)=>b[1]-a[1]);
  const samplesByKind=Object.fromEntries(counts.map(([kind])=>[kind,rows.filter(x=>x.kind===kind).slice(0,15)]));
  const courseCounts={},routeSubjects={};for(const row of rows){const key=row.course+' | '+row.kind;courseCounts[key]=(courseCounts[key]||0)+1;if(row.kind==='curriculum-route'){const skey=row.course+' | '+row.subject+' | '+row.area;routeSubjects[skey]=(routeSubjects[skey]||0)+1;}}
- console.log(JSON.stringify({active:result.active,flags:Object.fromEntries(counts),flaggedRecords:result.flaggedRecords,reviewedRecords:result.reviewedRecords,diversityWarnings:diversity.length,samplesByKind,courseCounts,routeSubjects,diversity},null,2));
+ console.log(JSON.stringify({active:result.active,flags:Object.fromEntries(counts),flaggedRecords:result.flaggedRecords,screenedRecords:result.screenedRecords,humanReviewedRecords:result.humanReviewedRecords,diversityWarnings:diversity.length,samplesByKind,courseCounts,routeSubjects,diversity},null,2));
  console.log('Automated screening only. No item is certified or auto-rewritten.');
 }
