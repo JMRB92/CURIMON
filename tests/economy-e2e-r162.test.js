@@ -86,6 +86,7 @@ test('R162: partida integrada conserva cuidados, incubación, jefe, expedición 
   assert.equal(second.egg,false);
   assert.equal(s.stats.hatched,2);
 
+  assert.equal(E.activate(s,egg.id),true);
   const game=games.find(g=>(g.minLevel||1)<=E.level(egg));
   assert.ok(game);
   const coinsBeforeGame=s.coins;
