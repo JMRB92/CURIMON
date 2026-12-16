@@ -5,7 +5,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Je donne les clés à mes voisins. Je ___ donne les clés.",
     "options": [
@@ -26,7 +26,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Tu as vu ces affiches ? Oui, je ___ ai vues.",
     "options": [
@@ -47,7 +47,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Elle pense à son voyage. Elle ___ pense souvent.",
     "options": [
@@ -68,7 +68,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Nous revenons du marché. Nous ___ revenons à pied.",
     "options": [
@@ -89,7 +89,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Tu as besoin de ce dictionnaire ? Oui, j'___ ai besoin.",
     "options": [
@@ -110,7 +110,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "J'ai trois frères. J'___ ai trois.",
     "options": [
@@ -131,7 +131,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Prête-moi ton vélo. Je te ___ rendrai demain.",
     "options": [
@@ -152,7 +152,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Les élèves parlent au professeur. Ils ___ parlent.",
     "options": [
@@ -173,7 +173,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Voici le musée ___ nous avons visité.",
     "options": [
@@ -194,7 +194,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "La femme ___ parle est notre guide.",
     "options": [
@@ -215,7 +215,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Le quartier ___ j'habite est calme.",
     "options": [
@@ -236,7 +236,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "C'est le projet ___ je t'ai parlé.",
     "options": [
@@ -257,7 +257,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Je n'ai trouvé ___ dans mon sac.",
     "options": [
@@ -278,7 +278,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "___ n'a répondu à la question.",
     "options": [
@@ -299,7 +299,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Je n'ai vu ___ de mes deux cousins.",
     "options": [
@@ -320,7 +320,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Ce sont leurs affaires, pas ___.",
     "options": [
@@ -341,7 +341,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Ce stylo est à toi ? Oui, c'est ___.",
     "options": [
@@ -362,7 +362,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Cette veste est à Léa. C'est ___.",
     "options": [
@@ -383,7 +383,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "___ livres préfères-tu, ceux-ci ou ceux-là ?",
     "options": [
@@ -404,7 +404,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Pronoms",
     "prompt": "Parmi ces robes, je préfère ___.",
     "options": [
@@ -425,7 +425,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Il pleut, ___ nous restons à la maison.",
     "options": [
@@ -446,7 +446,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Elle est fatiguée, ___ elle continue à travailler.",
     "options": [
@@ -467,7 +467,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Nous prenons le train ___ éviter les embouteillages.",
     "options": [
@@ -488,7 +488,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "___ le mauvais temps, le match a eu lieu.",
     "options": [
@@ -509,7 +509,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Il a réussi ___ ses efforts.",
     "options": [
@@ -530,7 +530,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Le bus a été annulé ___ la neige.",
     "options": [
@@ -551,7 +551,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Je partirai ___ tu arrives.",
     "options": [
@@ -572,7 +572,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "___ de sortir, ferme les fenêtres.",
     "options": [
@@ -593,7 +593,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Elle apprend le français ___ elle veut étudier à Lyon.",
     "options": [
@@ -614,7 +614,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Je n'irai pas au parc ___ il pleut.",
     "options": [
@@ -635,7 +635,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Il faut parler doucement ___ ne pas réveiller le bébé.",
     "options": [
@@ -656,7 +656,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "___ j'étais petit, je jouais ici.",
     "options": [
@@ -677,7 +677,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Nous avons terminé. ___, nous avons rangé le matériel.",
     "options": [
@@ -698,7 +698,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Le billet est cher. ___, le trajet est rapide.",
     "options": [
@@ -719,7 +719,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Il travaille ___ deux heures et n'a pas encore fini.",
     "options": [
@@ -740,7 +740,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Le spectacle commencera ___ une demi-heure.",
     "options": [
@@ -761,7 +761,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Nous avons visité ce musée ___ trois jours.",
     "options": [
@@ -782,7 +782,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Elle a travaillé ___ deux heures hier.",
     "options": [
@@ -803,7 +803,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "Il parle anglais ___ français.",
     "options": [
@@ -824,7 +824,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Connecteurs",
     "prompt": "___ finir, vérifiez vos réponses.",
     "options": [
@@ -845,7 +845,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo pedirías una recomendación para un plato sin carne?",
     "options": [
@@ -866,7 +866,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo solicitarías una devolución por un defecto?",
     "options": [
@@ -887,7 +887,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo preguntas si el precio incluye el desayuno?",
     "options": [
@@ -908,7 +908,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo comunicas que has perdido el pasaporte?",
     "options": [
@@ -929,7 +929,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo propones aplazar una reunión al viernes?",
     "options": [
@@ -950,7 +950,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo expresas que prefieres viajar en tren porque contamina menos?",
     "options": [
@@ -971,7 +971,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo preguntas dónde hay un ascensor accesible?",
     "options": [
@@ -992,7 +992,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo pides disculpas por haber respondido tarde?",
     "options": [
@@ -1013,7 +1013,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo informas de que el ordenador no arranca?",
     "options": [
@@ -1034,7 +1034,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo pides que te expliquen el significado de una expresión?",
     "options": [
@@ -1055,7 +1055,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo dices que estás de acuerdo solo en parte?",
     "options": [
@@ -1076,7 +1076,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo expresas una duda sin afirmar que algo es falso?",
     "options": [
@@ -1097,7 +1097,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo anuncias una noticia que acabas de recibir?",
     "options": [
@@ -1118,7 +1118,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo preguntas por el plazo de entrega de un trabajo?",
     "options": [
@@ -1139,7 +1139,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo solicitas que te envíen el documento por correo electrónico?",
     "options": [
@@ -1160,7 +1160,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo expresas que no puedes asistir por un imprevisto?",
     "options": [
@@ -1181,7 +1181,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo preguntas si hay que reservar con antelación?",
     "options": [
@@ -1202,7 +1202,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo aconsejas respetar los turnos de palabra?",
     "options": [
@@ -1223,7 +1223,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Cómo expresas que has cambiado de opinión después de leer un informe?",
     "options": [
@@ -1244,7 +1244,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication",
     "prompt": "¿Qué cierre formal encaja en una solicitud por correo?",
     "options": [
@@ -1265,7 +1265,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une facture »?",
     "options": [
@@ -1286,7 +1286,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un devis »?",
     "options": [
@@ -1307,7 +1307,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un remboursement »?",
     "options": [
@@ -1328,7 +1328,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un abonnement »?",
     "options": [
@@ -1349,7 +1349,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une échéance » en un proyecto?",
     "options": [
@@ -1370,7 +1370,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un brouillon »?",
     "options": [
@@ -1391,7 +1391,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une candidature »?",
     "options": [
@@ -1412,7 +1412,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un entretien d'embauche »?",
     "options": [
@@ -1433,7 +1433,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une compétence »?",
     "options": [
@@ -1454,7 +1454,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un stage » en contexto laboral?",
     "options": [
@@ -1475,7 +1475,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « le télétravail »?",
     "options": [
@@ -1496,7 +1496,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une pièce jointe »?",
     "options": [
@@ -1517,7 +1517,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un mot de passe »?",
     "options": [
@@ -1538,7 +1538,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une mise à jour »?",
     "options": [
@@ -1559,7 +1559,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une sauvegarde » en informática?",
     "options": [
@@ -1580,7 +1580,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un écran tactile »?",
     "options": [
@@ -1601,7 +1601,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un bouchon » en tráfico?",
     "options": [
@@ -1622,7 +1622,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un trajet »?",
     "options": [
@@ -1643,7 +1643,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « le covoiturage »?",
     "options": [
@@ -1664,7 +1664,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un aménagement » urbano?",
     "options": [
@@ -1685,7 +1685,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une canicule »?",
     "options": [
@@ -1706,7 +1706,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une inondation »?",
     "options": [
@@ -1727,7 +1727,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une espèce menacée »?",
     "options": [
@@ -1748,7 +1748,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une éolienne »?",
     "options": [
@@ -1769,7 +1769,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « le gaspillage alimentaire »?",
     "options": [
@@ -1790,7 +1790,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un emballage »?",
     "options": [
@@ -1811,7 +1811,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « le tri sélectif »?",
     "options": [
@@ -1832,7 +1832,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une ressource renouvelable »?",
     "options": [
@@ -1853,7 +1853,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une collecte » solidaria?",
     "options": [
@@ -1874,7 +1874,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un engagement » asociativo?",
     "options": [
@@ -1895,7 +1895,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « le harcèlement »?",
     "options": [
@@ -1916,7 +1916,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « la bienveillance »?",
     "options": [
@@ -1937,7 +1937,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une démarche » administrativa?",
     "options": [
@@ -1958,7 +1958,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un justificatif »?",
     "options": [
@@ -1979,7 +1979,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un établissement » scolaire?",
     "options": [
@@ -2000,7 +2000,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un apprentissage »?",
     "options": [
@@ -2021,7 +2021,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un enjeu » en un debate?",
     "options": [
@@ -2042,7 +2042,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « un témoignage »?",
     "options": [
@@ -2063,7 +2063,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une source fiable »?",
     "options": [
@@ -2084,7 +2084,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vocabulaire",
     "prompt": "¿Qué significa « une rumeur »?",
     "options": [
@@ -2105,7 +2105,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga choisir en imparfait: « À cette époque, je ___ un autre itinéraire. »",
     "options": [
@@ -2126,7 +2126,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga choisir en futur simple: « Demain, je ___ une autre option. »",
     "options": [
@@ -2147,7 +2147,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga choisir en conditionnel présent: « Si les circonstances le permettaient, je ___ un autre itinéraire. »",
     "options": [
@@ -2168,7 +2168,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga réfléchir en imparfait: « À cette époque, tu ___ avant de répondre. »",
     "options": [
@@ -2189,7 +2189,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga réfléchir en futur simple: « Demain, tu ___ à la proposition. »",
     "options": [
@@ -2210,7 +2210,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga réfléchir en conditionnel présent: « Si les circonstances le permettaient, tu ___ avant de répondre. »",
     "options": [
@@ -2231,7 +2231,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga prendre en imparfait: « À cette époque, elle ___ le tram. »",
     "options": [
@@ -2252,7 +2252,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga prendre en futur simple: « Demain, elle ___ le train. »",
     "options": [
@@ -2273,7 +2273,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga prendre en conditionnel présent: « Si les circonstances le permettaient, elle ___ le tram. »",
     "options": [
@@ -2294,7 +2294,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga apprendre en imparfait: « À cette époque, nous ___ de nouvelles expressions. »",
     "options": [
@@ -2315,7 +2315,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga apprendre en futur simple: « Demain, nous ___ le vocabulaire. »",
     "options": [
@@ -2336,7 +2336,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga apprendre en conditionnel présent: « Si les circonstances le permettaient, nous ___ de nouvelles expressions. »",
     "options": [
@@ -2357,7 +2357,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga comprendre en imparfait: « À cette époque, vous ___ les consignes. »",
     "options": [
@@ -2378,7 +2378,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga comprendre en futur simple: « Demain, vous ___ le problème. »",
     "options": [
@@ -2399,7 +2399,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga comprendre en conditionnel présent: « Si les circonstances le permettaient, vous ___ les consignes. »",
     "options": [
@@ -2420,7 +2420,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga partir en imparfait: « À cette époque, ils ___ avant midi. »",
     "options": [
@@ -2441,7 +2441,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga partir en futur simple: « Demain, ils ___ en vacances. »",
     "options": [
@@ -2462,7 +2462,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga partir en conditionnel présent: « Si les circonstances le permettaient, ils ___ avant midi. »",
     "options": [
@@ -2483,7 +2483,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga venir en imparfait: « À cette époque, je ___ au club. »",
     "options": [
@@ -2504,7 +2504,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga venir en futur simple: « Demain, je ___ à la réunion. »",
     "options": [
@@ -2525,7 +2525,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga venir en conditionnel présent: « Si les circonstances le permettaient, je ___ au club. »",
     "options": [
@@ -2546,7 +2546,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga tenir en imparfait: « À cette époque, tu ___ un carnet de bord. »",
     "options": [
@@ -2567,7 +2567,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga tenir en futur simple: « Demain, tu ___ un journal. »",
     "options": [
@@ -2588,7 +2588,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga tenir en conditionnel présent: « Si les circonstances le permettaient, tu ___ un carnet de bord. »",
     "options": [
@@ -2609,7 +2609,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga écrire en imparfait: « À cette époque, elle ___ un message. »",
     "options": [
@@ -2630,7 +2630,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga écrire en futur simple: « Demain, elle ___ une lettre. »",
     "options": [
@@ -2651,7 +2651,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga écrire en conditionnel présent: « Si les circonstances le permettaient, elle ___ un message. »",
     "options": [
@@ -2672,7 +2672,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga lire en imparfait: « À cette époque, nous ___ les articles. »",
     "options": [
@@ -2693,7 +2693,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga lire en futur simple: « Demain, nous ___ les consignes. »",
     "options": [
@@ -2714,7 +2714,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga lire en conditionnel présent: « Si les circonstances le permettaient, nous ___ les articles. »",
     "options": [
@@ -2735,7 +2735,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga dire en imparfait: « À cette époque, vous ___ la vérité. »",
     "options": [
@@ -2756,7 +2756,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga dire en futur simple: « Demain, vous ___ ce que vous pensez. »",
     "options": [
@@ -2777,7 +2777,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga dire en conditionnel présent: « Si les circonstances le permettaient, vous ___ la vérité. »",
     "options": [
@@ -2798,7 +2798,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga faire en imparfait: « À cette époque, ils ___ une enquête. »",
     "options": [
@@ -2819,7 +2819,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga faire en futur simple: « Demain, ils ___ une expérience. »",
     "options": [
@@ -2840,7 +2840,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga faire en conditionnel présent: « Si les circonstances le permettaient, ils ___ une enquête. »",
     "options": [
@@ -2861,7 +2861,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga voir en imparfait: « À cette époque, je ___ mes amis. »",
     "options": [
@@ -2882,7 +2882,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga voir en futur simple: « Demain, je ___ l'exposition. »",
     "options": [
@@ -2903,7 +2903,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga voir en conditionnel présent: « Si les circonstances le permettaient, je ___ mes amis. »",
     "options": [
@@ -2924,7 +2924,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga devoir en imparfait: « À cette époque, tu ___ rendre le dossier. »",
     "options": [
@@ -2945,7 +2945,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga devoir en futur simple: « Demain, tu ___ vérifier le résultat. »",
     "options": [
@@ -2966,7 +2966,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga devoir en conditionnel présent: « Si les circonstances le permettaient, tu ___ rendre le dossier. »",
     "options": [
@@ -2987,7 +2987,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga pouvoir en imparfait: « À cette époque, elle ___ venir au concert. »",
     "options": [
@@ -3008,7 +3008,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga pouvoir en futur simple: « Demain, elle ___ participer au projet. »",
     "options": [
@@ -3029,7 +3029,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga pouvoir en conditionnel présent: « Si les circonstances le permettaient, elle ___ venir au concert. »",
     "options": [
@@ -3050,7 +3050,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga vouloir en imparfait: « À cette époque, nous ___ changer de salle. »",
     "options": [
@@ -3071,7 +3071,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga vouloir en futur simple: « Demain, nous ___ organiser un débat. »",
     "options": [
@@ -3092,7 +3092,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga vouloir en conditionnel présent: « Si les circonstances le permettaient, nous ___ changer de salle. »",
     "options": [
@@ -3113,7 +3113,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga savoir en imparfait: « À cette époque, vous ___ où aller. »",
     "options": [
@@ -3134,7 +3134,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga savoir en futur simple: « Demain, vous ___ comment répondre. »",
     "options": [
@@ -3155,7 +3155,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga savoir en conditionnel présent: « Si les circonstances le permettaient, vous ___ où aller. »",
     "options": [
@@ -3176,7 +3176,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga mettre en imparfait: « À cette époque, ils ___ les affiches au mur. »",
     "options": [
@@ -3197,7 +3197,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga mettre en futur simple: « Demain, ils ___ les chaises en cercle. »",
     "options": [
@@ -3218,7 +3218,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga mettre en conditionnel présent: « Si les circonstances le permettaient, ils ___ les affiches au mur. »",
     "options": [
@@ -3239,7 +3239,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga recevoir en imparfait: « À cette époque, je ___ des messages. »",
     "options": [
@@ -3260,7 +3260,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga recevoir en futur simple: « Demain, je ___ des nouvelles. »",
     "options": [
@@ -3281,7 +3281,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga recevoir en conditionnel présent: « Si les circonstances le permettaient, je ___ des messages. »",
     "options": [
@@ -3302,7 +3302,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga attendre en imparfait: « À cette époque, tu ___ le bus. »",
     "options": [
@@ -3323,7 +3323,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga attendre en futur simple: « Demain, tu ___ la réponse. »",
     "options": [
@@ -3344,7 +3344,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga attendre en conditionnel présent: « Si les circonstances le permettaient, tu ___ le bus. »",
     "options": [
@@ -3365,7 +3365,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga ouvrir en imparfait: « À cette époque, elle ___ la fenêtre. »",
     "options": [
@@ -3386,7 +3386,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga ouvrir en futur simple: « Demain, elle ___ le dossier. »",
     "options": [
@@ -3407,7 +3407,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga ouvrir en conditionnel présent: « Si les circonstances le permettaient, elle ___ la fenêtre. »",
     "options": [
@@ -3428,7 +3428,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga offrir en imparfait: « À cette époque, nous ___ des places. »",
     "options": [
@@ -3449,7 +3449,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga offrir en futur simple: « Demain, nous ___ notre aide. »",
     "options": [
@@ -3470,7 +3470,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga offrir en conditionnel présent: « Si les circonstances le permettaient, nous ___ des places. »",
     "options": [
@@ -3491,7 +3491,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga répondre en imparfait: « À cette époque, vous ___ aux questions. »",
     "options": [
@@ -3512,7 +3512,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga répondre en futur simple: « Demain, vous ___ au courrier. »",
     "options": [
@@ -3533,7 +3533,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga répondre en conditionnel présent: « Si les circonstances le permettaient, vous ___ aux questions. »",
     "options": [
@@ -3554,7 +3554,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga conduire en imparfait: « À cette époque, ils ___ un véhicule électrique. »",
     "options": [
@@ -3575,7 +3575,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga conduire en futur simple: « Demain, ils ___ un minibus. »",
     "options": [
@@ -3596,7 +3596,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga conduire en conditionnel présent: « Si les circonstances le permettaient, ils ___ un véhicule électrique. »",
     "options": [
@@ -3617,7 +3617,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga connaître en imparfait: « À cette époque, je ___ les règles. »",
     "options": [
@@ -3638,7 +3638,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga connaître en futur simple: « Demain, je ___ le quartier. »",
     "options": [
@@ -3659,7 +3659,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga connaître en conditionnel présent: « Si les circonstances le permettaient, je ___ les règles. »",
     "options": [
@@ -3680,7 +3680,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga sortir en imparfait: « À cette époque, tu ___ après le cours. »",
     "options": [
@@ -3701,7 +3701,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga sortir en futur simple: « Demain, tu ___ avec tes amis. »",
     "options": [
@@ -3722,7 +3722,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga sortir en conditionnel présent: « Si les circonstances le permettaient, tu ___ après le cours. »",
     "options": [
@@ -3743,7 +3743,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga dormir en imparfait: « À cette époque, elle ___ huit heures. »",
     "options": [
@@ -3764,7 +3764,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga dormir en futur simple: « Demain, elle ___ plus longtemps. »",
     "options": [
@@ -3785,7 +3785,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga dormir en conditionnel présent: « Si les circonstances le permettaient, elle ___ huit heures. »",
     "options": [
@@ -3806,7 +3806,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga servir en imparfait: « À cette époque, nous ___ le repas. »",
     "options": [
@@ -3827,7 +3827,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga servir en futur simple: « Demain, nous ___ les visiteurs. »",
     "options": [
@@ -3848,7 +3848,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga servir en conditionnel présent: « Si les circonstances le permettaient, nous ___ le repas. »",
     "options": [
@@ -3869,7 +3869,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga suivre en imparfait: « À cette époque, vous ___ le parcours indiqué. »",
     "options": [
@@ -3890,7 +3890,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga suivre en futur simple: « Demain, vous ___ la formation. »",
     "options": [
@@ -3911,7 +3911,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga suivre en conditionnel présent: « Si les circonstances le permettaient, vous ___ le parcours indiqué. »",
     "options": [
@@ -3932,7 +3932,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait : description et habitudes",
     "prompt": "Conjuga vivre en imparfait: « À cette époque, ils ___ près du collège. »",
     "options": [
@@ -3953,7 +3953,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur simple : projet",
     "prompt": "Conjuga vivre en futur simple: « Demain, ils ___ à la campagne. »",
     "options": [
@@ -3974,7 +3974,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Conditionnel présent",
     "prompt": "Conjuga vivre en conditionnel présent: « Si les circonstances le permettaient, ils ___ près du collège. »",
     "options": [
@@ -3995,7 +3995,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le club de réparation",
     "prompt": "Lis : « Le club ouvre le deuxième mercredi du mois. Les élèves apportent un objet cassé et travaillent avec un adulte. Il faut s'inscrire avant lundi. » ¿Qué día del mes abre?",
     "options": [
@@ -4016,7 +4016,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le club de réparation",
     "prompt": "Lis : « Le club ouvre le deuxième mercredi du mois. Les élèves apportent un objet cassé et travaillent avec un adulte. Il faut s'inscrire avant lundi. » ¿Qué pueden llevar?",
     "options": [
@@ -4037,7 +4037,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le club de réparation",
     "prompt": "Lis : « Le club ouvre le deuxième mercredi du mois. Les élèves apportent un objet cassé et travaillent avec un adulte. Il faut s'inscrire avant lundi. » ¿Con quién trabajan?",
     "options": [
@@ -4058,7 +4058,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le club de réparation",
     "prompt": "Lis : « Le club ouvre le deuxième mercredi du mois. Les élèves apportent un objet cassé et travaillent avec un adulte. Il faut s'inscrire avant lundi. » ¿Hasta cuándo pueden inscribirse?",
     "options": [
@@ -4079,7 +4079,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une semaine sans plastique",
     "prompt": "Lis : « Le lycée propose de remplacer les bouteilles jetables par des gourdes. Les résultats seront comparés aux quantités de déchets de la semaine précédente. Les familles peuvent participer. » ¿Qué se propone sustituir?",
     "options": [
@@ -4100,7 +4100,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une semaine sans plastique",
     "prompt": "Lis : « Le lycée propose de remplacer les bouteilles jetables par des gourdes. Les résultats seront comparés aux quantités de déchets de la semaine précédente. Les familles peuvent participer. » ¿Por qué objeto?",
     "options": [
@@ -4121,7 +4121,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une semaine sans plastique",
     "prompt": "Lis : « Le lycée propose de remplacer les bouteilles jetables par des gourdes. Les résultats seront comparés aux quantités de déchets de la semaine précédente. Les familles peuvent participer. » ¿Con qué datos se comparará el resultado?",
     "options": [
@@ -4142,7 +4142,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une semaine sans plastique",
     "prompt": "Lis : « Le lycée propose de remplacer les bouteilles jetables par des gourdes. Les résultats seront comparés aux quantités de déchets de la semaine précédente. Les familles peuvent participer. » ¿Quién más puede participar?",
     "options": [
@@ -4163,7 +4163,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le séjour à Nantes",
     "prompt": "Lis : « Mila et ses camarades passeront cinq jours à Nantes. Le premier jour, ils rencontreront leurs correspondants. Une visite du musée est prévue jeudi, si le groupe arrive à l'heure. » ¿Cuánto dura la estancia?",
     "options": [
@@ -4184,7 +4184,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le séjour à Nantes",
     "prompt": "Lis : « Mila et ses camarades passeront cinq jours à Nantes. Le premier jour, ils rencontreront leurs correspondants. Une visite du musée est prévue jeudi, si le groupe arrive à l'heure. » ¿Qué harán al principio?",
     "options": [
@@ -4205,7 +4205,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le séjour à Nantes",
     "prompt": "Lis : « Mila et ses camarades passeront cinq jours à Nantes. Le premier jour, ils rencontreront leurs correspondants. Une visite du musée est prévue jeudi, si le groupe arrive à l'heure. » ¿Cuándo se prevé la visita?",
     "options": [
@@ -4226,7 +4226,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le séjour à Nantes",
     "prompt": "Lis : « Mila et ses camarades passeront cinq jours à Nantes. Le premier jour, ils rencontreront leurs correspondants. Une visite du musée est prévue jeudi, si le groupe arrive à l'heure. » ¿Qué condición se menciona?",
     "options": [
@@ -4247,7 +4247,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un entretien de stage",
     "prompt": "Lis : « L'entreprise demande à Noé de préparer une courte présentation de ses compétences. Il devra apporter son CV et poser des questions sur les horaires. La réponse sera communiquée la semaine suivante. » ¿Qué debe preparar Noé?",
     "options": [
@@ -4268,7 +4268,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un entretien de stage",
     "prompt": "Lis : « L'entreprise demande à Noé de préparer une courte présentation de ses compétences. Il devra apporter son CV et poser des questions sur les horaires. La réponse sera communiquée la semaine suivante. » ¿Qué documento debe llevar?",
     "options": [
@@ -4289,7 +4289,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un entretien de stage",
     "prompt": "Lis : « L'entreprise demande à Noé de préparer une courte présentation de ses compétences. Il devra apporter son CV et poser des questions sur les horaires. La réponse sera communiquée la semaine suivante. » ¿Sobre qué debe preguntar?",
     "options": [
@@ -4310,7 +4310,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un entretien de stage",
     "prompt": "Lis : « L'entreprise demande à Noé de préparer une courte présentation de ses compétences. Il devra apporter son CV et poser des questions sur les horaires. La réponse sera communiquée la semaine suivante. » ¿Cuándo se comunicará la respuesta?",
     "options": [
@@ -4331,7 +4331,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La bibliothèque de quartier",
     "prompt": "Lis : « Depuis septembre, les lecteurs peuvent emprunter des jeux de société. Chaque jeu est prêté pour deux semaines. En cas de pièce manquante, il faut prévenir le personnel plutôt que jeter la boîte. » ¿Desde cuándo se prestan juegos?",
     "options": [
@@ -4352,7 +4352,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La bibliothèque de quartier",
     "prompt": "Lis : « Depuis septembre, les lecteurs peuvent emprunter des jeux de société. Chaque jeu est prêté pour deux semaines. En cas de pièce manquante, il faut prévenir le personnel plutôt que jeter la boîte. » ¿Qué se puede pedir prestado?",
     "options": [
@@ -4373,7 +4373,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La bibliothèque de quartier",
     "prompt": "Lis : « Depuis septembre, les lecteurs peuvent emprunter des jeux de société. Chaque jeu est prêté pour deux semaines. En cas de pièce manquante, il faut prévenir le personnel plutôt que jeter la boîte. » ¿Cuál es el plazo?",
     "options": [
@@ -4394,7 +4394,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La bibliothèque de quartier",
     "prompt": "Lis : « Depuis septembre, les lecteurs peuvent emprunter des jeux de société. Chaque jeu est prêté pour deux semaines. En cas de pièce manquante, il faut prévenir le personnel plutôt que jeter la boîte. » ¿Qué hacer si falta una pieza?",
     "options": [
@@ -4415,7 +4415,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une alerte numérique",
     "prompt": "Lis : « Un faux site imite la page du collège et réclame des mots de passe. Le service informatique conseille de ne rien saisir et de signaler l'adresse. Les élèves doivent accéder à leur espace par le lien habituel. » ¿Qué imita la web falsa?",
     "options": [
@@ -4436,7 +4436,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une alerte numérique",
     "prompt": "Lis : « Un faux site imite la page du collège et réclame des mots de passe. Le service informatique conseille de ne rien saisir et de signaler l'adresse. Les élèves doivent accéder à leur espace par le lien habituel. » ¿Qué solicita?",
     "options": [
@@ -4457,7 +4457,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une alerte numérique",
     "prompt": "Lis : « Un faux site imite la page du collège et réclame des mots de passe. Le service informatique conseille de ne rien saisir et de signaler l'adresse. Les élèves doivent accéder à leur espace par le lien habituel. » ¿Qué recomienda informática?",
     "options": [
@@ -4478,7 +4478,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une alerte numérique",
     "prompt": "Lis : « Un faux site imite la page du collège et réclame des mots de passe. Le service informatique conseille de ne rien saisir et de signaler l'adresse. Les élèves doivent accéder à leur espace par le lien habituel. » ¿Cómo deben entrar los estudiantes?",
     "options": [
@@ -4499,7 +4499,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une enquête sur les trajets",
     "prompt": "Lis : « Le conseil des élèves a interrogé cent jeunes. Quarante viennent à pied, trente prennent le bus et les autres utilisent un autre moyen. L'enquête ne concerne que les élèves présents ce jour-là. » ¿Cuántas personas respondieron?",
     "options": [
@@ -4520,7 +4520,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une enquête sur les trajets",
     "prompt": "Lis : « Le conseil des élèves a interrogé cent jeunes. Quarante viennent à pied, trente prennent le bus et les autres utilisent un autre moyen. L'enquête ne concerne que les élèves présents ce jour-là. » ¿Cuántas van a pie?",
     "options": [
@@ -4541,7 +4541,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une enquête sur les trajets",
     "prompt": "Lis : « Le conseil des élèves a interrogé cent jeunes. Quarante viennent à pied, trente prennent le bus et les autres utilisent un autre moyen. L'enquête ne concerne que les élèves présents ce jour-là. » ¿Cuántas usan otro medio aparte de caminar o bus?",
     "options": [
@@ -4562,7 +4562,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une enquête sur les trajets",
     "prompt": "Lis : « Le conseil des élèves a interrogé cent jeunes. Quarante viennent à pied, trente prennent le bus et les autres utilisent un autre moyen. L'enquête ne concerne que les élèves présents ce jour-là. » ¿Qué limitación tiene la encuesta?",
     "options": [
@@ -4583,7 +4583,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le festival de musique",
     "prompt": "Lis : « Les concerts du soir se dérouleront dans la cour. En cas d'orage, ils seront déplacés dans la salle polyvalente. Le billet reste valable quel que soit le lieu. » ¿Dónde se prevén los conciertos?",
     "options": [
@@ -4604,7 +4604,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le festival de musique",
     "prompt": "Lis : « Les concerts du soir se dérouleront dans la cour. En cas d'orage, ils seront déplacés dans la salle polyvalente. Le billet reste valable quel que soit le lieu. » ¿Cuándo cambian de sitio?",
     "options": [
@@ -4625,7 +4625,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le festival de musique",
     "prompt": "Lis : « Les concerts du soir se dérouleront dans la cour. En cas d'orage, ils seront déplacés dans la salle polyvalente. Le billet reste valable quel que soit le lieu. » ¿Cuál es el lugar alternativo?",
     "options": [
@@ -4646,7 +4646,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le festival de musique",
     "prompt": "Lis : « Les concerts du soir se dérouleront dans la cour. En cas d'orage, ils seront déplacés dans la salle polyvalente. Le billet reste valable quel que soit le lieu. » ¿Sirve la misma entrada?",
     "options": [
@@ -4667,7 +4667,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le jardin partagé",
     "prompt": "Lis : « Chaque équipe s'occupe d'une parcelle. L'eau de pluie est stockée dans une cuve fermée. Les légumes récoltés seront partagés entre les participants et une association locale. » ¿De qué se ocupa cada equipo?",
     "options": [
@@ -4688,7 +4688,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le jardin partagé",
     "prompt": "Lis : « Chaque équipe s'occupe d'une parcelle. L'eau de pluie est stockée dans une cuve fermée. Les légumes récoltés seront partagés entre les participants et une association locale. » ¿Qué agua se almacena?",
     "options": [
@@ -4709,7 +4709,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le jardin partagé",
     "prompt": "Lis : « Chaque équipe s'occupe d'une parcelle. L'eau de pluie est stockée dans une cuve fermée. Les légumes récoltés seront partagés entre les participants et une association locale. » ¿Dónde se almacena?",
     "options": [
@@ -4730,7 +4730,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le jardin partagé",
     "prompt": "Lis : « Chaque équipe s'occupe d'une parcelle. L'eau de pluie est stockée dans une cuve fermée. Les légumes récoltés seront partagés entre les participants et une association locale. » ¿Con quién se comparte parte de la cosecha?",
     "options": [
@@ -4751,7 +4751,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une exposition accessible",
     "prompt": "Lis : « Le musée a ajouté des textes faciles à lire et des descriptions sonores. Les visiteurs peuvent emprunter un casque à l'accueil. Les responsables recueilleront les avis pour améliorer le parcours. » ¿Qué ha añadido el museo?",
     "options": [
@@ -4772,7 +4772,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une exposition accessible",
     "prompt": "Lis : « Le musée a ajouté des textes faciles à lire et des descriptions sonores. Les visiteurs peuvent emprunter un casque à l'accueil. Les responsables recueilleront les avis pour améliorer le parcours. » ¿Qué se puede pedir prestado?",
     "options": [
@@ -4793,7 +4793,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une exposition accessible",
     "prompt": "Lis : « Le musée a ajouté des textes faciles à lire et des descriptions sonores. Les visiteurs peuvent emprunter un casque à l'accueil. Les responsables recueilleront les avis pour améliorer le parcours. » ¿Dónde se solicitan?",
     "options": [
@@ -4814,7 +4814,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une exposition accessible",
     "prompt": "Lis : « Le musée a ajouté des textes faciles à lire et des descriptions sonores. Les visiteurs peuvent emprunter un casque à l'accueil. Les responsables recueilleront les avis pour améliorer le parcours. » ¿Para qué se recogen opiniones?",
     "options": [
@@ -4835,7 +4835,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Il faut que tu ___ à l'heure.",
     "options": [
@@ -4856,7 +4856,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Je souhaite que vous ___ votre projet.",
     "options": [
@@ -4877,7 +4877,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Bien qu'il ___ froid, nous sortons.",
     "options": [
@@ -4898,7 +4898,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Je suis content que tu ___ venir.",
     "options": [
@@ -4919,7 +4919,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Il est important que nous ___ les consignes.",
     "options": [
@@ -4940,7 +4940,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Si j'avais plus de temps, je ___ davantage.",
     "options": [
@@ -4961,7 +4961,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Si tu viens demain, nous ___ ensemble.",
     "options": [
@@ -4982,7 +4982,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Il a dit qu'il ___ fatigué à ce moment-là.",
     "options": [
@@ -5003,7 +5003,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Elle demande ___ nous avons compris.",
     "options": [
@@ -5024,7 +5024,7 @@ export const fourthEsoFrK = [
     "course": "4.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Structures complexes",
     "prompt": "Il me demande ___ je vais.",
     "options": [
