@@ -74,8 +74,10 @@ function num(y,s,a,t,f,p,v,e,template,d=3){add(course(y),s,a,t,f,p,v,[],e,d,temp
 for(let n=1;n<=60;n++){
 const a=n+2,b=n%7+2,c=n%5+2;
 for(let y=1;y<=4;y++){
-num(y,'Matemáticas','Matemáticas','Proporcionalidad','Calcula primero el valor unitario y después la cantidad pedida.','Un lote de '+b+' paquetes cuesta '+a*b+' €. ¿Cuánto cuestan '+(b+c)+' paquetes?',a*(b+c),a*b+' ÷ '+b+' × '+(b+c)+' = '+a*(b+c),'eso-prop-'+y,2);
-if(y>=2)num(y,'Matemáticas','Matemáticas','Ecuaciones','Distribuye el factor y aísla x.','Resuelve '+b+'(x + '+c+') = '+b*(a+c)+'.',a,b*(a+c)+' ÷ '+b+' − '+c+' = '+a,'eso-eq-'+y);
+const proportionalityArea=y===4?'Matemáticas A':'Matemáticas';
+const algebraArea=y===4?'Matemáticas B':'Matemáticas';
+num(y,'Matemáticas',proportionalityArea,'Proporcionalidad','Calcula primero el valor unitario y después la cantidad pedida.','Un lote de '+b+' paquetes cuesta '+a*b+' €. ¿Cuánto cuestan '+(b+c)+' paquetes?',a*(b+c),a*b+' ÷ '+b+' × '+(b+c)+' = '+a*(b+c),'eso-prop-'+y,2);
+if(y>=2)num(y,'Matemáticas',algebraArea,'Ecuaciones','Distribuye el factor y aísla x.','Resuelve '+b+'(x + '+c+') = '+b*(a+c)+'.',a,b*(a+c)+' ÷ '+b+' − '+c+' = '+a,'eso-eq-'+y);
 if(y>=3)num(y,'Física','Física y Química','Energía','El trabajo a fuerza constante paralela al desplazamiento es F·d.','Una fuerza de '+a+' N desplaza un objeto '+b+' m; otra fuerza opuesta de '+c+' N actúa durante el recorrido. ¿Trabajo neto en J?',(a-c)*b,'('+a+' − '+c+') × '+b+' = '+(a-c)*b,'eso-work-'+y);
 }
 num(5,'Matemáticas','Matemáticas Aplicadas a las Ciencias Sociales I','Matemática financiera','Con interés compuesto, el capital se multiplica por (1+i) cada periodo.','Un capital de '+10000*a+' € aumenta un 10 % anual durante dos años. Calcula el capital final en euros.',12100*a,'C= '+10000*a+' × 1,1² = '+12100*a,'compound');
