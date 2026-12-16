@@ -18,6 +18,10 @@ test('R161: la auditoría económica usa las reglas reales de cuidado, minijuego
  assert.ok(a.bosses>0&&a.bossCoins>0&&a.bossXP>0);
  assert.ok(a.expeditions>0&&a.expeditionQuestions>0&&a.expeditionCoins>0&&a.expeditionXP>0);
  assert.ok(a.missionCount>0&&a.missionRewardCeiling>0);
+ assert.equal(a.bosses,50);
+ assert.equal(a.expeditions,500);
+ assert.equal(a.bossAttackQuestionsMin,160);
+ assert.equal(a.expeditionQuestions,5080);
  assert.equal(gates.reduce((n,l)=>n+gateCount(l),0),80);
  assert.equal(a.collectionRewards,120000);
  assert.ok(a.gateRequirements.every(g=>g.feasible),JSON.stringify(a.gateRequirements));
@@ -59,5 +63,12 @@ test('R161: compara 24 escenarios y nunca modifica umbrales ni reglas persistida
  assert.equal(JSON.stringify(careRules),rules);
  assert.ok(rows.every(x=>x.horizonSnapshot[365].activeDays===261));
  assert.ok(rows.some(x=>x.questionsPerDay===20&&x.curveFactor===.25&&x.daysToLevel100!==null));
+ const full=runScenario({questionsPerDay:20,difficulty:3,curveFactor:.25,carePolicy:'buy',horizon:365}).horizonSnapshot[365];
+ assert.equal(full.optionalActivity.bosses,50);
+ assert.equal(full.optionalActivity.expeditions,500);
+ assert.equal(full.optionalActivity.bossCoins+full.optionalActivity.expeditionCoins,45923);
+ assert.equal(full.optionalActivity.bossXP+full.optionalActivity.expeditionXP,622046);
+ assert.equal(full.optionalActivity.bossQuestionsMin+full.optionalActivity.expeditionQuestions,5240);
+ assert.equal(full.netIfAllOptionalClaimed,full.netAfterCareAndEggs+45923);
  assert.ok(rows.every(x=>x.daysToLevel100===null||x.calendarDaysToLevel100>=x.daysToLevel100));
 });
