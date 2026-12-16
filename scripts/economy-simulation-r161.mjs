@@ -24,7 +24,8 @@ function minPurchase(need,points){
 const careCostForDailyNeeds=()=>['food','water'].reduce((sum,need)=>sum+minPurchase(need,need==='food'?20:25).cost,0);
 const allMissionCoins=allMissions.reduce((n,m)=>n+m.coins,0);
 const masteredMissionCoins=allMissions.filter(m=>m.kind==='mastered').reduce((n,m)=>n+m.coins,0);
-function conceptGroups(level){const groups=new Map();for(const q of content)if(allowed(q,level)){const key=q.course+'|'+q.subject;let set=groups.get(key);if(!set)groups.set(key,set=new Map());set.set(conceptKey(q),q);}return [...groups].map(([key,questions])=>({key,questions:[...questions.keys()]}));}
+const conceptGroupCache=new Map();
+function conceptGroups(level){if(conceptGroupCache.has(level))return conceptGroupCache.get(level);const groups=new Map();for(const q of content)if(allowed(q,level)){const key=q.course+'|'+q.subject;let set=groups.get(key);if(!set)groups.set(key,set=new Map());set.set(conceptKey(q),q);}const result=[...groups].map(([key,questions])=>({key,questions:[...questions.keys()]}));conceptGroupCache.set(level,result);return result;}
 const optionalAudit=()=>{
  const speciesByFamily=new Map(families.map(f=>[f.id,f]));
  const speciesCosts=species.reduce((n,s)=>n+(prices[speciesByFamily.get(s.family)?.rarity||'Común']||0),0)-prices.Común;
