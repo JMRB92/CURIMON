@@ -4,7 +4,7 @@ import {extraGames} from './extra-games.js';
 import {furniture,clothing} from './customization.js';
 // Catálogos de arranque. IDs estables: no renombrar al ampliar contenidos.
 export const VERSION='1.9.2';
-export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Latín','Griego','Artes escénicas','Cultura general'];
+export const subjects=['Matemáticas','Lengua','Inglés','Francés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Latín','Griego','Artes escénicas','Cultura general'];
 export const courses=[...schoolYears,'Cultura general'];
 export const families=[
 {id:'nature',name:'Natural',emoji:'🌿',color:'#83c69b',accent:'#438e61',pet:'Brotín',rarity:'Común',subject:'Biología'},
