@@ -18,7 +18,7 @@ for(const q of bank){
   if(!validQuestion(q))add(q,'invalid-schema','El motor rechaza la estructura o la respuesta.');
   if(courseStage(q.course)==='unknown')add(q,'course-unknown','Etapa o curso no reconocido.');
   if(!subjects.includes(q.subject))add(q,'subject-unknown','Materia ausente del catálogo.');
-  const shownArea=displayArea(q),resolvedArea=catalogKeys.has(q.course+'|'+shownArea)?shownArea:assignArea({...q,area:undefined});
+  const candidate={...q,area:undefined},shownArea=displayArea(candidate),resolvedArea=catalogKeys.has(q.course+'|'+shownArea)?shownArea:assignArea(candidate);
   if(curriculumCourses.has(q.course)&&!catalogKeys.has(q.course+'|'+resolvedArea))add(q,'curriculum-route','Curso y área no enlazan con el catálogo curricular.');
   if(!String(q.prompt||'').trim()||norm(q.prompt).length<12)add(q,'prompt-clarity','Enunciado vacío o excesivamente breve; requiere lectura humana.');
   if(!String(q.fact||'').trim()||!String(q.explanation||'').trim()||!String(q.source||'').trim())add(q,'pedagogical-metadata','Falta hecho, explicación o referencia declarada.');
