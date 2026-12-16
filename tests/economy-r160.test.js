@@ -41,7 +41,7 @@ test('R160: las puertas consumen días activos sin conceder XP y la curva aceler
   assert.ok(normal.milestones[100].activeDays>accelerated.milestones[100].activeDays);
 });
 
-test('R160: comparación reproduce nueve escenarios y no modifica los umbrales guardados',()=>{
+test('R160: comparación reproduce doce escenarios y no modifica los umbrales guardados',()=>{
   const before=[...thresholds];
   const rows=compareR160Curves();
   assert.equal(rows.length,12);
