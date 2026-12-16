@@ -25,7 +25,15 @@ const reviewedHistoricalEdits = new Map([
   ...Array.from({length:10}, (_, index) => {
     const count = index + 1;
     return ['ev-school-' + (count + 6), {explanation:'Hay ' + count + (count === 1 ? ' punto.' : ' puntos.')}];
-  })
+  }),
+  ...Array.from({length:240}, (_, index) => [
+    'intensive-eso3-fr-g-' + String(index + 1).padStart(3, '0'),
+    {subject:'Francés', ...(index === 107 ? {prompt:'Cette robe est ___.'} : {})}
+  ]),
+  ...Array.from({length:240}, (_, index) => [
+    'intensive-eso4-fr-k-' + String(index + 1).padStart(3, '0'),
+    {subject:'Francés'}
+  ])
 ]);
 const key = (course, area) => course + '|' + area;
 const newQuestions = content.filter(question => !historical.has(question.id));
