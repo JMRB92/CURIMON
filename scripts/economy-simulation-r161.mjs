@@ -23,6 +23,8 @@ function minPurchase(need,points){
 }
 const careCostForDailyNeeds=()=>['food','water'].reduce((sum,need)=>sum+minPurchase(need,need==='food'?20:25).cost,0);
 const allMissionCoins=allMissions.reduce((n,m)=>n+m.coins,0);
+const masteredMissionCoins=allMissions.filter(m=>m.kind==='mastered').reduce((n,m)=>n+m.coins,0);
+function conceptGroups(level){const groups=new Map();for(const q of content)if(allowed(q,level)){const key=q.course+'|'+q.subject;let set=groups.get(key);if(!set)groups.set(key,set=new Map());set.set(conceptKey(q),q);}return [...groups].map(([key,questions])=>({key,questions:[...questions.keys()]}));}
 const optionalAudit=()=>{
  const speciesByFamily=new Map(families.map(f=>[f.id,f]));
  const speciesCosts=species.reduce((n,s)=>n+(prices[speciesByFamily.get(s.family)?.rarity||'Común']||0),0)-prices.Común;
@@ -37,7 +39,7 @@ const optionalAudit=()=>{
   expeditionQuestions:expeditions.reduce((n,e)=>n+e.target,0),expeditionCoins:expeditions.reduce((n,e)=>n+e.coins,0),
   expeditionXP:expeditions.reduce((n,e)=>n+e.xp,0),bossCoins:bosses.reduce((n,b)=>n+b.coins,0),
   bossXP:bosses.reduce((n,b)=>n+b.xp,0),bossAttackQuestionsMin:bosses.reduce((n,b)=>n+Math.ceil(b.hp/2),0),
-  incubationQuestionsAllSpecies:species.length*INCUBATION_TARGET,missionCount:allMissions.length,missionRewardCeiling:allMissionCoins,
+  incubationQuestionsAllSpecies:species.length*INCUBATION_TARGET,missionCount:allMissions.length,missionRewardCeiling:allMissionCoins,masteredMissionCoinsExcluded:masteredMissionCoins,
   gateRequirements:gates.map(l=>{const pool=content.filter(q=>allowed(q,l));const topics=new Set(pool.map(conceptKey));const subjectSet=new Set(pool.map(q=>q.subject));return {level:l,answers:gateCount(l),minimumConcepts:gateTopicMinimum(l),minimumSubjects:requiredSubjects(l),availableConcepts:topics.size,availableSubjects:subjectSet.size,feasible:topics.size>=gateTopicMinimum(l)&&subjectSet.size>=requiredSubjects(l)};})
  };
 };
@@ -45,7 +47,7 @@ function missionRewards(counters,claimed){
  let coins=0,count=0;
  for(const m of allMissions){
   if(claimed.has(m.id))continue;
-  const progress=counters[m.kind]||0;
+  const progress=m.kind==='academic'?(counters.academic?.get(m.key)?.size||0):m.kind==='mastered'?0:(counters[m.kind]||0);
   if(progress>=m.target){claimed.add(m.id);coins+=m.coins;count++;}
  }
  return {coins,count};
@@ -56,7 +58,9 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
  let xp=0,coins=0,activeDays=0,calendarDays=0,gateIndex=0,gateProgress=0,gateDays=0,gateAnswers=0;
  let food=100,water=100,joy=100,health=100,uniqueConcepts=0,careQuestions=0,carePurchases=0,careCoins=0;
  let questionCoins=0,gameCoins=0,missionCoins=0,collectionCoins=0,careItemsEarned=0,careItemsBought=0;
- let discoveries=0,correct=0,concepts=0,gamesPlayed=0,cares=0,worldVisits=0;
+ let discoveries=0,correct=0,concepts=0,gamesPlayed=0,cares=0,worldVisits=0,groupCursor=0;
+ const learnedByGroup=new Map();
+ const markConcept=(l,preferNew=true)=>{const groups=conceptGroups(l);if(!groups.length)return null;for(let offset=0;offset<groups.length;offset++){const group=groups[(groupCursor+offset)%groups.length];let learned=learnedByGroup.get(group.key);if(!learned)learnedByGroup.set(group.key,learned=new Set());const candidate=preferNew?group.questions.find(key=>!learned.has(key)):group.questions.find(key=>learned.has(key));if(candidate){learned.add(candidate);groupCursor=(groupCursor+offset+1)%groups.length;concepts=[...learnedByGroup.values()].reduce((n,set)=>n+set.size,0);return {group:group.key,key:candidate};}}return null;};
  const claimed=new Set(),collectionClaimed=new Set(),seenConcepts=new Set(),visitedWorlds=new Set(),bossClaimed=new Set(),expeditionClaimed=new Set();
  const snapshots={},milestones={10:null,20:null,40:null,60:null,80:null,100:null};
  const xpLimit=()=>gateIndex<gates.length?Math.round(thresholds[gates[gateIndex]+1]*curveFactor):Math.round(thresholds[100]*curveFactor);
@@ -79,7 +83,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   // Gate answers consume questions but grant no XP or coins; diversity gates are met by assumption.
   while(budget>0&&gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
    const l=gates[gateIndex],need=gateCount(l)-gateProgress,take=Math.min(budget,need);
-   budget-=take;gateProgress+=take;gateAnswers+=take;gateDays++;correct+=take;discoveries+=take;
+   budget-=take;gateProgress+=take;gateAnswers+=take;gateDays++;correct+=take;discoveries+=take;for(let i=0;i<take;i++)markConcept(level(),true);
    if(gateProgress>=gateCount(l)){
     gateIndex++;gateProgress=0;
    }
@@ -92,7 +96,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
    for(let i=0;i<take;i++){
     const target=food<100?'food':'water';
     if(target==='food')food=Math.min(100,food+careValue);else water=Math.min(100,water+careValue);
-    budget--;earnedCareToday++;careQuestions++;careItemsEarned++;cares++;correct++;discoveries++;concepts++;
+    budget--;earnedCareToday++;careQuestions++;careItemsEarned++;cares++;correct++;discoveries++;markConcept(level(),true);
     addXP(reward.xp);
    }
   }
@@ -107,8 +111,8 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   let bonusRemaining=fresh;
   for(let i=0;i<budget;i++){
    const l=level(),bonus=bonusRemaining>0?bonusAt(l):0;
-   if(bonusRemaining>0){bonusRemaining--;uniqueConcepts++;concepts++;discoveries++;correct++;addXP(reward.xp+bonus);}
-   else {correct++;discoveries++;addXP(reward.xp);}
+   if(bonusRemaining>0){bonusRemaining--;uniqueConcepts++;markConcept(l,true);discoveries++;correct++;addXP(reward.xp+bonus);}
+   else {markConcept(l,false);correct++;discoveries++;addXP(reward.xp);}
    questionCoins+=reward.coins;coins+=reward.coins;
   }
   // Mission and account-collection claims are one-time, exactly as claimAll().
@@ -116,7 +120,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   // Visit every newly unlocked world while energy allows, as the real visit() action does.
   let energy=100;
   for(const w of worlds)if(w.level<=highest&&!visitedWorlds.has(w.id)&&energy>=10){visitedWorlds.add(w.id);energy-=10;worldVisits++;}
-  const counters={discoveries,cares,games:gamesPlayed,hatched:0,worldVisits,correct,concepts,bossWins:0,expeditions:0,raidWins:0,trials:0,challengeConcepts:uniqueConcepts,captures:0};
+  const counters={discoveries,cares,games:gamesPlayed,hatched:0,worldVisits,correct,concepts,academic:learnedByGroup,bossWins:0,expeditions:0,raidWins:0,trials:0,challengeConcepts:uniqueConcepts,captures:0};
   const mr=missionRewards(counters,claimed);missionCoins+=mr.coins;coins+=mr.coins;
   for(const milestone of collectionRewards)if(highest>=milestone.level&&!collectionClaimed.has(milestone.level)){
    collectionClaimed.add(milestone.level);collectionCoins+=milestone.coins;coins+=milestone.coins;
