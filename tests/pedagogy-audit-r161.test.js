@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {result,rows} from '../scripts/pedagogy-audit-r161.mjs';
+import {content as bank} from '../js/content.js';
+import {incubationQuestions} from '../js/incubation.js';
+
+test('R161: la auditoría individual recorre todos los registros activos sin alterar el banco',()=>{
+  assert.equal(result.active,bank.filter(q=>!q.retiredForProgression).length+incubationQuestions.length);
+  assert.equal(result.active,35997);
+  assert.equal(result.activeContent,35897);
+  assert.equal(result.incubation,100);
+  assert.ok(result.reviewedRecords+result.flaggedRecords===result.active);
+  assert.ok(rows.every(row=>typeof row.id==='string'&&row.id.length>0&&row.kind));
+  assert.equal(new Set([...bank.map(q=>q.id),...incubationQuestions.map(q=>q.id)]).size,bank.length+incubationQuestions.length);
+});
+
+test('R161: los hallazgos quedan clasificados por tipo y no provocan reescrituras',()=>{
+  assert.ok(Object.keys(result.flags).length>0);
+  assert.ok(rows.some(row=>['unit-review','missing-context','duplicate-distractor','difficulty-range','curriculum-route'].includes(row.kind)));
+  assert.ok(result.flaggedRecords<=result.active);
+  assert.ok(result.diversityWarnings>=0);
+  assert.ok(rows.every(row=>row.prompt===undefined));
+});
