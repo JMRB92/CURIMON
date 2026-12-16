@@ -53,7 +53,7 @@ for(const q of bank){
 const grouped=new Map();
 for(const q of bank){const k=q.course+'|'+q.subject;const r=grouped.get(k)||{course:q.course,subject:q.subject,total:0,topics:new Set(),types:new Set(),levels:new Set()};r.total++;if(q.topic)r.topics.add(q.topic);r.types.add(q.type);r.levels.add(q.difficulty);grouped.set(k,r);}
 const diversity=[...grouped.values()].map(x=>({course:x.course,subject:x.subject,total:x.total,topics:x.topics.size,types:x.types.size,difficulties:x.levels.size})).filter(x=>x.total>=10&&(x.topics<2||x.types<2||x.difficulties<2));
-const result={active:bank.length,activeContent:content.filter(q=>!q.retiredForProgression).length,incubation:incubationQuestions.length,flags,reviewedRecords:bank.length-new Set(rows.map(x=>x.id)).size,flaggedRecords:new Set(rows.map(x=>x.id)).size,diversityWarnings:diversity.length,diversity,findings:rows};
+const result={active:bank.length,activeContent:content.filter(q=>!q.retiredForProgression).length,incubation:incubationQuestions.length,flags,screenedWithoutFlags:bank.length-new Set(rows.map(x=>x.id)).size,flaggedRecords:new Set(rows.map(x=>x.id)).size,diversityWarnings:diversity.length,diversity,findings:rows};
 export {result,rows};
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
  const counts=Object.entries(flags).sort((a,b)=>b[1]-a[1]);
