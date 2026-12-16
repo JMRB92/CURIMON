@@ -51,7 +51,7 @@ const reviewedHistoricalEdits = new Map([
   ['tech03',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
   ['eco01',{course:'4.º ESO',area:'Economía'}],
   ['fil01',{course:'4.º ESO',area:'Introducción a la Filosofía'}],
-  ['gen01',{course:'Cultura general',curricularReference:[]}]
+  ['gen01',{course:'Cultura general',curricularReference:[],stage:'Complementario'}]
 ]);
 const key = (course, area) => course + '|' + area;
 const newQuestions = content.filter(question => !historical.has(question.id));
