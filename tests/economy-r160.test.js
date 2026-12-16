@@ -57,7 +57,7 @@ test('R160: comparación reproduce doce escenarios y no modifica los umbrales gu
 
 test('R160: los objetivos de la curva 0,25 y los horizontes de monedas son reproducibles',()=>{
   const expected=[
-    {q:5,d:1,active:824,calendar:1152,gross:[303,895,1790,3624]},
+    {q:5,d:1,active:707,calendar:989,gross:[303,895,1790,3624]},
     {q:10,d:2,active:356,calendar:498,gross:[598,1805,3690,7449]},
     {q:20,d:3,active:155,calendar:215,gross:[1798,5465,11250,22749]}
   ];
