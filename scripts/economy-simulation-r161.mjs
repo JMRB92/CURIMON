@@ -25,6 +25,7 @@ const careCostForDailyNeeds=()=>['food','water'].reduce((sum,need)=>sum+minPurch
 const allMissionCoins=allMissions.reduce((n,m)=>n+m.coins,0);
 const speciesCostUnlocked=level=>Math.max(0,species.filter(sp=>sp.level<=level&&rarityLevels[families.find(f=>f.id===sp.family)?.rarity||'Común']<=level).reduce((n,sp)=>n+(prices[families.find(f=>f.id===sp.family)?.rarity||'Común']||0),0)-prices.Común);
 const speciesUnlocked=level=>species.filter(sp=>sp.level<=level&&rarityLevels[families.find(f=>f.id===sp.family)?.rarity||'Común']<=level).length;
+const optionalActivityCeiling=level=>{const availableBosses=bosses.filter(b=>b.level<=level),availableExpeditions=expeditions.filter(e=>(worlds.find(w=>w.id===e.world)?.level||Infinity)<=level);return {bosses:availableBosses.length,bossCoins:availableBosses.reduce((n,b)=>n+b.coins,0),bossXP:availableBosses.reduce((n,b)=>n+b.xp,0),bossQuestionsMin:availableBosses.reduce((n,b)=>n+Math.ceil(b.hp/2),0),expeditions:availableExpeditions.length,expeditionCoins:availableExpeditions.reduce((n,e)=>n+e.coins,0),expeditionXP:availableExpeditions.reduce((n,e)=>n+e.xp,0),expeditionQuestions:availableExpeditions.reduce((n,e)=>n+e.target,0)};};
 const masteredMissionCoins=allMissions.filter(m=>m.kind==='mastered').reduce((n,m)=>n+m.coins,0);
 const conceptGroupCache=new Map();
 function conceptGroups(level){if(conceptGroupCache.has(level))return conceptGroupCache.get(level);const groups=new Map();for(const q of content)if(allowed(q,level)){const key=q.course+'|'+q.subject;let set=groups.get(key);if(!set)groups.set(key,set=new Map());set.set(conceptKey(q),q);}const result=[...groups].map(([key,questions])=>({key,questions:[...questions.keys()]}));conceptGroupCache.set(level,result);return result;}
@@ -71,8 +72,8 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
  const addXP=amount=>{if(food<xpNeedMinimum(level())||water<xpNeedMinimum(level())||joy<xpNeedMinimum(level())||health<=0)return 0;const before=xp;xp=Math.min(xpLimit(),xp+amount);return xp-before;};
  const snapshotsAt=day=>{
   const l=level(),gross=coins,careSpend=careCoins;
-  const eggsUnlocked=speciesUnlocked(l),eggCost=speciesCostUnlocked(l);
-  snapshots[day]={calendarDays:day,activeDays,level:l,xp:Math.round(xp),coinsGross:Math.round(gross),questionCoins,gameCoins,missionCoins,collectionCoins,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),netAfterCarePurchases:Math.round(gross-careSpend),eggsUnlocked,incubationQuestionsRequired:eggsUnlocked*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:eggCost,netAfterCareAndEggs:Math.round(gross-careSpend-eggCost),needs:{food,water,joy,health},gateDays};
+  const eggsUnlocked=speciesUnlocked(l),eggCost=speciesCostUnlocked(l),optional=optionalActivityCeiling(l);
+  snapshots[day]={calendarDays:day,activeDays,level:l,xp:Math.round(xp),coinsGross:Math.round(gross),questionCoins,gameCoins,missionCoins,collectionCoins,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),netAfterCarePurchases:Math.round(gross-careSpend),eggsUnlocked,incubationQuestionsRequired:eggsUnlocked*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:eggCost,netAfterCareAndEggs:Math.round(gross-careSpend-eggCost),optionalActivity:optional,optionalCoinsIfAllClaimed:optional.bossCoins+optional.expeditionCoins,optionalXPIfAllClaimed:optional.bossXP+optional.expeditionXP,netIfAllOptionalClaimed:Math.round(gross-careSpend-eggCost+optional.bossCoins+optional.expeditionCoins),needs:{food,water,joy,health},gateDays};
  };
  while(calendarDays<horizon){
   const day=calendarDays;calendarDays++;
@@ -136,7 +137,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   if(horizon>365&&milestones[100]!==null)break;
  }
  const careSpend=careCoins;
- return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),eggsUnlocked:speciesUnlocked(level()),incubationQuestionsRequired:speciesUnlocked(level())*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:speciesCostUnlocked(level()),netAfterCareAndEggs:Math.round(coins-careSpend-speciesCostUnlocked(level())),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
+ return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),eggsUnlocked:speciesUnlocked(level()),incubationQuestionsRequired:speciesUnlocked(level())*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:speciesCostUnlocked(level()),netAfterCareAndEggs:Math.round(coins-careSpend-speciesCostUnlocked(level())),optionalActivity:optionalActivityCeiling(level()),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
 }
 export function compareR161(){
  const rows=[];
@@ -154,6 +155,6 @@ export function compareR161(){
 export {optionalAudit,runScenario};
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
  const rows=compareR161();
- const compact=rows.map(x=>({questionsPerDay:x.questionsPerDay,difficulty:x.difficulty,curveFactor:x.curveFactor,carePolicy:x.carePolicy,activeDays:x.activeDays,calendarDays:x.calendarDays,level:x.level,xp:x.xp,daysToLevel100:x.daysToLevel100,calendarDaysToLevel100:x.calendarDaysToLevel100,gateAnswers:x.gateAnswers,careQuestions:x.careQuestions,carePurchaseCost:x.carePurchaseCost,eggsUnlocked:x.eggsUnlocked,incubationQuestionsRequired:x.incubationQuestionsRequired,eggPurchaseCostAllUnlocked:x.eggPurchaseCostAllUnlocked,netAfterCareAndEggs:x.netAfterCareAndEggs,coins:x.coins,horizons:x.horizonSnapshot}));
+ const compact=rows.map(x=>({questionsPerDay:x.questionsPerDay,difficulty:x.difficulty,curveFactor:x.curveFactor,carePolicy:x.carePolicy,activeDays:x.activeDays,calendarDays:x.calendarDays,level:x.level,xp:x.xp,daysToLevel100:x.daysToLevel100,calendarDaysToLevel100:x.calendarDaysToLevel100,gateAnswers:x.gateAnswers,careQuestions:x.careQuestions,carePurchaseCost:x.carePurchaseCost,eggsUnlocked:x.eggsUnlocked,incubationQuestionsRequired:x.incubationQuestionsRequired,eggPurchaseCostAllUnlocked:x.eggPurchaseCostAllUnlocked,netAfterCareAndEggs:x.netAfterCareAndEggs,optionalActivity:x.optionalActivity,coins:x.coins,horizons:x.horizonSnapshot}));
  console.log(JSON.stringify({static:optionalAudit(),scenarios:compact,modelBoundary:'Jefes y expediciones se publican como bolsa opcional exacta; no se suman al progreso principal porque su presupuesto de preguntas y frecuencia dependen del jugador.'},null,2));
 }
