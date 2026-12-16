@@ -20,4 +20,6 @@ test('R161: los hallazgos quedan clasificados por tipo y no provocan reescritura
   assert.ok(result.flaggedRecords<=result.active);
   assert.ok(result.diversityWarnings>=0);
   assert.ok(rows.every(row=>row.prompt===undefined));
+  assert.ok(!rows.some(row=>row.id==='ev-school-7'&&row.kind==='prompt-clarity'));
+  assert.ok(!rows.some(row=>row.id==='ev-school-1'&&row.kind==='duplicate-distractor'));
 });
