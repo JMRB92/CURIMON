@@ -7,6 +7,8 @@ import {curriculumSources} from '../js/evolution.js';
 
 const bank=[...content.filter(q=>!q.retiredForProgression),...incubationQuestions];
 const norm=v=>String(v??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const normOption=v=>String(v??'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const curriculumCourses=new Set(catalog.map(x=>x.course));
 const rows=[], flags={};
 const add=(q,kind,detail)=>{rows.push({id:q.id,course:q.course,subject:q.subject,area:displayArea(q),topic:q.topic||'',difficulty:q.difficulty||0,type:q.type,kind,detail});flags[kind]=(flags[kind]||0)+1;};
 const prompts=new Map(),signatures=new Map();
@@ -27,11 +29,11 @@ for(const q of bank){
       if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)add(q,'answer-index','Índice de respuesta fuera de rango.');
       else if(q.options.filter(x=>normOption(x)===normOption(q.options[q.answer])).length!==1)add(q,'answer-ambiguous','La opción correcta no es única.');
     }
-    if(q.type==='boolean'&&(q.options.length!==2||new Set(q.options.map(norm)).size!==2))add(q,'boolean-format','Verdadero/falso no presenta dos opciones diferenciadas.');
+    if(q.type==='boolean'&&(q.options.length!==2||new Set(q.options.map(normOption)).size!==2))add(q,'boolean-format','Verdadero/falso no presenta dos opciones diferenciadas.');
   }
   if(q.type==='number'){
     if(!Number.isFinite(q.answer))add(q,'numeric-answer','Respuesta numérica no finita.');
-    if(/\b(en|expresa|indica|mide|calcula|resultado)\b/i.test(q.prompt)&&!/(\bcm\b|\bm\b|\bkm\b|\bmm\b|\bkg\b|\bg\b|\bmg\b|\bs\b|\bmin\b|\bh\b|\bA\b|\bV\b|\bΩ\b|\bJ\b|\bW\b|\bcm²\b|\bm²\b|\bcm³\b|\bm³\b|\b€\b|\b%\b|\bº\b|\b°\b)/i.test(q.prompt))add(q,'unit-review','Posible magnitud sin unidad explícita; requiere revisión contextual.');
+    if(/\b(distancia|masa|temperatura|velocidad|corriente|tensi[oó]n|resistencia|energ[ií]a|[aá]rea|volumen|presi[oó]n|fuerza|longitud|superficie|potencia|densidad|altura|radio|per[ií]metro|tiempo|peso)\b/i.test(q.prompt+' '+q.fact)&&!/(\bcm\b|\bm\b|\bkm\b|\bmm\b|\bkg\b|\bg\b|\bmg\b|\bs\b|\bmin\b|\bh\b|\bA\b|\bV\b|\bΩ\b|\bJ\b|\bW\b|\bcm²\b|\bm²\b|\bcm³\b|\bm³\b|\b€\b|\b%\b|\bº\b|\b°\b)/i.test(q.prompt+' '+q.fact))add(q,'unit-review','Posible magnitud sin unidad explícita; requiere revisión contextual.');
   }
   if(/\b(seg[uú]n|observa|mira)\s+(la imagen|el texto|la tabla|el gr[aá]fico|el fragmento)\b/i.test(q.prompt)&&!q.visual&&!q.image&&!q.media&&!q.context)add(q,'missing-context','El enunciado parece depender de un recurso no declarado.');
   const promptKey=q.course+'|'+norm(q.prompt);
