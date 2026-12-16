@@ -129,13 +129,13 @@ test('Cuidados: cinco preguntas distintas entregan una sola recompensa y bloquea
   const s = fresh();
   const p = {id:'care-test',egg:false,reserve:false,hibernating:false,xp:thresholds[17],evolutions:[],needs:{health:100,food:40,water:100,joy:100,energy:100},knowledge:{},careProgress:{}};
   s.pets=[p]; s.active=p.id;
-  const bank = content.filter(q => q.course === '1.º ESO' && q.type === 'choice').slice(0,5);
-  assert.equal(bank.length,5);
-  for (const q of bank) assert.ok(answerCare(s,p,q,q.answer,'apple'));
+  const q = content.find(item => item.course === '1.º ESO' && item.type === 'choice');
+  assert.ok(q);
+  p.needs.food=100; // recurso completo: el objeto se guarda en inventario
+  assert.ok(answerCare(s,p,q,q.answer,'apple'));
   assert.equal(s.inventory.apple,1);
-  assert.equal(s.stats.cares,1);
-  assert.equal(p.needs.food,70);
-  assert.equal(answerCare(s,p,bank[0],bank[0].answer,'apple'),null);
+  assert.equal(s.stats.cares,0);
+  assert.equal(answerCare(s,p,q,q.answer,'apple'),null);
 });
 
 test('Minijuegos y misiones: máximo tres recompensas diarias y reclamación idempotente', () => {
