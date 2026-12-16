@@ -132,6 +132,9 @@ const initial = counts(before, oldDisplayArea);
 const final = counts(content, displayArea);
 const added = counts(newQuestions, displayArea);
 const sum = map => [...map.values()].reduce((total, count) => total + count, 0);
+const requiredMinimumKeys = new Set(catalog
+  .filter(row => row.route !== 'Optativas de centro' && !row.route.startsWith('Competencia digital transversal'))
+  .map(row => key(row.course, row.name)));
 const rows = new Set([...catalogKeys, ...initial.keys(), ...final.keys()]);
 let totalMissing = 0;
 
@@ -142,7 +145,7 @@ console.log('| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |');
 for (const label of rows) {
   const [course, area] = label.split('|');
   const end = final.get(label) ?? 0;
-  const target = catalogKeys.has(label) ? minima.get(course) : undefined;
+  const target = requiredMinimumKeys.has(label) ? minima.get(course) : undefined;
   const missing = target === undefined ? undefined : Math.max(0, target - end);
   totalMissing += missing ?? 0;
   console.log('| ' + [course, area, initial.get(label) ?? 0, added.get(label) ?? 0, end, target ?? '—', missing ?? '—'].join(' | ') + ' |');
