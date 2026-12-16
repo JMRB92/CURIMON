@@ -1,6 +1,8 @@
-import {thresholds,gates,gateCount,rewardFor,collectionRewards,careRules,prices,needsBelowXpMinimum,xpNeedMinimum} from '../js/evolution.js';
+import {thresholds,gates,gateCount,rewardFor,collectionRewards,careRules,prices,xpNeedMinimum,allowed} from '../js/evolution.js';
 import {items,games,worlds,families,missions,subjects} from '../js/catalog.js';
 import {species} from '../js/species.js';
+import {content} from '../js/content.js';
+import {conceptKey} from '../js/mastery.js';
 import {allMissions} from '../js/engine.js';
 import {gateTopicMinimum,requiredSubjects} from '../js/mastery.js';
 import {bosses} from '../js/battle.js';
@@ -36,7 +38,7 @@ const optionalAudit=()=>{
   expeditionXP:expeditions.reduce((n,e)=>n+e.xp,0),bossCoins:bosses.reduce((n,b)=>n+b.coins,0),
   bossXP:bosses.reduce((n,b)=>n+b.xp,0),bossAttackQuestionsMin:bosses.reduce((n,b)=>n+Math.ceil(b.hp/2),0),
   incubationQuestionsAllSpecies:species.length*INCUBATION_TARGET,missionCount:allMissions.length,missionRewardCeiling:allMissionCoins,
-  gateRequirements:gates.map(l=>({level:l,answers:gateCount(l),minimumConcepts:gateTopicMinimum(l),minimumSubjects:requiredSubjects(l)}))
+  gateRequirements:gates.map(l=>{const pool=content.filter(q=>allowed(q,l));const topics=new Set(pool.map(conceptKey));const subjectSet=new Set(pool.map(q=>q.subject));return {level:l,answers:gateCount(l),minimumConcepts:gateTopicMinimum(l),minimumSubjects:requiredSubjects(l),availableConcepts:topics.size,availableSubjects:subjectSet.size,feasible:topics.size>=gateTopicMinimum(l)&&subjectSet.size>=requiredSubjects(l)};})
  };
 };
 function missionRewards(counters,claimed){
@@ -77,7 +79,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   // Gate answers consume questions but grant no XP or coins; diversity gates are met by assumption.
   while(budget>0&&gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
    const l=gates[gateIndex],need=gateCount(l)-gateProgress,take=Math.min(budget,need);
-   budget-=take;gateProgress+=take;gateAnswers+=take;gateDays++;correct+=take;
+   budget-=take;gateProgress+=take;gateAnswers+=take;gateDays++;correct+=take;discoveries+=take;
    if(gateProgress>=gateCount(l)){
     gateIndex++;gateProgress=0;
    }
@@ -101,7 +103,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
    if(need==='food')food=Math.min(100,food+purchase.points);else water=Math.min(100,water+purchase.points);
   }
   // Remaining ordinary questions award the exact difficulty reward and coins.
-  const fresh=Math.min(Math.round(budget*uniqueConceptRate),Math.max(0,Math.round((activeDays)*questionsPerDay*uniqueConceptRate)-uniqueConcepts));
+  const fresh=Math.round(budget*uniqueConceptRate);
   let bonusRemaining=fresh;
   for(let i=0;i<budget;i++){
    const l=level(),bonus=bonusRemaining>0?bonusAt(l):0;
