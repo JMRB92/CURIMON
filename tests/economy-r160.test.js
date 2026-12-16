@@ -54,3 +54,18 @@ test('R160: comparación reproduce doce escenarios y no modifica los umbrales gu
     assert.ok(row.coins.gross>=0);
   }
 });
+
+test('R160: los objetivos de la curva 0,25 y los horizontes de monedas son reproducibles',()=>{
+  const expected=[
+    {q:5,d:1,active:824,calendar:1152,gross:[303,895,1790,3624]},
+    {q:10,d:2,active:356,calendar:498,gross:[598,1805,3690,7449]},
+    {q:20,d:3,active:155,calendar:215,gross:[1798,5465,11250,22749]}
+  ];
+  for(const item of expected){
+    const result=simulateR160({questionsPerDay:item.q,difficulty:item.d,uniqueConceptRate:.5,restMode:'school',curveFactor:.25,horizon:365});
+    assert.equal(result.activeDays,item.active);
+    assert.equal(result.calendarDays,item.calendar);
+    assert.deepEqual([30,90,180,365].map(day=>result.horizonSnapshot[day].coinsGross),item.gross);
+    assert.deepEqual([30,90,180,365].map(day=>result.horizonSnapshot[day].careCost),[792,2340,4680,9396]);
+  }
+});
