@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {thresholds,careRules,gateCount,gates} from '../js/evolution.js';
+import {optionalAudit,runScenario,compareR161} from '../scripts/economy-simulation-r161.mjs';
+
+test('R161: la auditoría económica usa las reglas reales de cuidado, minijuegos, jefes y expediciones',()=>{
+ const a=optionalAudit();
+ assert.equal(a.dailyNeedDecay.food,20);
+ assert.equal(a.dailyNeedDecay.water,25);
+ assert.equal(a.dailyNeedDecay.joy,15);
+ assert.equal(a.minigamesPerDay,3);
+ assert.equal(a.minigameCoins,3);
+ assert.equal(a.minigameXP,15);
+ assert.equal(a.minigameJoy,30);
+ assert.equal(a.minigameDailyCoins,9);
+ assert.equal(a.minigameDailyXP,45);
+ assert.equal(a.dailyCarePurchaseCost,27);
+ assert.ok(a.bosses>0&&a.bossCoins>0&&a.bossXP>0);
+ assert.ok(a.expeditions>0&&a.expeditionQuestions>0&&a.expeditionCoins>0&&a.expeditionXP>0);
+ assert.ok(a.missionCount>0&&a.missionRewardCeiling>0);
+ assert.equal(gates.reduce((n,l)=>n+gateCount(l),0),80);
+ assert.equal(a.collectionRewards,120000);
+});
+
+test('R161: la política de compra mantiene necesidades y aplica los gastos reales',()=>{
+ const result=runScenario({questionsPerDay:10,difficulty:2,curveFactor:1,carePolicy:'buy',horizon:365});
+ assert.deepEqual(Object.keys(result.horizonSnapshot),['30','90','180','365']);
+ assert.deepEqual([30,90,180,365].map(d=>result.horizonSnapshot[d].activeDays),[22,65,130,261]);
+ for(const snapshot of Object.values(result.horizonSnapshot)){
+  assert.equal(snapshot.needs.food,100);
+  assert.equal(snapshot.needs.water,100);
+  assert.equal(snapshot.needs.joy,100);
+  assert.equal(snapshot.carePurchaseCost,snapshot.activeDays*27);
+  assert.equal(snapshot.gameCoins,snapshot.activeDays*9);
+ }
+});
+
+test('R161: el cuidado mediante preguntas reduce compras pero consume parte del cupo diario',()=>{
+ const low=runScenario({questionsPerDay:5,difficulty:1,carePolicy:'hybrid',horizon:30});
+ const medium=runScenario({questionsPerDay:10,difficulty:2,carePolicy:'hybrid',horizon:30});
+ const high=runScenario({questionsPerDay:20,difficulty:3,carePolicy:'hybrid',horizon:30});
+ assert.ok(low.careQuestions>0&&medium.careQuestions>low.careQuestions&&high.careQuestions>=medium.careQuestions);
+ assert.ok(low.carePurchaseCost>medium.carePurchaseCost);
+ assert.equal(medium.carePurchaseCost,0);
+ assert.equal(high.carePurchaseCost,0);
+ assert.ok(medium.coins.questions<runScenario({questionsPerDay:10,difficulty:2,carePolicy:'buy',horizon:30}).coins.questions);
+});
+
+test('R161: compara 24 escenarios y nunca modifica umbrales ni reglas persistidas',()=>{
+ const before=[...thresholds],rules=JSON.stringify(careRules);
+ const rows=compareR161();
+ assert.equal(rows.length,24);
+ assert.deepEqual([...new Set(rows.map(x=>x.curveFactor))],[1,.65,.4,.25]);
+ assert.deepEqual([...new Set(rows.map(x=>x.carePolicy))],['buy','hybrid']);
+ assert.deepEqual(thresholds,before);
+ assert.equal(JSON.stringify(careRules),rules);
+ assert.ok(rows.every(x=>x.horizonSnapshot[365].activeDays===261));
+});
