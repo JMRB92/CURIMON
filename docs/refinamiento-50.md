@@ -53,7 +53,7 @@ Estados conservadores: V = validado mediante pruebas; I = implementado, pendient
 ## Progresión
 41. [V] Nivel criatura exclusivo (regresión R123: criaturas independientes)
 42. [V] Desbloqueos
-43. [I] Recompensas equilibradas (premios efectivos, no duplicación y descanso validados; equilibrio global pendiente)
+43. [V] Recompensas equilibradas (R162/R163: transacciones reales, idempotencia, descanso, compras, cuidados, colección, incubación, jefes y expediciones; 48 perfiles de progresión y límite económico de baja actividad documentados)
 44. [V] Conservar partidas
 45. [V] Flujo evolución
 
@@ -298,3 +298,20 @@ CI R162 confirmado en ejecución `49800036012`, commit `da2af95fee3aa16fcab47855
 **Actuación 50 — [P], bloqueada por instrucción expresa.** Corresponde a publicación. No se publica, fusiona, despliega ni modifica `main`/producción. Se conserva preparada la rama de validación para una decisión posterior; esta actuación no puede cerrarse sin contradecir la restricción vigente.
 
 Se conservan los 35.997 registros activos, IDs, 2.258 explicaciones históricas, las partidas, los 120 registros históricos retirados y el funcionamiento gratuito/offline.
+
+
+## R163 — cierre de economía y expediente de validación
+
+**CI final:** ejecución `49806478823`, commit `7e8537d2b9dde2a7716d90e0cdf9eaad5e3e185f`, SUCCESS. Inventario estricto: 35.997 preguntas activas; 12.063 iniciales + 23.934 incorporadas; 120 históricas retiradas conservadas. Suite Node: 90/90, 0 fallos. Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados. También pasan quality triage, auditoría pedagógica R161 y simulación económica R161.
+
+**Actuación 43 — [V].** Se completa la evidencia transaccional con seis regresiones R163 sobre saldo de aprendizaje, reclamación de misiones, compra y consumo de cuidados, hitos de colección, límite de minijuegos, idempotencia, compra de huevo e incubación. Junto con la regresión integrada R162, se comprueba la secuencia real de incubación, cuidados ganados, jefe, expedición, minijuego, segunda criatura y restauración validada. Se verifica que las recompensas se abonan una sola vez, los gastos descuentan el precio/valor efectivo del catálogo y los umbrales XP no cambian.
+
+**Progresión económica representativa.** La simulación reproduce 48 escenarios: 24 perfiles base y 24 con 20 % del presupuesto de preguntas reservado a jefes y expediciones, con 5/10/20 preguntas por día, dos políticas de cuidado, cuatro factores de curva y horizontes 30/90/180/365. La auditoría estática encuentra 60 especies, 114.500 CURICOINS de coste agregado de huevos y 120.000 de premios de colección (margen teórico 5.500); cuidados comprados cuestan 27 por día y los tres minijuegos aportan 9 por día. En los 24 perfiles con actividad lateral, a 365 días se completan 25–50 jefes y 29–184 expediciones; el saldo neto modelado después de cuidados y huevos es positivo en todos (2.361–30.959), con necesidades cubiertas. En el perfil base más conservador (5 preguntas/día y compra de todos los cuidados), el saldo teórico tras comprar todos los huevos desbloqueados puede quedar ligeramente negativo (mínimo aproximado −201 en los escenarios base); el juego impide saldo negativo porque las compras y los huevos requieren fondos disponibles, por lo que las compras opcionales se aplazan. La política híbrida y las actividades laterales generan margen positivo. Esta frontera queda documentada; no justifica cambiar la curva XP ni los precios.
+
+**Límites de interpretación.** Los escenarios son deterministas (acierto perfecto, una criatura activa y necesidades atendidas según la política); son pruebas de consistencia y no una predicción de uso real. El cierre de la actuación 43 certifica la coherencia de transacciones y progresión modelada, no telemetría de jugadores reales.
+
+**Actuaciones 8–18 — [P].** El triaje R163 de los 35.997 registros no detecta defectos estructurales automáticos, pero conserva 28 avisos de diversidad. Se documentan en `docs/pedagogy-r163.md`: concentración de práctica en Matemáticas de Primaria y ausencia de etiquetas de tema en cuatro grupos genéricos, además de avisos de formato único que no constituyen errores por sí solos. No se reescriben preguntas ni respuestas. La revisión curricular y semántica global no se certifica hasta resolver esos hallazgos con criterio editorial y evidencias.
+
+**Actuación 50 — [P], bloqueada por instrucción expresa.** No se publica, fusiona ni despliega. `main` y producción permanecen intactos.
+
+Se conservan los 35.997 registros activos, IDs, 2.258 explicaciones históricas, historial de partidas, gratuidad y funcionamiento offline. No se modifican los umbrales ni la curva XP.
