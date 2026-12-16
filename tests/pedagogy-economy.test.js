@@ -7,7 +7,7 @@ import {simulateProgression, collectionEconomy} from '../scripts/economy-simulat
 import {thirdEsoFrG} from '../js/final-eso3-fr-g.js';
 import {fourthEsoFrK} from '../js/final-eso4-fr-k.js';
 import {fourthEsoMathB} from '../js/final-eso4-mathb-b.js';
-import {fresh, answerCare, miniReward, claimAll, buy} from '../js/engine.js';
+import {fresh, answerCare, miniReward, claimAll, buy, answerCorrect, validQuestion} from '../js/engine.js';
 import {content} from '../js/content.js';
 import {thresholds} from '../js/evolution.js';
 import {subjects,affinityMap} from '../js/catalog.js';
@@ -163,4 +163,22 @@ test('Compras de cuidados repetibles y artículos de decoración no duplicables'
   assert.equal(s.inventory.apple,2);
   assert.equal(buy(s,'hat'),true);
   assert.equal(buy(s,'hat'),false);
+});
+
+
+test('Banco completo: estructura válida, respuesta aceptada y opciones no duplicadas', () => {
+  assert.equal(content.filter(q => !q.retiredForProgression).length, 35997);
+  const ids = new Set();
+  for (const q of content) {
+    assert.ok(!ids.has(q.id), 'ID duplicado: ' + q.id);
+    ids.add(q.id);
+    assert.ok(validQuestion(q), 'Estructura incompatible: ' + q.id);
+    assert.equal(answerCorrect(q, q.answer), true, 'El motor rechaza la respuesta almacenada: ' + q.id);
+    if (q.type === 'choice' || q.type === 'boolean') {
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.id);
+      assert.equal(new Set(q.options).size, q.options.length, q.id);
+    }
+    if (q.type === 'number') assert.ok(Number.isFinite(q.answer), q.id);
+    if (q.type === 'text') assert.equal(typeof q.answer, 'string', q.id);
+  }
 });
