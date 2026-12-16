@@ -138,13 +138,18 @@ export function compareR161(){
  const rows=[];
  for(const [questionsPerDay,difficulty] of [[5,1],[10,2],[20,3]])
   for(const curveFactor of CURVES)
-   for(const carePolicy of ['buy','hybrid'])
-    rows.push(runScenario({questionsPerDay,difficulty,curveFactor,carePolicy,uniqueConceptRate:.5,horizon:365}));
+   for(const carePolicy of ['buy','hybrid']){
+    const year=runScenario({questionsPerDay,difficulty,curveFactor,carePolicy,uniqueConceptRate:.5,horizon:365});
+    const long=runScenario({questionsPerDay,difficulty,curveFactor,carePolicy,uniqueConceptRate:.5,horizon:6000});
+    year.daysToLevel100=long.milestones[100]?.activeDays??null;
+    year.calendarDaysToLevel100=long.milestones[100]?.calendarDays??null;
+    rows.push(year);
+   }
  return rows;
 }
 export {optionalAudit,runScenario};
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
  const rows=compareR161();
- const compact=rows.map(x=>({questionsPerDay:x.questionsPerDay,difficulty:x.difficulty,curveFactor:x.curveFactor,carePolicy:x.carePolicy,activeDays:x.activeDays,calendarDays:x.calendarDays,level:x.level,xp:x.xp,gateAnswers:x.gateAnswers,careQuestions:x.careQuestions,carePurchaseCost:x.carePurchaseCost,coins:x.coins,horizons:x.horizonSnapshot}));
+ const compact=rows.map(x=>({questionsPerDay:x.questionsPerDay,difficulty:x.difficulty,curveFactor:x.curveFactor,carePolicy:x.carePolicy,activeDays:x.activeDays,calendarDays:x.calendarDays,level:x.level,xp:x.xp,daysToLevel100:x.daysToLevel100,calendarDaysToLevel100:x.calendarDaysToLevel100,gateAnswers:x.gateAnswers,careQuestions:x.careQuestions,carePurchaseCost:x.carePurchaseCost,coins:x.coins,horizons:x.horizonSnapshot}));
  console.log(JSON.stringify({static:optionalAudit(),scenarios:compact,modelBoundary:'Jefes y expediciones se publican como bolsa opcional exacta; no se suman al progreso principal porque su presupuesto de preguntas y frecuencia dependen del jugador.'},null,2));
 }
