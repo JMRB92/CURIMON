@@ -44,9 +44,11 @@ test('R160: las puertas consumen días activos sin conceder XP y la curva aceler
 test('R160: comparación reproduce nueve escenarios y no modifica los umbrales guardados',()=>{
   const before=[...thresholds];
   const rows=compareR160Curves();
-  assert.equal(rows.length,9);
+  assert.equal(rows.length,12);
   assert.deepEqual(thresholds,before);
-  assert.deepEqual([...new Set(rows.map(x=>x.curveFactor))],[1,.65,.4]);
+  assert.deepEqual([...new Set(rows.map(x=>x.curveFactor))],[1,.65,.4,.25]);
+  const target=rows.filter(x=>x.curveFactor===.25);
+  assert.deepEqual(target.map(x=>x.questionsPerDay),[5,10,20]);
   for(const row of rows){
     assert.equal(row.horizonSnapshot[365].activeDays,261);
     assert.ok(row.coins.gross>=0);
