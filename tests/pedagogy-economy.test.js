@@ -57,11 +57,17 @@ test('La simulación de progresión es reproducible y refleja el coste de los hi
   const conservative = simulateProgression(5, 1);
   const typical = simulateProgression(10, 2);
   const intensive = simulateProgression(20, 3);
-  assert.equal(conservative.dailyXp, 25);
-  assert.equal(typical.dailyXp, 100);
-  assert.equal(intensive.dailyXp, 400);
+  assert.equal(conservative.dailyCoins, 14);
+  assert.equal(typical.dailyCoins, 29);
+  assert.equal(intensive.dailyCoins, 89);
+  assert.equal(conservative.dailyXpAtStart, 55);
+  assert.equal(typical.dailyXpAtStart, 150);
+  assert.equal(intensive.dailyXpAtStart, 500);
   assert.ok(conservative.milestones[5].activeDays > typical.milestones[5].activeDays);
   assert.ok(typical.milestones[5].activeDays > intensive.milestones[5].activeDays);
-  assert.equal(intensive.milestones[5].gateDays,
-    [20,40,60,80,99].reduce((sum, gate) => sum + Math.ceil(({20:5,40:10,60:15,80:20,99:30})[gate]/20),0));
+  assert.ok(simulateProgression(10, 2, 0).milestones[5].activeDays >
+    simulateProgression(10, 2, 0.5).milestones[5].activeDays);
+  assert.ok(simulateProgression(10, 2, 0.5).milestones[5].activeDays >
+    simulateProgression(10, 2, 1).milestones[5].activeDays);
+  assert.ok(typical.milestones[5].activeDays > 0);
 });
