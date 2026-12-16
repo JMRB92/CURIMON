@@ -96,3 +96,23 @@ test('R161: los escenarios completos reservan preguntas para combates y expedici
  assert.ok(side.sideQuestions>0);
  assert.ok(side.coins.gross>=baseline.coins.gross);
 });
+
+test('R161: los horizontes de 30, 90, 180 y 365 días acumulan combates y expediciones sin duplicar monedas',()=>{
+ const s=runScenario({questionsPerDay:10,difficulty:2,curveFactor:.4,carePolicy:'buy',sideActivityShare:.2,horizon:365});
+ assert.deepEqual(Object.keys(s.horizonSnapshot),['30','90','180','365']);
+ let previousSide=0,previousBosses=0,previousExpeditions=0;
+ for(const day of [30,90,180,365]){
+  const h=s.horizonSnapshot[day];
+  assert.ok(h.sideQuestions>=previousSide);
+  assert.ok(h.bossWins>=previousBosses);
+  assert.ok(h.expeditionsCompleted>=previousExpeditions);
+  assert.equal(h.sideQuestions,h.bossQuestions+h.expeditionQuestionsUsed);
+  assert.ok(h.sideQuestions<=10*Math.ceil(h.activeDays/5));
+  assert.equal(h.coinsGross,h.questionCoins+h.gameCoins+h.missionCoins+h.collectionCoins+h.bossCoins+h.expeditionCoins);
+  assert.equal(h.needs.food,100);
+  assert.equal(h.needs.water,100);
+  assert.equal(h.needs.joy,100);
+  previousSide=h.sideQuestions;previousBosses=h.bossWins;previousExpeditions=h.expeditionsCompleted;
+ }
+ assert.ok(previousBosses>0&&previousExpeditions>0);
+});
