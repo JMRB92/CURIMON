@@ -41,3 +41,5 @@ jobs:
         run: node tests/browser.mjs
       - name: Educational quality triage
         run: node scripts/quality-triage.mjs
+      - name: Pedagogical individual audit R161
+        run: node scripts/pedagogy-audit-r161.mjs | tee -a "$GITHUB_STEP_SUMMARY"
