@@ -188,3 +188,61 @@ R160: actuaciones 8, 9–13 y 15–18 siguen [P]: falta una revisión curricular
 
 
 R160: prueba adicional fija numéricamente la curva candidata 0,25 y sus horizontes: 707/356/155 días activos y 989/498/215 días naturales para los perfiles de 5/10/20 preguntas. Los valores se calculan con el redondeo Math.round real de JavaScript, no con redondeo bancario. CI R160 definitivo SUCCESS en HEAD c3199a0a97640493de30af127666418f5567e058: 73 pruebas correctas, 0 fallidas, inventario 35.997, Chromium/offline y triaje pedagógico completados. La simulación sigue siendo comparativa y no modifica la curva activa ni datos de usuario.
+
+
+## R161 — auditoría pedagógica y simulación económica del motor
+
+**Código y pruebas.** Se incorporan `scripts/pedagogy-audit-r161.mjs`, `scripts/economy-simulation-r161.mjs`, `tests/pedagogy-audit-r161.test.js` y `tests/economy-r161.test.js`. El workflow agrupado ejecuta ambas auditorías además de inventario, regresión, Chromium móvil/escritorio y recarga offline. CI R161 SUCCESS en ejecución `49765498543`, commit `bff02b8c21bb6d17cc3048211c8ba4ff81887b69`: 79/79 pruebas, 35.997 preguntas y todas las etapas de navegador/offline correctas.
+
+**Correcciones pedagógicas demostradas.**
+- Se ajusta la adscripción curricular de diez registros de ciencias, tecnología, robótica, economía, filosofía y cultura general. Se conservan IDs y respuestas.
+- Se corrigen dos ejercicios repetidos de fracciones de 6.º Primaria: `sixth-162` pasa a 700 L / 280 L y `sixth-202` a 480 L / 192 L. Se conserva la estructura e ID; solo cambian los datos, respuesta y explicación necesarios para eliminar duplicados exactos.
+- Se añade el alias de presentación de Filosofía de 4.º ESO a «Introducción a la Filosofía».
+- La auditoría conserva mayúsculas, tildes, signos, emojis y notación genética al comparar distractores; incluye opciones, respuesta y contexto visual al detectar duplicados. Así evita marcar como defectos ejercicios cuya finalidad es distinguir «Aa/AA/aa», mayúsculas o imágenes diferentes.
+- El análisis de unidades reconoce unidades físico-químicas como mol/L y no exige unidades físicas a magnitudes matemáticas abstractas ni a recuentos de píxeles.
+
+**Resultado de la auditoría de 35.997 registros.** 35.862 no activan ninguna de las heurísticas de revisión y quedan 135 alertas, todas de ruta curricular:
+- 120 registros de 4.º ESO etiquetados como «Matemáticas A/B · sin clasificar»: no se asignan arbitrariamente a Matemáticas A o B.
+- 14 registros de Inteligencia Artificial de 1.º Bachillerato y 1 de Digitalización de 1.º Bachillerato: necesitan confirmar su encaje como optativas/locales y no se fuerzan a una materia oficial distinta.
+No quedan alertas heurísticas de esquema, respuesta ambigua, distractores duplicados, unidades, contexto ausente, enunciado breve, dificultad o duplicado exacto. Esto es un cribado estructural y semántico asistido, no una certificación curricular humana de los 35.997 registros. Las actuaciones 8, 9–13 y 15–18 siguen [P] hasta resolver las 135 rutas y completar la validación curricular individual.
+
+**Modelo económico R161.** Sustituye la aproximación simplificada R160 por reglas del motor y catálogos actuales. Compara 24 escenarios: 3 perfiles (5/10/20 preguntas correctas diarias), 4 curvas (100 %, 65 %, 40 %, 25 %) y 2 políticas de cuidado (comprar objetos o ganar parte de ellos respondiendo preguntas). Se modelan 5 días activos de cada 7, 50 % de conceptos nuevos, dificultad 1/2/3, bonus de concepto nuevo, minijuegos, necesidades, puertas, misiones ordinarias/académicas y recompensas únicas de colección. Las 5 puertas (niveles 20/40/60/80/99) consumen 5/10/15/20/30 respuestas sin XP ni monedas: 80 respuestas en total. Las cinco puertas son factibles con el banco disponible: entre 2.020 y 6.226 conceptos y entre 14 y 19 materias por etapa, frente a mínimos de 3–12 conceptos y 2–4 materias.
+
+Reglas reales de cuidado y minijuegos:
+- Descenso diario de necesidades: comida 20, agua 25 y alegría 15 puntos.
+- Tres minijuegos diarios como máximo en el escenario: 15 XP y 3 CURICOINS cada uno, y +30 de alegría cada uno (45 XP, 9 CURICOINS y +90 alegría/día).
+- Comprar comida y agua para reponer el descenso diario cuesta 27 CURICOINS/día.
+- En la política híbrida, cada respuesta de cuidado genera el objeto básico de 5 puntos y consume una pregunta del cupo diario; no da las monedas de una pregunta académica. La alegría se repone con los tres minijuegos.
+- El calendario de 365 días contiene 261 días activos.
+
+**Comparación de las cuatro curvas — política de compra de cuidados.** Días activos hasta nivel 100 (días naturales entre paréntesis):
+| Perfil | 100 % actual | 65 % | 40 % | 25 % |
+|---|---:|---:|---:|---:|
+| 5 preguntas/día | 2.457 (3.439) | 1.603 (2.243) | 994 (1.390) | 628 (878) |
+| 10 preguntas/día | 1.383 (1.935) | 902 (1.262) | 559 (781) | 353 (493) |
+| 20 preguntas/día | 593 (829) | 389 (543) | 241 (337) | 154 (214) |
+
+La política híbrida es más lenta porque desvía parte del cupo diario a preguntas de cuidado: con curva 25 %, necesita 2.380/780/200 días activos (5/10/20 preguntas); con la curva actual, el perfil de 5 preguntas no alcanza nivel 100 en el horizonte simulado de 6.000 días. Por tanto, el modelo no presenta «hacer siempre preguntas de cuidado» como estrategia de progresión eficiente.
+
+**Curva candidata 25 % — niveles a 30/90/180/365 días naturales.** La última columna es saldo teórico tras comprar todos los huevos de especies desbloqueadas y los cuidados comprados; no incluye premios opcionales de jefes/expediciones:
+| Perfil | Política | Nivel 30/90/180/365 | Días activos a nivel 100 | Saldo a 365 días |
+|---|---|---|---:|---:|
+| 5 preguntas | Comprar cuidados | 34 / 53 / 68 / 82 | 628 | −201 |
+| 5 preguntas | Híbrida | 28 / 42 / 53 / 65 | 2.380 | +3.254 |
+| 10 preguntas | Comprar cuidados | 44 / 66 / 80 / 94 | 353 | +4.494 |
+| 10 preguntas | Híbrida | 38 / 56 / 69 / 80 | 780 | +8.551 |
+| 20 preguntas | Comprar cuidados | 60 / 83 / 97 / 100 | 154 | +26.350 |
+| 20 preguntas | Híbrida | 59 / 79 / 92 / 100 | 200 | +25.093 |
+
+La curva 25 % es candidata para una futura decisión, no está aplicada. El simulador no escribe umbrales, XP, niveles, criaturas, evoluciones ni partidas; no se ha ejecutado migración alguna. Las cifras presuponen respuestas correctas, conceptos disponibles y diversidad suficiente; no modelan errores, ausencias, variación individual ni el calendario real de un alumno concreto.
+
+**Huevos, colección y recompensas opcionales.**
+- 60 especies; coste agregado para comprar todas (descontando la especie común inicial): 114.500 CURICOINS.
+- Recompensas únicas de colección: 120.000 CURICOINS; excedente teórico tras comprar todas las especies: 5.500.
+- Cada incubación exige 5 respuestas correctas: 300 para las 60 especies.
+- 939 misiones; techo agregado de recompensas: 20.869 CURICOINS. La simulación calcula misiones de contadores y conceptos académicos; excluye 4.871 CURICOINS de misiones de dominio porque requieren modelar repasos espaciados y días distintos.
+- 50 jefes: 1.723 CURICOINS y 73.958 XP; estimación mínima de 160 respuestas de ataque.
+- 500 expediciones: 44.200 CURICOINS y 548.088 XP; 5.080 respuestas para completarlas.
+- A nivel 100, el conjunto opcional de jefes y expediciones suma un techo de 45.923 CURICOINS y 622.046 XP, a cambio de 5.240 respuestas adicionales. El simulador calcula qué recompensas están desbloqueadas en cada horizonte, pero no las incorpora al tiempo de nivel 100 porque su frecuencia y presupuesto de preguntas compiten con el cupo diario y dependen de la estrategia del jugador. Tampoco presupone que se reclamen todas.
+
+**Estado de actuaciones.** 14 y 40 siguen [V]. 8, 9–13 y 15–18 siguen [P] por las 135 rutas curriculares pendientes. 43 sigue [I]: existe simulación reproducible y auditoría de fuentes de ingresos/gastos, pero falta una partida completa observada con distribución real de preguntas entre estudio, cuidado, jefes y expediciones, y validar la reclamación efectiva de huevos/misiones en el tiempo. 50 sigue [P]. No se publica ni se modifica `main`/producción. Se mantienen los 35.997 registros activos, IDs, 2.258 explicaciones históricas, las 17 preguntas refinadas en R125, las partidas y 120 preguntas históricas retiradas.
