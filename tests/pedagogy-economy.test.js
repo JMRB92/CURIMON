@@ -69,6 +69,22 @@ test('La economía de colección cubre las especies desbloqueables hasta nivel 8
   assert.equal(result.allMilestones, 120000);
 });
 
+test('La reclamación real de hitos de colección abona exactamente 120.000 CURICOINS una sola vez', () => {
+  const s = fresh();
+  const p = {id:'collection-test',egg:false,reserve:false,hibernating:false,
+    xp:thresholds[100],evolutions:[20,40,60,80,99],
+    needs:{health:100,food:100,water:100,joy:100,energy:100},knowledge:{}};
+  s.pets=[p]; s.active=p.id;
+  const rewards = claimAll(s).filter(item => item.id.startsWith('collection-level-'));
+  assert.deepEqual(rewards.map(item => item.id),
+    ['collection-level-10','collection-level-20','collection-level-40','collection-level-80','collection-level-100']);
+  assert.equal(rewards.reduce((sum,item)=>sum+item.coins,0),120000);
+  assert.equal(s.coins,120000);
+  const repeated = claimAll(s).filter(item => item.id.startsWith('collection-level-'));
+  assert.deepEqual(repeated,[]);
+  assert.equal(s.coins,120000);
+});
+
 test('La simulación de progresión es reproducible y refleja el coste de los hitos y puertas', () => {
   const conservative = simulateProgression(5, 1);
   const typical = simulateProgression(10, 2);
