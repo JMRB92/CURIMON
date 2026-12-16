@@ -33,7 +33,12 @@ const reviewedHistoricalEdits = new Map([
   ...Array.from({length:240}, (_, index) => [
     'intensive-eso4-fr-k-' + String(index + 1).padStart(3, '0'),
     {subject:'Francés'}
-  ])
+  ]),
+  ...[3,4,5,6].map(number => ['regional14-' + number, {subject:'Francés'}]),
+  ['intensive-bach1-bio-g-178', {
+    fact:'Un viroide es una molécula pequeña de ARN infeccioso circular, sin cápside, que infecta principalmente plantas y utiliza la maquinaria de sus células para replicarse.',
+    explanation:'Los viroides son ARN infecciosos sin cápside; dependen de la maquinaria celular de la planta hospedadora para replicarse.'
+  }]
 ]);
 const key = (course, area) => course + '|' + area;
 const newQuestions = content.filter(question => !historical.has(question.id));
