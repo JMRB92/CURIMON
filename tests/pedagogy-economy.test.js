@@ -24,6 +24,10 @@ test('Infantil: enunciados visuales con artículo correcto y respuestas/IDs inta
   const plural = schoolContent.find(item => item.id === 'ev-school-8');
   assert.equal(singular.explanation, 'Hay 1 punto.');
   assert.equal(plural.explanation, 'Hay 2 puntos.');
+  for (let count = 1; count <= 10; count++) {
+    const q = schoolContent.find(item => item.id === 'ev-school-' + (count + 6));
+    assert.equal(q.explanation, 'Hay ' + count + (count === 1 ? ' punto.' : ' puntos.'));
+  }
 });
 
 test('Inglés: el ejercicio de tercera persona tiene contexto y una única respuesta', () => {
