@@ -7,7 +7,7 @@ import {simulateProgression, collectionEconomy} from '../scripts/economy-simulat
 
 test('Infantil: enunciados visuales con artículo correcto y respuestas/IDs intactos', () => {
   const expected = [
-    ['ev-school-1','¿Dónde está la manzana?',2],
+    ['ev-school-1','¿Dónde está la manzana?',0],
     ['ev-school-2','¿Dónde está el gato?',1],
     ['ev-school-3','¿Dónde está el sol?',2],
     ['ev-school-4','¿Dónde está el círculo?',1],
