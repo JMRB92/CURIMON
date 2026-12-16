@@ -201,10 +201,10 @@ R160: prueba adicional fija numéricamente la curva candidata 0,25 y sus horizon
 - La auditoría conserva mayúsculas, tildes, signos, emojis y notación genética al comparar distractores; incluye opciones, respuesta y contexto visual al detectar duplicados. Así evita marcar como defectos ejercicios cuya finalidad es distinguir «Aa/AA/aa», mayúsculas o imágenes diferentes.
 - El análisis de unidades reconoce unidades físico-químicas como mol/L y no exige unidades físicas a magnitudes matemáticas abstractas ni a recuentos de píxeles.
 
-**Resultado de la auditoría de 35.997 registros.** 35.862 no activan ninguna de las heurísticas de revisión y quedan 135 alertas, todas de ruta curricular:
-- 120 registros de 4.º ESO etiquetados como «Matemáticas A/B · sin clasificar»: no se asignan arbitrariamente a Matemáticas A o B.
-- 14 registros de Inteligencia Artificial de 1.º Bachillerato y 1 de Digitalización de 1.º Bachillerato: necesitan confirmar su encaje como optativas/locales y no se fuerzan a una materia oficial distinta.
-No quedan alertas heurísticas de esquema, respuesta ambigua, distractores duplicados, unidades, contexto ausente, enunciado breve, dificultad o duplicado exacto. Esto es un cribado estructural y semántico asistido, no una certificación curricular humana de los 35.997 registros. Las actuaciones 8, 9–13 y 15–18 siguen [P] hasta resolver las 135 rutas y completar la validación curricular individual.
+**Resultado de la auditoría de 35.997 registros.** El cribado R161 revisa los 35.997 registros activos y deja 120 alertas, todas de ruta curricular:
+- 120 preguntas de Matemáticas de 4.º ESO siguen sin adscripción A/B suficientemente demostrada. Se conservan como pendientes, sin asignarlas arbitrariamente.
+- Los 14 registros de Inteligencia Artificial de 1.º Bachillerato y el registro de Competencia digital se reconocen ahora como optativa de centro y competencia digital transversal, respectivamente. No se fuerzan a una materia oficial distinta ni se les aplica el mínimo de banco de una materia troncal.
+No quedan otras alertas heurísticas de esquema, respuesta ambigua, distractores duplicados, unidades, contexto ausente, enunciado breve, dificultad o duplicado exacto. El resultado es cribado automatizado: `screenedRecords=35.997`, `humanReviewedRecords=0`; no se presenta como certificación curricular humana ni se reescribe ningún registro automáticamente. Las actuaciones 8, 9–13 y 15–18 siguen [P] hasta resolver las 120 rutas y completar la validación curricular individual.
 
 **Modelo económico R161.** Sustituye la aproximación simplificada R160 por reglas del motor y catálogos actuales. Compara 24 escenarios: 3 perfiles (5/10/20 preguntas correctas diarias), 4 curvas (100 %, 65 %, 40 %, 25 %) y 2 políticas de cuidado (comprar objetos o ganar parte de ellos respondiendo preguntas). Se modelan 5 días activos de cada 7, 50 % de conceptos nuevos, dificultad 1/2/3, bonus de concepto nuevo, minijuegos, necesidades, puertas, misiones ordinarias/académicas y recompensas únicas de colección. Las 5 puertas (niveles 20/40/60/80/99) consumen 5/10/15/20/30 respuestas sin XP ni monedas: 80 respuestas en total. Las cinco puertas son factibles con el banco disponible: entre 2.020 y 6.226 conceptos y entre 14 y 19 materias por etapa, frente a mínimos de 3–12 conceptos y 2–4 materias.
 
@@ -245,4 +245,34 @@ La curva 25 % es candidata para una futura decisión, no está aplicada. El simu
 - 500 expediciones: 44.200 CURICOINS y 548.088 XP; 5.080 respuestas para completarlas.
 - A nivel 100, el conjunto opcional de jefes y expediciones suma un techo de 45.923 CURICOINS y 622.046 XP, a cambio de 5.240 respuestas adicionales. El simulador calcula qué recompensas están desbloqueadas en cada horizonte, pero no las incorpora al tiempo de nivel 100 porque su frecuencia y presupuesto de preguntas compiten con el cupo diario y dependen de la estrategia del jugador. Tampoco presupone que se reclamen todas.
 
-**Estado de actuaciones.** 14 y 40 siguen [V]. 8, 9–13 y 15–18 siguen [P] por las 135 rutas curriculares pendientes. 43 sigue [I]: existe simulación reproducible y auditoría de fuentes de ingresos/gastos, pero falta una partida completa observada con distribución real de preguntas entre estudio, cuidado, jefes y expediciones, y validar la reclamación efectiva de huevos/misiones en el tiempo. 50 sigue [P]. No se publica ni se modifica `main`/producción. Se mantienen los 35.997 registros activos, IDs, 2.258 explicaciones históricas, las 17 preguntas refinadas en R125, las partidas y 120 preguntas históricas retiradas.
+**Estado de actuaciones.** 14 y 40 siguen [V]. 8, 9–13 y 15–18 siguen [P] por las 120 rutas curriculares pendientes. 43 sigue [I]: existe simulación reproducible y auditoría de fuentes de ingresos/gastos, pero falta una partida completa observada con distribución real de preguntas entre estudio, cuidado, jefes y expediciones, y validar la reclamación efectiva de huevos/misiones en el tiempo. 50 sigue [P]. No se publica ni se modifica `main`/producción. Se mantienen los 35.997 registros activos, IDs, 2.258 explicaciones históricas, las 17 preguntas refinadas en R125, las partidas y 120 preguntas históricas retiradas.
+
+
+**R161 — simulación integrada de actividades laterales.** Se amplía `scripts/economy-simulation-r161.mjs` para comparar 48 escenarios: 3 perfiles (5/10/20 preguntas correctas), 4 curvas (100/65/40/25 %), y ambas políticas de cuidado (comprar o obtener objetos con preguntas), con una jornada de actividad lateral cada cinco días activos (20 %). Las preguntas de jefes y expediciones se descuentan del mismo cupo diario, no se añaden como preguntas gratuitas. Los jefes consumen 15 puntos de energía por combate y se calculan con el mínimo de respuestas correctas de ataque `ceil(HP/2)`; las expediciones respetan sus requisitos previos y objetivos reales. Las recompensas de XP y CURICOINS de jefes y expediciones se incorporan a la progresión, los saldos y los contadores de misiones. El simulador comparte la energía diaria con visitas a mundos.
+
+**Días activos hasta nivel 100 con actividad lateral (20 % de jornadas):**
+
+| Perfil | Cuidados | Curva 100 % | 65 % | 40 % | 25 % |
+|---|---|---:|---:|---:|---:|
+| 5 preguntas/día | Comprar | 2.056 | 1.232 | 743 | 406 |
+| 5 preguntas/día | Híbrida | 3.886 | 2.503 | 1.486 | 819 |
+| 10 preguntas/día | Comprar | 1.124 | 689 | 405 | 228 |
+| 10 preguntas/día | Híbrida | 1.608 | 1.143 | 618 | 371 |
+| 20 preguntas/día | Comprar | 515 | 308 | 190 | 107 |
+| 20 preguntas/día | Híbrida | 607 | 383 | 218 | 132 |
+
+Los días naturales exactos se obtienen del calendario escolar de cinco días activos por semana y quedan registrados en el JSON reproducible. La curva 25 % es demasiado rápida con compra de cuidados (406/228/107 días activos) frente a objetivos orientativos de 700/350/150; con cuidados híbridos da 819/371/132. La curva 40 % con compra de cuidados (743/405/190) se aproxima mejor a esos objetivos, mientras que con cuidados híbridos resulta más lenta (1.486/618/218). No hay una única curva que encaje de forma consistente con ambas políticas; por tanto, no se elige ni se aplica ninguna todavía.
+
+**Horizontes con actividad lateral (niveles alcanzados a 30/90/180/365 días naturales).** Para cada uno de los 48 escenarios, el JSON de salida incluye en cada horizonte nivel, XP, preguntas laterales acumuladas, victorias contra jefes, expediciones reclamadas, monedas de preguntas/minijuegos/misiones/colección/jefes/expediciones, gasto de cuidados, coste agregado de huevos y saldo después de cuidados y huevos. Ejemplos con curva 40 %:
+- 5 preguntas, compra: niveles 28/48/62/77; 40 jefes y 33 expediciones a 365 días; saldo tras cuidados y huevos +2.464 CURICOINS.
+- 10 preguntas, compra: niveles 39/60/74/89; 44 jefes y 87 expediciones; saldo +8.057.
+- 20 preguntas, compra: niveles 54/77/91/100; 50 jefes y 182 expediciones; saldo +30.959.
+- 5 preguntas, híbrida: niveles 24/40/52/65; 35 jefes y 37 expediciones; saldo +5.108.
+- 10 preguntas, híbrida: niveles 34/53/67/79; 40 jefes y 90 expediciones; saldo +11.416.
+- 20 preguntas, híbrida: niveles 51/74/88/100; 50 jefes y 184 expediciones; saldo +30.443.
+
+Los saldos incluyen las recompensas de colección y misiones que el modelo alcanza, y descuentan el coste agregado de los huevos de especies desbloqueadas y los cuidados comprados. No deben interpretarse como dinero libre disponible antes de reclamar las recompensas ni como predicción individual.
+
+**Límites de la simulación integrada.** Se presupone acierto del 100 %, una sola criatura, necesidades mantenidas, y que un combate puede conservar su progreso entre jornadas de actividad si no se completa en una sola sesión. Se usa el mínimo de respuestas de ataque; no se simulan errores, daño real del enemigo, selección de habilidades, curación/guardia, combates cooperativos ni incursiones de equipo. Huevos e incubación se modelan por coste agregado y 5 respuestas por huevo, no como una secuencia transaccional real de compra, incubación y eclosión. Por ello, actuación 43 sigue [I]: el modelo ya integra jefes, expediciones y ambas políticas de cuidado, pero falta validar una partida real de extremo a extremo y la secuencia de huevos/recompensas. Actuación 50 sigue [P].
+
+CI R161 final SUCCESS en ejecución `49770780815`, commit `e60ab523d56bb1ed96e2496eab0a37004d922f6a`: 82/82 pruebas, 0 fallos; inventario 35.997; Chromium móvil/escritorio; recarga offline; triaje pedagógico; auditoría individual automatizada y 48 escenarios económicos completados. La auditoría no certifica revisión humana y no modifica preguntas automáticamente. Se conservan IDs, 2.258 explicaciones históricas, las 17 preguntas refinadas en R125, partidas y 120 preguntas históricas retiradas. No se modifica `main` ni producción.
