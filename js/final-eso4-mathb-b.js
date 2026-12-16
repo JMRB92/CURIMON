@@ -17,7 +17,7 @@ export const fourthEsoMathB = [
     "fact": "12=4×3; extraemos el cuadrado perfecto.",
     "explanation": "12=4×3; extraemos el cuadrado perfecto.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -38,7 +38,7 @@ export const fourthEsoMathB = [
     "fact": "Multiplicamos por √3/√3.",
     "explanation": "Multiplicamos por √3/√3.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -59,7 +59,7 @@ export const fourthEsoMathB = [
     "fact": "63=9×7; extraemos el cuadrado perfecto.",
     "explanation": "63=9×7; extraemos el cuadrado perfecto.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -80,7 +80,7 @@ export const fourthEsoMathB = [
     "fact": "Multiplicamos por √7/√7.",
     "explanation": "Multiplicamos por √7/√7.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -101,7 +101,7 @@ export const fourthEsoMathB = [
     "fact": "80=16×5; extraemos el cuadrado perfecto.",
     "explanation": "80=16×5; extraemos el cuadrado perfecto.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -122,7 +122,7 @@ export const fourthEsoMathB = [
     "fact": "Multiplicamos por √5/√5.",
     "explanation": "Multiplicamos por √5/√5.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -473,7 +473,7 @@ export const fourthEsoMathB = [
     "fact": "Se aplica (u+v)²=u²+2uv+v².",
     "explanation": "Se aplica (u+v)²=u²+2uv+v².",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -494,7 +494,7 @@ export const fourthEsoMathB = [
     "fact": "Las raíces son 2 y 3, con suma 5 y producto 6.",
     "explanation": "Las raíces son 2 y 3, con suma 5 y producto 6.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -511,7 +511,7 @@ export const fourthEsoMathB = [
     "fact": "Teorema del resto: P(2)=8+6−1.",
     "explanation": "Teorema del resto: P(2)=8+6−1.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -532,7 +532,7 @@ export const fourthEsoMathB = [
     "fact": "Se aplica (u+v)²=u²+2uv+v².",
     "explanation": "Se aplica (u+v)²=u²+2uv+v².",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -553,7 +553,7 @@ export const fourthEsoMathB = [
     "fact": "Las raíces son 3 y 4, con suma 7 y producto 12.",
     "explanation": "Las raíces son 3 y 4, con suma 7 y producto 12.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -570,7 +570,7 @@ export const fourthEsoMathB = [
     "fact": "Teorema del resto: P(3)=27+12−1.",
     "explanation": "Teorema del resto: P(3)=27+12−1.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -949,7 +949,7 @@ export const fourthEsoMathB = [
     "fact": "La ecuación factoriza como (x−(-3))(x−(5))=0.",
     "explanation": "La ecuación factoriza como (x−(-3))(x−(5))=0.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -966,7 +966,7 @@ export const fourthEsoMathB = [
     "fact": "La ecuación factoriza como (x−(-2))(x−(7))=0.",
     "explanation": "La ecuación factoriza como (x−(-2))(x−(7))=0.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -983,7 +983,7 @@ export const fourthEsoMathB = [
     "fact": "La ecuación factoriza como (x−(1))(x−(8))=0.",
     "explanation": "La ecuación factoriza como (x−(1))(x−(8))=0.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1000,7 +1000,7 @@ export const fourthEsoMathB = [
     "fact": "La ecuación factoriza como (x−(-4))(x−(-1))=0.",
     "explanation": "La ecuación factoriza como (x−(-4))(x−(-1))=0.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1017,7 +1017,7 @@ export const fourthEsoMathB = [
     "fact": "La ecuación factoriza como (x−(3))(x−(9))=0.",
     "explanation": "La ecuación factoriza como (x−(3))(x−(9))=0.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1034,7 +1034,7 @@ export const fourthEsoMathB = [
     "fact": "La ecuación factoriza como (x−(2))(x−(6))=0.",
     "explanation": "La ecuación factoriza como (x−(2))(x−(6))=0.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1381,7 +1381,7 @@ export const fourthEsoMathB = [
     "fact": "El cuadrado alcanza cero cuando x=2.",
     "explanation": "El cuadrado alcanza cero cuando x=2.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1398,7 +1398,7 @@ export const fourthEsoMathB = [
     "fact": "El máximo se alcanza cuando el cuadrado es cero.",
     "explanation": "El máximo se alcanza cuando el cuadrado es cero.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1415,7 +1415,7 @@ export const fourthEsoMathB = [
     "fact": "El cuadrado alcanza cero cuando x=-3.",
     "explanation": "El cuadrado alcanza cero cuando x=-3.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1432,7 +1432,7 @@ export const fourthEsoMathB = [
     "fact": "El máximo se alcanza cuando el cuadrado es cero.",
     "explanation": "El máximo se alcanza cuando el cuadrado es cero.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1449,7 +1449,7 @@ export const fourthEsoMathB = [
     "fact": "El cuadrado alcanza cero cuando x=4.",
     "explanation": "El cuadrado alcanza cero cuando x=4.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1466,7 +1466,7 @@ export const fourthEsoMathB = [
     "fact": "El máximo se alcanza cuando el cuadrado es cero.",
     "explanation": "El máximo se alcanza cuando el cuadrado es cero.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1919,7 +1919,7 @@ export const fourthEsoMathB = [
     "fact": "Seno=cateto opuesto/hipotenusa.",
     "explanation": "Seno=cateto opuesto/hipotenusa.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1940,7 +1940,7 @@ export const fourthEsoMathB = [
     "fact": "Tangente=opuesto/adyacente.",
     "explanation": "Tangente=opuesto/adyacente.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1957,7 +1957,7 @@ export const fourthEsoMathB = [
     "fact": "Pitágoras: √(3²+4²)=5.",
     "explanation": "Pitágoras: √(3²+4²)=5.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1978,7 +1978,7 @@ export const fourthEsoMathB = [
     "fact": "Seno=cateto opuesto/hipotenusa.",
     "explanation": "Seno=cateto opuesto/hipotenusa.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -1999,7 +1999,7 @@ export const fourthEsoMathB = [
     "fact": "Tangente=opuesto/adyacente.",
     "explanation": "Tangente=opuesto/adyacente.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2016,7 +2016,7 @@ export const fourthEsoMathB = [
     "fact": "Pitágoras: √(5²+12²)=13.",
     "explanation": "Pitágoras: √(5²+12²)=13.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2375,7 +2375,7 @@ export const fourthEsoMathB = [
     "fact": "Se resta B−A.",
     "explanation": "Se resta B−A.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2392,7 +2392,7 @@ export const fourthEsoMathB = [
     "fact": "Se suman productos de componentes: 10+(-12)=-2.",
     "explanation": "Se suman productos de componentes: 10+(-12)=-2.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2413,7 +2413,7 @@ export const fourthEsoMathB = [
     "fact": "Se promedian las dos coordenadas.",
     "explanation": "Se promedian las dos coordenadas.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2434,7 +2434,7 @@ export const fourthEsoMathB = [
     "fact": "Se resta B−A.",
     "explanation": "Se resta B−A.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2451,7 +2451,7 @@ export const fourthEsoMathB = [
     "fact": "Se suman productos de componentes: -4+(-12)=-16.",
     "explanation": "Se suman productos de componentes: -4+(-12)=-16.",
     "type": "number",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2472,7 +2472,7 @@ export const fourthEsoMathB = [
     "fact": "Se promedian las dos coordenadas.",
     "explanation": "Se promedian las dos coordenadas.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2831,7 +2831,7 @@ export const fourthEsoMathB = [
     "fact": "Se multiplica 3/10 por 2/9.",
     "explanation": "Se multiplica 3/10 por 2/9.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2852,7 +2852,7 @@ export const fourthEsoMathB = [
     "fact": "Se multiplica 4/12 por 3/11.",
     "explanation": "Se multiplica 4/12 por 3/11.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2873,7 +2873,7 @@ export const fourthEsoMathB = [
     "fact": "Se multiplica 5/14 por 4/13.",
     "explanation": "Se multiplica 5/14 por 4/13.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2894,7 +2894,7 @@ export const fourthEsoMathB = [
     "fact": "Se multiplica 6/16 por 5/15.",
     "explanation": "Se multiplica 6/16 por 5/15.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2915,7 +2915,7 @@ export const fourthEsoMathB = [
     "fact": "Se multiplica 7/18 por 6/17.",
     "explanation": "Se multiplica 7/18 por 6/17.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
@@ -2936,7 +2936,7 @@ export const fourthEsoMathB = [
     "fact": "Se multiplica 8/21 por 7/20.",
     "explanation": "Se multiplica 8/21 por 7/20.",
     "type": "choice",
-    "difficulty": 3,
+    "difficulty":  2,
     "source": "Elaboración propia · Decreto 110/2022 de Extremadura, modificado por Decreto 155/2026",
     "review": "pending"
   },
