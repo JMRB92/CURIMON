@@ -1,9 +1,9 @@
-import {thresholds,gates,gateCount,rewardFor,collectionRewards,prices,careRules} from '../js/evolution.js';
+import {thresholds,gates,gateCount,rewardFor,collectionRewards,prices} from '../js/evolution.js';
 import {families,items,missions} from '../js/catalog.js';
 import {species} from '../js/species.js';
 
 const targets=[10,20,40,60,80,100];
-const rawLevel=xp=>{let level=1;while(level<100&&xp>=thresholds[level+1])level++;return level;};
+const rawLevel=(xp,factor=1)=>{let level=1;while(level<100&&xp>=Math.round(thresholds[level+1]*factor))level++;return level;};
 const bonusAt=level=>level>=81?80:level>=61?60:level>=41?30:level>=16?20:10;
 const activeOn=(day,mode)=>mode==='daily'||(mode==='school'&&day%7<5);
 const round2=n=>Math.round(n*100)/100;
@@ -34,19 +34,19 @@ export function simulateR160({questionsPerDay,difficulty,uniqueConceptRate=.5,re
   const milestones=Object.fromEntries(targets.map(t=>[t,null]));
   let xp=0,activeDays=0,calendarDays=0,gateProgress=0,gateIndex=0,uniqueConcepts=0,coins=0,questionCoins=0,gameCoins=0;
   let gateDays=0,guard=0;
-  while(rawLevel(xp)<100&&calendarDays<10000&&guard++<10000){
+  while(rawLevel(xp,curveFactor)<100&&calendarDays<10000&&guard++<10000){
     const active=activeOn(calendarDays,restMode);calendarDays++;
     if(!active)continue;
     activeDays++;
-    if(gateIndex<gates.length&&rawLevel(xp)>gates[gateIndex]){
+    if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
       const needed=gateCount(gates[gateIndex])-gateProgress;
       const answered=Math.min(questionsPerDay,needed);
       gateProgress+=answered;gateDays++;
       if(gateProgress>=gateCount(gates[gateIndex])){gateIndex++;gateProgress=0;}
-      for(const t of targets)if(milestones[t]===null&&rawLevel(xp)>=t)milestones[t]={activeDays,calendarDays};
+      for(const t of targets)if(milestones[t]===null&&rawLevel(xp,curveFactor)>=t)milestones[t]={activeDays,calendarDays};
       continue;
     }
-    const level=rawLevel(xp);
+    const level=rawLevel(xp,curveFactor);
     const newConcepts=Math.round(questionsPerDay*uniqueConceptRate);
     const availableBonus=Math.min(newConcepts,Math.max(0,Math.round(questionsPerDay*uniqueConceptRate*activeDays)-uniqueConcepts));
     const base=questionsPerDay*reward.xp;
@@ -63,7 +63,7 @@ export function simulateR160({questionsPerDay,difficulty,uniqueConceptRate=.5,re
   const staticAudit=economyStaticAudit();
   const careCost=activeDays*staticAudit.dailyCareCost;
   return {questionsPerDay,difficulty,uniqueConceptRate,restMode,curveFactor,activeDays,calendarDays,gateDays,
-    reachedLevel:rawLevel(xp),xp,coins:{questions:questionCoins,minigames:gameCoins,gross:coins,
+    reachedLevel:rawLevel(xp,curveFactor),xp,coins:{questions:questionCoins,minigames:gameCoins,gross:coins,
       careCost:round2(careCost),netBeforeEggsAndDecor:round2(coins-careCost)},
     milestones:Object.fromEntries(Object.entries(milestones).map(([k,v])=>[k,v||null])),
     horizonSnapshot:simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,curveFactor,horizon,staticAudit})};
@@ -82,12 +82,12 @@ function simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,
       const fresh=Math.min(count,Math.max(0,Math.round(questionsPerDay*uniqueConceptRate*activeDays)-unique));
       unique+=fresh;
       const next=gates[gateIndex],limit=next===undefined?Math.round(thresholds[100]*curveFactor):Math.round(thresholds[next+1]*curveFactor);
-      xp=Math.min(limit,xp+questionsPerDay*reward.xp+fresh*bonusAt(rawLevel(xp)));
+      xp=Math.min(limit,xp+questionsPerDay*reward.xp+fresh*bonusAt(rawLevel(xp,curveFactor)));
       coins+=questionsPerDay*reward.coins+9;
     }
     if([30,90,180,365].includes(day+1)){
       const gross=coins,care=activeDays*staticAudit.dailyCareCost;
-      snapshots[day+1]={activeDays,level:rawLevel(xp),xp,coinsGross:gross,careCost:round2(care),netBeforeEggsAndDecor:round2(gross-care)};
+      snapshots[day+1]={activeDays,level:rawLevel(xp,curveFactor),xp,coinsGross:gross,careCost:round2(care),netBeforeEggsAndDecor:round2(gross-care)};
     }
   }
   return snapshots;
