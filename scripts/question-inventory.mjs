@@ -50,7 +50,7 @@ const reviewedHistoricalEdits = new Map([
   ['tech02',{course:'2.º ESO'}],
   ['tech03',{course:'2.º ESO'}],
   ['eco01',{course:'4.º ESO'}],
-  ['fil01',{course:'4.º ESO'}],
+  ['fil01',{course:'4.º ESO',area:'Introducción a la Filosofía'}],
   ['gen01',{course:'Cultura general'}]
 ]);
 const key = (course, area) => course + '|' + area;
