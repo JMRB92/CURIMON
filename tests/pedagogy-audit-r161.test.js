@@ -19,10 +19,9 @@ test('R161: la auditoría individual recorre todos los registros activos sin alt
 
 test('R161: los hallazgos quedan clasificados por tipo y no provocan reescrituras',()=>{
   const routeFindings=rows.filter(row=>row.kind==='curriculum-route');
-  assert.equal(result.flags['curriculum-route']||0,120);
-  assert.equal(result.flaggedRecords,120);
-  assert.ok(routeFindings.every(row=>row.course==='4.º ESO'&&row.subject==='Matemáticas'),
-    'Las 120 preguntas A/B no clasificadas se conservan pendientes, sin asignación arbitraria.');
+  assert.equal(result.flags['curriculum-route']||0,0);
+  assert.equal(result.flaggedRecords,0);
+  assert.equal(routeFindings.length,0,'Las 120 preguntas complementarias de 4.º ESO deben tener ruta A/B justificada.');
   assert.ok(result.diversityWarnings>0);
   assert.ok(result.diversity.some(row=>row.course==='4.º ESO'&&row.subject==='Lengua'));
   assert.ok(result.flaggedRecords<=result.active);
@@ -53,5 +52,5 @@ test('R161: las rutas de Matemáticas A/B y las optativas de Bachillerato son ex
   assert.equal(assignArea({id:'intensive-eso4-mathb-b-001',course:'4.º ESO',subject:'Matemáticas'}),'Matemáticas B');
   assert.ok(catalog.some(row=>row.course==='1.º Bachillerato'&&row.name==='Inteligencia Artificial'&&row.route==='Optativas de centro'));
   assert.ok(catalog.some(row=>row.course==='1.º Bachillerato'&&row.name==='Competencia digital'&&row.route.includes('transversal')));
-  assert.equal(result.flags['curriculum-route']||0,120);
+  assert.equal(result.flags['curriculum-route']||0,0);
 });
