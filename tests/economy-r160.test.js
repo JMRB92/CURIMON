@@ -25,7 +25,8 @@ test('R160: escenarios de 30, 90, 180 y 365 días incluyen descansos y gastos',(
   for(const snapshot of Object.values(result.horizonSnapshot)){
     assert.equal(snapshot.careCost,snapshot.activeDays*36);
     assert.ok(snapshot.coinsGross>=0);
-    assert.equal(snapshot.netBeforeEggsAndDecor,snapshot.coinsGross-snapshot.careCost);
+    assert.equal(snapshot.netAfterPurchasedCare,snapshot.coinsGross-snapshot.careCost);
+    assert.equal(snapshot.netWithEarnedCare,snapshot.coinsGross);
   }
 });
 
