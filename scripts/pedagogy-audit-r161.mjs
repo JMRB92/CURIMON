@@ -39,7 +39,8 @@ for(const q of bank){
   if(/\b(seg[uú]n|observa|mira)\s+(la imagen|el texto|la tabla|el gr[aá]fico|el fragmento)\b/i.test(q.prompt)&&!q.visual&&!q.image&&!q.media&&!q.context)add(q,'missing-context','El enunciado parece depender de un recurso no declarado.');
   const answerKey=Array.isArray(q.answer)?q.answer.map(i=>normOption(q.options?.[i])).join('>'):normOption(q.answer);
   const contextKey=q.visual?JSON.stringify(q.visual):String(q.image||q.media||'');
-  const promptKey=q.course+'|'+norm(q.prompt)+'|'+norm(q.fact)+'|'+answerKey+'|'+contextKey;
+  const optionsKey=(q.options||[]).map(normOption).sort().join('|');
+  const promptKey=q.course+'|'+norm(q.prompt)+'|'+norm(q.fact)+'|'+optionsKey+'|'+answerKey+'|'+contextKey;
   if(prompts.has(promptKey))add(q,'prompt-duplicate','Coincide con '+prompts.get(promptKey));
   else prompts.set(promptKey,q.id);
   const sig=q.course+'|'+norm(q.prompt)+'|'+norm(q.fact)+'|'+(q.options||[]).map(normOption).sort().join('|')+'|'+answerKey+'|'+contextKey;
