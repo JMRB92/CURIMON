@@ -58,7 +58,7 @@ export {result,rows};
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file:').href){
  const counts=Object.entries(flags).sort((a,b)=>b[1]-a[1]);
  const samplesByKind=Object.fromEntries(counts.map(([kind])=>[kind,rows.filter(x=>x.kind===kind).slice(0,15)]));
- const courseCounts={};for(const row of rows){const key=row.course+' | '+row.kind;courseCounts[key]=(courseCounts[key]||0)+1;}
- console.log(JSON.stringify({active:result.active,flags:Object.fromEntries(counts),flaggedRecords:result.flaggedRecords,reviewedRecords:result.reviewedRecords,diversityWarnings:diversity.length,samplesByKind,courseCounts,diversity},null,2));
+ const courseCounts={},routeSubjects={};for(const row of rows){const key=row.course+' | '+row.kind;courseCounts[key]=(courseCounts[key]||0)+1;if(row.kind==='curriculum-route'){const skey=row.course+' | '+row.subject+' | '+row.area;routeSubjects[skey]=(routeSubjects[skey]||0)+1;}}
+ console.log(JSON.stringify({active:result.active,flags:Object.fromEntries(counts),flaggedRecords:result.flaggedRecords,reviewedRecords:result.reviewedRecords,diversityWarnings:diversity.length,samplesByKind,courseCounts,routeSubjects,diversity},null,2));
  console.log('Automated screening only. No item is certified or auto-rewritten.');
 }
