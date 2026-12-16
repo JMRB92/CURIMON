@@ -5,7 +5,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Chaque matin, je ___ le bus.",
     "options": [
@@ -26,7 +26,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Nous ___ nos devoirs après le goûter.",
     "options": [
@@ -47,7 +47,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Vous ___ à quelle heure ?",
     "options": [
@@ -68,7 +68,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Elle ___ deux frères.",
     "options": [
@@ -89,7 +89,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Ils ___ au collège à pied.",
     "options": [
@@ -110,7 +110,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Tu ___ souvent de la musique ?",
     "options": [
@@ -131,7 +131,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "On ___ le film ensemble.",
     "options": [
@@ -152,7 +152,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Mes amis ___ du sport le mercredi.",
     "options": [
@@ -173,7 +173,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Je ne ___ pas la réponse.",
     "options": [
@@ -194,7 +194,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Nous ___ près du parc.",
     "options": [
@@ -215,7 +215,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Tu ___ ton manteau avant de sortir.",
     "options": [
@@ -236,7 +236,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Elle ___ ses amis devant la gare.",
     "options": [
@@ -257,7 +257,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Vous ___ le train à huit heures.",
     "options": [
@@ -278,7 +278,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Les élèves ___ leurs livres.",
     "options": [
@@ -299,7 +299,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Je ___ de Madrid.",
     "options": [
@@ -320,7 +320,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Il ___ une lettre à sa cousine.",
     "options": [
@@ -341,7 +341,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Nous ___ lire ce roman.",
     "options": [
@@ -362,7 +362,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Vous ___ entrer maintenant.",
     "options": [
@@ -383,7 +383,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Elles ___ la vérité.",
     "options": [
@@ -404,7 +404,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Présent et habitudes",
     "prompt": "Je ___ me lever tôt demain.",
     "options": [
@@ -425,7 +425,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Hier, j'ai ___ un gâteau.",
     "options": [
@@ -446,7 +446,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Nous avons ___ un film français.",
     "options": [
@@ -467,7 +467,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Elle est ___ à la maison.",
     "options": [
@@ -488,7 +488,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Ils sont ___ à neuf heures.",
     "options": [
@@ -509,7 +509,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Tu as ___ une bonne idée.",
     "options": [
@@ -530,7 +530,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "J'ai ___ mes clés.",
     "options": [
@@ -551,7 +551,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Vous avez ___ ce livre ?",
     "options": [
@@ -572,7 +572,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Les filles sont ___ en avance.",
     "options": [
@@ -593,7 +593,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Il a ___ une photo du pont.",
     "options": [
@@ -614,7 +614,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Nous avons ___ nos exercices.",
     "options": [
@@ -635,7 +635,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Elle n'a pas ___ le message.",
     "options": [
@@ -656,7 +656,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Je suis ___ de France, dit Paul.",
     "options": [
@@ -677,7 +677,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Vous avez ___ un accident ?",
     "options": [
@@ -698,7 +698,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Le magasin a ___ à dix heures.",
     "options": [
@@ -719,7 +719,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Mes parents ont ___ à la lettre.",
     "options": [
@@ -740,7 +740,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "La porte s'est ___ toute seule.",
     "options": [
@@ -761,7 +761,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Nous n'avons pas ___ de dessert.",
     "options": [
@@ -782,7 +782,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Elle a ___ ses lunettes sur la table.",
     "options": [
@@ -803,7 +803,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Ils ont ___ de finir le travail.",
     "options": [
@@ -824,7 +824,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Passé composé",
     "prompt": "Le concert a ___ très tard.",
     "options": [
@@ -845,7 +845,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Quand j'étais petit, je ___ au parc chaque dimanche.",
     "options": [
@@ -866,7 +866,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Il ___ froid et les rues étaient vides.",
     "options": [
@@ -887,7 +887,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Nous ___ souvent chez nos grands-parents.",
     "options": [
@@ -908,7 +908,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Vous ___ la mer depuis la fenêtre.",
     "options": [
@@ -929,7 +929,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Elles ___ encore quand le réveil a sonné.",
     "options": [
@@ -950,7 +950,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Avant, tu ___ très timide.",
     "options": [
@@ -971,7 +971,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Je lisais quand le téléphone ___.",
     "options": [
@@ -992,7 +992,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Les enfants jouaient pendant que leur père ___.",
     "options": [
@@ -1013,7 +1013,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Autrefois, ce village ___ moins d'habitants.",
     "options": [
@@ -1034,7 +1034,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Nous ___ en classe lorsqu'il est arrivé.",
     "options": [
@@ -1055,7 +1055,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Chaque été, elle ___ chez sa tante.",
     "options": [
@@ -1076,7 +1076,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Tu ___ toujours ton cahier bleu.",
     "options": [
@@ -1097,7 +1097,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Le soleil brillait quand nous ___ du bus.",
     "options": [
@@ -1118,7 +1118,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Ils ___ traverser la rue, mais le feu était rouge.",
     "options": [
@@ -1139,7 +1139,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Je ___ le problème à ce moment-là.",
     "options": [
@@ -1160,7 +1160,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Vous ___ une petite maison à la campagne.",
     "options": [
@@ -1181,7 +1181,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Quel temps faisait-il ? — Il ___.",
     "options": [
@@ -1202,7 +1202,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Nous ___ du piano tous les soirs à cette époque.",
     "options": [
@@ -1223,7 +1223,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "Elle marchait tranquillement, puis elle ___.",
     "options": [
@@ -1244,7 +1244,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Imparfait et récit",
     "prompt": "¿Qué expresa « J'avais dix ans » en un relato pasado?",
     "options": [
@@ -1265,7 +1265,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Demain, je vais ___ mes cousins.",
     "options": [
@@ -1286,7 +1286,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Nous allons ___ un pique-nique.",
     "options": [
@@ -1307,7 +1307,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Elle ___ visiter Lyon cet été.",
     "options": [
@@ -1328,7 +1328,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Tu ___ bientôt seize ans.",
     "options": [
@@ -1349,7 +1349,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Je ___ à Paris l'année prochaine.",
     "options": [
@@ -1370,7 +1370,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Nous ___ le train demain matin.",
     "options": [
@@ -1391,7 +1391,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Ils ___ leurs résultats lundi.",
     "options": [
@@ -1412,7 +1412,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Vous ___ avec nous samedi ?",
     "options": [
@@ -1433,7 +1433,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Quand il fera beau, on ___ au parc.",
     "options": [
@@ -1454,7 +1454,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Je ___ t'aider après le cours.",
     "options": [
@@ -1475,7 +1475,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Elle ___ ses amis à la fête demain.",
     "options": [
@@ -1496,7 +1496,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Tu vas ___ ton vélo ?",
     "options": [
@@ -1517,7 +1517,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Il vient de sortir. ¿Qué significa?",
     "options": [
@@ -1538,7 +1538,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Nous venons de ___ le repas.",
     "options": [
@@ -1559,7 +1559,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Si tu étudies, tu ___ mieux le texte.",
     "options": [
@@ -1580,7 +1580,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "S'il pleut demain, nous ___ à la maison.",
     "options": [
@@ -1601,7 +1601,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Je pense qu'il ___ demain.",
     "options": [
@@ -1622,7 +1622,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "Il faudra ___ avant huit heures.",
     "options": [
@@ -1643,7 +1643,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "« Je compte apprendre le français. » ¿Qué expresa?",
     "options": [
@@ -1664,7 +1664,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Futur et projets",
     "prompt": "« À bientôt ! » ¿Qué comunica?",
     "options": [
@@ -1685,7 +1685,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ habites-tu ? — À Mérida.",
     "options": [
@@ -1706,7 +1706,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ pars-tu ? — Demain.",
     "options": [
@@ -1727,7 +1727,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ est-ce que tu ris ? — Parce que c'est drôle.",
     "options": [
@@ -1748,7 +1748,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ coûte ce sac ?",
     "options": [
@@ -1769,7 +1769,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ vient avec nous ? — Léa.",
     "options": [
@@ -1790,7 +1790,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ allez-vous au collège ? — En bus.",
     "options": [
@@ -1811,7 +1811,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Je ne mange ___ de viande.",
     "options": [
@@ -1832,7 +1832,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Il ne regarde ___ la télévision.",
     "options": [
@@ -1853,7 +1853,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Nous n'avons ___ de pain.",
     "options": [
@@ -1874,7 +1874,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Elle ne connaît ___ ici.",
     "options": [
@@ -1895,7 +1895,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Je n'entends ___.",
     "options": [
@@ -1916,7 +1916,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Tu vois Paul ? — Oui, je ___ vois.",
     "options": [
@@ -1937,7 +1937,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Tu connais Marie ? — Oui, je ___ connais.",
     "options": [
@@ -1958,7 +1958,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Vous écoutez les chansons ? — Nous ___ écoutons.",
     "options": [
@@ -1979,7 +1979,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Tu téléphones à Luc ? — Je ___ téléphone.",
     "options": [
@@ -2000,7 +2000,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Elle parle à ses parents. Elle ___ parle.",
     "options": [
@@ -2021,7 +2021,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Tu vas à la piscine ? — Oui, j'___ vais.",
     "options": [
@@ -2042,7 +2042,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "Tu veux du pain ? — Oui, j'___ veux.",
     "options": [
@@ -2063,7 +2063,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ livre préfères-tu ?",
     "options": [
@@ -2084,7 +2084,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Questions, négation et pronoms",
     "prompt": "___ activités choisissez-vous ?",
     "options": [
@@ -2105,7 +2105,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Je voudrais ___ eau, s'il vous plaît.",
     "options": [
@@ -2126,7 +2126,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Elle mange ___ fromage.",
     "options": [
@@ -2147,7 +2147,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Nous achetons ___ pommes.",
     "options": [
@@ -2168,7 +2168,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Il boit ___ lait.",
     "options": [
@@ -2189,7 +2189,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Je ne bois pas ___ café.",
     "options": [
@@ -2210,7 +2210,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "C'est ___ ancienne école.",
     "options": [
@@ -2231,7 +2231,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Un ___ arbre pousse devant la maison.",
     "options": [
@@ -2252,9 +2252,9 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
-    "prompt": "Une robe ___.",
+    "prompt": "Cette robe est ___.",
     "options": [
       "vert",
       "verts",
@@ -2273,7 +2273,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Des chaussures ___.",
     "options": [
@@ -2294,7 +2294,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Deux garçons ___.",
     "options": [
@@ -2315,7 +2315,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Ce trajet est plus court ___ l'autre.",
     "options": [
@@ -2336,7 +2336,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Ma chambre est aussi grande ___ la tienne.",
     "options": [
@@ -2357,7 +2357,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Ce film est moins long ___ le précédent.",
     "options": [
@@ -2378,7 +2378,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Ce gâteau est ___ que celui d'hier.",
     "options": [
@@ -2399,7 +2399,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Elle chante ___ que moi.",
     "options": [
@@ -2420,7 +2420,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "C'est la ___ grande salle du collège.",
     "options": [
@@ -2441,7 +2441,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "J'ai ___ amis ici : Paul et Nora.",
     "options": [
@@ -2462,7 +2462,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "C'est le ___ étage après le premier.",
     "options": [
@@ -2483,7 +2483,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Voici ___ écharpe, dit Léa à Paul, à qui elle appartient.",
     "options": [
@@ -2504,7 +2504,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Articles, adjectifs et comparaisons",
     "prompt": "Ils prennent ___ sacs, un chacun.",
     "options": [
@@ -2525,7 +2525,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Nous allons ___ France.",
     "options": [
@@ -2546,7 +2546,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Il voyage ___ Canada.",
     "options": [
@@ -2567,7 +2567,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Elles habitent ___ États-Unis.",
     "options": [
@@ -2588,7 +2588,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Je vais ___ Toulouse.",
     "options": [
@@ -2609,7 +2609,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Nous revenons ___ Portugal.",
     "options": [
@@ -2630,7 +2630,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Il vient ___ Espagne.",
     "options": [
@@ -2651,7 +2651,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Le livre est ___ la table.",
     "options": [
@@ -2672,7 +2672,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Le chat est caché ___ le canapé, en dessous.",
     "options": [
@@ -2693,7 +2693,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Je vais ___ le médecin.",
     "options": [
@@ -2714,7 +2714,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Le cours commence ___ neuf heures.",
     "options": [
@@ -2735,7 +2735,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Nous partons ___ lundi matin.",
     "options": [
@@ -2756,7 +2756,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Elle travaille ici ___ trois mois et elle continue.",
     "options": [
@@ -2777,7 +2777,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Le train part ___ dix minutes.",
     "options": [
@@ -2798,7 +2798,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "J'ai vu ce film ___ deux jours.",
     "options": [
@@ -2819,7 +2819,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Tournez ___ droite au carrefour.",
     "options": [
@@ -2840,7 +2840,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "La pharmacie est ___ de la mairie.",
     "options": [
@@ -2861,7 +2861,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Nous voyageons ___ train.",
     "options": [
@@ -2882,7 +2882,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "Elle va au collège ___ pied.",
     "options": [
@@ -2903,7 +2903,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "« En face de la gare » signifie…",
     "options": [
@@ -2924,7 +2924,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Prépositions, horaires et déplacements",
     "prompt": "« Au bout de la rue » signifie…",
     "options": [
@@ -2945,7 +2945,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « la boulangerie »?",
     "options": [
@@ -2966,7 +2966,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Dónde se compra carne en « une boucherie »?",
     "options": [
@@ -2987,7 +2987,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « une ordonnance » en una farmacia?",
     "options": [
@@ -3008,7 +3008,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "« L'addition, s'il vous plaît. » ¿Qué se solicita?",
     "options": [
@@ -3029,7 +3029,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué es « un billet aller-retour »?",
     "options": [
@@ -3050,7 +3050,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « un quai » en una estación ferroviaria?",
     "options": [
@@ -3071,7 +3071,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « une correspondance » en transporte?",
     "options": [
@@ -3092,7 +3092,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "« Le magasin est fermé. » ¿Qué indica?",
     "options": [
@@ -3113,7 +3113,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « une réduction » en una compra?",
     "options": [
@@ -3134,7 +3134,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « rendre un livre »?",
     "options": [
@@ -3155,7 +3155,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué es « une bibliothèque »?",
     "options": [
@@ -3176,7 +3176,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué es « un emploi du temps »?",
     "options": [
@@ -3197,7 +3197,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « être en retard »?",
     "options": [
@@ -3218,7 +3218,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « avoir soif »?",
     "options": [
@@ -3239,7 +3239,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « avoir faim »?",
     "options": [
@@ -3260,7 +3260,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « avoir besoin de »?",
     "options": [
@@ -3281,7 +3281,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « une carte d'identité »?",
     "options": [
@@ -3302,7 +3302,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « un rendez-vous »?",
     "options": [
@@ -3323,7 +3323,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « un embouteillage »?",
     "options": [
@@ -3344,7 +3344,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Vie quotidienne et services",
     "prompt": "¿Qué significa « une panne »?",
     "options": [
@@ -3365,7 +3365,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "Quieres pedir que repitan una frase. ¿Qué dices?",
     "options": [
@@ -3386,7 +3386,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo preguntas el precio de un objeto?",
     "options": [
@@ -3407,7 +3407,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo pides un vaso de agua cortésmente?",
     "options": [
@@ -3428,7 +3428,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo dices que no has entendido?",
     "options": [
@@ -3449,7 +3449,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo preguntas cómo llegar a la estación?",
     "options": [
@@ -3470,7 +3470,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo expresas acuerdo con una propuesta?",
     "options": [
@@ -3491,7 +3491,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo expresas una opinión personal?",
     "options": [
@@ -3512,7 +3512,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo rechazas una invitación con cortesía?",
     "options": [
@@ -3533,7 +3533,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo agradeces una ayuda?",
     "options": [
@@ -3554,7 +3554,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Qué respuesta encaja con « Merci ! »?",
     "options": [
@@ -3575,7 +3575,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo felicitas a alguien por un logro?",
     "options": [
@@ -3596,7 +3596,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo deseas buen viaje?",
     "options": [
@@ -3617,7 +3617,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo dices que tienes una cita a las diez?",
     "options": [
@@ -3638,7 +3638,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo pides permiso para entrar?",
     "options": [
@@ -3659,7 +3659,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo solicitas una talla mayor?",
     "options": [
@@ -3680,7 +3680,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo preguntas si queda una plaza libre?",
     "options": [
@@ -3701,7 +3701,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Qué despedida es adecuada al final de un correo formal sencillo?",
     "options": [
@@ -3722,7 +3722,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo dices que tienes una alergia a los cacahuetes?",
     "options": [
@@ -3743,7 +3743,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo pides ayuda porque estás perdido?",
     "options": [
@@ -3764,7 +3764,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Communication et interaction",
     "prompt": "¿Cómo propones ir al cine el sábado?",
     "options": [
@@ -3785,7 +3785,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "Que signifie « trier les déchets » ?",
     "options": [
@@ -3806,7 +3806,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « économiser l'eau »?",
     "options": [
@@ -3827,7 +3827,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « une forêt »?",
     "options": [
@@ -3848,7 +3848,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « la sécheresse »?",
     "options": [
@@ -3869,7 +3869,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « les transports en commun »?",
     "options": [
@@ -3890,7 +3890,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « une piste cyclable »?",
     "options": [
@@ -3911,7 +3911,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « une gourde » en una excursión?",
     "options": [
@@ -3932,7 +3932,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « protéger la nature »?",
     "options": [
@@ -3953,7 +3953,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « un bénévole »?",
     "options": [
@@ -3974,7 +3974,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « faire un don »?",
     "options": [
@@ -3995,7 +3995,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « le patrimoine »?",
     "options": [
@@ -4016,7 +4016,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « une exposition »?",
     "options": [
@@ -4037,7 +4037,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « un jour férié »?",
     "options": [
@@ -4058,7 +4058,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « les devoirs » en contexto escolar?",
     "options": [
@@ -4079,7 +4079,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « une note » tras un examen?",
     "options": [
@@ -4100,7 +4100,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « réussir un examen »?",
     "options": [
@@ -4121,7 +4121,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « échouer à un examen »?",
     "options": [
@@ -4142,7 +4142,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « un échange scolaire »?",
     "options": [
@@ -4163,7 +4163,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « une famille d'accueil »?",
     "options": [
@@ -4184,7 +4184,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Environnement, culture et école",
     "prompt": "¿Qué significa « respecter les différences »?",
     "options": [
@@ -4205,7 +4205,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La médiathèque",
     "prompt": "Lis : « La médiathèque ferme exceptionnellement à quinze heures vendredi. Les livres peuvent être rendus samedi sans pénalité. Le catalogue reste accessible sur Internet. » ¿A qué hora cierra el viernes?",
     "options": [
@@ -4226,7 +4226,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La médiathèque",
     "prompt": "Lis : « La médiathèque ferme exceptionnellement à quinze heures vendredi. Les livres peuvent être rendus samedi sans pénalité. Le catalogue reste accessible sur Internet. » ¿Cuándo se pueden devolver libros sin penalización?",
     "options": [
@@ -4247,7 +4247,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La médiathèque",
     "prompt": "Lis : « La médiathèque ferme exceptionnellement à quinze heures vendredi. Les livres peuvent être rendus samedi sans pénalité. Le catalogue reste accessible sur Internet. » ¿Qué servicio sigue disponible?",
     "options": [
@@ -4268,7 +4268,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · La médiathèque",
     "prompt": "Lis : « La médiathèque ferme exceptionnellement à quinze heures vendredi. Les livres peuvent être rendus samedi sans pénalité. Le catalogue reste accessible sur Internet. » ¿Es el cierre anticipado habitual?",
     "options": [
@@ -4289,7 +4289,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une sortie scolaire",
     "prompt": "Lis : « Les élèves de troisième devaient visiter une ferme mardi. Comme il pleuvait beaucoup, le professeur a choisi le musée des sciences. Les élèves ont réalisé deux expériences et sont rentrés avant dix-sept heures. » ¿Qué visita estaba prevista?",
     "options": [
@@ -4310,7 +4310,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une sortie scolaire",
     "prompt": "Lis : « Les élèves de troisième devaient visiter une ferme mardi. Comme il pleuvait beaucoup, le professeur a choisi le musée des sciences. Les élèves ont réalisé deux expériences et sont rentrés avant dix-sept heures. » ¿Por qué cambió el plan?",
     "options": [
@@ -4331,7 +4331,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une sortie scolaire",
     "prompt": "Lis : « Les élèves de troisième devaient visiter une ferme mardi. Comme il pleuvait beaucoup, le professeur a choisi le musée des sciences. Les élèves ont réalisé deux expériences et sont rentrés avant dix-sept heures. » ¿Qué hicieron en el museo?",
     "options": [
@@ -4352,7 +4352,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une sortie scolaire",
     "prompt": "Lis : « Les élèves de troisième devaient visiter une ferme mardi. Comme il pleuvait beaucoup, le professeur a choisi le musée des sciences. Les élèves ont réalisé deux expériences et sont rentrés avant dix-sept heures. » ¿Cuándo regresaron?",
     "options": [
@@ -4373,7 +4373,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le marché solidaire",
     "prompt": "Lis : « Samedi prochain, une association organise un marché de livres d'occasion. Les visiteurs peuvent apporter des livres en bon état. L'argent récolté servira à acheter du matériel scolaire pour des familles. » ¿Qué se venderá?",
     "options": [
@@ -4394,7 +4394,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le marché solidaire",
     "prompt": "Lis : « Samedi prochain, une association organise un marché de livres d'occasion. Les visiteurs peuvent apporter des livres en bon état. L'argent récolté servira à acheter du matériel scolaire pour des familles. » ¿Cuándo se organiza?",
     "options": [
@@ -4415,7 +4415,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le marché solidaire",
     "prompt": "Lis : « Samedi prochain, une association organise un marché de livres d'occasion. Les visiteurs peuvent apporter des livres en bon état. L'argent récolté servira à acheter du matériel scolaire pour des familles. » ¿En qué estado deben estar los libros aportados?",
     "options": [
@@ -4436,7 +4436,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le marché solidaire",
     "prompt": "Lis : « Samedi prochain, une association organise un marché de livres d'occasion. Les visiteurs peuvent apporter des livres en bon état. L'argent récolté servira à acheter du matériel scolaire pour des familles. » ¿Para qué se destina el dinero?",
     "options": [
@@ -4457,7 +4457,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un message de Clara",
     "prompt": "Lis : « Salut Inès ! Je ne pourrai pas venir au cinéma ce soir parce que je dois garder mon petit frère. Est-ce qu'on peut y aller dimanche après-midi ? J'ai déjà regardé les horaires. » ¿Por qué Clara no puede ir al cine?",
     "options": [
@@ -4478,7 +4478,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un message de Clara",
     "prompt": "Lis : « Salut Inès ! Je ne pourrai pas venir au cinéma ce soir parce que je dois garder mon petit frère. Est-ce qu'on peut y aller dimanche après-midi ? J'ai déjà regardé les horaires. » ¿Qué día alternativo propone?",
     "options": [
@@ -4499,7 +4499,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un message de Clara",
     "prompt": "Lis : « Salut Inès ! Je ne pourrai pas venir au cinéma ce soir parce que je dois garder mon petit frère. Est-ce qu'on peut y aller dimanche après-midi ? J'ai déjà regardé les horaires. » ¿Qué momento del día propone?",
     "options": [
@@ -4520,7 +4520,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un message de Clara",
     "prompt": "Lis : « Salut Inès ! Je ne pourrai pas venir au cinéma ce soir parce que je dois garder mon petit frère. Est-ce qu'on peut y aller dimanche après-midi ? J'ai déjà regardé les horaires. » ¿Qué ha consultado ya?",
     "options": [
@@ -4541,7 +4541,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une ville à vélo",
     "prompt": "Lis : « La ville a installé de nouveaux stationnements pour vélos devant le collège. Les élèves doivent attacher leur vélo avec un antivol. Un atelier gratuit expliquera jeudi comment vérifier les freins et les pneus. » ¿Qué ha instalado la ciudad?",
     "options": [
@@ -4562,7 +4562,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une ville à vélo",
     "prompt": "Lis : « La ville a installé de nouveaux stationnements pour vélos devant le collège. Les élèves doivent attacher leur vélo avec un antivol. Un atelier gratuit expliquera jeudi comment vérifier les freins et les pneus. » ¿Qué deben usar los alumnos?",
     "options": [
@@ -4583,7 +4583,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une ville à vélo",
     "prompt": "Lis : « La ville a installé de nouveaux stationnements pour vélos devant le collège. Les élèves doivent attacher leur vélo avec un antivol. Un atelier gratuit expliquera jeudi comment vérifier les freins et les pneus. » ¿Cuánto cuesta el taller?",
     "options": [
@@ -4604,7 +4604,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une ville à vélo",
     "prompt": "Lis : « La ville a installé de nouveaux stationnements pour vélos devant le collège. Les élèves doivent attacher leur vélo avec un antivol. Un atelier gratuit expliquera jeudi comment vérifier les freins et les pneus. » ¿Qué se revisará en el taller?",
     "options": [
@@ -4625,7 +4625,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Au restaurant",
     "prompt": "Lis : « Le menu du jour comprend une entrée, un plat et un dessert pour douze euros. Les boissons ne sont pas incluses. Une option végétarienne est disponible sur demande. » ¿Cuánto cuesta el menú?",
     "options": [
@@ -4646,7 +4646,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Au restaurant",
     "prompt": "Lis : « Le menu du jour comprend une entrée, un plat et un dessert pour douze euros. Les boissons ne sont pas incluses. Une option végétarienne est disponible sur demande. » ¿Qué no está incluido?",
     "options": [
@@ -4667,7 +4667,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Au restaurant",
     "prompt": "Lis : « Le menu du jour comprend une entrée, un plat et un dessert pour douze euros. Les boissons ne sont pas incluses. Une option végétarienne est disponible sur demande. » ¿Hay opción vegetariana?",
     "options": [
@@ -4688,7 +4688,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Au restaurant",
     "prompt": "Lis : « Le menu du jour comprend une entrée, un plat et un dessert pour douze euros. Les boissons ne sont pas incluses. Une option végétarienne est disponible sur demande. » ¿Cuántas partes de comida incluye?",
     "options": [
@@ -4709,7 +4709,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le train de Hugo",
     "prompt": "Lis : « Hugo devait prendre le train de huit heures, mais son bus est arrivé en retard. Il a acheté un billet pour le train suivant et a prévenu sa sœur par téléphone. » ¿A qué hora salía el primer tren?",
     "options": [
@@ -4730,7 +4730,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le train de Hugo",
     "prompt": "Lis : « Hugo devait prendre le train de huit heures, mais son bus est arrivé en retard. Il a acheté un billet pour le train suivant et a prévenu sa sœur par téléphone. » ¿Qué provocó el problema?",
     "options": [
@@ -4751,7 +4751,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le train de Hugo",
     "prompt": "Lis : « Hugo devait prendre le train de huit heures, mais son bus est arrivé en retard. Il a acheté un billet pour le train suivant et a prévenu sa sœur par téléphone. » ¿Qué billete compró?",
     "options": [
@@ -4772,7 +4772,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Le train de Hugo",
     "prompt": "Lis : « Hugo devait prendre le train de huit heures, mais son bus est arrivé en retard. Il a acheté un billet pour le train suivant et a prévenu sa sœur par téléphone. » ¿A quién avisó?",
     "options": [
@@ -4793,7 +4793,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une fête au collège",
     "prompt": "Lis : « La fête commence à dix heures dans la cour. En cas de pluie, les activités auront lieu dans le gymnase. Chaque classe prépare un stand et les familles peuvent participer. » ¿A qué hora empieza la fiesta?",
     "options": [
@@ -4814,7 +4814,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une fête au collège",
     "prompt": "Lis : « La fête commence à dix heures dans la cour. En cas de pluie, les activités auront lieu dans le gymnase. Chaque classe prépare un stand et les familles peuvent participer. » ¿Dónde se celebra si llueve?",
     "options": [
@@ -4835,7 +4835,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une fête au collège",
     "prompt": "Lis : « La fête commence à dix heures dans la cour. En cas de pluie, les activités auront lieu dans le gymnase. Chaque classe prépare un stand et les familles peuvent participer. » ¿Qué prepara cada clase?",
     "options": [
@@ -4856,7 +4856,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une fête au collège",
     "prompt": "Lis : « La fête commence à dix heures dans la cour. En cas de pluie, les activités auront lieu dans le gymnase. Chaque classe prépare un stand et les familles peuvent participer. » ¿Pueden participar las familias?",
     "options": [
@@ -4877,7 +4877,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une affiche au parc",
     "prompt": "Lis : « Pour préserver les oiseaux, les chiens doivent rester en laisse près du lac. Il est interdit de nourrir les animaux sauvages. Des poubelles sont disponibles à l'entrée. » ¿Qué animales se pretende proteger especialmente?",
     "options": [
@@ -4898,7 +4898,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une affiche au parc",
     "prompt": "Lis : « Pour préserver les oiseaux, les chiens doivent rester en laisse près du lac. Il est interdit de nourrir les animaux sauvages. Des poubelles sont disponibles à l'entrée. » ¿Cómo deben ir los perros junto al lago?",
     "options": [
@@ -4919,7 +4919,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une affiche au parc",
     "prompt": "Lis : « Pour préserver les oiseaux, les chiens doivent rester en laisse près du lac. Il est interdit de nourrir les animaux sauvages. Des poubelles sont disponibles à l'entrée. » ¿Qué está prohibido?",
     "options": [
@@ -4940,7 +4940,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Une affiche au parc",
     "prompt": "Lis : « Pour préserver les oiseaux, les chiens doivent rester en laisse près du lac. Il est interdit de nourrir les animaux sauvages. Des poubelles sont disponibles à l'entrée. » ¿Dónde hay papeleras?",
     "options": [
@@ -4961,7 +4961,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un correspondant français",
     "prompt": "Lis : « Nora écrit à son correspondant à Nantes chaque semaine. Ils parlent de leurs loisirs et de leur collège. En avril, ils vont se rencontrer pendant un échange scolaire de cinq jours. » ¿Con qué frecuencia escribe Nora?",
     "options": [
@@ -4982,7 +4982,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un correspondant français",
     "prompt": "Lis : « Nora écrit à son correspondant à Nantes chaque semaine. Ils parlent de leurs loisirs et de leur collège. En avril, ils vont se rencontrer pendant un échange scolaire de cinq jours. » ¿Dónde vive su corresponsal?",
     "options": [
@@ -5003,7 +5003,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un correspondant français",
     "prompt": "Lis : « Nora écrit à son correspondant à Nantes chaque semaine. Ils parlent de leurs loisirs et de leur collège. En avril, ils vont se rencontrer pendant un échange scolaire de cinq jours. » ¿De qué hablan?",
     "options": [
@@ -5024,7 +5024,7 @@ export const thirdEsoFrG = [
     "course": "3.º ESO",
     "stage": "ESO",
     "area": "Segunda Lengua Extranjera",
-    "subject": "Inglés",
+    "subject": "Francés",
     "topic": "Compréhension écrite · Un correspondant français",
     "prompt": "Lis : « Nora écrit à son correspondant à Nantes chaque semaine. Ils parlent de leurs loisirs et de leur collège. En avril, ils vont se rencontrer pendant un échange scolaire de cinq jours. » ¿Cuánto dura el intercambio?",
     "options": [
