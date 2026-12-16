@@ -25,6 +25,8 @@ test('R161: los hallazgos quedan clasificados por tipo y no provocan reescritura
   assert.ok(!rows.some(row=>row.id==='sixth-202'&&row.kind==='item-duplicate'));
   assert.ok(!rows.some(row=>row.id==='ev-school-465'&&row.kind==='curriculum-route'));
   assert.ok(!rows.some(row=>row.id==='bach12-8'&&row.kind==='unit-review'));
+  const caseSensitiveDistractors=['coverage15-34','cases18-18','final-ingles-date-punctuation','final-lengua1-ort-07','final-lengua1-ort-09','final-lengua2-mayus-titulo','intensive-eso3-lengua-d-168','intensive-eso3-lengua-d-169','intensive-eso4-lengua-f-119','intensive-bach1-bio-g-143'];
+  assert.ok(rows.every(row=>!caseSensitiveDistractors.includes(row.id)||!['duplicate-distractor','answer-ambiguous'].includes(row.kind)));
   assert.ok(!rows.some(row=>row.id==='ev-school-7'&&row.kind==='prompt-clarity'));
   assert.ok(!rows.some(row=>row.id==='ev-school-1'&&row.kind==='duplicate-distractor'));
   const curriculumFixes=['phy01','phy02','chem01','tech01','tech02','tech03','eco01','fil01','gen01'];
