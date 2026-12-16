@@ -8,6 +8,8 @@ import {displayArea,assignArea,catalog} from '../js/academy.js';
 test('R161: la auditoría individual recorre todos los registros activos sin alterar el banco',()=>{
   assert.equal(result.active,bank.filter(q=>!q.retiredForProgression).length+incubationQuestions.length);
   assert.equal(result.active,35997);
+  assert.equal(result.screenedRecords,35997);
+  assert.equal(result.humanReviewedRecords,0);
   assert.equal(result.activeContent,35897);
   assert.equal(result.incubation,100);
   assert.ok(result.screenedWithoutFlags+result.flaggedRecords===result.active);
