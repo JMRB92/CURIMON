@@ -102,3 +102,40 @@ test('R163: repetir una pregunta recompensada no vuelve a generar XP ni monedas'
   E.reward(s,p,q,{kind:'learn'});
   assert.deepEqual({coins:s.coins,xp:p.xp},afterFirst);
 });
+
+test('R163: comprar un segundo huevo descuenta el precio exacto y la incubación no genera monedas',()=>{
+  const {s,p}=hatchOne();
+  p.xp=R.thresholds[10];
+  s.coins=R.prices.Común;
+  const sp=species.find(x=>x.family==='nature'&&x.shape===0);
+  const before=s.coins;
+  const egg=E.addEgg(s,'nature',sp.id);
+  assert.ok(egg?.egg);
+  assert.equal(s.coins,before-R.prices.Común);
+  const afterPurchase=s.coins;
+  const used=new Set();
+  for(let n=0;n<5;n++){
+    const q=E.pickIncubation(egg);
+    assert.ok(q&&!used.has(q.id));
+    used.add(q.id);
+    E.reward(s,egg,q,{kind:'egg'});
+  }
+  assert.equal(egg.egg,false);
+  assert.equal(s.stats.hatched,2);
+  assert.equal(s.coins,afterPurchase);
+});
+
+test('R163: los cuidados ganados consumen el reto, aplican la necesidad y no imprimen monedas',()=>{
+  const {s,p}=hatchOne();
+  p.needs.food=50;
+  const q=E.pick(s,{type:'choice',actor:p,item:'apple'});
+  assert.ok(q);
+  const before={coins:s.coins,food:p.needs.food};
+  const result=E.answerCare(s,p,q,q.options[q.answer],'apple');
+  assert.ok(result?.correct&&result.earned);
+  assert.equal(p.needs.food,80);
+  assert.equal(s.inventory.apple||0,0);
+  assert.equal(s.stats.cares,1);
+  assert.equal(s.coins,before.coins);
+  assert.equal(E.answerCare(s,p,q,q.options[q.answer],'apple'),null);
+});
