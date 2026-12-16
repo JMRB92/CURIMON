@@ -31,7 +31,7 @@ test('R162: partida integrada conserva cuidados, incubación, jefe, expedición 
   assert.equal(egg.incubated.length,5);
 
   egg.needs.food=40;
-  const care=E.bank(s).filter(q=>q.course==='6.º Primaria'&&q.type==='choice');
+  const care=E.bank(s).filter(q=>q.course==='6.º Primaria'&&q.type==='choice'&&!q.retiredForProgression&&R.allowed(q,E.level(egg)));
   assert.ok(care.length>=2);
   const careOne=E.answerCare(s,egg,care[0],care[0].answer,'sandwich');
   assert.ok(careOne?.correct&&!careOne.earned);
