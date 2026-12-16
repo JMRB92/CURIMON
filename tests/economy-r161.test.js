@@ -76,9 +76,10 @@ test('R161: compara 24 escenarios y nunca modifica umbrales ni reglas persistida
 test('R161: los escenarios completos reservan preguntas para combates y expediciones reales',()=>{
  const before=[...thresholds];
  const rows=compareR161Activities();
- assert.equal(rows.length,12);
+ assert.equal(rows.length,24);
  assert.deepEqual([...new Set(rows.map(x=>x.curveFactor))],[1,.65,.4,.25]);
  assert.deepEqual([...new Set(rows.map(x=>x.questionsPerDay))],[5,10,20]);
+ assert.deepEqual([...new Set(rows.map(x=>x.carePolicy))],['buy','hybrid']);
  for(const row of rows){
   assert.equal(row.sideActivityShare,.2);
   assert.ok(row.sideQuestions>0);
@@ -86,8 +87,8 @@ test('R161: los escenarios completos reservan preguntas para combates y expedici
   assert.ok(row.expeditionsCompleted>0&&row.expeditionQuestionsUsed>0&&row.expeditionCoins>0&&row.expeditionXP>0);
   assert.equal(row.sideQuestions,row.bossQuestions+row.expeditionQuestionsUsed);
   assert.ok(row.sideQuestions<=row.questionsPerDay*row.activeDays);
-  assert.ok(row.daysToLevel100!==null);
-  assert.ok(row.calendarDaysToLevel100>=row.daysToLevel100);
+  if(row.daysToLevel100!==null)assert.ok(row.calendarDaysToLevel100>=row.daysToLevel100);
+  else assert.equal(row.carePolicy,'hybrid');
  }
  assert.deepEqual(thresholds,before);
  const baseline=runScenario({questionsPerDay:10,difficulty:2,curveFactor:.25,carePolicy:'buy',horizon:365});
