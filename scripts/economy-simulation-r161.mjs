@@ -1,4 +1,4 @@
-import {thresholds,gates,gateCount,rewardFor,collectionRewards,careRules,prices,xpNeedMinimum,allowed} from '../js/evolution.js';
+import {thresholds,gates,gateCount,rewardFor,collectionRewards,careRules,prices,rarityLevels,xpNeedMinimum,allowed} from '../js/evolution.js';
 import {items,games,worlds,families,missions,subjects} from '../js/catalog.js';
 import {species} from '../js/species.js';
 import {content} from '../js/content.js';
@@ -23,6 +23,8 @@ function minPurchase(need,points){
 }
 const careCostForDailyNeeds=()=>['food','water'].reduce((sum,need)=>sum+minPurchase(need,need==='food'?20:25).cost,0);
 const allMissionCoins=allMissions.reduce((n,m)=>n+m.coins,0);
+const speciesCostUnlocked=level=>Math.max(0,species.filter(sp=>sp.level<=level&&rarityLevels[families.find(f=>f.id===sp.family)?.rarity||'Común']<=level).reduce((n,sp)=>n+(prices[families.find(f=>f.id===sp.family)?.rarity||'Común']||0),0)-prices.Común);
+const speciesUnlocked=level=>species.filter(sp=>sp.level<=level&&rarityLevels[families.find(f=>f.id===sp.family)?.rarity||'Común']<=level).length;
 const masteredMissionCoins=allMissions.filter(m=>m.kind==='mastered').reduce((n,m)=>n+m.coins,0);
 const conceptGroupCache=new Map();
 function conceptGroups(level){if(conceptGroupCache.has(level))return conceptGroupCache.get(level);const groups=new Map();for(const q of content)if(allowed(q,level)){const key=q.course+'|'+q.subject;let set=groups.get(key);if(!set)groups.set(key,set=new Map());set.set(conceptKey(q),q);}const result=[...groups].map(([key,questions])=>({key,questions:[...questions.keys()]}));conceptGroupCache.set(level,result);return result;}
@@ -69,7 +71,8 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
  const addXP=amount=>{if(food<xpNeedMinimum(level())||water<xpNeedMinimum(level())||joy<xpNeedMinimum(level())||health<=0)return 0;const before=xp;xp=Math.min(xpLimit(),xp+amount);return xp-before;};
  const snapshotsAt=day=>{
   const l=level(),gross=coins,careSpend=careCoins;
-  snapshots[day]={calendarDays:day,activeDays,level:l,xp:Math.round(xp),coinsGross:Math.round(gross),questionCoins,gameCoins,missionCoins,collectionCoins,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),netAfterCarePurchases:Math.round(gross-careSpend),needs:{food,water,joy,health},gateDays};
+  const eggsUnlocked=speciesUnlocked(l),eggCost=speciesCostUnlocked(l);
+  snapshots[day]={calendarDays:day,activeDays,level:l,xp:Math.round(xp),coinsGross:Math.round(gross),questionCoins,gameCoins,missionCoins,collectionCoins,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),netAfterCarePurchases:Math.round(gross-careSpend),eggsUnlocked,incubationQuestionsRequired:eggsUnlocked*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:eggCost,netAfterCareAndEggs:Math.round(gross-careSpend-eggCost),needs:{food,water,joy,health},gateDays};
  };
  while(calendarDays<horizon){
   const day=calendarDays;calendarDays++;
@@ -132,7 +135,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   if(HORIZONS.includes(calendarDays))snapshotsAt(calendarDays);
  }
  const careSpend=careCoins;
- return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
+ return {questionsPerDay,difficulty,uniqueConceptRate,curveFactor,carePolicy,activeDays,calendarDays,level:level(),xp:Math.round(xp),gateAnswers,gateDays,careQuestions,careItemsEarned,careItemsBought,carePurchaseCost:Math.round(careSpend),eggsUnlocked:speciesUnlocked(level()),incubationQuestionsRequired:speciesUnlocked(level())*INCUBATION_TARGET,eggPurchaseCostAllUnlocked:speciesCostUnlocked(level()),netAfterCareAndEggs:Math.round(coins-careSpend-speciesCostUnlocked(level())),coins:{questions:questionCoins,minigames:gameCoins,missions:missionCoins,collection:collectionCoins,gross:Math.round(coins),netAfterCarePurchases:Math.round(coins-careSpend)},milestones,horizonSnapshot:snapshots};
 }
 export function compareR161(){
  const rows=[];
