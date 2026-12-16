@@ -48,7 +48,7 @@ test('R163: libro de monedas real concilia aprendizaje, misión, compra y cuidad
   assert.equal(beforeBuy-s.coins,applePrice);
   assert.equal(s.inventory.apple,1);
   assert.equal(E.useItem(s,p,'apple'),true);
-  assert.equal(p.needs.food,70);
+  assert.equal(p.needs.food,40+items.find(item=>item.id==='apple').value);
   assert.equal(s.inventory.apple,0);
   assert.equal(s.stats.cares,1);
   assert.equal(E.useItem(s,p,'apple'),false);
@@ -134,7 +134,7 @@ test('R163: los cuidados ganados consumen el reto, aplican la necesidad y no imp
   const before={coins:s.coins,food:p.needs.food};
   const result=E.answerCare(s,p,q,q.answer,'apple');
   assert.ok(result?.correct&&result.earned);
-  assert.equal(p.needs.food,80);
+  assert.equal(p.needs.food,50+items.find(item=>item.id==='apple').value);
   assert.equal(s.inventory.apple||0,0);
   assert.equal(s.stats.cares,1);
   assert.equal(s.coins,before.coins);
