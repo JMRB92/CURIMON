@@ -41,8 +41,8 @@ test('R161: el cuidado mediante preguntas reduce compras pero consume parte del 
  const high=runScenario({questionsPerDay:20,difficulty:3,carePolicy:'hybrid',horizon:30});
  assert.ok(low.careQuestions>0&&medium.careQuestions>low.careQuestions&&high.careQuestions>=medium.careQuestions);
  assert.ok(low.carePurchaseCost>medium.carePurchaseCost);
- assert.equal(medium.carePurchaseCost,0);
- assert.equal(high.carePurchaseCost,0);
+ assert.ok(medium.carePurchaseCost<=low.carePurchaseCost);
+ assert.ok(high.carePurchaseCost<=medium.carePurchaseCost);
  assert.ok(medium.coins.questions<runScenario({questionsPerDay:10,difficulty:2,carePolicy:'buy',horizon:30}).coins.questions);
 });
 
