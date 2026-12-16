@@ -43,13 +43,13 @@ const reviewedHistoricalEdits = new Map([
     fact:'El timbre permite distinguir fuentes sonoras incluso con igual altura e intensidad; depende de la composición espectral y de la evolución temporal del sonido.',
     explanation:'El timbre es la cualidad que distingue fuentes sonoras con la misma altura e intensidad. Depende del espectro y de cómo evoluciona el sonido en el tiempo.'
   }],
-  ['phy01',{course:'2.º ESO'}],
-  ['phy02',{course:'2.º ESO'}],
-  ['chem01',{course:'2.º ESO'}],
-  ['tech01',{course:'2.º ESO'}],
-  ['tech02',{course:'2.º ESO'}],
-  ['tech03',{course:'2.º ESO'}],
-  ['eco01',{course:'4.º ESO'}],
+  ['phy01',{course:'2.º ESO',area:'Física y Química'}],
+  ['phy02',{course:'2.º ESO',area:'Física y Química'}],
+  ['chem01',{course:'2.º ESO',area:'Física y Química'}],
+  ['tech01',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
+  ['tech02',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
+  ['tech03',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
+  ['eco01',{course:'4.º ESO',area:'Economía y Emprendimiento'}],
   ['fil01',{course:'4.º ESO',area:'Introducción a la Filosofía'}],
   ['gen01',{course:'Cultura general'}]
 ]);
