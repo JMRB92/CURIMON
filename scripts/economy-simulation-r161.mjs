@@ -34,7 +34,9 @@ const optionalAudit=()=>{
   totalGames:games.length,worlds:worlds.length,bosses:bosses.length,expeditions:expeditions.length,
   expeditionQuestions:expeditions.reduce((n,e)=>n+e.target,0),expeditionCoins:expeditions.reduce((n,e)=>n+e.coins,0),
   expeditionXP:expeditions.reduce((n,e)=>n+e.xp,0),bossCoins:bosses.reduce((n,b)=>n+b.coins,0),
-  bossXP:bosses.reduce((n,b)=>n+b.xp,0),missionCount:allMissions.length,missionRewardCeiling:allMissionCoins
+  bossXP:bosses.reduce((n,b)=>n+b.xp,0),bossAttackQuestionsMin:bosses.reduce((n,b)=>n+Math.ceil(b.hp/2),0),
+  incubationQuestionsAllSpecies:species.length*INCUBATION_TARGET,missionCount:allMissions.length,missionRewardCeiling:allMissionCoins,
+  gateRequirements:gates.map(l=>({level:l,answers:gateCount(l),minimumConcepts:gateTopicMinimum(l),minimumSubjects:requiredSubjects(l)}))
  };
 };
 function missionRewards(counters,claimed){
@@ -77,7 +79,6 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
    const l=gates[gateIndex],need=gateCount(l)-gateProgress,take=Math.min(budget,need);
    budget-=take;gateProgress+=take;gateAnswers+=take;gateDays++;correct+=take;
    if(gateProgress>=gateCount(l)){
-    const topics=gateTopicMinimum(l),subjectsNeeded=requiredSubjects(l);
     gateIndex++;gateProgress=0;
    }
   }
@@ -89,7 +90,7 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
    for(let i=0;i<take;i++){
     const target=food<100?'food':'water';
     if(target==='food')food=Math.min(100,food+careValue);else water=Math.min(100,water+careValue);
-    budget--;earnedCareToday++;careQuestions++;careItemsEarned++;cares++;correct++;
+    budget--;earnedCareToday++;careQuestions++;careItemsEarned++;cares++;correct++;discoveries++;concepts++;
     addXP(reward.xp);
    }
   }
@@ -109,15 +110,16 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
    questionCoins+=reward.coins;coins+=reward.coins;
   }
   // Mission and account-collection claims are one-time, exactly as claimAll().
+  const highest=level();
+  // Visit every newly unlocked world while energy allows, as the real visit() action does.
+  let energy=100;
+  for(const w of worlds)if(w.level<=highest&&!visitedWorlds.has(w.id)&&energy>=10){visitedWorlds.add(w.id);energy-=10;worldVisits++;}
   const counters={discoveries,cares,games:gamesPlayed,hatched:0,worldVisits,correct,concepts,bossWins:0,expeditions:0,raidWins:0,trials:0,challengeConcepts:uniqueConcepts,captures:0};
   const mr=missionRewards(counters,claimed);missionCoins+=mr.coins;coins+=mr.coins;
-  const highest=level();
   for(const milestone of collectionRewards)if(highest>=milestone.level&&!collectionClaimed.has(milestone.level)){
    collectionClaimed.add(milestone.level);collectionCoins+=milestone.coins;coins+=milestone.coins;
   }
-  // Visiting unlocked worlds is an optional action, limited by the actual 100 energy/day.
-  let energy=100;
-  for(const w of worlds)if(w.level<=highest&&!visitedWorlds.has(w.id)&&energy>=10){visitedWorlds.add(w.id);energy-=10;worldVisits++;}
+  // Optional battles and expeditions are reported separately: their question budget is additional to the daily learning quota.
   // Record level milestones after gates have been completed.
   for(const t of Object.keys(milestones).map(Number))if(milestones[t]===null&&highest>=t)milestones[t]={activeDays,calendarDays};
   if(HORIZONS.includes(calendarDays))snapshotsAt(calendarDays);
