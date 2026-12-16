@@ -9,6 +9,7 @@ import {fourthEsoFrK} from '../js/final-eso4-fr-k.js';
 import {fourthEsoMathB} from '../js/final-eso4-mathb-b.js';
 import {fresh, answerCare, miniReward, claimAll, buy, answerCorrect, validQuestion} from '../js/engine.js';
 import {content} from '../js/content.js';
+import {incubationQuestions} from '../js/incubation.js';
 import {thresholds} from '../js/evolution.js';
 import {subjects,affinityMap} from '../js/catalog.js';
 import {routes} from '../js/evolution.js';
@@ -167,7 +168,9 @@ test('Compras de cuidados repetibles y artículos de decoración no duplicables'
 
 
 test('Banco completo: estructura válida, respuesta aceptada y opciones no duplicadas', () => {
-  assert.equal(content.filter(q => !q.retiredForProgression).length, 35997);
+  assert.equal(content.filter(q => !q.retiredForProgression).length, 35897);
+  assert.equal(incubationQuestions.length, 100);
+  assert.equal(content.filter(q => !q.retiredForProgression).length + incubationQuestions.length, 35997);
   const ids = new Set();
   for (const q of content) {
     assert.ok(!ids.has(q.id), 'ID duplicado: ' + q.id);
