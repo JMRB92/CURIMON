@@ -49,7 +49,7 @@ const reviewedHistoricalEdits = new Map([
   ['tech01',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
   ['tech02',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
   ['tech03',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
-  ['eco01',{course:'4.º ESO',area:'Economía y Emprendimiento'}],
+  ['eco01',{course:'4.º ESO',area:'Economía'}],
   ['fil01',{course:'4.º ESO',area:'Introducción a la Filosofía'}],
   ['gen01',{course:'Cultura general'}]
 ]);
