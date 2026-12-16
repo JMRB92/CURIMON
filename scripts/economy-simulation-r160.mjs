@@ -74,7 +74,7 @@ function simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,
   for(let day=0;day<horizon;day++){
     if(!activeOn(day,restMode))continue;
     activeDays++;
-    if(gateIndex<gates.length&&rawLevel(xp)>gates[gateIndex]){
+    if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
       gateProgress+=Math.min(questionsPerDay,gateCount(gates[gateIndex])-gateProgress);
       if(gateProgress>=gateCount(gates[gateIndex])){gateIndex++;gateProgress=0;}
     }else{
