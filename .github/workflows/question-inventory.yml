@@ -43,3 +43,5 @@ jobs:
         run: node scripts/quality-triage.mjs
       - name: Pedagogical individual audit R161
         run: node scripts/pedagogy-audit-r161.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Full-game economy scenarios R161
+        run: node scripts/economy-simulation-r161.mjs | tee -a "$GITHUB_STEP_SUMMARY"
