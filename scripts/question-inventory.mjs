@@ -51,7 +51,9 @@ const reviewedHistoricalEdits = new Map([
   ['tech03',{course:'2.º ESO',area:'Tecnología y Digitalización'}],
   ['eco01',{course:'4.º ESO',area:'Economía'}],
   ['fil01',{course:'4.º ESO',area:'Introducción a la Filosofía'}],
-  ['gen01',{course:'Cultura general',curricularReference:[],stage:'Complementario'}]
+  ['gen01',{course:'Cultura general',curricularReference:[],stage:'Complementario'}],
+  ['sixth-162',{prompt:'Un depósito contiene 700 L. Se usan 3/5 de su contenido. ¿Cuántos litros quedan?',answer:280,explanation:'Quedan 2/5: 700 ÷ 5 × 2 = 280'}],
+  ['sixth-202',{prompt:'Un depósito contiene 480 L. Se usan 3/5 de su contenido. ¿Cuántos litros quedan?',answer:192,explanation:'Quedan 2/5: 480 ÷ 5 × 2 = 192'}]
 ]);
 const key = (course, area) => course + '|' + area;
 const newQuestions = content.filter(question => !historical.has(question.id));
