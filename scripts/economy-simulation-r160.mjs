@@ -34,16 +34,16 @@ export function simulateR160({questionsPerDay,difficulty,uniqueConceptRate=.5,re
   const milestones=Object.fromEntries(targets.map(t=>[t,null]));
   let xp=0,activeDays=0,calendarDays=0,gateProgress=0,gateIndex=0,uniqueConcepts=0,coins=0,questionCoins=0,gameCoins=0;
   let gateDays=0,guard=0;
-  while(rawLevel(xp,curveFactor)<100&&calendarDays<10000&&guard++<10000){
+  while((xp<xpThresholds[100]||gateIndex<gates.length)&&calendarDays<10000&&guard++<10000){
     const active=activeOn(calendarDays,restMode);calendarDays++;
     if(!active)continue;
     activeDays++;
-    if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
+    if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex])
       const needed=gateCount(gates[gateIndex])-gateProgress;
       const answered=Math.min(questionsPerDay,needed);
       gateProgress+=answered;gateDays++;
       if(gateProgress>=gateCount(gates[gateIndex])){gateIndex++;gateProgress=0;}
-      for(const t of targets)if(milestones[t]===null&&rawLevel(xp,curveFactor)>=t)milestones[t]={activeDays,calendarDays};
+      for(const t of targets)if(milestones[t]===null&&rawLevel(xp,curveFactor)>=t&&(t!==100||gateIndex>=gates.length))milestones[t]={activeDays,calendarDays};
       continue;
     }
     const level=rawLevel(xp,curveFactor);
@@ -72,22 +72,24 @@ function simulateHorizon({questionsPerDay,difficulty,uniqueConceptRate,restMode,
   const reward=rewardFor({difficulty}),snapshots={};
   let xp=0,activeDays=0,coins=0,gateIndex=0,gateProgress=0,unique=0;
   for(let day=0;day<horizon;day++){
-    if(!activeOn(day,restMode))continue;
-    activeDays++;
-    if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
-      gateProgress+=Math.min(questionsPerDay,gateCount(gates[gateIndex])-gateProgress);
-      if(gateProgress>=gateCount(gates[gateIndex])){gateIndex++;gateProgress=0;}
-    }else{
-      const count=Math.round(questionsPerDay*uniqueConceptRate);
-      const fresh=Math.min(count,Math.max(0,Math.round(questionsPerDay*uniqueConceptRate*activeDays)-unique));
-      unique+=fresh;
-      const next=gates[gateIndex],limit=next===undefined?Math.round(thresholds[100]*curveFactor):Math.round(thresholds[next+1]*curveFactor);
-      xp=Math.min(limit,xp+questionsPerDay*reward.xp+fresh*bonusAt(rawLevel(xp,curveFactor)));
-      coins+=questionsPerDay*reward.coins+9;
+    if(activeOn(day,restMode)){
+      activeDays++;
+      if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
+        gateProgress+=Math.min(questionsPerDay,gateCount(gates[gateIndex])-gateProgress);
+        if(gateProgress>=gateCount(gates[gateIndex])){gateIndex++;gateProgress=0;}
+      }else{
+        const count=Math.round(questionsPerDay*uniqueConceptRate);
+        const fresh=Math.min(count,Math.max(0,Math.round(questionsPerDay*uniqueConceptRate*activeDays)-unique));
+        unique+=fresh;
+        const next=gates[gateIndex],limit=next===undefined?Math.round(thresholds[100]*curveFactor):Math.round(thresholds[next+1]*curveFactor);
+        xp=Math.min(limit,xp+questionsPerDay*reward.xp+fresh*bonusAt(rawLevel(xp,curveFactor)));
+        coins+=questionsPerDay*reward.coins+9;
+      }
     }
     if([30,90,180,365].includes(day+1)){
       const gross=coins,care=activeDays*staticAudit.dailyCareCost;
-      snapshots[day+1]={activeDays,level:rawLevel(xp,curveFactor),xp,coinsGross:gross,careCost:round2(care),netBeforeEggsAndDecor:round2(gross-care)};
+      const visibleLevel=gateIndex<gates.length?Math.min(rawLevel(xp,curveFactor),gates[gateIndex]):rawLevel(xp,curveFactor);
+      snapshots[day+1]={activeDays,level:visibleLevel,xp,coinsGross:gross,careCost:round2(care),netBeforeEggsAndDecor:round2(gross-care)};
     }
   }
   return snapshots;
