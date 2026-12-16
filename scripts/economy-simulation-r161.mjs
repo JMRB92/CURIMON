@@ -113,7 +113,9 @@ function runScenario({questionsPerDay,difficulty,uniqueConceptRate=.5,curveFacto
   }
   // Side activities consume a configurable share of the same daily question quota.
   // Boss encounters and expedition steps persist as progress in this deterministic model.
-  let sideLeft=Math.min(budget,Math.floor(questionsPerDay*sideActivityShare));
+  const sideInterval=sideActivityShare>0?Math.max(1,Math.round(1/sideActivityShare)):Infinity;
+  const sideDay=sideActivityShare>0&&activeDays%sideInterval===0;
+  let sideLeft=sideDay?budget:0;
   while(sideLeft>0){
    const l=level();
    const boss=bosses.find(b=>!claimedBosses.has(b.id)&&b.level<=l);
