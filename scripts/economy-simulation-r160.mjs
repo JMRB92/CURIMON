@@ -38,7 +38,7 @@ export function simulateR160({questionsPerDay,difficulty,uniqueConceptRate=.5,re
     const active=activeOn(calendarDays,restMode);calendarDays++;
     if(!active)continue;
     activeDays++;
-    if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex])
+    if(gateIndex<gates.length&&rawLevel(xp,curveFactor)>gates[gateIndex]){
       const needed=gateCount(gates[gateIndex])-gateProgress;
       const answered=Math.min(questionsPerDay,needed);
       gateProgress+=answered;gateDays++;
@@ -58,7 +58,7 @@ export function simulateR160({questionsPerDay,difficulty,uniqueConceptRate=.5,re
     questionCoins+=questionsPerDay*reward.coins;
     gameCoins+=9;
     coins+=questionsPerDay*reward.coins+9;
-    for(const t of targets)if(milestones[t]===null&&rawLevel(xp)>=t)milestones[t]={activeDays,calendarDays};
+    for(const t of targets)if(milestones[t]===null&&rawLevel(xp,curveFactor)>=t&&(t!==100||gateIndex>=gates.length))milestones[t]={activeDays,calendarDays};
   }
   const staticAudit=economyStaticAudit();
   const careCost=activeDays*staticAudit.dailyCareCost;
