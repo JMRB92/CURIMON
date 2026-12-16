@@ -4,6 +4,12 @@ import {schoolContent} from '../js/school-content.js';
 import {expanded} from '../js/expanded-content.js';
 import {data16} from '../js/data16.js';
 import {simulateProgression, collectionEconomy} from '../scripts/economy-simulation.mjs';
+import {thirdEsoFrG} from '../js/final-eso3-fr-g.js';
+import {fourthEsoFrK} from '../js/final-eso4-fr-k.js';
+import {fourthEsoMathB} from '../js/final-eso4-mathb-b.js';
+import {fresh, answerCare, miniReward, claimAll, buy} from '../js/engine.js';
+import {content} from '../js/content.js';
+import {thresholds} from '../js/evolution.js';
 
 test('Infantil: enunciados visuales con artículo correcto y respuestas/IDs intactos', () => {
   const expected = [
@@ -74,4 +80,80 @@ test('La simulación de progresión es reproducible y refleja el coste de los hi
   assert.ok(simulateProgression(10, 2, 0.5).milestones[5].activeDays >
     simulateProgression(10, 2, 1).milestones[5].activeDays);
   assert.ok(typical.milestones[5].activeDays > 0);
+});
+
+
+test('Segunda Lengua Extranjera: francés correctamente identificado en 3.º y 4.º ESO', () => {
+  for (const [course, bank] of [['3.º ESO', thirdEsoFrG], ['4.º ESO', fourthEsoFrK]]) {
+    assert.equal(bank.length, 240);
+    for (const q of bank) {
+      assert.equal(q.course, course, q.id);
+      assert.equal(q.subject, 'Francés', q.id);
+      assert.equal(q.area, 'Segunda Lengua Extranjera', q.id);
+      assert.ok(q.prompt && q.fact && q.explanation && q.source, q.id);
+      assert.equal(new Set(q.options).size, q.options.length, q.id);
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.id);
+    }
+  }
+  const short = thirdEsoFrG.find(q => q.id === 'intensive-eso3-fr-g-108');
+  assert.equal(short.prompt, 'Cette robe est ___.');
+  assert.equal(short.options[short.answer], 'verte');
+});
+
+test('Matemáticas B: 186 preguntas con respuestas tipadas y ocho bloques temáticos', () => {
+  assert.equal(fourthEsoMathB.length, 186);
+  assert.equal(new Set(fourthEsoMathB.map(q => q.id)).size, 186);
+  assert.equal(new Set(fourthEsoMathB.map(q => q.topic)).size, 8);
+  for (const q of fourthEsoMathB) {
+    assert.equal(q.course, '4.º ESO', q.id);
+    assert.equal(q.area, 'Matemáticas B', q.id);
+    assert.ok(q.prompt && q.fact && q.explanation && q.source, q.id);
+    if (q.type === 'choice') {
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.id);
+      assert.equal(new Set(q.options).size, q.options.length, q.id);
+    } else {
+      assert.equal(q.type, 'number', q.id);
+      assert.ok(Number.isFinite(q.answer), q.id);
+    }
+  }
+});
+
+test('Cuidados: cinco preguntas distintas entregan una sola recompensa y bloquean repetición diaria', () => {
+  const s = fresh();
+  const p = {id:'care-test',egg:false,reserve:false,hibernating:false,xp:thresholds[17],evolutions:[],needs:{health:100,food:40,water:100,joy:100,energy:100},knowledge:{},careProgress:{}};
+  s.pets=[p]; s.active=p.id;
+  const bank = content.filter(q => q.course === '1.º ESO' && q.type === 'choice').slice(0,5);
+  assert.equal(bank.length,5);
+  for (const q of bank) assert.ok(answerCare(s,p,q,q.answer,'apple'));
+  assert.equal(s.inventory.apple,1);
+  assert.equal(s.stats.cares,1);
+  assert.equal(p.needs.food,70);
+  assert.equal(answerCare(s,p,bank[0],bank[0].answer,'apple'),null);
+});
+
+test('Minijuegos y misiones: máximo tres recompensas diarias y reclamación idempotente', () => {
+  const s = fresh();
+  const p = {id:'game-test',egg:false,reserve:false,hibernating:false,xp:thresholds[17],evolutions:[],needs:{health:100,food:100,water:100,joy:50,energy:100},knowledge:{}};
+  s.pets=[p]; s.active=p.id;
+  assert.equal(miniReward(s,p,'calc','Matemáticas'),true);
+  assert.equal(miniReward(s,p,'circuit','Tecnología'),true);
+  assert.equal(miniReward(s,p,'chemical','Química'),true);
+  assert.equal(miniReward(s,p,'geo','Geografía'),false);
+  assert.equal(s.stats.games,3);
+  assert.equal(s.coins,9);
+  const claimed = claimAll(s);
+  assert.ok(claimed.some(x => x.id === 'game'));
+  assert.ok(claimed.some(x => x.id === 'collection-level-10'));
+  const coins = s.coins;
+  assert.deepEqual(claimAll(s),[]);
+  assert.equal(s.coins,coins);
+});
+
+test('Compras de cuidados repetibles y artículos de decoración no duplicables', () => {
+  const s=fresh(); s.coins=100;
+  assert.equal(buy(s,'apple'),true);
+  assert.equal(buy(s,'apple'),true);
+  assert.equal(s.inventory.apple,2);
+  assert.equal(buy(s,'hat'),true);
+  assert.equal(buy(s,'hat'),false);
 });
