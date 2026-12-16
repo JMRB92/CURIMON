@@ -1,6 +1,8 @@
 import {thresholds,gates,gateCount,rewardFor,collectionRewards,prices} from '../js/evolution.js';
 import {families,items,missions} from '../js/catalog.js';
 import {species} from '../js/species.js';
+import {content} from '../js/content.js';
+import {createGoals} from '../js/goals.js';
 
 const targets=[10,20,40,60,80,100];
 const rawLevel=(xp,factor=1)=>{let level=1;while(level<100&&xp>=Math.round(thresholds[level+1]*factor))level++;return level;};
@@ -17,11 +19,13 @@ export function economyStaticAudit(){
   const speciesCost=species.reduce((sum,s)=>sum+prices[familyById.get(s.family)?.rarity||'Común'],0)-prices.Común;
   const careDaily=20*careUnitCost('food')+25*careUnitCost('water')+15*careUnitCost('joy');
   const milestoneCoins=collectionRewards.reduce((sum,x)=>sum+x.coins,0);
+  const allMissions=[...missions,...createGoals(content)];
   return {
     species:species.length,speciesCost,collectionMilestones:milestoneCoins,
     collectionSurplus:milestoneCoins-speciesCost,
     dailyCareCost:round2(careDaily),
-    missionRewardCeiling:missions.reduce((sum,m)=>sum+m.coins,0),
+    missionCount:allMissions.length,
+    missionRewardCeiling:allMissions.reduce((sum,m)=>sum+m.coins,0),
     careItems:Object.fromEntries(['food','water','joy'].map(n=>[n,round2(careUnitCost(n))]))
   };
 }
