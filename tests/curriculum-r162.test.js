@@ -12,7 +12,7 @@ test('R162: las 120 preguntas complementarias de 4.º ESO tienen adscripción A/
   assert.equal(a.length,60);
   assert.equal(b.length,60);
   assert.ok(a.every(q=>q.area==='Matemáticas A'));
-  assert.ok(b.every(q=>q.area==='Matemáticas B'));
+  assert.ok(b.every(q=>q.area==='Matemáticas B'));\n  assert.ok(a.every(q=>q.curriculumScope==='A'&&q.curriculumBasis.includes('A.5.4.1')));\n  assert.ok(b.every(q=>q.curriculumScope==='A/B'&&q.curriculumBasis.includes('Matemáticas A y B')));
   assert.equal(new Set(rows.map(q=>q.id)).size,120);
   assert.ok(catalog.some(q=>q.course==='4.º ESO'&&q.name==='Matemáticas A'));
   assert.ok(catalog.some(q=>q.course==='4.º ESO'&&q.name==='Matemáticas B'));
@@ -27,7 +27,7 @@ test('R162: las 120 preguntas complementarias de 4.º ESO tienen adscripción A/
     assert.equal(prop.area,'Matemáticas A');
     assert.equal(equation.prompt,'Resuelve '+y+'(x + '+z+') = '+y*(x+z)+'.');
     assert.equal(equation.answer,x);
-    assert.equal(equation.area,'Matemáticas B');
+    assert.equal(equation.area,'Matemáticas B');\n    assert.equal(equation.curriculumScope,'A/B');
   }
   assert.equal(result.flags['curriculum-route']||0,0);
 });
