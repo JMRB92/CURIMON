@@ -39,7 +39,7 @@ for(const q of items) checks.set(q.id,audit(q));
 if(checks.size!==items.length) throw new Error('R172: hay preguntas sin verificación individual');
 const byTopic=countBy(items.map(q=>q.topic));
 const byBlock=countBy([...checks.values()].map(x=>x.block));
-const individualReviews=items.map(q=>{
+export const individualReviews=items.map(q=>{
   const a=checks.get(q.id);
   return {id:q.id,topic:q.topic,prompt:q.prompt,answer:q.answer,explanation:q.explanation,fact:q.fact,source:q.source,type:q.type,difficulty:q.difficulty,block:a.block,family:a.family,evidence:a.evidence,decision:a.decision,
     clarity:'Consigna directa; los datos y la magnitud solicitada están expresados con sus unidades.',
