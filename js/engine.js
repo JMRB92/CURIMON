@@ -51,7 +51,7 @@ export function restore(p, correct, total) {
 
 export function redeemPromoCode(s,input,now=Date.now(),codes=PROMOTIONAL_CODES){
   if(!s||typeof input!=='string')return {ok:false,message:'Introduce un código promocional.'};
-  const code=input.trim().toUpperCase().replace(/\\s+/g,'');
+  const code=input.trim().toUpperCase().replace(/\s+/g,'');
   if(!code||code.length>40)return {ok:false,message:'Introduce un código válido.'};
   const promo=Object.prototype.hasOwnProperty.call(codes,code)?codes[code]:null;
   if(!promo)return {ok:false,message:'El código no existe o ya no está disponible.'};
