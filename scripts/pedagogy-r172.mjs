@@ -11,7 +11,11 @@ const countBy=values=>Object.fromEntries([...new Set(values)].sort().map(k=>[k,v
 const checks=new Map();
 const audit=q=>{
   const p=q.prompt;
-  if(q.id==='curr-15'){\n    if(q.type!=='choice'||q.options?.[q.answer]!=='Se cuadruplica'||!q.prompt.includes('duplicas la velocidad')) throw new Error('R172: proporcionalidad de energía cinética incorrecta: '+q.id);\n    return {block:'F · Energía',family:'Energía cinética · proporcionalidad cuadrática',evidence:'Ec ∝ v²; al duplicar v, Ec′/Ec = 2² = 4. La opción correcta es «Se cuadruplica».',decision:'Respuesta conceptual comprobada desde Ec=½mv².'};\n  }\n  if(q.type!=='number'||q.options?.length) throw new Error('R172: tipo de pregunta no cubierto por la auditoría matemática: '+q.id);
+  if(q.id==='curr-15'){
+    if(q.type!=='choice'||q.options?.[q.answer]!=='Se cuadruplica'||!q.prompt.includes('duplicas la velocidad')) throw new Error('R172: proporcionalidad de energía cinética incorrecta: '+q.id);
+    return {block:'F · Energía',family:'Energía cinética · proporcionalidad cuadrática',evidence:'Ec ∝ v²; al duplicar v, Ec′/Ec = 2² = 4. La opción correcta es «Se cuadruplica».',decision:'Respuesta conceptual comprobada desde Ec=½mv².'};
+  }
+  if(q.type!=='number'||q.options?.length) throw new Error('R172: tipo de pregunta no cubierto por la auditoría matemática: '+q.id);
   if(q.topic==='Cinemática'){
     const m=/Un móvil parte a (\d+(?:[.,]\d+)?) m\/s y acelera (\d+(?:[.,]\d+)?) m\/s² durante (\d+(?:[.,]\d+)?) s\. Calcula v final \(m\/s\)\./.exec(p);
     if(!m) throw new Error('R172: enunciado de cinemática no reconocido: '+q.id);
