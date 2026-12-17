@@ -59,7 +59,7 @@ test('R169 demuestra la concentración real del generador de Matemáticas de Pri
   }
 });
 
-test('R169 confirma los cuatro grupos genéricos de Primaria sin tema declarado, sin alterar sus preguntas',()=>{
+test('R169 confirma los 58 registros de incubación transversal sin exigir tema curricular',()=>{
   const subjects=['Matemáticas','Lengua','Inglés','Biología'];
   const expected={Matemáticas:20,Lengua:14,Inglés:12,Biología:12};
   for(const subject of subjects){
