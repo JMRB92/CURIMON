@@ -119,7 +119,8 @@ export const individualReviews=items.map(q=>{
     curricularAssessment:a.block==='D · Cinemática'?'Alineación con movimiento rectilíneo uniformemente acelerado; no cubre por sí sola el enfoque vectorial, movimiento circular ni composición de movimientos.':a.block==='E · Estática y dinámica'?'Alineación con la segunda ley de Newton en una partícula; no acredita cobertura de equilibrio de sólido rígido, composición vectorial, momento o impulso.':'Alineación con energía cinética; no acredita cobertura suficiente de trabajo, potencia, conservación de energía ni termodinámica.'
   };
 });
-const areaItems=content.filter(q=>q.course==='1.º Bachillerato'&&displayArea(q)==='Física y Química'&&!q.retiredForProgression);\nconst summary={total:items.length,byTopic,byBlock,areaTotal:areaItems.length,byAreaSubject:countBy(areaItems.map(q=>q.subject)),verifiedAnswers:checks.size,ids:items.map(q=>q.id)};
+const areaItems=content.filter(q=>q.course==='1.º Bachillerato'&&displayArea(q)==='Física y Química'&&!q.retiredForProgression);
+const summary={total:items.length,byTopic,byBlock,areaTotal:areaItems.length,byAreaSubject:countBy(areaItems.map(q=>q.subject)),verifiedAnswers:checks.size,ids:items.map(q=>q.id)};
 const esc=s=>String(s??'').replaceAll('|','\|').replaceAll('\n',' ').replaceAll('\r',' ');
 const lines=[
 '# R172 — auditoría individual por ID de Física de 1.º Bachillerato','',
