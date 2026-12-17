@@ -144,7 +144,7 @@ Cada fila corresponde a un ID distinto del banco. Los valores de las preguntas s
 ## Resultado y límites
 
 - 120/120 registros identificados: 60 de proporcionalidad y 60 de ecuaciones.
-- 60 adscritos a Matemáticas A y 60 a Matemáticas B.
+- 60 adscritos a Matemáticas A y 60 con saber compartido A/B (ruta operativa B para organizar el banco).
 - IDs conservados: `academy-71` a `academy-1370` según las dos secuencias documentadas; los IDs intermedios pertenecen a otros contenidos y no se modifican.
 - El área operativa original se conserva para navegación (proporcionalidad → Matemáticas A; ecuaciones → Matemáticas B). El módulo externo `js/curriculum-r164.js` registra por ID el alcance curricular y la evidencia normativa: proporcionalidad → `A`; ecuaciones → `A/B` con referencia expresa a D.4.4.2 y D.4.4.3. Ningún objeto de pregunta, respuesta o explicación se modifica.
 - Esta revisión resuelve la alerta de ruta curricular de estos 120 registros. No acredita por sí sola la adecuación curricular completa de los 35.997 registros ni cierra las actuaciones generales 8–18.
