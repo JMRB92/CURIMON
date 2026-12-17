@@ -19,7 +19,8 @@ const criteria=[
 {key:'conservacion',block:'F',name:'Conservación y transformación de energía',strong:/\b(conservacion de la energia mecanica|conservacion de energia|energia mecanica se conserva|balance energetico|sistema conservativo|sistema no conservativo)\b/,partial:/\b(energia potencial|energia cinetica|se transforma.*energia|energia.*se conserva|rozamiento.*energia|disipativ)\b/,gap:'Existen ítems de energía cinética, caída libre y transformación/disipación aprovechables; hay que distinguirlos de un tratamiento completo de balances y sistemas conservativos/no conservativos.'},
 {key:'termodinamica',block:'F',name:'Variables termodinámicas y transferencias de energía',strong:/\b(termodinamica|calor especifico|capacidad calorifica|equilibrio termico|energia interna|primer principio de la termodinamica|transferencia de calor|calorimetria|dilatacion termica)\b/,partial:/\b(temperatura|calor|energia termica|se transforma.*calor)\b/,gap:'La conversión de energía mecánica en térmica por rozamiento no acredita variables termodinámicas, cambios de temperatura ni transferencias de calor con el entorno.'}
 ];
-const evidenceText=q=>norm([q.topic,q.prompt,q.fact].filter(Boolean).join(' · '));
+const selectedAnswer=q=>q.type==='choice'?(q.options?.[q.answer]??String(q.answer)):q.type==='multi'?q.answer.map(i=>q.options[i]).join(' / '):q.type==='match'?q.options.map((x,i)=>x+' → '+q.pairs[q.answer[i]]).join('; '):q.type==='order'?q.answer.map(i=>q.options[i]).join(' → '):String(q.answer??'');
+const evidenceText=q=>norm([q.topic,q.prompt,q.fact,selectedAnswer(q)].filter(Boolean).join(' · '));
 const matched={};
 for(const c of criteria){const direct=[],partial=[];for(const q of physics){const s=evidenceText(q);if(c.strong.test(s))direct.push(q);else if(c.partial.test(s))partial.push(q);}matched[c.key]={direct,partial,all:[...direct,...partial]};}
 const ids=physics.map(q=>q.id);
