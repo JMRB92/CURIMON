@@ -23,7 +23,7 @@ test('R171 identifica la cobertura real, las plantillas repetidas y la ausencia 
   assert.deepEqual(summary.byTopic,{'Cinética':1,'Disoluciones':40,'Enlace':3,'Estequiometría':195,'Gases':80});
   assert.deepEqual(summary.byType,{choice:4,match:1,multi:1,number:313});
   assert.deepEqual(summary.byDeclaredDifficulty,{'3':319});
-  assert.deepEqual(summary.byCurriculum,{'A · Enlace químico y estructura de la materia':3,'B · Reacciones químicas':316});
+  assert.deepEqual(summary.byCurriculum,{'A · Enlace químico y estructura de la materia':3,'B · Reacciones químicas':315,'Contenido complementario: no identificado expresamente en los saberes básicos A–C de 1.º Bachillerato':1});
   assert.deepEqual(summary.byFamily,{
     'Cantidad de sustancia: n=m/M':133,
     'Cinética: orden de reacción':1,
