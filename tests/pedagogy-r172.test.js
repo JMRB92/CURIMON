@@ -10,7 +10,7 @@ test('R172 identifica todos los IDs activos de Física de 1.º Bachillerato sin 
   assert.equal(new Set(summary.ids).size,summary.total);
   assert.equal(summary.verifiedAnswers,summary.total);
   assert.ok(summary.total>0);
-  assert.equal(summary.byTopic.Cinemática,40);\n  assert.equal(summary.byTopic.Movimiento,80);\n  assert.equal(summary.byTopic.Dinámica,120);\n  assert.equal(summary.byTopic.Energía,40);\n  assert.equal(summary.byTopic['Conservación de energía'],80);\n  assert.equal(summary.byTopic['Mecánica clásica'],1);
+  assert.equal(summary.byTopic.Cinemática,40);\n  assert.equal(summary.byTopic.Movimiento,81);\n  assert.equal(summary.byTopic.Dinámica,124);\n  assert.equal(summary.byTopic.Energía,41);\n  assert.equal(summary.byTopic['Conservación de energía'],80);\n  assert.equal(summary.byTopic['Mecánica clásica'],1);
   for(const r of individualReviews){
     const q=selected.find(x=>x.id===r.id);
     assert.ok(q,'ID no localizado: '+r.id);
