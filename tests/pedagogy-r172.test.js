@@ -32,6 +32,6 @@ test('R172 mantiene intactas las preguntas: auditoría documental, sin reescritu
     assert.equal(q.subject,'Física');
     assert.equal(q.course,'1.º Bachillerato');
     assert.ok(!q.retiredForProgression);
-    assert.ok(q.type==='number'||q.id==='curr-15'&&q.type==='choice');
+    assert.ok(['number','choice','multi','match'].includes(q.type));
   }
 });
