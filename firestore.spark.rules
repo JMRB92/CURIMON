@@ -18,9 +18,9 @@ service cloud.firestore {
     match /curimonAccounts/{uid}/promoClaims/{claimId} {
       allow get: if sparkOwner(uid);
       allow list: if false;
-      allow create: if sparkOwner(uid) && claimId == 'CURIMON2_0'
+      allow create: if sparkOwner(uid) && claimId == 'FELIZ2027'
         && request.resource.data.keys().hasOnly(['code','coins','device','claimedAt'])
-        && request.resource.data.code == 'CURIMON2.0'
+        && request.resource.data.code == 'FELIZ2027'
         && request.resource.data.coins == 500
         && request.resource.data.device is string
         && request.resource.data.device.size() > 0 && request.resource.data.device.size() <= 80

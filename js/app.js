@@ -1,4 +1,4 @@
-import {promoFor,normalizePromoCode} from './promos.js';
+import {promoFor,normalizePromoCode} from './promos.js?v=feliz2027';
 import {duelProfile} from './duel-profile.js?v=potencia2';
 import {onlineGame} from './online.js?v=r158';
 import {INCUBATION_TARGET} from './incubation.js';
