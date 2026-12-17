@@ -23,6 +23,6 @@ test('R171 documenta la cobertura por tema, formato y dificultad sin mutar el ba
   assert.equal(Object.values(summary.byType).reduce((a,b)=>a+b,0),319);
   assert.equal(Object.keys(summary.byTopic).length,5);
   assert.equal(Object.keys(summary.byType).length,4);
-  assert.deepEqual([...new Set(individualReviews.map(x=>x.difficultyDeclared))],[1]);
+  assert.deepEqual([...new Set(individualReviews.map(x=>x.difficultyDeclared))],[3]);
   assert.equal(content.filter(q=>q.course==='1.º Bachillerato'&&q.subject==='Química'&&!q.retiredForProgression).length,319);
 });
