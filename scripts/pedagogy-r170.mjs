@@ -46,7 +46,7 @@ const classify = q => {
       arithmetic='Correcta; 2 × (lado + lado) comprobado para los valores del enunciado.';
     } else throw new Error('Tema inesperado '+id+' '+q.topic);
   } else throw new Error('ID no reconocido '+id);
-  return {id,course:q.course,family,topic:q.topic,difficultyDeclared:q.difficulty,clarity,context,difficulty,diversity,curriculum,arithmetic,decision:'Sin defecto aritmético o de claridad demostrado; no modificar pregunta, respuesta ni explicación.'};
+  return {id,course:q.course,prompt:q.prompt,answer:q.answer,explanation:q.explanation,family,topic:q.topic,difficultyDeclared:q.difficulty,clarity,context,difficulty,diversity,curriculum,arithmetic,decision:'Sin defecto aritmético o de claridad demostrado; no modificar pregunta, respuesta ni explicación.'};
 };
 export const individualReviews=activeMath.map(classify);
 export const summary={
