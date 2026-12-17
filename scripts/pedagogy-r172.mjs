@@ -112,7 +112,7 @@ const byTopic=countBy(items.map(q=>q.topic));
 const byBlock=countBy([...checks.values()].map(x=>x.block));
 export const individualReviews=items.map(q=>{
   const a=checks.get(q.id);
-  return {id:q.id,topic:q.topic,prompt:q.prompt,answer:q.answer,explanation:q.explanation,fact:q.fact,source:q.source,type:q.type,difficulty:q.difficulty,block:a.block,family:a.family,evidence:a.evidence,decision:a.decision,
+  return {id:q.id,topic:q.topic,prompt:q.prompt,answer:q.answer,answerDisplay:q.type==='choice'?q.options[q.answer]:q.type==='multi'?q.answer.map(i=>q.options[i]).join(' / '):q.type==='match'?'Correspondencias detalladas en opciones':' '+q.answer,optionsDisplay:q.type==='match'?q.options.map((left,i)=>left+' → '+q.pairs[q.answer[i]]).join('; '):(q.options||[]).join(' / '),explanation:q.explanation,fact:q.fact,source:q.source,type:q.type,difficulty:q.difficulty,block:a.block,family:a.family,evidence:a.evidence,decision:a.decision,
     clarity:'Consigna directa; los datos y la magnitud solicitada están expresados con sus unidades.',
     context:'Contexto físico mínimo; ejercicio numérico descontextualizado o de aplicación directa, sin situación experimental auténtica.',
     difficultyAssessment:'Aplicación directa de una relación física en una etapa. La dificultad declarada se conserva; no se cambia sin rúbrica explícita.',
@@ -132,9 +132,9 @@ const lines=[
 'Contraste con RD 243/2022, anexo II, materia Física y Química de 1.º Bachillerato, bloques D (Cinemática), E (Estática y dinámica) y F (Energía), y Decreto 109/2022 de Extremadura, anexo III. Referencias oficiales: https://www.boe.es/eli/es/rd/2022/04/05/243 y https://doe.juntaex.es/eli/es-ex/d/2022/08/22/109.','',
 'La revisión diferencia la adscripción temática de la cobertura real: un ejercicio directo de MRUA no demuestra cobertura vectorial, circular o compuesta; F=ma no cubre por sí sola estática de sólidos rígidos, momento e impulso; Ec no acredita trabajo, potencia, conservación ni termodinámica.','',
 '## Expediente individual','',
-'| ID | Bloque | Tema | Enunciado | Respuesta | Explicación original | Evidencia de cálculo | Claridad / contexto / dificultad | Valoración curricular | Decisión |',
-'|---|---|---|---|---:|---|---|---|---|---|',
-...individualReviews.map(r=>'| '+[r.id,r.block,r.topic,r.prompt,String(r.answer),r.explanation,r.evidence,r.clarity+' '+r.context+' '+r.difficultyAssessment,r.curricularAssessment,r.decision].map(esc).join(' | ')+' |'),
+'| ID | Bloque | Tema | Enunciado | Opciones / relaciones | Respuesta correcta | Explicación original | Evidencia de cálculo | Claridad / contexto / dificultad | Valoración curricular | Decisión |',
+'|---|---|---|---|---|---|---|---|---|---|---|',
+...individualReviews.map(r=>'| '+[r.id,r.block,r.topic,r.prompt,r.optionsDisplay,r.answerDisplay,r.explanation,r.evidence,r.clarity+' '+r.context+' '+r.difficultyAssessment,r.curricularAssessment,r.decision].map(esc).join(' | ')+' |'),
 '','## Decisión editorial','',
 'Se auditaron individualmente todos los IDs seleccionados. Las respuestas se recalcularon desde los datos de cada enunciado con tolerancia numérica 1e-9. No se modifican preguntas, respuestas ni explicaciones. La repetición de tres plantillas parametrizadas y la cobertura curricular parcial se registran como límites de diversidad y cobertura, no como defectos que autoricen una reescritura.','',
 'Se conserva el banco íntegro: 35.997 registros activos, 120 históricos retirados, 2.258 explicaciones históricas, IDs e historial. Actuación 43 validada; actuación 50 bloqueada. No fusionar, publicar ni desplegar. No tocar main ni producción.'
