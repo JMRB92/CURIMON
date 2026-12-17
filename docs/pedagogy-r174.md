@@ -14,7 +14,7 @@ Base: informe R173 y auditoría individual de los 502 IDs activos de Física de 
 | Física y Química activa en 1.º Bachillerato | 821 |
 | Física activa | 502 |
 | Química activa | 319 |
-| Banco activo total | 35.997 |
+| Inventario total: 35.897 preguntas activas + 100 en incubación | 35.997 |
 | Registros históricos retirados | 120 |
 | Explicaciones históricas | 2.258 |
 
@@ -197,7 +197,7 @@ Se puede alternar D y E para aplicar pronto los vectores a fuerzas y velocidades
 
 ## 7. Conservación y restricciones
 
-Invariantes exigidos: 35.997 activos; 120 históricos retirados; 2.258 explicaciones históricas; 502 Física + 319 Química = 821 en el área; actuación 43 validada; actuación 50 bloqueada.
+Invariantes exigidos: 35.897 preguntas activas en el banco consolidado + 100 preguntas de incubación (35.997 elementos en el inventario conjunto); 120 históricos retirados; 2.258 explicaciones históricas; 502 Física + 319 Química = 821 en el área; actuación 43 validada; actuación 50 bloqueada.
 
 R174 es exclusivamente documental. No añade, edita ni elimina preguntas, respuestas, explicaciones, IDs o registros históricos. Cualquier discrepancia de inventario detiene la actuación; no se corrigen datos en R174.
 

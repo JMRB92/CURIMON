@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {content} from '../js/content.js';
 import {displayArea} from '../js/academy.js';
+import {incubationQuestions} from '../js/incubation.js';
 
 const proposal = await readFile(new URL('../docs/pedagogy-r174.md', import.meta.url), 'utf8');
 
@@ -26,8 +27,10 @@ test('R174 conserva los recuentos del banco y el área auditada', () => {
   const active=content.filter(q=>!q.retiredForProgression);
   const retired=content.filter(q=>q.retiredForProgression);
   const area=active.filter(q=>q.course==='1.º Bachillerato'&&displayArea(q)==='Física y Química');
-  assert.equal(active.length,35997);
+  assert.equal(active.length,35897);
   assert.equal(retired.length,120);
+  assert.equal(incubationQuestions.length,100);
+  assert.equal(active.length+incubationQuestions.length,35997);
   assert.equal(area.length,821);
   assert.equal(area.filter(q=>q.subject==='Física').length,502);
   assert.equal(area.filter(q=>q.subject==='Química').length,319);
