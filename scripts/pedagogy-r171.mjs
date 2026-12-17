@@ -26,7 +26,7 @@ const curricular=q=>{
 };
 const auditAnswer=q=>{
   const p=q.prompt;
-  if(q.type==='number'&&q.topic==='Estequiometría'&&q.id.startsWith('bach12-')){
+  if(q.type==='number'&&q.topic==='Estequiometría'&&/Una muestra tiene/.test(p)){
     const m=/Una muestra tiene (\d+(?:[.,]\d+)?) g y masa molar (\d+(?:[.,]\d+)?) g\/mol/.exec(p);
     if(!m) throw new Error('Enunciado n=m/M no reconocido: '+q.id);
     const mass=Number(m[1].replace(',','.')),molar=Number(m[2].replace(',','.')),expected=mass/molar;
