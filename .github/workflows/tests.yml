@@ -7,6 +7,7 @@ on:
       - pwa-icons-1.9.1
       - welcome-1.9.2
       - main
+      - validation/final-bank-r95
   pull_request:
   workflow_dispatch:
 permissions:
@@ -25,6 +26,8 @@ jobs:
         run: node scripts/pedagogy-r171.mjs
       - name: Generate R172 individual physics review report
         run: node scripts/pedagogy-r172.mjs
+      - name: Generate R173 D-E-F curricular gap audit
+        run: node scripts/pedagogy-r173.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: pedagogy-r171-report
@@ -34,6 +37,11 @@ jobs:
         with:
           name: pedagogy-r172-report
           path: docs/pedagogy-r172.md
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pedagogy-r173-report
+          path: docs/pedagogy-r173.md
           if-no-files-found: error
       - run: find js -name '*.js' -print0 | xargs -0 -n 1 node --check
       - run: node --check sw.js
