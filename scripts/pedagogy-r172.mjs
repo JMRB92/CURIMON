@@ -17,21 +17,21 @@ const audit=q=>{
   }
   if(q.type!=='number'||q.options?.length) throw new Error('R172: tipo de pregunta no cubierto por la auditoría matemática: '+q.id);
   if(q.id.startsWith('exp12-')&&q.topic==='Movimiento'){
-    const m=/Un tren viaja a (\\d+(?:[.,]\\d+)?) m\\/s durante (\\d+(?:[.,]\\d+)?) s\\. Calcula la distancia en m\\./.exec(p);
+    const m=/Un tren viaja a (\d+(?:[.,]\d+)?) m\/s durante (\d+(?:[.,]\d+)?) s\. Calcula la distancia en m\./.exec(p);
     if(!m) throw new Error('R172: enunciado MRU no reconocido: '+q.id);
     const [speed,time]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=speed*time;
     if(!close(q.answer,expected)) throw new Error('R172: distancia MRU incorrecta '+q.id);
     return {block:'D · Cinemática',family:'MRU · d=vt',evidence:'d = v·t = '+speed+' × '+time+' = '+expected+' m',decision:'Respuesta numérica comprobada individualmente.'};
   }
   if(q.id.startsWith('depth14-')&&q.topic==='Dinámica'){
-    const m=/Un carrito de (\\d+(?:[.,]\\d+)?) kg recibe (\\d+(?:[.,]\\d+)?) N y un rozamiento de (\\d+(?:[.,]\\d+)?) N\\. Parte del reposo\\. Calcula su velocidad en m\\/s tras 3 s\\./.exec(p);
+    const m=/Un carrito de (\d+(?:[.,]\d+)?) kg recibe (\d+(?:[.,]\d+)?) N y un rozamiento de (\d+(?:[.,]\d+)?) N\. Parte del reposo\. Calcula su velocidad en m\/s tras 3 s\./.exec(p);
     if(!m) throw new Error('R172: enunciado de dinámica con rozamiento no reconocido: '+q.id);
     const [mass,drive,friction]=m.slice(1).map(x=>Number(x.replace(',','.'))),net=drive-friction,acc=net/mass,expected=acc*3;
     if(!close(q.answer,expected)) throw new Error('R172: dinámica con rozamiento incorrecta '+q.id);
     return {block:'E · Estática y dinámica',family:'Fuerza neta, F=ma y v=at',evidence:'Fnet = '+drive+' − '+friction+' = '+net+' N; a = '+net+'/'+mass+' = '+acc+' m/s²; v = 0 + '+acc+'×3 = '+expected+' m/s',decision:'Respuesta numérica comprobada individualmente.'};
   }
   if(q.id.startsWith('depth14-')&&q.topic==='Conservación de energía'){
-    const m=/Un objeto de (\\d+(?:[.,]\\d+)?) kg cae desde el reposo (\\d+(?:[.,]\\d+)?) m\\. Usa g=10 m\\/s²\\. ¿Qué energía cinética gana en J\\?/.exec(p);
+    const m=/Un objeto de (\d+(?:[.,]\d+)?) kg cae desde el reposo (\d+(?:[.,]\d+)?) m\. Usa g=10 m\/s²\. ¿Qué energía cinética gana en J\?/.exec(p);
     if(!m) throw new Error('R172: enunciado de caída libre no reconocido: '+q.id);
     const [mass,height]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=mass*10*height;
     if(!close(q.answer,expected)) throw new Error('R172: balance de energía en caída incorrecto '+q.id);
@@ -70,7 +70,7 @@ const audit=q=>{
     return {block:'E · Estática y dinámica',family:'Primera ley de Newton · inercia',evidence:'Fnet=0 implica a=0; el móvil puede mantener velocidad constante, incluida la velocidad nula.',decision:'Respuesta conceptual comprobada individualmente.'};
   }
   if(q.id.startsWith('library15-')&&q.topic==='Cinemática'){
-    const m=/Un móvil lleva (\\d+(?:[.,]\\d+)?) m\\/s y acelera (\\d+(?:[.,]\\d+)?) m\\/s² durante (\\d+(?:[.,]\\d+)?) s\\. Calcula la velocidad final en m\\/s\\./.exec(p);
+    const m=/Un móvil lleva (\d+(?:[.,]\d+)?) m\/s y acelera (\d+(?:[.,]\d+)?) m\/s² durante (\d+(?:[.,]\d+)?) s\. Calcula la velocidad final en m\/s\./.exec(p);
     if(!m) throw new Error('R172: enunciado MRUA de biblioteca no reconocido: '+q.id);
     const [v0,a,t]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=v0+a*t;
     if(!close(q.answer,expected)) throw new Error('R172: velocidad MRUA de biblioteca incorrecta '+q.id);
@@ -113,7 +113,7 @@ export const individualReviews=items.map(q=>{
   };
 });
 export const summary={total:items.length,byTopic,byBlock,verifiedAnswers:checks.size,ids:items.map(q=>q.id)};
-const esc=s=>String(s??'').replaceAll('|','\\|').replaceAll('\n',' ').replaceAll('\r',' ');
+const esc=s=>String(s??'').replaceAll('|','\|').replaceAll('\n',' ').replaceAll('\r',' ');
 const lines=[
 '# R172 — auditoría individual por ID de Física de 1.º Bachillerato','',
 '**Base:** JMRB92/CURIMON · validation/final-bank-r95 · HEAD de partida 971780e0b3cf6aa60887bfa27f2a7c21aedbd2fb. Código funcional de referencia: fb48683f4c28da351283249bae98ec7b898e7245.','',
