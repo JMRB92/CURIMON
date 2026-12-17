@@ -315,3 +315,18 @@ Se conservan los 35.997 registros activos, IDs, 2.258 explicaciones históricas,
 **Actuación 50 — [P], bloqueada por instrucción expresa.** No se publica, fusiona ni despliega. `main` y producción permanecen intactos.
 
 Se conservan los 35.997 registros activos, IDs, 2.258 explicaciones históricas, historial de partidas, gratuidad y funcionamiento offline. No se modifican los umbrales ni la curva XP.
+
+
+## R164–R168 — revisión normativa A/B y verificación final
+
+**Revisión individual de los 120 registros de 4.º ESO.** Se conserva el inventario ID a ID en `docs/curriculum-r162.md`. La proporcionalidad directa aplicada a precios se vincula a Matemáticas A (DOE 110/2022, Anexo III, saber A.5.4.1). Las ecuaciones lineales simbólicas se documentan con alcance curricular compartido A/B: D.4.4.2 y D.4.4.3 aparecen en las dos columnas de Matemáticas A y B. La propiedad `area` mantiene B como ruta operativa del banco, no como exclusividad curricular. Las 120 evidencias se guardan por ID en `js/curriculum-r164.js`; no se modifica ningún objeto de pregunta, respuesta, explicación, identificador ni progreso histórico.
+
+**Pruebas de preservación.** La prueba curricular verifica los 120 IDs, 60 ejercicios de proporcionalidad, 60 ecuaciones, enunciados, respuestas, alcance A/A-B y la ausencia de mutaciones en los registros históricos. El inventario estricto mantiene 35.997 preguntas activas y 120 retiradas históricas; 2.258 explicaciones y partidas quedan intactas.
+
+**CI final de la rama de validación.** Commit `fb48683f4c28da351283249bae98ec7b898e7245`. Ejecuciones `50012548717` y `50012569459`: SUCCESS. Suite Node 90/90, 0 fallos; inventario estricto correcto; Chromium móvil/escritorio y recarga offline superados; triaje pedagógico, auditoría R161 y simulación económica de 48 escenarios completados.
+
+**Actuación 43 — [V].** Se mantiene cerrada con la prueba integrada R162 y seis regresiones económicas R163: incubación, cuidado, combate de jefe, expedición, minijuegos, compra de huevo, reclamaciones idempotentes, saldo y persistencia restaurada. La simulación es determinista y no equivale a telemetría de jugadores reales; no se modifica la curva XP.
+
+**Actuación 50 — [P], bloqueada por la instrucción vigente.** Es la publicación. No se fusiona, publica ni despliega, y no se modifica `main` ni producción. No puede marcarse como terminada sin autorización expresa para esa actuación.
+
+Las actuaciones generales 8–18 conservan su estado pendiente en lo que excede esta revisión específica de 120 rutas. No se certifica por extensión la totalidad de los 35.997 registros.
