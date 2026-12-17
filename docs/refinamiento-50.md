@@ -330,3 +330,36 @@ Se conservan los 35.997 registros activos, IDs, 2.258 explicaciones históricas,
 **Actuación 50 — [P], bloqueada por la instrucción vigente.** Es la publicación. No se fusiona, publica ni despliega, y no se modifica `main` ni producción. No puede marcarse como terminada sin autorización expresa para esa actuación.
 
 Las actuaciones generales 8–18 conservan su estado pendiente en lo que excede esta revisión específica de 120 rutas. No se certifica por extensión la totalidad de los 35.997 registros.
+
+
+## R169 — revisión editorial de diversidad y cobertura
+
+Se clasifican los 28 avisos del triaje R161 con evidencia de generadores y metadatos de curso/materia; expediente completo en `docs/pedagogy-r169.md`. Se confirma que los grupos de Lengua/idiomas/Historia/Latín/Cultura general con 14–32 temas y formato choice único no son defectuosos por el formato por sí solo. Permanecen pendientes de revisión semántica y curricular individual; no se cambian ítems.
+
+Se demuestra en `js/school-content.js` que Matemáticas de Primaria se limita a 24 ejercicios paramétricos por curso y una sola operación (sumas 1.º–2.º, multiplicaciones 3.º–4.º y divisiones 5.º–6.º), todos etiquetados como Sentido numérico y tipo numérico. Los 58 registros agregados como cuatro grupos genéricos de Primaria (Matemáticas 20, Lengua 14, Inglés 12, Biología 12) proceden de `js/incubation.js`: son preguntas introductorias transversales, intencionadamente sin tema curricular, y el aviso se clasifica como falso positivo. No se fuerzan etiquetas ni se reescribe contenido.
+
+Se añaden pruebas R169 para los 28 grupos, la concentración del generador de Matemáticas de Primaria y los 58 registros genéricos sin tema. Se mantienen pendientes las actuaciones 8–18 en todo lo que excede esta clasificación; no se certifica el banco completo ni se resuelven sin evidencia las alertas de contexto, dificultad o adecuación curricular. Actuación 43 [V]. Actuación 50 [P] bloqueada: no fusionar, publicar ni desplegar. No tocar `main` ni producción. Se conservan 35.997 registros activos, 2.258 explicaciones históricas, IDs y progreso.
+
+
+## R170 — revisión individual por ID de Matemáticas de Primaria
+
+Revisión de los **440 registros activos** del área Matemáticas en 1.º–5.º Primaria, con expediente completo en `docs/pedagogy-r170.md` y comprobación reproducible en `scripts/pedagogy-r170.mjs` / `tests/pedagogy-r170.test.js`. Se resolvió la diferencia entre el generador escolar (24 por curso) y el inventario real: 320 variantes de `exp12-*` más 120 ejercicios `ev-school-*`.
+
+Distribución: 1.º 64; 2.º 64; 3.º 104; 4.º 104; 5.º 104. Familias verificadas: 48 sumas directas, 200 restas contextualizadas con fichas, 48 multiplicaciones directas, 24 divisiones exactas y 120 perímetros de rectángulo. El script contrasta individualmente por ID enunciado, operandos y respuesta; el informe clasifica claridad, contexto, dificultad, diversidad y encaje curricular.
+
+Marco de referencia: Decreto 107/2022 de Extremadura, Anexo III, Matemáticas, y RD 157/2022, Anexo II. Se constata encaje general de operaciones y medida/geometría, pero el lote presenta diversidad reducida: todas las preguntas son numéricas, con plantillas repetidas y sin cobertura suficiente de los sentidos algebraico, estocástico, socioafectivo y del conjunto de geometría/medida. Los ejercicios directos tienen contexto cotidiano ausente, pero sirven como práctica de cálculo. La etiqueta de dificultad 3 en las divisiones directas de 5.º podría estar sobredimensionada; no se cambia sin rúbrica que lo demuestre.
+
+No se ha demostrado error aritmético ni ambigüedad en los 440 ítems. **No se modifica ninguna pregunta, respuesta ni explicación.** Se mantienen 35.997 registros activos, 2.258 explicaciones históricas, IDs e historial. Actuación 43 [V]. Actuación 50 [P] bloqueada: no fusionar, publicar ni desplegar. No tocar `main` ni producción.
+
+
+## R171 — revisión individual por ID de Química de 1.º Bachillerato
+
+Revisión de los **319 registros activos** con curso `1.º Bachillerato` y materia `Química`. El expediente individual completo se genera en CI como artefacto `pedagogy-r171-report` (run `50019827019`, artifact `17098079037`); el generador reproducible está en `scripts/pedagogy-r171.mjs` y las pruebas en `tests/pedagogy-r171.test.js`.
+
+Distribución por tema: Estequiometría 195, Gases 80, Disoluciones 40, Enlace 3 y Cinética 1. Formatos: 313 numéricos, 4 opción única, 1 asociación y 1 selección múltiple. Familias verificadas: 133 cálculos de cantidad de sustancia `n=m/M`, 60 relaciones molares `2H₂+O₂→2H₂O`, 80 aplicaciones de Boyle, 40 cálculos de molaridad, 1 rendimiento porcentual, 1 interpretación de cinética, 1 enlace iónico, 1 polaridad molecular, 1 asociación de enlaces y 1 selección múltiple sobre conservación de átomos.
+
+Se verifican individualmente las **313 respuestas numéricas** mediante la fórmula/proporción del enunciado y las **6 respuestas conceptuales/estructuradas** mediante opciones, tabla o correspondencias. No se detectan errores de respuesta. Claridad suficiente en los 319 enunciados; el contexto es técnico y mínimo (muestra, disolución, gas o reacción), sin situaciones auténticas complejas. La diversidad es baja: predominan cuatro plantillas de cálculo repetidas. Los 319 registros declaran dificultad 3; al no haber rúbrica explícita, se documenta la falta de diferenciación, sin cambiar la dificultad.
+
+Contraste curricular: Decreto 109/2022 de Extremadura, Anexo III, y RD 243/2022, Anexo II. La materia oficial de 1.º es Física y Química; el lote examinado solo recoge su parte química. Adscripción: 3 registros al bloque A (enlace y estructura), 315 al bloque B (reacciones químicas), 1 de cinética queda como contenido complementario no identificado expresamente en A–C y **0 al bloque C (química orgánica)**. La muestra no cubre la materia de forma equilibrada ni incluye formulación/nomenclatura orgánica, isomería o variedad de destrezas experimentales. Es un déficit de cobertura, no motivo para reescribir los ítems existentes.
+
+No se modifica ninguna pregunta, respuesta ni explicación. Se conservan 35.997 registros activos, 120 registros históricos retirados y 2.258 explicaciones históricas; IDs e historial intactos. CI completa SUCCESS: **97/97 pruebas**, sintaxis JS y service worker correctas, Chromium y recarga offline correctos, inventario estricto SUCCESS. Actuación 43 [V]. Actuación 50 [P] bloqueada: no fusionar, publicar ni desplegar. No tocar `main` ni producción.
