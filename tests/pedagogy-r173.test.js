@@ -12,7 +12,7 @@ test('R173 reconcilia el inventario real de Física y Química de 1.º Bachiller
  assert.equal(curricularAudit.physics.length,502);
 });
 test('R173 localiza evidencia por ID y distingue evidencia directa de parcial',()=>{
- const {criteria,matched,physics}=curricularAudit;assert.equal(criteria.length,9);
+ const {criteria,matched,physics}=curricularAudit;assert.equal(criteria.length,10);
  for(const c of criteria){const result=matched[c.key];assert.ok(result);assert.equal(new Set(result.all.map(q=>q.id)).size,result.all.length);for(const q of result.all)assert.ok(physics.some(item=>item.id===q.id),'ID ajeno al lote: '+q.id);for(const q of result.direct)assert.ok(!result.partial.includes(q));}
  assert.ok(matched.circular.all.some(q=>/fuerza centr[ií]peta/i.test(q.prompt)),'Debe localizar la aplicación existente de fuerza centrípeta');
  assert.ok(matched.conservacion.all.some(q=>q.id.startsWith('depth14-')),'Debe localizar los problemas existentes de caída y energía');
