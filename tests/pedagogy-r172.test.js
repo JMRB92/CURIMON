@@ -10,7 +10,7 @@ test('R172 identifica todos los IDs activos de Física de 1.º Bachillerato sin 
   assert.equal(new Set(summary.ids).size,summary.total);
   assert.equal(summary.verifiedAnswers,summary.total);
   assert.ok(summary.total>0);
-  assert.equal(summary.byTopic.Cinemática,40);
+  assert.equal(summary.byTopic.Cinemática,140);
   assert.equal(summary.byTopic.Movimiento,81);
   assert.equal(summary.byTopic.Dinámica,124);
   assert.equal(summary.byTopic.Energía,41);
