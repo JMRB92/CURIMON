@@ -330,3 +330,12 @@ Se conservan los 35.997 registros activos, IDs, 2.258 explicaciones históricas,
 **Actuación 50 — [P], bloqueada por la instrucción vigente.** Es la publicación. No se fusiona, publica ni despliega, y no se modifica `main` ni producción. No puede marcarse como terminada sin autorización expresa para esa actuación.
 
 Las actuaciones generales 8–18 conservan su estado pendiente en lo que excede esta revisión específica de 120 rutas. No se certifica por extensión la totalidad de los 35.997 registros.
+
+
+## R169 — revisión editorial de diversidad y cobertura
+
+Se clasifican los 28 avisos del triaje R161 con evidencia de generadores y metadatos de curso/materia; expediente completo en `docs/pedagogy-r169.md`. Se confirma que los grupos de Lengua/idiomas/Historia/Latín/Cultura general con 14–32 temas y formato choice único no son defectuosos por el formato por sí solo. Permanecen pendientes de revisión semántica y curricular individual; no se cambian ítems.
+
+Se demuestra en `js/school-content.js` que Matemáticas de Primaria se limita a 24 ejercicios paramétricos por curso y una sola operación (sumas 1.º–2.º, multiplicaciones 3.º–4.º y divisiones 5.º–6.º), todos etiquetados como Sentido numérico y tipo numérico. Se confirma además que cuatro grupos genéricos de Primaria carecen de tema (Matemáticas 20, Lengua 14, Inglés 12, Biología 12). Son problemas de cobertura/metadatos, no prueba de respuestas erróneas. No se reescribe ningún contenido; se requiere matriz ID→saber curricular antes de completar la revisión.
+
+Se añaden pruebas R169 para los 28 grupos, la concentración del generador de Matemáticas de Primaria y los 58 registros genéricos sin tema. Se mantienen pendientes las actuaciones 8–18 en todo lo que excede esta clasificación; no se certifica el banco completo ni se resuelven sin evidencia las alertas de contexto, dificultad o adecuación curricular. Actuación 43 [V]. Actuación 50 [P] bloqueada: no fusionar, publicar ni desplegar. No tocar `main` ni producción. Se conservan 35.997 registros activos, 2.258 explicaciones históricas, IDs y progreso.
