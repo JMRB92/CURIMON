@@ -363,7 +363,24 @@ function openWorld(id){const w=worlds.find(x=>x.id===id);if(!w)return;current=nu
 function reviewDue(){const due=E.dueReviews(state);return `<h1>Recordar a tu ritmo</h1><p class="muted">Sin obligación. Estas actividades pueden ayudarte a consolidar lo que ya descubriste.</p>${due.length?due.slice(0,25).map(q=>panel(esc(q.subject),`<p>${esc(q.course)} · ${esc(q.topic||q.subject)}</p>${btn('review','Recordar',q.id,'full')}`)).join(''):'<p class="empty">¡Por ahora no tienes repasos pendientes! Puedes descansar o descubrir algo nuevo.</p>'}${btn('nav','Volver a Descubrir','discover','full')}`;}
 
 
-function customize(){const a=p();if(!a||a.egg)return panel('Personalización','<p>Primero incuba un huevo.</p>');return `<h1>Tu espacio</h1><div class="panel hero" data-world="${attr(a.roomTheme||a.world)}"><div class="pet">${petArt(a)}</div><div class="room-props">${(a.roomItems||[a.decor]).filter(Boolean).map(id=>byItem(id)?.icon||'').join(' ')}</div></div>${panel('Colores',`<div class="grid">${palettes.map((v,i)=>tile('🎨',v.name,`Nivel ${1+i*2}`,E.level(a)>=1+i*2?btn('variant',(a.variant||0)===i?'Seleccionado':'Elegir',i):'🔒')).join('')}</div>`)}${panel('Hábitat',`<div class="grid">${roomThemes.map(t=>{const unlocked=roomThemeUnlocked(t,E.level(a),state.stats);const achievement=t.achievement?` · ${t.achievement.label} (${Number(state.stats[t.achievement.kind]||0)}/${t.achievement.target})`:'';return btn('roomTheme',`${esc(t.name)} · ${unlocked?'Disponible':'🔒 Nivel '+t.level+achievement}`,t.id)}).join(' ')+btn('undress','Quitar accesorio'))}${panel('Habitación (hasta tres objetos)',items.filter(i=>i.type==='decor'&&state.inventory[i.id]>0).map(i=>btn('roomItem',`${(a.roomItems||[a.decor]).includes(i.id)?'✓ ':''}${i.icon} ${esc(i.name)}`,i.id)).join(' ')||'<p>Consigue muebles en la tienda.</p>')}${btn('nav','Ir a la tienda','shop','primary full')}`;}
+function customize(){
+  const a=p();
+  if(!a||a.egg)return panel('Personalización','<p>Primero incuba un huevo.</p>');
+  const themes=roomThemes.map(t=>{
+    const unlocked=roomThemeUnlocked(t,E.level(a),state.stats);
+    const achievement=t.achievement
+      ? ' · '+t.achievement.label+' ('+Number(state.stats[t.achievement.kind]||0)+'/'+t.achievement.target+')' : '';
+    return btn('roomTheme',esc(t.name)+' · '+(unlocked?'Disponible':'🔒 Nivel '+t.level+achievement),t.id);
+  }).join('');
+  return `<h1>Tu espacio</h1>
+    <div class="panel hero" data-world="${attr(a.roomTheme||a.world)}"><div class="pet">${petArt(a)}</div><div class="room-props">${(a.roomItems||[a.decor]).filter(Boolean).map(id=>byItem(id)?.icon||'').join(' ')}</div></div>
+    ${panel('Colores',`<div class="grid">${palettes.map((v,i)=>tile('🎨',v.name,`Nivel ${1+i*2}`,E.level(a)>=1+i*2?btn('variant',(a.variant||0)===i?'Seleccionado':'Elegir',i):'🔒')).join('')}</div>`)}
+    ${panel('Hábitat',`<div class="grid">${themes}</div>`)}
+    ${panel('Vestuario',items.filter(i=>i.type==='clothes'&&state.inventory[i.id]>0).map(i=>btn('use',i.icon+' '+esc(i.name),i.id)).join(' ')+btn('undress','Quitar accesorio'))}
+    ${panel('Habitación (hasta tres objetos)',items.filter(i=>i.type==='decor'&&state.inventory[i.id]>0).map(i=>btn('roomItem',`${(a.roomItems||[a.decor]).includes(i.id)?'✓ ':''}${i.icon} ${esc(i.name)}`,i.id)).join(' ')||'<p>Consigue muebles en la tienda.</p>')}
+    ${btn('nav','Ir a la tienda','shop','primary full')}`;
+}
+
 function collection(){return `<h1>Álbum de criaturas</h1><p>${species.filter(f=>state.pets.some(a=>speciesFor(a)?.id===f.id&&!a.egg)).length}/${species.length} especies nacidas</p>${families.map(f=>`<details class="panel"><summary>${esc(f.name)} · ${species.filter(x=>x.family===f.id&&state.pets.some(p=>!p.egg&&speciesFor(p)?.id===x.id)).length}/5</summary><div class="grid">${species.filter(x=>x.family===f.id).map(x=>{const owned=state.pets.find(a=>speciesFor(a)?.id===x.id&&!a.egg);return `<div class="tile"><div class="pet">${petArt(owned||{family:f.id,species:x.id,egg:true,cracks:0})}</div><h3>${esc(x.name)}</h3><small>${owned?'Nivel '+E.level(owned):'Por descubrir'}</small></div>`}).join('')}</div></details>`).join('')}`;}
 
 function classroom(){const a=state.teacher.imported||[];const codes=[...new Set(a.map(x=>x.code))];return `<h1>Misiones de clase</h1><p class="muted">Importa el archivo del profesor. No necesitas una cuenta ni dar tu nombre.</p>${panel('Importar paquete','<input type="file" id="class-pack" accept=".json,application/json">'+btn('importClass','Incorporar misiones','','primary full'))}${a.map(x=>panel(esc(x.name),`<small>${esc(x.title)}</small><p>${state.teacher.completed.includes(x.id)?'✓ Completada':btn('classMission','Jugar',x.id,'primary full')}</p>`)).join('')}${codes.map(c=>btn('exportClassReport','Exportar progreso de '+esc(c),c,'full')).join('')}`;}
