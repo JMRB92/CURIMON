@@ -29,5 +29,5 @@ test('R162: las 120 preguntas complementarias de 4.º ESO tienen adscripción A/
     assert.equal(equation.answer,x);
     assert.equal(equation.area,'Matemáticas B');\n    assert.equal(equation.curriculumScope,'A/B');
   }
-  assert.equal(result.flags['curriculum-route']||0,0);
+  assert.equal(result.flags['curriculum-route']||0,0);\n  const untouched=content.find(q=>q.id==='academy-1');\n  assert.ok(untouched&&!Object.hasOwn(untouched,'curriculumScope')&&!Object.hasOwn(untouched,'curriculumBasis'));
 });
