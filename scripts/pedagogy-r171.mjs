@@ -80,7 +80,7 @@ const auditAnswer=q=>{
     return {family:'Polaridad molecular',evidence:'La geometría lineal y simétrica cancela los momentos dipolares de enlace.',decision:'Respuesta conceptual verificada.'};
   }
   if(q.id==='workshop17-47'){
-    const expected={'NaCl sólido':'Enlace iónico','Molécula H₂':'Enlace covalente apolar','Cobre sólido':'Enlace metálico','Entre moléculas de agua':'Puente de hidrógeno'};
+    const expected={'NaCl sólido':'Enlace iónico','Molécula H₂':'Enlace covalente apolar','Cobre sólido':'Enlace metálico','Entre moléculas de agua':'Puentes de hidrógeno'};
     if(q.type!=='match'||q.options.length!==4||q.pairs.length!==4||!q.options.every((left,i)=>q.pairs[q.answer[i]]===expected[left]))
       throw new Error('Asociación de enlaces incorrecta');
     return {family:'Tipos de enlace e interacción',evidence:answerText(q),decision:'Las cuatro correspondencias se verifican individualmente.'};
