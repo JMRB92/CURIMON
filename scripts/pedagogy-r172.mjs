@@ -120,7 +120,7 @@ export const individualReviews=items.map(q=>{
   };
 });
 const areaItems=content.filter(q=>q.course==='1.º Bachillerato'&&displayArea(q)==='Física y Química'&&!q.retiredForProgression);
-const summary={total:items.length,byTopic,byBlock,areaTotal:areaItems.length,byAreaSubject:countBy(areaItems.map(q=>q.subject)),verifiedAnswers:checks.size,ids:items.map(q=>q.id)};
+export const summary={total:items.length,byTopic,byBlock,areaTotal:areaItems.length,byAreaSubject:countBy(areaItems.map(q=>q.subject)),verifiedAnswers:checks.size,ids:items.map(q=>q.id)};
 const esc=s=>String(s??'').replaceAll('|','\|').replaceAll('\n',' ').replaceAll('\r',' ');
 const lines=[
 '# R172 — auditoría individual por ID de Física de 1.º Bachillerato','',
