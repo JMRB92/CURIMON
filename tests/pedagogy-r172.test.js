@@ -6,7 +6,10 @@ import {displayArea} from '../js/academy.js';
 
 test('R172 identifica todos los IDs activos de Física de 1.º Bachillerato sin inferirlos por resta',()=>{
   const selected=content.filter(q=>q.course==='1.º Bachillerato'&&q.subject==='Física'&&displayArea(q)==='Física y Química'&&!q.retiredForProgression);
-  assert.equal(summary.total,selected.length);\n  assert.equal(summary.total,502);\n  assert.equal(summary.areaTotal,821);\n  assert.deepEqual(summary.byAreaSubject,{Física:502,Química:319});
+  assert.equal(summary.total,selected.length);
+  assert.equal(summary.total,502);
+  assert.equal(summary.areaTotal,821);
+  assert.deepEqual(summary.byAreaSubject,{Física:502,Química:319});
   assert.equal(new Set(summary.ids).size,summary.total);
   assert.equal(summary.verifiedAnswers,summary.total);
   assert.ok(summary.total>0);
