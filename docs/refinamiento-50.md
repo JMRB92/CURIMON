@@ -354,7 +354,7 @@ No se ha demostrado error aritmético ni ambigüedad en los 440 ítems. **No se 
 
 ## R171 — revisión individual por ID de Química de 1.º Bachillerato
 
-Revisión de los **319 registros activos** con curso `1.º Bachillerato` y materia `Química`. El expediente individual completo se genera en CI como artefacto `pedagogy-r171-report` (run `50019382587`, artifact `17099955685`); el generador reproducible está en `scripts/pedagogy-r171.mjs` y las pruebas en `tests/pedagogy-r171.test.js`.
+Revisión de los **319 registros activos** con curso `1.º Bachillerato` y materia `Química`. El expediente individual completo se genera en CI como artefacto `pedagogy-r171-report` (run `50019827019`, artifact `17098079037`); el generador reproducible está en `scripts/pedagogy-r171.mjs` y las pruebas en `tests/pedagogy-r171.test.js`.
 
 Distribución por tema: Estequiometría 195, Gases 80, Disoluciones 40, Enlace 3 y Cinética 1. Formatos: 313 numéricos, 4 opción única, 1 asociación y 1 selección múltiple. Familias verificadas: 133 cálculos de cantidad de sustancia `n=m/M`, 60 relaciones molares `2H₂+O₂→2H₂O`, 80 aplicaciones de Boyle, 40 cálculos de molaridad, 1 rendimiento porcentual, 1 interpretación de cinética, 1 enlace iónico, 1 polaridad molecular, 1 asociación de enlaces y 1 selección múltiple sobre conservación de átomos.
 
