@@ -9,7 +9,7 @@ const classify = q => {
     const m=/Calcula:\s*(\d+)\s*([+×÷])\s*(\d+)/.exec(q.prompt);
     if(!m) throw new Error('Formato inesperado '+id);
     const a=Number(m[1]),op=m[2],b=Number(m[3]);
-    const expected=op==='+'?a+b:op==='×'?a*b:a;
+    const expected=op==='+'?a+b:op==='×'?a*b:a/b;
     if(op==='÷' && a%b!==0) throw new Error('División no exacta '+id);
     if(q.answer!==expected) throw new Error('Respuesta incorrecta '+id+': '+q.answer+' != '+expected);
     family=op==='+'?'suma directa':op==='×'?'multiplicación directa':'división exacta';
