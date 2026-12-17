@@ -66,7 +66,7 @@ const audit=q=>{
     return {block:'E · Estática y dinámica',family:'Relaciones entre fuerza y movimiento',evidence:q.options.map((left,i)=>left+' → '+q.pairs[q.answer[i]]).join('; '),decision:'Las cuatro correspondencias se comprobaron individualmente.'};
   }
   if(q.id.startsWith('academy-')&&q.topic==='Cinemática'&&q.prompt.includes('parte del reposo')){
-    const m=/Un móvil parte del reposo con a=(\\d+(?:[.,]\\d+)?) m\\/s²\\. ¿Qué distancia recorre en (\\d+(?:[.,]\\d+)?) segundos\\?/.exec(p);
+    const m=/Un móvil parte del reposo con a=(\d+(?:[.,]\d+)?) m\/s²\. ¿Qué distancia recorre en (\d+(?:[.,]\d+)?) segundos\?/.exec(p);
     if(!m) throw new Error('R172: enunciado MRUA de academia no reconocido: '+q.id);
     const [acc,time]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=acc*time*time/2;
     if(!close(q.answer,expected)) throw new Error('R172: distancia MRUA de academia incorrecta '+q.id);
