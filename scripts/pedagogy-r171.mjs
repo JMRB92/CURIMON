@@ -20,6 +20,7 @@ const curricular=q=>{
     return 'C · Química orgánica';
   if(/[aá]tomo|prot[oó]n|neutr[oó]n|electr[oó]n|is[oó]top|tabla peri[oó]dica|enlace|iónic|covalent|met[aá]lic|estructura de la materia/.test(s))
     return 'A · Enlace químico y estructura de la materia';
+  if(/cin[eé]tica/.test(s)) return 'Contenido complementario: no identificado expresamente en los saberes básicos A–C de 1.º Bachillerato';
   if(/estequiometr|reacci[oó]n|disoluci[oó]n|molar|mol\/l|gas ideal|presi[oó]n|volumen|[aá]cido|base|ph|redox|oxidaci[oó]n|reducci[oó]n|electroqu[ií]mica|equilibrio|cin[eé]tica|entalp[ií]a|termoqu[ií]mica|catalizador/.test(s))
     return 'B · Reacciones químicas';
   return 'Transversal / requiere adscripción más precisa';
