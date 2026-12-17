@@ -19,7 +19,7 @@ test('R170 revisa individualmente por ID los 440 ejercicios activos de Matemáti
 });
 
 test('R170 identifica el alcance curricular y la cobertura real de cada curso',()=>{
-  assert.deepEqual(summary.byFamily,{'suma directa':24,'resta contextualizada con fichas':200,'multiplicación directa':48,'perímetro de rectángulo':120,'división exacta':24});
+  assert.deepEqual(summary.byFamily,{'suma directa':48,'resta contextualizada con fichas':200,'multiplicación directa':48,'perímetro de rectángulo':120,'división exacta':24});
   assert.ok(individualReviews.filter(x=>x.family==='perímetro de rectángulo').every(x=>x.course.startsWith('3.º')||x.course.startsWith('4.º')||x.course.startsWith('5.º')));
   assert.ok(individualReviews.filter(x=>x.family==='suma directa').every(x=>x.course.startsWith('1.º')||x.course.startsWith('2.º')));
   assert.ok(individualReviews.filter(x=>x.family==='división exacta').every(x=>x.course.startsWith('5.º')));
