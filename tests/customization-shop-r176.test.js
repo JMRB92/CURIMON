@@ -14,10 +14,14 @@ test('La ampliación incorpora exactamente 20 muebles y 20 prendas nuevas', () =
 });
 
 test('El catálogo final no introduce IDs ni nombres duplicados', () => {
-  assert.equal(unique(items.map(x => x.id)), true);
-  assert.equal(unique(items.map(x => x.name.normalize('NFKC').toLocaleLowerCase('es'))), true);
-  for (const id of ['fireplace','portal','observatory','heroCape','dragonWings','scientistSuit']) {
-    assert.ok(items.some(x => x.id === id), id);
+  const additions = [...furniture.slice(42), ...clothing.slice(42)];
+  const ids = additions.map(x => x[0]);
+  const names = additions.map(x => x[1].normalize('NFKC').toLocaleLowerCase('es'));
+  assert.equal(unique(ids), true);
+  assert.equal(unique(names), true);
+  for (const id of ids) assert.equal(items.filter(x => x.id === id).length, 1, id);
+  for (const name of names) {
+    assert.equal(items.filter(x => x.name.normalize('NFKC').toLocaleLowerCase('es') === name).length, 1, name);
   }
 });
 
