@@ -16,6 +16,27 @@ const audit=q=>{
     return {block:'F · Energía',family:'Energía cinética · proporcionalidad cuadrática',evidence:'Ec ∝ v²; al duplicar v, Ec′/Ec = 2² = 4. La opción correcta es «Se cuadruplica».',decision:'Respuesta conceptual comprobada desde Ec=½mv².'};
   }
   if(q.type!=='number'||q.options?.length) throw new Error('R172: tipo de pregunta no cubierto por la auditoría matemática: '+q.id);
+  if(q.id.startsWith('exp12-')&&q.topic==='Movimiento'){
+    const m=/Un tren viaja a (\\d+(?:[.,]\\d+)?) m\\/s durante (\\d+(?:[.,]\\d+)?) s\\. Calcula la distancia en m\\./.exec(p);
+    if(!m) throw new Error('R172: enunciado MRU no reconocido: '+q.id);
+    const [speed,time]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=speed*time;
+    if(!close(q.answer,expected)) throw new Error('R172: distancia MRU incorrecta '+q.id);
+    return {block:'D · Cinemática',family:'MRU · d=vt',evidence:'d = v·t = '+speed+' × '+time+' = '+expected+' m',decision:'Respuesta numérica comprobada individualmente.'};
+  }
+  if(q.id.startsWith('depth14-')&&q.topic==='Dinámica'){
+    const m=/Un carrito de (\\d+(?:[.,]\\d+)?) kg recibe (\\d+(?:[.,]\\d+)?) N y un rozamiento de (\\d+(?:[.,]\\d+)?) N\\. Parte del reposo\\. Calcula su velocidad en m\\/s tras 3 s\\./.exec(p);
+    if(!m) throw new Error('R172: enunciado de dinámica con rozamiento no reconocido: '+q.id);
+    const [mass,drive,friction]=m.slice(1).map(x=>Number(x.replace(',','.'))),net=drive-friction,acc=net/mass,expected=acc*3;
+    if(!close(q.answer,expected)) throw new Error('R172: dinámica con rozamiento incorrecta '+q.id);
+    return {block:'E · Estática y dinámica',family:'Fuerza neta, F=ma y v=at',evidence:'Fnet = '+drive+' − '+friction+' = '+net+' N; a = '+net+'/'+mass+' = '+acc+' m/s²; v = 0 + '+acc+'×3 = '+expected+' m/s',decision:'Respuesta numérica comprobada individualmente.'};
+  }
+  if(q.id.startsWith('depth14-')&&q.topic==='Conservación de energía'){
+    const m=/Un objeto de (\\d+(?:[.,]\\d+)?) kg cae desde el reposo (\\d+(?:[.,]\\d+)?) m\\. Usa g=10 m\\/s²\\. ¿Qué energía cinética gana en J\\?/.exec(p);
+    if(!m) throw new Error('R172: enunciado de caída libre no reconocido: '+q.id);
+    const [mass,height]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=mass*10*height;
+    if(!close(q.answer,expected)) throw new Error('R172: balance de energía en caída incorrecto '+q.id);
+    return {block:'F · Energía',family:'Conservación de energía · mgh=ΔEc',evidence:'ΔEc = mgh = '+mass+'×10×'+height+' = '+expected+' J',decision:'Respuesta numérica comprobada individualmente.'};
+  }
   if(q.topic==='Cinemática'){
     const m=/Un móvil parte a (\d+(?:[.,]\d+)?) m\/s y acelera (\d+(?:[.,]\d+)?) m\/s² durante (\d+(?:[.,]\d+)?) s\. Calcula v final \(m\/s\)\./.exec(p);
     if(!m) throw new Error('R172: enunciado de cinemática no reconocido: '+q.id);
