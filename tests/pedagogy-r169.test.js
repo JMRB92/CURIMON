@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {result} from '../scripts/pedagogy-audit-r161.mjs';
 import {schoolContent} from '../js/school-content.js';
-import {content} from '../js/content.js';
+import {incubationQuestions} from '../js/incubation.js';
 
 test('R169 conserva y clasifica los 28 avisos de diversidad sin convertir heurísticas en defectos',()=>{
   assert.equal(result.active,35997);
@@ -63,7 +63,7 @@ test('R169 confirma los cuatro grupos genéricos de Primaria sin tema declarado,
   const subjects=['Matemáticas','Lengua','Inglés','Biología'];
   const expected={Matemáticas:20,Lengua:14,Inglés:12,Biología:12};
   for(const subject of subjects){
-    const rows=content.filter(q=>q.course==='Primaria'&&q.subject===subject);
+    const rows=incubationQuestions.filter(q=>q.course==='Primaria'&&q.subject===subject);
     assert.equal(rows.length,expected[subject],subject);
     assert.ok(rows.every(q=>!q.topic),subject+' debe seguir identificado como metadato ausente');
     assert.equal(new Set(rows.map(q=>q.id)).size,rows.length,subject+' conserva IDs únicos');
