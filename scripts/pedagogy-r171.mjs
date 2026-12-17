@@ -2,14 +2,16 @@ import {writeFile} from 'node:fs/promises';
 import {content} from '../js/content.js';
 
 const items=content.filter(q=>q.course==='1.º Bachillerato'&&q.subject==='Química'&&!q.retiredForProgression);
-const unique=new Set(items.map(q=>q.id));
 if(items.length!==319) throw new Error('R171: se esperaban 319 registros activos; encontrados '+items.length);
-if(unique.size!==items.length) throw new Error('R171: IDs duplicados en Química de 1.º Bachillerato');
+if(new Set(items.map(q=>q.id)).size!==items.length) throw new Error('R171: IDs duplicados');
 
-const by=(field)=>Object.fromEntries([...new Set(items.map(q=>String(q[field]??'Sin dato')))].sort().map(k=>[k,items.filter(q=>String(q[field]??'Sin dato')===k).length]));
+const close=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<1e-9;
+const countBy=(values)=>Object.fromEntries([...new Set(values)].sort().map(k=>[k,values.filter(v=>v===k).length]));
 const answerText=q=>{
-  if(q.type==='choice'&&Number.isInteger(q.answer)) return q.options?.[q.answer]??'Índice fuera de opciones';
-  if(Array.isArray(q.answer)) return q.answer.map(x=>typeof x==='number'&&q.options?.[x]!==undefined?q.options[x]:String(x)).join(' → ');
+  if(q.type==='choice') return q.options?.[q.answer]??'Índice fuera de opciones';
+  if(q.type==='multi') return q.answer.map(i=>q.options[i]).join('; ');
+  if(q.type==='match') return q.options.map((left,i)=>left+' → '+q.pairs[q.answer[i]]).join('; ');
+  if(q.type==='order') return q.answer.map(i=>q.options[i]).join(' → ');
   return String(q.answer);
 };
 const curricular=q=>{
@@ -22,77 +24,127 @@ const curricular=q=>{
     return 'B · Reacciones químicas';
   return 'Transversal / requiere adscripción más precisa';
 };
+const auditAnswer=q=>{
+  const p=q.prompt;
+  if(q.type==='number'&&q.topic==='Estequiometría'&&q.id.startsWith('bach12-')){
+    const m=/Una muestra tiene (\d+(?:[.,]\d+)?) g y masa molar (\d+(?:[.,]\d+)?) g\/mol/.exec(p);
+    if(!m) throw new Error('Enunciado n=m/M no reconocido: '+q.id);
+    const mass=Number(m[1].replace(',','.')),molar=Number(m[2].replace(',','.')),expected=mass/molar;
+    if(!close(q.answer,expected)) throw new Error('n=m/M incorrecto: '+q.id+' esperado '+expected+' recibido '+q.answer);
+    return {family:'Cantidad de sustancia: n=m/M',evidence:mass+'/'+molar+'='+expected,decision:'Cálculo verificado individualmente: n=m/M.'};
+  }
+  if(q.type==='number'&&q.topic==='Disoluciones'){
+    const m=/Disolvemos (\d+(?:[.,]\d+)?) mol hasta un volumen final de (\d+(?:[.,]\d+)?) L/.exec(p);
+    if(!m) throw new Error('Enunciado de molaridad no reconocido: '+q.id);
+    const n=Number(m[1].replace(',','.')),v=Number(m[2].replace(',','.')),expected=n/v;
+    if(!close(q.answer,expected)) throw new Error('Molaridad incorrecta: '+q.id+' esperado '+expected+' recibido '+q.answer);
+    return {family:'Molaridad: c=n/V',evidence:n+'/'+v+'='+expected,decision:'Cálculo verificado individualmente: c=n/V.'};
+  }
+  if(q.type==='number'&&q.topic==='Gases'){
+    const m=/Un gas ocupa (\d+(?:[.,]\d+)?) L a (\d+(?:[.,]\d+)?) bar\. Se comprime hasta (\d+(?:[.,]\d+)?) L/.exec(p);
+    if(!m) throw new Error('Enunciado de Boyle no reconocido: '+q.id);
+    const v1=Number(m[1].replace(',','.')),p1=Number(m[2].replace(',','.')),v2=Number(m[3].replace(',','.')),expected=p1*v1/v2;
+    if(!close(q.answer,expected)) throw new Error('Ley de Boyle incorrecta: '+q.id+' esperado '+expected+' recibido '+q.answer);
+    return {family:'Ley de Boyle: P₁V₁=P₂V₂',evidence:p1+'×'+v1+'/'+v2+'='+expected,decision:'Cálculo verificado individualmente: ley de Boyle a T constante.'};
+  }
+  if(q.type==='number'&&q.topic==='Estequiometría'&&q.id.startsWith('academy-')){
+    const m=/Reaccionan (\d+(?:[.,]\d+)?) mol de H₂ con (\d+(?:[.,]\d+)?) mol de O₂/.exec(p);
+    if(!m) throw new Error('Enunciado estequiométrico no reconocido: '+q.id);
+    const h2=Number(m[1].replace(',','.')),o2=Number(m[2].replace(',','.'));
+    const expected=Math.min(h2,2*o2);
+    if(!close(h2,2*o2)||!close(q.answer,expected)) throw new Error('Proporción 2H₂:O₂:2H₂O incorrecta: '+q.id);
+    return {family:'Estequiometría de reacción: 2H₂+O₂→2H₂O',evidence:h2+' mol H₂ / '+o2+' mol O₂ → '+expected+' mol H₂O',decision:'Cálculo y proporción molar verificados individualmente.'};
+  }
+  if(q.id==='data16-13'){
+    const r=q.visual?.rows;
+    if(!Array.isArray(r)||r.length!==3) throw new Error('Faltan datos de cinética: '+q.id);
+    const c1=r[0][1],c2=r[1][1],v1=r[0][2],v2=r[1][2];
+    const order=Math.log(v2/v1)/Math.log(c2/c1);
+    if(!close(order,2)||answerText(q)!=='Segundo orden') throw new Error('Orden cinético incorrecto: '+q.id);
+    return {family:'Cinética: orden de reacción',evidence:'Concentración ×'+(c2/c1)+'; velocidad ×'+(v2/v1)+'; orden '+order+'.',decision:'Interpretación de tabla verificada: segundo orden.'};
+  }
+  if(q.id==='reason16-62'){
+    const m=/producir (\d+(?:[.,]\d+)?) g y se obtienen (\d+(?:[.,]\d+)?) g/.exec(p);
+    if(!m) throw new Error('Enunciado de rendimiento no reconocido');
+    const theoretical=Number(m[1].replace(',','.')),actual=Number(m[2].replace(',','.')),expected=actual/theoretical*100;
+    if(!close(expected,80)||!answerText(q).includes('80%')) throw new Error('Rendimiento incorrecto');
+    return {family:'Rendimiento porcentual',evidence:actual+'/'+theoretical+'×100='+expected+'%',decision:'Cálculo de rendimiento verificado individualmente.'};
+  }
+  if(q.id==='exp12-52'){
+    if(answerText(q)!=='Iones de signo opuesto') throw new Error('Respuesta de enlace iónico incorrecta');
+    return {family:'Enlace iónico',evidence:'La atracción electrostática relevante es entre iones de carga opuesta.',decision:'Respuesta conceptual verificada.'};
+  }
+  if(q.id==='reason16-61'){
+    if(answerText(q)!=='La geometría lineal simétrica cancela los dipolos') throw new Error('Respuesta sobre polaridad de CO₂ incorrecta');
+    return {family:'Polaridad molecular',evidence:'La geometría lineal y simétrica cancela los momentos dipolares de enlace.',decision:'Respuesta conceptual verificada.'};
+  }
+  if(q.id==='workshop17-47'){
+    const expected={'NaCl sólido':'Enlace iónico','Molécula H₂':'Enlace covalente apolar','Cobre sólido':'Enlace metálico','Entre moléculas de agua':'Puente de hidrógeno'};
+    if(q.type!=='match'||q.options.length!==4||q.pairs.length!==4||!q.options.every((left,i)=>q.pairs[q.answer[i]]===expected[left]))
+      throw new Error('Asociación de enlaces incorrecta');
+    return {family:'Tipos de enlace e interacción',evidence:answerText(q),decision:'Las cuatro correspondencias se verifican individualmente.'};
+  }
+  if(q.id==='cases18-25'){
+    const expected=['Dos moles de H₂ reaccionan con un mol de O₂','Se conserva el número de átomos de H','Se conserva el número de átomos de O'];
+    const selected=q.answer.map(i=>q.options[i]);
+    if(q.type!=='multi'||selected.length!==3||!expected.every(x=>selected.includes(x)))
+      throw new Error('Selección múltiple estequiométrica incorrecta');
+    return {family:'Conservación de átomos y proporción molar',evidence:'Selección correcta: '+selected.join(' / '),decision:'Las tres proposiciones seleccionadas son correctas; las dos distractoras quedan excluidas.'};
+  }
+  throw new Error('Ítem sin verificación individual específica: '+q.id+' ('+q.type+', '+q.topic+')');
+};
+const answerAudits=new Map(items.map(q=>[q.id,auditAnswer(q)]));
+if(answerAudits.size!==319) throw new Error('No se han verificado todos los IDs');
+const familyCounts=Object.fromEntries([...new Set([...answerAudits.values()].map(x=>x.family))].sort().map(k=>[k,[...answerAudits.values()].filter(x=>x.family===k).length]));
+const itemsByFamily=Object.fromEntries(Object.entries(familyCounts));
 const classify=q=>{
-  const prompt=String(q.prompt??'').trim();
-  const task=/\?|\b(calcula|determina|selecciona|relaciona|ordena|identifica|explica|indica|elige|compara|justifica|predice|estima|resuelve)\b/i.test(prompt);
-  const contextual=/\b(muestra|laboratorio|disoluci[oó]n|recipiente|gas|muestra|industria|reacci[oó]n|experimento|ensayo|m[oó]vil|muestra|agua|combustible|medicamento|producto|proceso)\b|\b(g|kg|mol|mol\/l|l|ml|bar|atm|k|°c|kj|j)\b/i.test(prompt);
-  const demand=/\b(compara|justifica|predice|interpreta|analiza|deduce|contrasta|diseña|hip[oó]tesis|experimento|ensayos|datos)\b/i.test(prompt)
-    ?'Razonamiento/interpretación o aplicación de varias ideas'
-    :q.type==='number'?'Procedimental: cálculo o resultado cuantitativo'
-    :q.type==='choice'?'Conceptual: reconocimiento o selección de respuesta'
-    :'Procedimental: secuenciación o asociación';
-  let answerIntegrity='Estructura pendiente de verificación';
-  if(q.type==='choice'){
-    if(!Array.isArray(q.options)||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)
-      throw new Error('Respuesta choice fuera de rango: '+q.id);
-    answerIntegrity='Índice de respuesta válido; apunta a «'+answerText(q)+'»';
-  } else if(q.type==='number'){
-    if(!(Number.isFinite(q.answer)||typeof q.answer==='string'&&q.answer.trim()))
-      throw new Error('Respuesta numérica no válida: '+q.id);
-    answerIntegrity='Respuesta numérica registrada; cálculo independiente y explicación se contrastan en el expediente por ID';
-  } else if(q.type==='multi'){
-    if(!Array.isArray(q.answer)||!q.answer.every(x=>Number.isInteger(x)&&x>=0&&x<q.options.length)) throw new Error('Respuesta multi fuera de opciones: '+q.id);
-    answerIntegrity='Selección múltiple: todos los índices de respuesta son válidos';
-  } else if(q.type==='order'||q.type==='match'){
-    if(!Array.isArray(q.answer)) throw new Error('Respuesta de secuencia/asociación no válida: '+q.id);
-    answerIntegrity='Respuesta estructurada en secuencia/asociación; revisar correspondencia con los elementos del enunciado';
-  } else throw new Error('Tipo de pregunta no contemplado: '+q.id+' / '+q.type);
+  const audit=answerAudits.get(q.id),prompt=String(q.prompt??'').trim();
+  const contextual=/\b(muestra|disolvemos|gas ocupa|se comprime|reaccionan|reacci[oó]n|ensayo|concentraci[oó]n|laboratorio)\b/i.test(prompt);
+  const demand=q.type==='number'?'Aplicación procedimental de una fórmula o proporción, una etapa.'
+    :q.type==='multi'?'Selección razonada de varias proposiciones.'
+    :q.type==='match'?'Asociación de cuatro conceptos.'
+    :'Reconocimiento conceptual o interpretación breve.';
   return {
-    id:q.id,topic:q.topic,type:q.type,prompt,answer:answerText(q),explanation:q.explanation??q.fact??'',
-    clarity:task?'La consigna identifica una acción o pregunta concreta; comprobar suficiencia de datos y terminología en el texto literal.':'Consigna sin marcador interrogativo/verbal detectado: revisar formulación.',
-    context:contextual?'Contexto o magnitudes/unidades explícitas en el enunciado.':'Conceptual/abstracto; no presenta una situación aplicada explícita.',
+    id:q.id,family:audit.family,topic:q.topic,type:q.type,prompt,answer:answerText(q),
+    evidence:{fact:q.fact??'',options:q.options??[],pairs:q.pairs??[],visual:q.visual??null},
+    explanation:q.explanation??q.fact??'',clarity:'Clara: la consigna indica la tarea y aporta los datos necesarios; en la pregunta con tabla se conserva la tabla original.',
+    context:contextual?'Contexto técnico mínimo (muestra, disolución, gas o reacción); sirve para situar datos, pero no desarrolla una situación auténtica compleja.':'Conceptual/abstracto; no presenta una situación aplicada explícita.',
     difficultyDeclared:q.difficulty,difficulty:demand,
-    diversity:'Tema «'+(q.topic??'Sin tema')+'» · formato «'+q.type+'»; la diversidad se valora junto al resto del lote.',
-    curriculum:curricular(q),answerIntegrity
+    difficultyAssessment:'Los 319 registros declaran nivel 3. La mayoría son cálculos directos de una sola etapa o reconocimiento; nivel 3 puede sobrestimar la demanda si la escala es 1–3. No se modifica sin rúbrica explícita.',
+    diversity:'Familia «'+audit.family+'» ('+familyCounts[audit.family]+' ítems); la plantilla se repite en el grupo.',
+    curriculum:curricular(q),answerIntegrity:audit.decision+' Evidencia: '+audit.evidence
   };
 };
 export const individualReviews=items.map(classify);
 export const summary={
   total:individualReviews.length,
-  byTopic:by('topic'),
-  byType:by('type'),
-  byDeclaredDifficulty:by('difficulty'),
-  byCurriculum:Object.fromEntries([...new Set(individualReviews.map(x=>x.curriculum))].sort().map(k=>[k,individualReviews.filter(x=>x.curriculum===k).length])),
+  byTopic:countBy(individualReviews.map(x=>x.topic)),
+  byType:countBy(individualReviews.map(x=>x.type)),
+  byDeclaredDifficulty:countBy(individualReviews.map(x=>String(x.difficultyDeclared))),
+  byCurriculum:countBy(individualReviews.map(x=>x.curriculum)),
+  byFamily:familyCounts,
+  verifiedAnswers:answerAudits.size,
   ids:individualReviews.map(x=>x.id)
 };
 const esc=s=>String(s??'').replaceAll('|','\\|').replaceAll('\n',' ').replaceAll('\r',' ');
 const lines=[
-'# R171 — revisión individual por ID de Química de 1.º Bachillerato',
+'# R171 — revisión individual por ID de Química de 1.º Bachillerato','',
+'**Base:** JMRB92/CURIMON · `validation/final-bank-r95` · código validado previo `fb48683f4c28da351283249bae98ec7b898e7245`.','',
+'**Alcance:** 319 registros activos filtrados por curso y materia en el banco consolidado. Cada ID incluye enunciado, respuesta, evidencia, explicación, claridad, contexto, dificultad, diversidad, encaje curricular y verificación independiente de respuesta. No se modifica ningún ítem.','',
+'## Resumen','',
+'`'+JSON.stringify({total:summary.total,byTopic:summary.byTopic,byType:summary.byType,byDeclaredDifficulty:summary.byDeclaredDifficulty,byCurriculum:summary.byCurriculum,byFamily:summary.byFamily,verifiedAnswers:summary.verifiedAnswers},null,2)+'`','',
+'El Decreto 109/2022 denomina la materia de 1.º Bachillerato **Física y Química**. Este lote selecciona la parte etiquetada como «Química». Los bloques químicos oficiales son A (enlace y estructura), B (reacciones químicas) y C (química orgánica). En esta muestra: 3 ítems se adscriben a A, 316 a B y 0 a C. No representa la cobertura completa de la materia.','',
+'**Dificultad:** los 319 registros declaran nivel 3. La revisión de la demanda muestra mayoritariamente sustitución directa en fórmulas o relaciones de una etapa y reconocimiento conceptual. Si la escala va de 1 a 3, el nivel 3 parece elevado para gran parte de la muestra; no se cambia sin rúbrica editorial definida.','',
+'**Contexto y diversidad:** los enunciados numéricos usan contextos técnicos mínimos (muestra, disolución, gas o reacción), pero repiten cuatro plantillas de cálculo. La variedad formal es reducida y la cobertura curricular está concentrada en reacciones; no aparecen preguntas de química orgánica.','',
+'## Expediente individual','',
+'| ID | Familia verificada | Tema / tipo | Enunciado | Evidencia (datos, opciones o tabla) | Respuesta | Explicación | Claridad | Contexto | Dificultad declarada / observada | Diversidad | Adecuación curricular | Verificación individual de respuesta |',
+'|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+...individualReviews.map(r=>'| '+[r.id,r.family,r.topic+' / '+r.type,r.prompt,JSON.stringify(r.evidence),r.answer,r.explanation,r.clarity,r.context,String(r.difficultyDeclared)+' / '+r.difficulty,r.diversity,r.curriculum,r.answerIntegrity].map(esc).join(' | ')+' |'),
+'','## Decisión editorial','',
+'Se han verificado individualmente los 313 cálculos numéricos mediante la fórmula/proporción correspondiente y las seis actividades conceptuales/estructuradas mediante sus opciones, tabla o correspondencias. No se ha detectado error de respuesta en este lote. La concentración de contenidos, formatos y dificultad es una limitación de cobertura/diseño, no un defecto que justifique reescribir los ítems existentes.',
 '',
-'**Base:** JMRB92/CURIMON · `validation/final-bank-r95` · código validado previo `fb48683f4c28da351283249bae98ec7b898e7245`.',
-'',
-'**Alcance:** 319 registros activos filtrados por curso y materia en el banco consolidado. Cada fila conserva ID, enunciado, respuesta, explicación y evidencia de claridad, contexto, dificultad, diversidad, encaje curricular y consistencia estructural. No se modifican preguntas, respuestas ni explicaciones.',
-'',
-'## Resumen',
-'',
-'`'+JSON.stringify({total:summary.total,byTopic:summary.byTopic,byType:summary.byType,byDeclaredDifficulty:summary.byDeclaredDifficulty,byCurriculum:summary.byCurriculum},null,2)+'`',
-'',
-'El Decreto 109/2022 denomina la materia de 1.º Bachillerato **Física y Química**; el banco separa registros cuyo campo `subject` es «Química». El contraste se realiza con los bloques químicos A (enlace y estructura), B (reacciones químicas) y C (química orgánica), sin presentar esta selección parcial como cobertura completa de la materia.',
-'',
-'La revisión automática comprueba la estructura de respuesta (índice de opción o forma de secuencia/asociación). En los ejercicios numéricos se conserva la respuesta y se deja identificada la necesidad de contraste matemático independiente; no se declara correcta una operación solo porque la respuesta exista. La dificultad declarada se presenta por separado de la demanda observada.',
-'',
-'## Expediente individual',
-'',
-'| ID | Tema / tipo | Enunciado | Respuesta | Explicación | Claridad | Contexto | Dificultad declarada / observada | Diversidad | Adecuación curricular | Evidencia de respuesta |',
-'|---|---|---|---|---|---|---|---|---|---|---|',
-...individualReviews.map(r=>'| '+[r.id,r.topic+' / '+r.type,r.prompt,r.answer,r.explanation,r.clarity,r.context,String(r.difficultyDeclared)+' / '+r.difficulty,r.diversity,r.curriculum,r.answerIntegrity].map(esc).join(' | ')+' |'),
-'',
-'## Decisión editorial',
-'',
-'No se ha aplicado ninguna modificación al banco. Los registros con dificultad declarada uniforme o cuya comprobación aritmética requiera una verificación específica quedan señalados como hallazgos de calibración/validación, no como defectos demostrados. No se cambian ítems sin reproducir el error en su ID concreto.',
-'',
-'Se mantienen los 35.997 registros activos, las 2.258 explicaciones históricas, los IDs y el historial. Actuación 43 [V]. Actuación 50 [P], bloqueada. No fusionar, publicar ni desplegar; no tocar `main` ni producción.'
+'No se modifican preguntas, respuestas ni explicaciones. Se mantienen los 35.997 registros activos, las 2.258 explicaciones históricas, los IDs y el historial. Actuación 43 [V]. Actuación 50 [P], bloqueada. No fusionar, publicar ni desplegar; no tocar `main` ni producción.'
 ];
 await writeFile(new URL('../docs/pedagogy-r171.md',import.meta.url),lines.join('\n')+'\n','utf8');
-console.log('R171',JSON.stringify({total:summary.total,byTopic:summary.byTopic,byType:summary.byType,byDeclaredDifficulty:summary.byDeclaredDifficulty,byCurriculum:summary.byCurriculum}));
+console.log('R171',JSON.stringify({total:summary.total,byTopic:summary.byTopic,byType:summary.byType,byDeclaredDifficulty:summary.byDeclaredDifficulty,byCurriculum:summary.byCurriculum,byFamily:summary.byFamily,verifiedAnswers:summary.verifiedAnswers}));
 console.log('Informe generado: docs/pedagogy-r171.md ('+individualReviews.length+' revisiones ID a ID)');
