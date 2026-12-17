@@ -69,6 +69,13 @@ const audit=q=>{
     if(q.type!=='choice'||q.options?.[q.answer]!=='Mantener velocidad constante') throw new Error('R172: primera ley de Newton incorrecta: '+q.id);
     return {block:'E · Estática y dinámica',family:'Primera ley de Newton · inercia',evidence:'Fnet=0 implica a=0; el móvil puede mantener velocidad constante, incluida la velocidad nula.',decision:'Respuesta conceptual comprobada individualmente.'};
   }
+  if(q.id.startsWith('library15-')&&q.topic==='Cinemática'){
+    const m=/Un móvil lleva (\\d+(?:[.,]\\d+)?) m\\/s y acelera (\\d+(?:[.,]\\d+)?) m\\/s² durante (\\d+(?:[.,]\\d+)?) s\\. Calcula la velocidad final en m\\/s\\./.exec(p);
+    if(!m) throw new Error('R172: enunciado MRUA de biblioteca no reconocido: '+q.id);
+    const [v0,a,t]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=v0+a*t;
+    if(!close(q.answer,expected)) throw new Error('R172: velocidad MRUA de biblioteca incorrecta '+q.id);
+    return {block:'D · Cinemática',family:'MRUA · velocidad final v=v₀+at',evidence:'v = '+v0+' + '+a+'×'+t+' = '+expected+' m/s',decision:'Respuesta numérica comprobada individualmente.'};
+  }
   if(q.topic==='Cinemática'){
     const m=/Un móvil parte a (\d+(?:[.,]\d+)?) m\/s y acelera (\d+(?:[.,]\d+)?) m\/s² durante (\d+(?:[.,]\d+)?) s\. Calcula v final \(m\/s\)\./.exec(p);
     if(!m) throw new Error('R172: enunciado de cinemática no reconocido: '+q.id);
