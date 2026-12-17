@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {content} from '../js/content.js';
 import {catalog} from '../js/academy.js';
-import {result} from '../scripts/pedagogy-audit-r161.mjs';
+import {result} from '../scripts/pedagogy-audit-r161.mjs';\nimport {curriculumScopeById} from '../js/curriculum-r164.js';
 
 test('R162: las 120 preguntas complementarias de 4.º ESO tienen adscripción A/B individual y trazable',()=>{
   const rows=content.filter(q=>q.course==='4.º ESO'&&q.subject==='Matemáticas'&&/^academy-/.test(q.id)&&['Proporcionalidad','Ecuaciones'].includes(q.topic));
@@ -12,7 +12,7 @@ test('R162: las 120 preguntas complementarias de 4.º ESO tienen adscripción A/
   assert.equal(a.length,60);
   assert.equal(b.length,60);
   assert.ok(a.every(q=>q.area==='Matemáticas A'));
-  assert.ok(b.every(q=>q.area==='Matemáticas B'));\n  assert.ok(a.every(q=>q.curriculumScope==='A'&&q.curriculumBasis.includes('A.5.4.1')));\n  assert.ok(b.every(q=>q.curriculumScope==='A/B'&&q.curriculumBasis.includes('Matemáticas A y B')));
+  assert.ok(b.every(q=>q.area==='Matemáticas B'));\n  assert.ok(a.every(q=>curriculumScopeById[q.id]?.scope==='A'&&curriculumScopeById[q.id]?.basis.includes('A.5.4.1')));\n  assert.ok(b.every(q=>curriculumScopeById[q.id]?.scope==='A/B'&&curriculumScopeById[q.id]?.basis.includes('Matemáticas A y B')));\n  assert.ok(rows.every(q=>!Object.hasOwn(q,'curriculumScope')&&!Object.hasOwn(q,'curriculumBasis')),'La evidencia curricular no altera los registros históricos');
   assert.equal(new Set(rows.map(q=>q.id)).size,120);
   assert.ok(catalog.some(q=>q.course==='4.º ESO'&&q.name==='Matemáticas A'));
   assert.ok(catalog.some(q=>q.course==='4.º ESO'&&q.name==='Matemáticas B'));
@@ -29,5 +29,5 @@ test('R162: las 120 preguntas complementarias de 4.º ESO tienen adscripción A/
     assert.equal(equation.answer,x);
     assert.equal(equation.area,'Matemáticas B');\n    assert.equal(equation.curriculumScope,'A/B');
   }
-  assert.equal(result.flags['curriculum-route']||0,0);\n  const untouched=content.find(q=>q.id==='academy-1');\n  assert.ok(untouched&&!Object.hasOwn(untouched,'curriculumScope')&&!Object.hasOwn(untouched,'curriculumBasis'));
+  assert.equal(result.flags['curriculum-route']||0,0);\n
 });
