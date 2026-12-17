@@ -40,6 +40,9 @@ const classify=q=>{
     if(!(Number.isFinite(q.answer)||typeof q.answer==='string'&&q.answer.trim()))
       throw new Error('Respuesta numérica no válida: '+q.id);
     answerIntegrity='Respuesta numérica registrada; cálculo independiente y explicación se contrastan en el expediente por ID';
+  } else if(q.type==='multi'){
+    if(!Array.isArray(q.answer)||!q.answer.every(x=>Number.isInteger(x)&&x>=0&&x<q.options.length)) throw new Error('Respuesta multi fuera de opciones: '+q.id);
+    answerIntegrity='Selección múltiple: todos los índices de respuesta son válidos';
   } else if(q.type==='order'||q.type==='match'){
     if(!Array.isArray(q.answer)) throw new Error('Respuesta de secuencia/asociación no válida: '+q.id);
     answerIntegrity='Respuesta estructurada en secuencia/asociación; revisar correspondencia con los elementos del enunciado';
