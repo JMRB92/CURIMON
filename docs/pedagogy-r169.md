@@ -13,7 +13,7 @@ En `js/school-content.js`, el bucle de Matemáticas crea 24 ejercicios por curso
 
 El código calcula la dificultad por tramo (1, 2 y 3 respectivamente), pero no introduce en ese lote problemas de medida, geometría, fracciones, datos/azar u otros bloques. La limitación está demostrada en el generador, no inferida únicamente del aviso estadístico. Se mantiene el contenido actual: ampliar o sustituir ejercicios requiere una propuesta curricular por ciclo y una revisión de cada nuevo ítem. **Decisión:** aviso confirmado de cobertura estrecha; no reescribir los 440 ejercicios ni declarar adecuación curricular completa.
 
-Los cuatro grupos genéricos de curso `Primaria` (Matemáticas 20, Lengua 14, Inglés 12 y Biología 12) carecen de `topic` en los registros que detecta el triaje. El campo se usa para medir cobertura; su ausencia no demuestra por sí sola que la pregunta sea incorrecta. **Decisión:** déficit de metadatos confirmado; no asignar etiquetas en bloque sin revisar el enunciado y el saber curricular de cada ID. Requiere una futura tabla ID→tema→referencia.
+Los cuatro grupos genéricos de curso `Primaria` (Matemáticas 20, Lengua 14, Inglés 12 y Biología 12; 58 registros en total) proceden de `js/incubation.js`, no del banco curricular organizado por curso. Son preguntas introductorias de incubación, intencionadamente transversales, con `course: 'Primaria'` y sin `topic`. **Decisión:** falso positivo de diversidad curricular; no es una carencia de metadatos en el banco escolar y no deben forzarse etiquetas de curso/tema. Se excluyen de la valoración de cobertura curricular por materia, sin modificar los registros.
 
 ## Decisiones sobre los 28 grupos
 
@@ -43,10 +43,10 @@ Los cuatro grupos genéricos de curso `Primaria` (Matemáticas 20, Lengua 14, In
 | 1.º ESO · Física | 19, 1 tema, 2 tipos, 3 niveles | Cobertura temática estrecha. Contrastar cada ítem con Física y Química de 1.º ESO; no extrapolar desde la dificultad. |
 | 2.º ESO · Geografía | 10, 1 tema, 1 tipo, 1 nivel | Muestra pequeña; no permite valorar cobertura de Geografía e Historia. Revisar pertinencia de curso y contexto. |
 | 3.º ESO · Geología | 16, 1 tema, 1 tipo, 2 niveles | Cobertura temática estrecha. Contrastar cada ítem con los saberes de Geografía e Historia/Física y Química que correspondan; no atribuir un bloque curricular sin fuente. |
-| Primaria · Matemáticas | 20, 0 temas, 1 tipo, 1 nivel | Metadato de tema ausente. Revisión ID→saber pendiente. |
-| Primaria · Lengua | 14, 0 temas, 1 tipo, 1 nivel | Metadato de tema ausente. Revisión ID→saber pendiente. |
-| Primaria · Inglés | 12, 0 temas, 1 tipo, 1 nivel | Metadato de tema ausente. Revisión ID→saber pendiente. |
-| Primaria · Biología | 12, 0 temas, 1 tipo, 1 nivel | Metadato de tema ausente. Revisar adscripción a Conocimiento del Medio y etiquetar solo tras comprobar cada ID. |
+| Primaria · Matemáticas | 20, 0 temas, 1 tipo, 1 nivel | Son preguntas de incubación genéricas (`js/incubation.js`), no un bloque curricular de curso. Falso positivo; conservar sin tema. |
+| Primaria · Lengua | 14, 0 temas, 1 tipo, 1 nivel | Son preguntas de incubación genéricas (`js/incubation.js`), no un bloque curricular de curso. Falso positivo; conservar sin tema. |
+| Primaria · Inglés | 12, 0 temas, 1 tipo, 1 nivel | Son preguntas de incubación genéricas (`js/incubation.js`), no un bloque curricular de curso. Falso positivo; conservar sin tema. |
+| Primaria · Biología | 12, 0 temas, 1 tipo, 1 nivel | Son preguntas de incubación genéricas (`js/incubation.js`), no un bloque curricular de curso. Falso positivo; conservar sin tema. |
 
 ## Criterios de resolución por actuación
 
@@ -59,7 +59,7 @@ Los cuatro grupos genéricos de curso `Primaria` (Matemáticas 20, Lengua 14, In
 - **15, unidades:** no se ha identificado un defecto nuevo demostrado en esta revisión; mantener los controles automáticos y revisión contextual pendiente.
 - **16, contexto:** el recuento automático anterior no prueba contexto suficiente. Revisar individualmente los ítems que dependan de recursos, tablas o situaciones no incluidas.
 - **17, dificultad:** se identifican grupos con un único nivel declarado (Primaria, 1.º Bachillerato Química y muestras pequeñas). No se altera dificultad sin justificarla por demanda cognitiva y curso.
-- **18, diversidad:** se descartan como error automático los formatos uniformes cuando existe diversidad temática; se mantienen como problemas reales la concentración de Matemáticas de Primaria y los temas ausentes en cuatro grupos genéricos.
+- **18, diversidad:** se descartan como error automático los formatos uniformes cuando existe diversidad temática; se mantienen como problemas reales la concentración de Matemáticas de Primaria y los grupos genéricos de incubación, que no requieren tema curricular.
 
 ## Referencias curriculares que rigen la revisión
 
