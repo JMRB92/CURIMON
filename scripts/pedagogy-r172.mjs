@@ -65,6 +65,13 @@ const audit=q=>{
     if(q.type!=='match'||q.options.length!==4||!q.options.every((left,i)=>q.pairs[q.answer[i]]===expected[left])) throw new Error('R172: correspondencias de dinámica incorrectas: '+q.id);
     return {block:'E · Estática y dinámica',family:'Relaciones entre fuerza y movimiento',evidence:q.options.map((left,i)=>left+' → '+q.pairs[q.answer[i]]).join('; '),decision:'Las cuatro correspondencias se comprobaron individualmente.'};
   }
+  if(q.id.startsWith('academy-')&&q.topic==='Cinemática'&&q.prompt.includes('parte del reposo')){
+    const m=/Un móvil parte del reposo con a=(\\d+(?:[.,]\\d+)?) m\\/s²\\. ¿Qué distancia recorre en (\\d+(?:[.,]\\d+)?) segundos\\?/.exec(p);
+    if(!m) throw new Error('R172: enunciado MRUA de academia no reconocido: '+q.id);
+    const [acc,time]=m.slice(1).map(x=>Number(x.replace(',','.'))),expected=acc*time*time/2;
+    if(!close(q.answer,expected)) throw new Error('R172: distancia MRUA de academia incorrecta '+q.id);
+    return {block:'D · Cinemática',family:'MRUA desde reposo · d=½at²',evidence:'d = ½×'+acc+'×'+time+'² = '+expected+' m',decision:'Respuesta numérica comprobada individualmente.'};
+  }
   if(q.id.startsWith('academy-')&&q.topic==='Dinámica'&&q.prompt.includes('fuerza neta sobre un móvil')){
     if(q.type!=='choice'||q.options?.[q.answer]!=='Mantener velocidad constante') throw new Error('R172: primera ley de Newton incorrecta: '+q.id);
     return {block:'E · Estática y dinámica',family:'Primera ley de Newton · inercia',evidence:'Fnet=0 implica a=0; el móvil puede mantener velocidad constante, incluida la velocidad nula.',decision:'Respuesta conceptual comprobada individualmente.'};
