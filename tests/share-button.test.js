@@ -18,7 +18,7 @@ test('CURIMON muestra un botón accesible para compartir desde el encabezado', (
 test('compartir utiliza Web Share y dispone de alternativas sin exponer datos de partida', () => {
   assert.match(app, /navigator\.share\(shareData\)/);
   assert.match(app, /navigator\.clipboard\?\.writeText\(shareUrl\)/);
-  assert.match(app, /new URL\\('\.\\/', window\\.location\\.href\\)/);
+  assert.match(app, /new URL\('\.\/', window\.location\.href\)/);
   assert.doesNotMatch(app.slice(app.indexOf("case'shareApp':"), app.indexOf("case'missionFilter':")), /state\.(?:pets|coins|profile|stats)/);
 });
 
