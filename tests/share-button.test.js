@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  assert.ok(app.includes("new URL('./',window.location.href)"));
 const html = read('index.html');
 const app = read('js/app.js');
 const css = read('style.css');
@@ -18,7 +18,7 @@ test('CURIMON muestra un botón accesible para compartir desde el encabezado', (
 test('compartir utiliza Web Share y dispone de alternativas sin exponer datos de partida', () => {
   assert.match(app, /navigator\.share\(shareData\)/);
   assert.match(app, /navigator\.clipboard\?\.writeText\(shareUrl\)/);
-  assert.match(app, /new URL\('\.\/', window\.location\.href\)/);
+  assert.ok(app.includes("new URL('./',window.location.href)"));
   assert.doesNotMatch(app.slice(app.indexOf("case'shareApp':"), app.indexOf("case'missionFilter':")), /state\.(?:pets|coins|profile|stats)/);
 });
 
