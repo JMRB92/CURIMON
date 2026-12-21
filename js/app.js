@@ -357,7 +357,7 @@ function more() {
     ['Misiones y progreso', [['missions', 'Misiones'], ['progress', 'Mi progreso'], ['games', 'Catálogo de minijuegos']]],
     ['Ajustes', [['settings', 'Días de juego y ajustes'], ['profile', 'Perfil'], ['teacher', 'Profesorado']]]
   ];
-  return '<h1>Más</h1>'+btn('nav','Cuenta y copia en línea','online','full') + sections.map(([title, links]) =>
+  return '<h1>Más</h1>'+btn('nav','Cuenta y copia en línea','online','full')+btn('nav','Código promocional','wallet','full') + sections.map(([title, links]) =>
     '<details class="panel"><summary>' + title + '</summary>'
     + links.map(([id, label]) => btn('nav', label, id, 'full')).join('')
     + '</details>'
