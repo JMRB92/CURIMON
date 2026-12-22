@@ -40,3 +40,9 @@ test('la interfaz abona monedas solo tras confirmar el canje y conserva el histo
   assert.match(app,/state\.coins\+=promo\.coins/);
   assert.match(app,/state\.promoPending=promo\.id/);
 });
+
+test('un segundo canje muestra en el diálogo el mensaje de código ya canjeado',()=>{
+  assert.match(app,/if\(result\.alreadyClaimed\)\{delete state\.promoPending;await S\.save\(state\);throw Error\('Este código ya se ha canjeado en esta cuenta\.'\);\}/);
+  assert.match(app,/status\.textContent=error\.message\|\|'No se pudo canjear el código\.'/);
+  assert.match(app,/status\.hidden=false/);
+});
