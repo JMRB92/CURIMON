@@ -408,12 +408,12 @@ function accessoryIcon(item){
  const svg=headgearThumbnail(headgearSkin(item.id));
  return svg?'<span class="store-headgear" aria-hidden="true">'+svg+'</span>':item.icon;
 }
-function wardrobeControl(item){
+function wardrobeControl(item,actionLabel='Equipar'){
  const isDecor=item.type==='decor';
  const wearer=isDecor?E.decorOwner(state,item.id):E.wearableOwner(state,item.id);
  return wearer?equipmentBadge(wearer,isDecor?'Colocado en':'Lo lleva')
   +btn(isDecor?'takeDecor':'takeWearable','Quitar',item.id,'full')
-  :'<p class="muted">En la mochila</p>'+btn('pickWearer',isDecor?'Colocar':'Usar',item.id,'full');
+  :'<p class="muted">En la mochila</p>'+btn('pickWearer',isDecor?'Colocar':actionLabel,item.id,'full');
 }
 function pickWearer(id){
  const item=byItem(id),isDecor=item?.type==='decor';
@@ -462,7 +462,7 @@ function inventoryItems(onlyOwned=false){
   const owned=state.inventory[i.id]>0;
   let desc=owned&&i.type!=='care'?'Ya lo tienes':onlyOwned?(i.type==='care'?'Cantidad: '+state.inventory[i.id]:'En propiedad'):(i.price?i.price+' 🪙':'Gratis');
   if(i.type==='care'&&!onlyOwned)desc+=' · +'+i.value+' '+({food:'Alimentación',water:'Hidratación',joy:'Felicidad',energy:'Energía',health:'Vida'}[i.need]||'Cuidado');
-  const action=i.type!=='care'&&owned?wardrobeControl(i):onlyOwned?btn('use','Usar',i.id,'full'):btn('buy','Comprar',i.id,'full');
+  const action=i.type!=='care'&&owned?wardrobeControl(i,onlyOwned?'Equipar':'Usar'):onlyOwned?btn('use','Usar',i.id,'full'):btn('buy','Comprar',i.id,'full');
   return tile(accessoryIcon(i),i.name,desc,action);
  }).join('');
  const pages=onlyOwned?'':'<div class="split">'+(shopPage>0?btn('shopPage','Anterior',shopPage-1):'<span></span>')
