@@ -39,6 +39,15 @@ try{
  for(const name of ['Gafas redondas','Gafas de estudio','Gafas de corazón','Gafas de nieve','Gafas de sol'])assert.ok(await page.getByRole('heading',{name,exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'El filtro Gafas no debe mostrar gorros');
  await page.getByRole('button',{name:'Gorros',exact:true}).click();
+ assert.ok(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Gafas redondas',exact:true}).count(),0,'El filtro Gorros no debe mostrar gafas');
+ await page.getByRole('button',{name:'Cascos y auriculares',exact:true}).click();
+ assert.ok(await page.getByRole('heading',{name:'Auriculares gamer',exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Gafas redondas',exact:true}).count(),0,'El filtro de audio no debe mostrar gafas');
+ await page.getByRole('button',{name:'Otros',exact:true}).click();
+ assert.ok(await page.getByRole('heading',{name:'Bufanda',exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Gafas redondas',exact:true}).count(),0,'El filtro Otros no debe mostrar gafas');
+ await page.getByRole('button',{name:'Gorros',exact:true}).click();
  const headgear=['Gorro de lana','Gorra','Cuernos de cabra montesa','Desatascador de WC','Corona','Gorro de cowboy','Gorrito de cumpleaños','Boina','Sombrero de pescador','Sombrero de explorador'];
  for(const h of headgear)assert.ok(await page.getByRole('heading',{name:h,exact:true}).isVisible());
  const tile=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Desatascador de WC',exact:true})});
