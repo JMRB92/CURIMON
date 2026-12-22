@@ -21,7 +21,7 @@ try{
  const a=E.addEgg(s,'nature','nature-0');Object.assign(a,{egg:false,name:'Curimon uno'});
  const b={...a,id:a.id+'-2',name:'Curimon dos',needs:E.freshNeeds(),reserve:true};
  s.pets.push(b);
- for(const id of ['potted-plant','ceiling-bulb','rug','moonlamp'])s.inventory[id]=1;
+ for(const id of ['potted-plant','ceiling-bulb','rug','moonlamp','scarf','beanie','sunglasses','gaming-headphones'])s.inventory[id]=1;
  await context.addInitScript(saved=>{
   if(!localStorage.getItem('curimon_evolution_v2'))localStorage.setItem('curimon_evolution_v2',JSON.stringify(saved));
  },s);
@@ -63,6 +63,20 @@ try{
  await page.locator('[data-headgear="wc-plunger"]').first().waitFor();
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
+ await page.getByRole('button',{name:'Complementos',exact:true}).click();
+ await page.getByRole('button',{name:'Gafas',exact:true}).click();
+ assert.ok(await page.getByRole('heading',{name:'Gafas de sol',exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'En la mochila, Gafas solo muestra gafas');
+ await page.getByRole('button',{name:'Gorros',exact:true}).click();
+ assert.ok(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Bufanda',exact:true}).count(),0,'En la mochila, Gorros no muestra Otros');
+ await page.getByRole('button',{name:'Cascos y auriculares',exact:true}).click();
+ assert.ok(await page.getByRole('heading',{name:'Auriculares gamer',exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'En la mochila, Audio no muestra Gorros');
+ await page.getByRole('button',{name:'Otros',exact:true}).click();
+ assert.ok(await page.getByRole('heading',{name:'Bufanda',exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Gafas de sol',exact:true}).count(),0,'En la mochila, Otros no muestra Gafas');
+ await page.getByRole('button',{name:'Gorros',exact:true}).click();
  await tile.getByRole('button',{name:'Quitar',exact:true}).click();
  await tile.getByRole('button',{name:'Equipar',exact:true}).click();
  await page.locator('#wearable-pet').selectOption({label:'Curimon dos'});
