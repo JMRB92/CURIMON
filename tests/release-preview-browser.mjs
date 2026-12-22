@@ -28,11 +28,11 @@ try{
  await context.route('https://firestore.googleapis.com/**',r=>r.abort());
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  const base='http://127.0.0.1:'+server.address().port+'/';
- for(const [url,key,coins] of [[base,'curimon_evolution_v2',18],[base+'prueba-2.0/','curimon2_preview_evolution_v2',900000]]){
+ for(const [url,key,coins,promoCount] of [[base,'curimon_evolution_v2',18,1],[base+'prueba-2.0/','curimon2_preview_evolution_v2',900000,0]]){
   await page.goto(url);
   await page.getByRole('button',{name:'Continuar aventura',exact:true}).click();
   await page.getByRole('button',{name:'Opciones',exact:true}).click();
-  assert.equal(await page.getByRole('button',{name:'Código promocional',exact:true}).count(),0);
+  assert.equal(await page.getByRole('button',{name:'Código promocional',exact:true}).count(),promoCount);
   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).coins,key),coins);
  }
  await page.locator('#nav [data-id="duels"]').click();
