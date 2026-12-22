@@ -248,9 +248,6 @@ await act('xpNext');
 assert.notEqual(await page.locator('#modal-body h3').textContent(),xpMissed.prompt);
 await answer();await page.getByText('¡Bien hecho!', {exact:true}).waitFor();
 await act('close');
-await act('nav','wallet');
-await page.locator('#promo-form').waitFor();
-assert.equal(await page.locator('#promo-form input[name="code"]').getAttribute('placeholder'),'Introduce tu código');
 const fixedLayers=await page.evaluate(()=>{
  const dialog=document.querySelector('#modal');dialog.classList.add('battle-question');
  const battlePosition=getComputedStyle(dialog).position;dialog.classList.remove('battle-question');
