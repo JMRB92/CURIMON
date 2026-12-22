@@ -17,7 +17,7 @@ let browser;
 try{
  browser=await chromium.launch({executablePath:process.env.CURIMON_CHROMIUM_PATH||undefined});
  const context=await browser.newContext({viewport:{width:320,height:680}});
- const s=E.fresh();E.setSchedule(s,'daily');s.coins=120;
+ const s=E.fresh();E.setSchedule(s,'daily');s.coins=500;
  const a=E.addEgg(s,'nature','nature-0');Object.assign(a,{egg:false,name:'Curimon uno'});
  const b={...a,id:a.id+'-2',name:'Curimon dos',needs:E.freshNeeds(),reserve:true};
  s.pets.push(b);
@@ -35,13 +35,18 @@ try{
  assert.equal(await nav.nth(3).getAttribute('data-id'),'shop');
  await page.getByRole('heading',{name:'Tienda y mochila',exact:true}).waitFor();
  await page.getByRole('button',{name:'Complementos',exact:true}).click();
+ await page.getByRole('button',{name:'Gafas',exact:true}).click();
+ for(const name of ['Gafas redondas','Gafas de estudio','Gafas de corazón','Gafas de nieve','Gafas de sol'])assert.ok(await page.getByRole('heading',{name,exact:true}).isVisible());
+ assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'El filtro Gafas no debe mostrar gorros');
+ await page.getByRole('button',{name:'Gorros',exact:true}).click();
  const headgear=['Gorro de lana','Gorra','Cuernos de cabra montesa','Desatascador de WC','Corona','Gorro de cowboy','Gorrito de cumpleaños','Boina','Sombrero de pescador','Sombrero de explorador'];
  for(const h of headgear)assert.ok(await page.getByRole('heading',{name:h,exact:true}).isVisible());
  const tile=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Desatascador de WC',exact:true})});
  await tile.getByRole('button',{name:'Comprar',exact:true}).click();
- await tile.getByRole('button',{name:'Equipar',exact:true}).waitFor();
+ await tile.getByRole('button',{name:'Usar',exact:true}).waitFor();
  assert.equal(await tile.getByRole('button',{name:'Comprar'}).count(),0);
- await tile.getByRole('button',{name:'Equipar',exact:true}).click();
+ assert.equal(await tile.getByText('Ya lo tienes',{exact:true}).count(),1);
+ await tile.getByRole('button',{name:'Usar',exact:true}).click();
  await page.locator('#wearable-pet').selectOption({label:'Curimon uno'});
  await page.getByRole('button',{name:'Confirmar',exact:true}).click();
  await tile.getByText('Curimon uno',{exact:true}).waitFor();
@@ -58,7 +63,7 @@ try{
  assert.deepEqual(await page.evaluate(()=>{
   const s=JSON.parse(localStorage.getItem('curimon_evolution_v2'));
   return {coins:s.coins,holders:s.pets.filter(x=>x.clothes==='wc-plunger').map(x=>x.name),copies:s.inventory['wc-plunger']};
- }),{coins:95,holders:['Curimon dos'],copies:1});
+ }),{coins:475,holders:['Curimon dos'],copies:1});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Tienda y mochila a 320 px');
  assert.deepEqual(errors,[]);
  await page.getByRole('button',{name:'Habitación',exact:true}).click();
@@ -146,5 +151,5 @@ try{
   for(const id of ['wool-beanie','helmet','mask'])await piece(id).waitFor();
   await fitted.close();
  }
- console.log('Tienda, Mochila e Inicio en Chromium: 10 sombreros, compra única, miniaturas, techo y suelo, colección y navegación.');
+ console.log('Tienda y Mochila en Chromium: filtros por accesorio, compra con 500 monedas, uso desde tienda/mochila, miniaturas, decoración y navegación.');
 }finally{await browser?.close();server.close()}
