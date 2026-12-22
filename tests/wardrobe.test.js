@@ -32,7 +32,7 @@ test('hay diez accesorios distintos, se compran una vez y siguen en stock al equ
   assert.ok(E.unequipWearable(s,id));
  }
 });
-test('el armario corrige duplicados de partidas anteriores sin quitar el objeto ni cobrar',()=>{
+test('una compra con 500 monedas funciona y el saldo solo se descuenta una vez',()=>{\n const {s}=setup();s.coins=500;\n assert.equal(E.buy(s,'wc-plunger'),true);assert.equal(s.coins,475);\n assert.equal(E.buy(s,'wc-plunger'),false);assert.equal(s.coins,475);\n s.coins=0;assert.equal(E.buy(s,'cowboy-hat'),false);assert.equal(s.coins,0);\n});\n\ntest('el armario corrige duplicados de partidas anteriores sin quitar el objeto ni cobrar',()=>{
  let {s,a,b}=setup();
  s.inventory.cap=2;a.clothes=b.clothes='cap';s.active=b.id;
  const coins=s.coins;
