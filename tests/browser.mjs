@@ -32,7 +32,7 @@ await page.getByRole('button',{name:'Nueva aventura sin cuenta',exact:true}).wai
 
 const versionFooter = page.locator('#game-version');
 await page.getByText('7 jugadores registrados',{exact:true}).waitFor();
-assert.match(await versionFooter.innerText(),/^Versión 2\.002 7 jugadores registrados$/);
+assert.match(await versionFooter.innerText(),/^Versión 2\.003 7 jugadores registrados$/);
 assert.ok(await versionFooter.isVisible());
 
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);
@@ -113,7 +113,7 @@ const launchManifest = await page.evaluate(async () => {
 });
 assert.deepEqual(launchManifest,{background:'#d1eadc',iconAvailable:true,corners:[0,0,0,0]});
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);assert.match(await page.locator('.welcome').textContent(),/Continuar aventura/);assert.match(await page.locator('.welcome-resume').textContent(),/Brotín/);assert.match(await page.locator('.welcome-resume').innerText(),/Nivel \d+/);assert.ok(await page.locator('.welcome-resume .meter').isVisible());await act('welcomeSettings');await page.locator('#settings-form').waitFor();await act('welcomeBack');await act('welcomePlay');await act('nav','creature');await page.locator('#app .stats').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('curimon_evolution_v2')));assert.equal(after.pets[0].id,before.pets[0].id);assert.equal(after.pets[0].xp,before.pets[0].xp);assert.equal(after.coins,before.coins);assert.match(await page.locator('#app').textContent(),/Brotín/);await act('nav','discover');await moreActivities();await act('nav','academy');assert.match(await page.locator('#app').textContent(),/5\/5/);
-await act('nav','more');await page.getByRole('button',{name:'Código promocional',exact:true}).waitFor();await page.getByRole('button',{name:'Código promocional',exact:true}).click();await page.locator('#promo-form').waitFor();assert.equal(await page.locator('#promo-form input[name="code"]').getAttribute('placeholder'),'Introduce tu código');
+await act('nav','more');await page.getByRole('button',{name:'Código promocional',exact:true}).waitFor();await page.getByRole('button',{name:'Código promocional',exact:true}).click();await page.locator('#modal[open]').waitFor();await page.getByRole('heading',{name:'Código promocional',exact:true}).waitFor();assert.equal(await page.locator('#modal #promo-form input[name="code"]').getAttribute('placeholder'),'Introduce tu código');assert.equal(await page.getByRole('heading',{name:'Monedero y logros'}).count(),0);await page.locator('#promo-code').fill('CODIGO-ERRONEO');await page.getByRole('button',{name:'Aceptar',exact:true}).click();await page.getByRole('alert').getByText('Código promocional no válido.').waitFor();assert.ok(await page.locator('#modal').evaluate(d=>d.open));await page.locator('#modal-body button[data-act="close"]').last().click();await page.locator('#modal[open]').waitFor({state:'hidden'});
 await act('nav','wallet');await page.getByRole('heading',{name:'Monedero y logros'}).waitFor();
 assert.deepEqual(errors,[]);console.log('Chromium: incubación, prueba sin pistas, guardado, vista móvil y recarga offline superados.');
 
@@ -248,9 +248,6 @@ await act('xpNext');
 assert.notEqual(await page.locator('#modal-body h3').textContent(),xpMissed.prompt);
 await answer();await page.getByText('¡Bien hecho!', {exact:true}).waitFor();
 await act('close');
-await act('nav','wallet');
-await page.locator('#promo-form').waitFor();
-assert.equal(await page.locator('#promo-form input[name="code"]').getAttribute('placeholder'),'Introduce tu código');
 const fixedLayers=await page.evaluate(()=>{
  const dialog=document.querySelector('#modal');dialog.classList.add('battle-question');
  const battlePosition=getComputedStyle(dialog).position;dialog.classList.remove('battle-question');
