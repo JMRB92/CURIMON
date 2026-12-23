@@ -1,21 +1,26 @@
 import {chromium} from 'playwright';
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
 import {items} from '../js/catalog.js';
 import {headgearThumbnail,roomObjectThumbnail,careItemThumbnail} from '../js/art.js';
-import {headgearSkin} from '../js/customization.js';
+import {headgearSkin,roomDecorCatalog,decorZone} from '../js/customization.js';
 
 const decorItems=items.filter(item=>item.type==='decor');
 const clothingItems=items.filter(item=>item.type==='clothes');
 const careItems=items.filter(item=>item.type==='care');
-for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);}
+for(const item of decorItems){assert.ok(roomDecorCatalog[decorZone(item.id)]?.includes(item.id),'Cada complemento debe estar clasificado en la tienda: '+item.id);}
+for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);assert.ok(!svg.includes('M22 30H108V82H22Z'),'Cada objeto de habitación debe tener ilustración propia y no el dibujo genérico: '+item.id);}
 for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
+assert.equal(headgearSkin('hat'),'cowboy-hat','El sombrero clásico debe usar una ilustración de sombrero');
+assert.equal(headgearSkin('glasses'),'sunglasses','Las gafas clásicas deben usar una ilustración de gafas');
+for(const id of ['hat','glasses']){const svg=headgearThumbnail(headgearSkin(id));assert.ok(svg.startsWith('<svg')&&!svg.includes('M66 54L88 43'),'Los complementos clásicos no pueden sustituirse por una camiseta genérica: '+id);}
 for(const item of careItems){const svg=careItemThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada artículo de cuidado debe tener ilustración SVG: '+item.id);}
 for(const id of ['ibex-horns','wizard','graduate','bow','flower','star','leaf']){const svg=headgearThumbnail(id);assert.ok(svg.includes('viewBox=')&&!svg.includes('<text'),'La miniatura debe ser ilustración vectorial, no emoji: '+id);}
-for(const id of ['potted-plant','ceiling-bulb','rug','moonlamp','aquarium','robotFig']){const svg=roomObjectThumbnail(id);assert.ok(svg.includes('scale(1.32)'),'El adorno debe usar escala legible: '+id);}
+for(const id of ['potted-plant','ceiling-bulb','moonlamp','aquarium','robotFig']){const svg=roomObjectThumbnail(id);assert.ok(svg.includes('scale(1.32)'),'El adorno debe usar escala legible: '+id);}
+assert.ok(roomObjectThumbnail('rug').includes('scale(1)')&&roomObjectThumbnail('rug').includes('preserveAspectRatio="none"'),'La alfombra debe ocupar su base horizontal sin recortes');
 const root=resolve(import.meta.dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{
@@ -40,6 +45,20 @@ try{
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto('http://127.0.0.1:'+server.address().port+'/');
  await page.getByRole('button',{name:'Continuar aventura',exact:true}).click();
+ const companionVisualDir=resolve(root,'artifacts/room-decor-visual');await mkdir(companionVisualDir,{recursive:true});
+ for(const width of [320,390,720]){
+  await page.setViewportSize({width,height:760});await page.waitForTimeout(120);
+  const geometry=await page.evaluate(()=>{
+   const grid=document.querySelector('.companion-grid'),cards=[...document.querySelectorAll('.companion-card')],next=grid?.nextElementSibling;
+   return {count:cards.length,gridBottom:grid?.getBoundingClientRect().bottom,nextTop:next?.getBoundingClientRect().top,
+    pets:cards.map(card=>{const pet=card.querySelector('.pet'),svg=pet?.querySelector('svg'),s=getComputedStyle(pet);return {cardBottom:card.getBoundingClientRect().bottom,petBottom:pet.getBoundingClientRect().bottom,overflow:s.overflow,svgHeight:svg?.getBoundingClientRect().height,petHeight:pet?.getBoundingClientRect().height};})};
+  });
+  assert.equal(geometry.count,2,'Deben mostrarse las dos criaturas de la partida');
+  assert.ok(geometry.pets.every(x=>x.overflow==='hidden'&&x.svgHeight<=x.petHeight+1&&x.petBottom<=x.cardBottom+1),'Cada criatura debe quedar contenida en su tarjeta a '+width+' px: '+JSON.stringify(geometry));
+  assert.ok(geometry.nextTop>=geometry.gridBottom-1,'Los botones de conseguir huevo y gestionar criaturas deben quedar debajo de las tarjetas a '+width+' px');
+  await page.locator('.companion-grid').screenshot({path:resolve(companionVisualDir,'companions-'+width+'.png')});
+ }
+ await page.setViewportSize({width:320,height:680});
  await page.locator('#nav [data-id="shop"]').click();
  const nav=page.locator('#nav button');
  assert.equal(await nav.count(),5);
@@ -112,11 +131,37 @@ try{
  const lamp=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Bombilla colgante',exact:true})});
  await lamp.getByRole('button',{name:'Colocar',exact:true}).click();
  await page.getByRole('button',{name:'Confirmar',exact:true}).click();
+ await page.getByRole('button',{name:'Suelo',exact:true}).click();
+ const rug=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Alfombra',exact:true})});
+ await rug.getByRole('button',{name:'Colocar',exact:true}).click();
+ await page.locator('#wearable-pet').selectOption({label:'Curimon uno · 1/2 ocupados'});
+ await page.getByRole('button',{name:'Confirmar',exact:true}).click();
  await page.locator('#nav [data-id="creature"]').click();
  await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"]').waitFor();
  assert.ok(await page.locator('.room-display-floor [data-room-prop="potted-plant"] svg').isVisible());
  assert.ok(await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"] svg').isVisible());
+ assert.ok(await page.locator('.room-rug[data-room-prop="rug"] svg').isVisible(),'La alfombra debe representarse como base de la habitación');
+ const roomGeometry=await page.evaluate(()=>{
+  const stage=document.querySelector('.room-stage').getBoundingClientRect();
+  const pet=document.querySelector('.room-character').getBoundingClientRect();
+  const rug=document.querySelector('.room-rug').getBoundingClientRect();
+  const title=document.querySelector('.pet-title').getBoundingClientRect();
+  const plant=document.querySelector('[data-room-prop="potted-plant"]').getBoundingClientRect();
+  return {rugCenter:Math.abs((rug.left+rug.right)/2-(stage.left+stage.right)/2),rugUnderPet:rug.top>pet.top+pet.height*.55&&rug.top<stage.bottom-45&&rug.bottom>pet.bottom-35,rugClearOfTitle:rug.bottom<=title.top,plantAtFloor:plant.bottom>stage.bottom-12,plantOnSide:plant.left>stage.left+stage.width*.55};
+ });
+ assert.ok(roomGeometry.rugCenter<3,'La alfombra debe quedar centrada');
+ assert.ok(roomGeometry.rugUnderPet,'La alfombra debe quedar debajo de los pies del Curimon');
+ assert.ok(roomGeometry.rugClearOfTitle,'La alfombra no debe invadir el nombre ni los datos del Curimon');
+ assert.ok(roomGeometry.plantAtFloor&&roomGeometry.plantOnSide,'La planta debe apoyar en el suelo y quedar a un lado');
  assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>node.textContent.trim().length>0)),false,'La habitación no debe mostrar emojis como decoración');
+ const visualDir=resolve(root,'artifacts/room-decor-visual');await mkdir(visualDir,{recursive:true});
+ for(const width of [320,390,720]){
+  await page.setViewportSize({width,height:850});await page.waitForTimeout(400);
+  const clear=await page.evaluate(()=>{const rug=document.querySelector('.room-rug').getBoundingClientRect();const title=document.querySelector('.pet-title').getBoundingClientRect();return rug.bottom<=title.top;});
+  assert.ok(clear,'La alfombra no debe invadir el nombre a '+width+' px');
+  await page.locator('.hero').screenshot({path:resolve(visualDir,'room-'+width+'.png')});
+ }
+ await page.setViewportSize({width:320,height:680});
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
  await page.getByRole('button',{name:'Cambiar el fondo y ver la decoración'}).click();

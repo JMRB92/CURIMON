@@ -12,11 +12,13 @@ function setup() {
  for(const id of Object.values(roomDecorCatalog).flat())s.inventory[id]=1;
  return {s,a,b};
 }
-test('hay diez adornos distintos por zona y diez gorritos identificables',()=>{
+test('todos los adornos están clasificados por zona y los diez gorritos siguen identificables',()=>{
  const ids=Object.values(roomDecorCatalog).flat();
- assert.equal(new Set(ids).size,20);
+ assert.equal(ids.length,53);
+ assert.equal(new Set(ids).size,53);
+ assert.equal(roomDecorCatalog.floor.length,37);
+ assert.equal(roomDecorCatalog.ceiling.length,16);
  for(const [zone,list] of Object.entries(roomDecorCatalog)){
-  assert.equal(list.length,10);
   for(const id of list){assert.equal(decorZone(id),zone);assert.equal(items.find(i=>i.id===id)?.type,'decor');}
  }
  assert.equal(new Set(headgearIds).size,10);

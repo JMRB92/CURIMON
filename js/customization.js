@@ -43,10 +43,19 @@ furniture.push(
  ['ceiling-paperball','Globo colgante','🎈',30]
 );
 export const roomDecorCatalog={
- floor:['potted-plant','rug','cushion','chest','books','aquarium','globe','telescope','basket','robotFig'],
- ceiling:['ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud','ceiling-garland','kite','ceiling-planets','ceiling-windchime','ceiling-paperball']
+ floor:[
+  'potted-plant','rug','cushion','chest','books','aquarium','globe','telescope','basket','robotFig',
+  'plant','cactus','bonsai','palm','herb','flowers','sunflower','bed','desk','book',
+  'piano','violin','guitar','drum','microscope','flask','rocketFig','trainFig','shell',
+  'globeSnow','trophy','abacus','puzzle','camera','compass','hourglass','umbrella'
+ ],
+ ceiling:[
+  'ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud','ceiling-garland',
+  'kite','ceiling-planets','ceiling-windchime','ceiling-paperball','lamp','clock',
+  'picture','painting','map','birdhouse'
+ ]
 };
-const ceilingIds=new Set([...roomDecorCatalog.ceiling,'clock','picture','map','painting','birdhouse']);
+const ceilingIds=new Set(roomDecorCatalog.ceiling);
 export const decorZone=id=>ceilingIds.has(id)?'ceiling':'floor';
 export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party','french-beret','bucket-hat','explorer-hat'];
 export const wearableCategories=[['hats','Gorros'],['eyes','Gafas'],['audio','Cascos y auriculares'],['other','Otros']];
@@ -66,7 +75,7 @@ export const audioStyles={
 export const wearableSlot=id=>hatItems.has(id)?'hats':
  Object.hasOwn(glassesStyles,id)||['sunglasses','mask'].includes(id)?'eyes':
  Object.hasOwn(audioStyles,id)||['helmet','headphones'].includes(id)?'audio':'other';
-export const headgearSkin=id=>id==='beanie'?'wool-beanie':id==='crown'?'royal-crown':id;
+export const headgearSkin=id=>({beanie:'wool-beanie',crown:'royal-crown',hat:'cowboy-hat',glasses:'sunglasses'}[id]||id);
 clothing.push(
   ['ibex-horns','Cuernos de cabra montesa','🐐',45],
   ['wc-plunger','Desatascador de WC','🪠',25],

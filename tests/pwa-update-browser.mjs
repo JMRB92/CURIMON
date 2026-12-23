@@ -7,9 +7,9 @@ import assert from 'node:assert/strict';
 const root=resolve(import.meta.dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const oldCache='curimon-local-bank-v2.0.5-objects-r165';
-const newCache='curimon-local-bank-v2.0.6-artfit-r166';
+const newCache='curimon-local-bank-v2.0.16-companion-single-r176';
 const oldArtUrl='./js/art.js?v=wearables-r164';
-const newArtUrl='./js/art.js?v=artfit-r166';
+const newArtUrl='./js/art.js?v=companion-single-r176';
 const legacyWorker=[
  "const CACHE='"+oldCache+"';",
  "self.addEventListener('install',event=>event.waitUntil(",
@@ -74,7 +74,7 @@ try{
  },{timeout:30000});
  await page.waitForFunction(async()=>{
   const keys=await caches.keys();
-  return keys.includes('curimon-local-bank-v2.0.6-artfit-r166')&&!keys.includes('curimon-local-bank-v2.0.5-objects-r165');
+  return keys.includes('curimon-local-bank-v2.0.16-companion-single-r176')&&!keys.includes('curimon-local-bank-v2.0.5-objects-r165');
  },{timeout:30000});
  const state=await page.evaluate(async url=>{
   const saved=JSON.parse(localStorage.getItem('curimon_evolution_v2'));
@@ -84,7 +84,7 @@ try{
  assert.deepEqual(state.saved,{coins:456,pets:[{id:'saved-pet',name:'No borrar'}]},'la actualización no debe borrar ni alterar la partida local');
  assert.match(state.art,/data-wearable/,'el nuevo service worker debe entregar el módulo de accesorios actualizado');
  assert.match(state.art,/backpack:/,'el arte nuevo debe incluir la mochila rediseñada');
- assert.deepEqual(state.keys.filter(key=>key.startsWith('curimon-local-')),['curimon-local-bank-v2.0.6-artfit-r166'],'la caché anterior debe retirarse al activar la nueva');
+ assert.deepEqual(state.keys.filter(key=>key.startsWith('curimon-local-')),['curimon-local-bank-v2.0.16-companion-single-r176'],'la caché anterior debe retirarse al activar la nueva');
  assert.deepEqual(errors,[]);
  console.log('PWA update Chromium: instalación antigua detectada, service worker nuevo activado, accesorios actualizados y partida local conservada.');
 }finally{

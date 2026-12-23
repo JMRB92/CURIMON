@@ -175,3 +175,94 @@ dialog.battle-question [data-act="close"]{display:none}
 .room-display-prop svg{transform:scale(1.08);transform-origin:center center}
 .tile-art .object-svg{transform:scale(1.12);transform-origin:center center}
 .pet svg{overflow:visible}
+
+/* R167: habitación compuesta como una escena; alfombra centrada bajo la criatura. */
+.room-stage{min-height:clamp(210px,42vw,260px);overflow:visible}
+.room-stage .room-character{z-index:3;align-self:center;position:relative}
+.room-rug{position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);width:clamp(210px,68%,350px);height:clamp(74px,20vw,104px);display:grid;place-items:center;filter:drop-shadow(0 5px 5px #29483b30);pointer-events:none}
+.room-rug svg{display:block;width:100%;height:100%;overflow:visible;transform:none!important}
+.room-display-ceiling{top:0;bottom:auto;height:clamp(74px,19vw,94px);align-items:flex-start;justify-content:space-between;padding:12px 12px 0;z-index:2}
+.room-display-ceiling[data-prop-count="1"]{justify-content:center}
+.room-display-ceiling .room-display-prop{width:clamp(62px,16vw,88px);height:clamp(58px,15vw,78px)}
+.room-display-floor{top:auto;bottom:0;height:clamp(78px,21vw,100px);align-items:flex-end;justify-content:flex-end;padding:0 7px 3px;z-index:2}
+.room-display-floor[data-prop-count="2"]{justify-content:space-between}
+.room-display-floor .room-display-prop{width:clamp(64px,17vw,88px);height:clamp(64px,17vw,88px);background:none;filter:drop-shadow(0 5px 4px #29483b30)}
+.room-display-prop svg{transform:none!important}
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-bulb"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="moonlamp"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="lantern"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-paperball"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-windchime"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-planets"]::before{content:"";position:absolute;top:-12px;height:14px;left:50%;border-left:2px solid #71857a;opacity:.7}
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-stars"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-cloud"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-garland"]::before{content:none}
+@media(max-width:360px){
+ .room-stage{min-height:220px}
+ .room-rug{width:72%;height:78px}
+ .room-display-floor{height:82px}
+ .room-display-floor .room-display-prop{width:60px;height:66px}
+ .room-display-ceiling .room-display-prop{width:60px;height:60px}
+}
+
+/* R167.1: la alfombra conserva su proporción y queda bajo los pies, sin invadir el texto. */
+.room-rug{width:clamp(170px,55%,300px);height:clamp(58px,16vw,82px);bottom:4px}
+@media(max-width:360px){.room-rug{width:58%;height:62px;bottom:4px}}
+
+/* R168: reserva altura real para que la alfombra quede a los pies y no bajo el nombre. */
+.room-stage{min-height:clamp(290px,45vw,320px)}
+.room-rug{width:clamp(170px,55%,300px);height:clamp(58px,16vw,82px);bottom:4px}
+@media(max-width:360px){.room-stage{min-height:290px}.room-rug{width:52%;height:62px;bottom:4px}}
+
+/* R169: separa visualmente la escena del nombre y deja la alfombra a la altura de los pies. */
+.room-stage{min-height:clamp(340px,48vw,360px)}
+.room-stage .room-character{translate:0 8px}
+.room-rug{bottom:4px}
+.pet-title,.xp-line{position:relative;z-index:4}
+@media(max-width:360px){.room-stage{min-height:340px}.room-stage .room-character{translate:0 28px}.room-rug{bottom:4px}}
+
+/* R170: escenario de altura fija suficiente para separar suelo y ficha de la criatura. */
+.room-stage{height:400px;min-height:400px}
+.room-stage .room-character{translate:0 20px}
+.room-rug{bottom:4px}
+@media(max-width:360px){.room-stage{height:400px;min-height:400px}.room-stage .room-character{translate:0 50px}}
+
+/* R171: recorta el SVG de la alfombra a su caja; evita que invada el texto inferior. */
+.room-rug{overflow:hidden;isolation:isolate}
+.room-rug svg{overflow:hidden!important}
+
+/* R173: alfombra más ancha y visible también en móviles compactos. */
+.room-rug{width:clamp(190px,70%,330px);height:clamp(68px,18vw,84px)}
+@media(max-width:360px){.room-rug{width:70%;height:72px}}
+
+
+/* R175: tarjetas de Mis criaturas: arte contenido, tamaño estable y acciones sin solaparse. */
+.companion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
+.companion-grid .companion-card{
+ display:grid;grid-template-rows:clamp(112px,28vw,150px) auto auto auto;
+ align-content:start;justify-items:center;gap:6px;min-width:0;min-height:0;
+ padding:10px 8px;overflow:hidden;white-space:normal;
+}
+.companion-grid .companion-card .pet{
+ display:grid;place-items:center;width:min(100%,180px);height:100%;
+ min-width:0;min-height:0;margin:0;overflow:hidden;contain:layout paint;
+}
+.companion-grid .companion-card .pet svg{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ overflow:hidden!important;object-fit:contain;
+}
+.companion-grid .companion-card strong,.companion-grid .companion-card small{
+ display:block;max-width:100%;overflow-wrap:anywhere;line-height:1.25;
+}
+.companion-grid+.full{margin-top:12px}
+.item-art-missing{display:grid;place-items:center;min-height:78px;font-size:.72rem;color:var(--muted);text-align:center}
+@media(min-width:560px){
+ .companion-grid .companion-card{grid-template-rows:150px auto auto auto}
+}
+@media(max-width:350px){
+ .companion-grid{gap:7px}
+ .companion-grid .companion-card{grid-template-rows:108px auto auto auto;padding:8px 5px}
+}
+
+/* Una sola criatura mantiene el centrado visual de la vista original. */
+.companion-grid:has(.companion-card:only-child){grid-template-columns:minmax(0,min(100%,320px));justify-content:center}
