@@ -57,7 +57,7 @@ try{
  await page.goto(base+'/__pwa-update-test');
  await page.waitForFunction(()=>Boolean(window.__registration));
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
- await page.waitForFunction(async()=> (await caches.keys()).includes('curimon-local-bank-v2.0.5-objects-r165'));
+ await page.waitForFunction(async()=> (await caches.keys()).includes('curimon-local-bank-v2.0.4-wearables-r164'));
  const stale=await page.evaluate(async url=>await (await fetch(url)).text(),oldArtUrl);
  assert.match(stale,/STALE_ART_FROM_PREVIOUS_INSTALL/,'la instalación antigua debe servir el arte obsoleto antes de actualizar');
  upgraded=true;
@@ -74,7 +74,7 @@ try{
  },{timeout:30000});
  await page.waitForFunction(async()=>{
   const keys=await caches.keys();
-  return keys.includes('curimon-local-bank-v2.0.5-objects-r165')&&!keys.includes('curimon-local-bank-v2.0.5-objects-r165');
+  return keys.includes('curimon-local-bank-v2.0.5-objects-r165')&&!keys.includes('curimon-local-bank-v2.0.4-wearables-r164');
  },{timeout:30000});
  const state=await page.evaluate(async url=>{
   const saved=JSON.parse(localStorage.getItem('curimon_evolution_v2'));
