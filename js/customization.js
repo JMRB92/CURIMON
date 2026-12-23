@@ -43,10 +43,20 @@ furniture.push(
  ['ceiling-paperball','Globo colgante','🎈',30]
 );
 export const roomDecorCatalog={
- floor:['potted-plant','rug','cushion','chest','books','aquarium','globe','telescope','basket','robotFig'],
- ceiling:['ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud','ceiling-garland','kite','ceiling-planets','ceiling-windchime','ceiling-paperball']
+ floor:[
+  'plant','potted-plant','cactus','bonsai','palm','herb','flowers','sunflower',
+  'rug','cushion','bed','desk','chest','basket','books','book','piano','violin',
+  'guitar','drum','microscope','flask','robotFig','rocketFig','trainFig','shell',
+  'aquarium','globe','globeSnow','telescope','trophy','abacus','puzzle','camera',
+  'compass','hourglass','umbrella'
+ ],
+ ceiling:[
+  'lamp','ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud',
+  'ceiling-garland','kite','ceiling-planets','ceiling-windchime','ceiling-paperball',
+  'clock','picture','painting','map','birdhouse'
+ ]
 };
-const ceilingIds=new Set([...roomDecorCatalog.ceiling,'clock','picture','map','painting','birdhouse']);
+const ceilingIds=new Set(roomDecorCatalog.ceiling);
 export const decorZone=id=>ceilingIds.has(id)?'ceiling':'floor';
 export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party','french-beret','bucket-hat','explorer-hat'];
 export const wearableCategories=[['hats','Gorros'],['eyes','Gafas'],['audio','Cascos y auriculares'],['other','Otros']];
