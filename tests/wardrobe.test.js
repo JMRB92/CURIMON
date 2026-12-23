@@ -106,7 +106,7 @@ test('todo el inventario de ropa tiene una categoría única y los artículos cl
  for(const item of clothes){
   const slot=wearableSlot(item.id);
   assert.ok(['hats','eyes','audio','clothing','bags'].includes(slot),'Accesorio sin categoría válida: '+item.id);
-  assert.equal(clothes.filter(other=>wearableSlot(other.id)===slot&&other.id===item.id).length,1,'El artículo debe aparecer una sola vez: '+item.id);
+  assert.equal(clothes.filter(other=>other.id===item.id).length,1,'El artículo debe aparecer una sola vez en el catálogo: '+item.id);
  }
  for(const id of ['hat','crown','cap','beanie','wizard','graduate','party','ibex-horns','wc-plunger','cowboy-hat','french-beret','bucket-hat','explorer-hat'])assert.equal(wearableSlot(id),'hats',id);
  for(const id of ['glasses','sunglasses','round-glasses','study-glasses','rose-glasses','ski-goggles','mask'])assert.equal(wearableSlot(id),'eyes',id);
