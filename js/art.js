@@ -90,7 +90,7 @@ export function headgearThumbnail(id){
    id==='mask'?'35 75 130 70':'30 0 140 180';
   return '<svg viewBox="'+box+'" focusable="false" aria-hidden="true">'+wearableSvg[id]+'</svg>';
  }
- return '<svg viewBox="0 0 200 180" focusable="false" aria-hidden="true"><path d="M66 54L88 43L100 56L112 43L134 54L151 91L128 101L119 85V151H81V85L72 101L49 91Z" fill="#83b9cf" stroke="#416a82" stroke-width="5" stroke-linejoin="round"/><path d="M100 59l7 13 14 2-10 10 2 14-13-7-13 7 2-14-10-10 14-2Z" fill="#ffe18b"/></svg>';
+ return '';
 }
 const wearableSvg = {
  bow:'<path d="M98 119Q72 96 65 111Q61 128 96 128L100 122L104 128Q139 128 135 111Q128 96 102 119Z" fill="#ed78a8" stroke="#873d68" stroke-width="3"/><circle cx="100" cy="122" r="7" fill="#ffd46c" stroke="#873d68" stroke-width="2"/>',
