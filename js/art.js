@@ -139,6 +139,11 @@ function renderHeadgear(id,p,f,l,icon,overShell=false){
   const sx=l>=81?1.09:l>=41?1.05:1;
   return '<g aria-hidden="true" data-headgear="'+id+'" transform="translate(100 '+(Math.max(-13,Math.min(11,y-63))-(overShell?10:0))+') scale('+sx+' 1) translate(-100 0)">'+headgearShapes[id]+'</g>';
  }
+ if(['wizard','graduate','bow','flower','star','leaf'].includes(id)){
+  const [x,y,size]=['wizard','graduate'].includes(id)?[100,fit.top-8,43]:[100+fit.side*.48,fit.top+12,29];
+  const glyph=String(icon||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return glyph?'<text aria-hidden="true" x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central">'+glyph+'</text>':'';
+ }
  return renderWearable(id,p,f,l);
 }
 function outfitLayer(id){
