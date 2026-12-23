@@ -4,7 +4,14 @@ import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
+import {items} from '../js/catalog.js';
+import {headgearThumbnail,roomObjectThumbnail} from '../js/art.js';
+import {headgearSkin} from '../js/customization.js';
 
+const decorItems=items.filter(item=>item.type==='decor');
+const clothingItems=items.filter(item=>item.type==='clothes');
+for(const item of decorItems)assert.match(roomObjectThumbnail(item.id),/<svg[\\s\\S]*<\\/svg>/,'Cada objeto de habitación debe tener ilustración SVG: '+item.id);
+for(const item of clothingItems)assert.match(headgearThumbnail(headgearSkin(item.id)),/<svg[\\s\\S]*<\\/svg>/,'Cada complemento debe tener ilustración SVG: '+item.id);
 const root=resolve(import.meta.dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{
@@ -103,7 +110,9 @@ try{
  await page.getByRole('button',{name:'Confirmar',exact:true}).click();
  await page.locator('#nav [data-id="creature"]').click();
  await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"]').waitFor();
- assert.ok(await page.locator('.room-display-floor [data-room-prop="potted-plant"]').isVisible());
+ assert.ok(await page.locator('.room-display-floor [data-room-prop="potted-plant"] svg').isVisible());
+ assert.ok(await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"] svg').isVisible());
+ assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>/[^\\x00-\\x7F]/.test(node.textContent))),false,'La habitación no debe mostrar emojis como decoración');
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
  await page.getByRole('button',{name:'Cambiar el fondo y ver la decoración'}).click();
