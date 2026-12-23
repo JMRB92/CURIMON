@@ -175,3 +175,32 @@ dialog.battle-question [data-act="close"]{display:none}
 .room-display-prop svg{transform:scale(1.08);transform-origin:center center}
 .tile-art .object-svg{transform:scale(1.12);transform-origin:center center}
 .pet svg{overflow:visible}
+
+/* R167: habitación compuesta como una escena; alfombra centrada bajo la criatura. */
+.room-stage{min-height:clamp(210px,42vw,260px);overflow:visible}
+.room-stage .room-character{z-index:3;align-self:center;position:relative}
+.room-rug{position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);width:clamp(210px,68%,350px);height:clamp(74px,20vw,104px);display:grid;place-items:center;filter:drop-shadow(0 5px 5px #29483b30);pointer-events:none}
+.room-rug svg{display:block;width:100%;height:100%;overflow:visible;transform:none!important}
+.room-display-ceiling{top:0;bottom:auto;height:clamp(74px,19vw,94px);align-items:flex-start;justify-content:space-between;padding:12px 12px 0;z-index:2}
+.room-display-ceiling[data-prop-count="1"]{justify-content:center}
+.room-display-ceiling .room-display-prop{width:clamp(62px,16vw,88px);height:clamp(58px,15vw,78px)}
+.room-display-floor{top:auto;bottom:0;height:clamp(78px,21vw,100px);align-items:flex-end;justify-content:flex-end;padding:0 7px 3px;z-index:2}
+.room-display-floor[data-prop-count="2"]{justify-content:space-between}
+.room-display-floor .room-display-prop{width:clamp(64px,17vw,88px);height:clamp(64px,17vw,88px);background:none;filter:drop-shadow(0 5px 4px #29483b30)}
+.room-display-prop svg{transform:none!important}
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-bulb"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="moonlamp"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="lantern"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-paperball"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-windchime"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-planets"]::before{content:"";position:absolute;top:-12px;height:14px;left:50%;border-left:2px solid #71857a;opacity:.7}
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-stars"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-cloud"]::before,
+.room-display-ceiling .room-display-prop[data-room-prop="ceiling-garland"]::before{content:none}
+@media(max-width:360px){
+ .room-stage{min-height:220px}
+ .room-rug{width:72%;height:78px}
+ .room-display-floor{height:82px}
+ .room-display-floor .room-display-prop{width:60px;height:66px}
+ .room-display-ceiling .room-display-prop{width:60px;height:60px}
+}
