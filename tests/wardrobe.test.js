@@ -99,3 +99,18 @@ test('los cuernos y adornos de cabeza se mantienen dentro del lienzo y usan ilus
   assert.ok(svg.includes('data-headgear="'+id+'"'),'Ilustración vectorial ausente: '+id);
  }
 });
+
+test('todo el inventario de ropa tiene una categoría única y los artículos clásicos están bien clasificados',()=>{
+ const clothes=items.filter(item=>item.type==='clothes');
+ assert.ok(clothes.length>0);
+ for(const item of clothes){
+  const slot=wearableSlot(item.id);
+  assert.ok(['hats','eyes','audio','clothing','bags'].includes(slot),'Accesorio sin categoría válida: '+item.id);
+  assert.equal(clothes.filter(other=>wearableSlot(other.id)===slot&&other.id===item.id).length,1,'El artículo debe aparecer una sola vez: '+item.id);
+ }
+ for(const id of ['hat','crown','cap','beanie','wizard','graduate','party','ibex-horns','wc-plunger','cowboy-hat','french-beret','bucket-hat','explorer-hat'])assert.equal(wearableSlot(id),'hats',id);
+ for(const id of ['glasses','sunglasses','round-glasses','study-glasses','rose-glasses','ski-goggles','mask'])assert.equal(wearableSlot(id),'eyes',id);
+ for(const id of ['helmet','headphones','gaming-headphones','sport-headphones','wireless-earbuds','bike-helmet'])assert.equal(wearableSlot(id),'audio',id);
+ for(const id of ['backpack','schoolbag'])assert.equal(wearableSlot(id),'bags',id);
+ for(const id of ['bow','flower','star','leaf','scarf','sports','kimono','coat','dress','shirt','boots','sneakers','ribbon','medal'])assert.equal(wearableSlot(id),'clothing',id);
+});
