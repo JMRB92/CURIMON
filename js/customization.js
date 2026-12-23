@@ -44,16 +44,15 @@ furniture.push(
 );
 export const roomDecorCatalog={
  floor:[
-  'plant','potted-plant','cactus','bonsai','palm','herb','flowers','sunflower',
-  'rug','cushion','bed','desk','chest','basket','books','book','piano','violin',
-  'guitar','drum','microscope','flask','robotFig','rocketFig','trainFig','shell',
-  'aquarium','globe','globeSnow','telescope','trophy','abacus','puzzle','camera',
-  'compass','hourglass','umbrella'
+  'potted-plant','rug','cushion','chest','books','aquarium','globe','telescope','basket','robotFig',
+  'plant','cactus','bonsai','palm','herb','flowers','sunflower','bed','desk','book',
+  'piano','violin','guitar','drum','microscope','flask','rocketFig','trainFig','shell',
+  'globeSnow','trophy','abacus','puzzle','camera','compass','hourglass','umbrella'
  ],
  ceiling:[
-  'lamp','ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud',
-  'ceiling-garland','kite','ceiling-planets','ceiling-windchime','ceiling-paperball',
-  'clock','picture','painting','map','birdhouse'
+  'ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud','ceiling-garland',
+  'kite','ceiling-planets','ceiling-windchime','ceiling-paperball','lamp','clock',
+  'picture','painting','map','birdhouse'
  ]
 };
 const ceilingIds=new Set(roomDecorCatalog.ceiling);
