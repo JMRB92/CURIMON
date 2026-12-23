@@ -24,10 +24,10 @@ test('compartir utiliza Web Share y dispone de alternativas sin exponer datos de
 });
 
 test('la versión de caché PWA incluye los recursos actualizados', () => {
-  assert.match(html, /style\.css\?v=promo-r161/);
-  assert.match(html, /js\/app\.js\?v=wearables-r164/);
-  assert.match(sw, /curimon-local-bank-v2\.0\.4-wearables-r164/);
-  assert.match(sw, /\.\/js\/app\.js\?v=wearables-r164/);
-  assert.match(sw, /\.\/js\/art\.js\?v=wearables-r164/);
-  assert.match(sw, /\.\/style\.css\?v=promo-r161/);
+  assert.match(html, /style\.css\?v=objects-r165/);
+  assert.match(html, /js\/app\.js\?v=objects-r165/);
+  assert.match(sw, /curimon-local-bank-v2\.0\.5-objects-r165/);
+  assert.match(sw, /\.\/js\/app\.js\?v=objects-r165/);
+  assert.match(sw, /\.\/js\/art\.js\?v=objects-r165/);
+  assert.match(sw, /\.\/style\.css\?v=objects-r165/);
 });

@@ -155,3 +155,18 @@ dialog.battle-question [data-act="close"]{display:none}
 .duel-question-prompt{font-size:1.08rem;line-height:1.45;margin:12px 0}
 .duel-question-window [data-duel^="answer-"]{width:100%;min-height:54px;margin:5px 0;text-align:left;white-space:normal}
 @media(max-width:380px){.duel-question-window{padding:12px}.duel-question-window h2{top:-12px;margin:-12px -12px 8px;padding:12px}.duel-question-clock{top:40px}}
+
+/* Ilustraciones vectoriales de objetos: tamaño consistente en tienda, mochila y habitación. */
+.tile-art{display:grid;place-items:center;min-height:82px;margin:0 auto 5px;line-height:1;font-size:2rem}
+.tile-art .item-art{display:grid;place-items:center;width:100%;height:82px}
+.tile-art .item-art svg{display:block;width:min(100%,112px);height:78px;overflow:visible}
+.tile-art .object-svg{width:min(100%,112px);height:78px}
+.room-stage{min-height:clamp(190px,38vw,245px)}
+.room-display-zone{align-items:center;gap:clamp(8px,3vw,20px)}
+.room-display-ceiling{top:0;padding:13px 10px 0}
+.room-display-floor{bottom:2px;padding:0 10px}
+.room-display-prop{display:grid;place-items:center;width:clamp(58px,16vw,92px);height:clamp(48px,13vw,74px);font-size:0;filter:drop-shadow(0 3px 4px #203b3340)}
+.room-display-prop svg{display:block;width:100%;height:100%;overflow:visible}
+.room-display-ceiling .room-display-prop::before{content:'';position:absolute;top:-12px;height:13px;left:50%;border-left:2px solid #536a60;opacity:.72}
+.room-display-floor .room-display-prop{background:radial-gradient(ellipse at 50% 91%,#29423934 7%,transparent 55%)}
+@media(max-width:360px){.tile-art{min-height:74px}.tile-art .item-art{height:74px}.tile-art .item-art svg,.tile-art .object-svg{height:70px}.room-display-prop{width:clamp(54px,15vw,72px);height:58px}}

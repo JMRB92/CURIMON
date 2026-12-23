@@ -9,8 +9,8 @@ import * as M from './mastery.js';
 import * as B from './battle.js';
 import * as R from './evolution.js';
 import {species,speciesFor} from './species.js';
-import {VERSION,subjects,courses,families,stages,needs,actions,items,worlds,games,missions} from './catalog.js?v=vestuario';import {content,gameContent} from './content.js';import * as E from './engine.js?v=vestuario';import * as S from './storage.js';import {creatureArt,headgearThumbnail} from './art.js?v=wearables-r164';import * as MG from './minigames.js?v=r150';import * as X from './exploration.js';import {palettes,roomThemes,canEquipPalette,buyPalette,ownsPalette,headgearIds,headgearSkin,decorZone,roomDecorCatalog,wearableCategories,wearableSlot} from './customization.js?v=vestuario';import * as TP from './teacher-pack.js';
-const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),body=$('#modal-body');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=esc;const btn=(a,t,id='',cls='')=>`<button type="button" ${a==='close'?'aria-label="Cerrar diálogo"':''} class="${cls}" data-act="${a}" data-id="${attr(id)}">${t}</button>`;const panel=(t,h)=>`<section class="panel"><h2>${t}</h2>${h}</section>`;const tile=(icon,title,desc,action)=>`<div class="tile"><div class="emoji">${icon}</div><h3>${title}</h3><small>${desc}</small>${action||''}</div>`;const opt=(v,label,sel)=>`<option value="${attr(v)}" ${v===sel?'selected':''}>${esc(label)}</option>`;const subjectOptions=selected=>subjects.map(x=>opt(x,x,selected)).join('');let state,saveBlocked=false;try{state=(await S.load(E.normalize))||E.fresh();}catch{state=E.fresh();saveBlocked=true;}let mini=null,battle=null,trial=null;let missionFilter='current',missionOffset=0;let screen=saveBlocked?'settings':'welcome',welcomeSettings=false,current=null,search='',filter='',favorites=false,toastTimer,homeFact=null,goalShown=false;let shopType='care',shopPage=0,decorFilter='floor',accessoryFilter='hats',teacherSubject='Tecnología';
+import {VERSION,subjects,courses,families,stages,needs,actions,items,worlds,games,missions} from './catalog.js?v=vestuario';import {content,gameContent} from './content.js';import * as E from './engine.js?v=vestuario';import * as S from './storage.js';import {creatureArt,headgearThumbnail,roomObjectThumbnail,careItemThumbnail} from './art.js?v=objects-r165';import * as MG from './minigames.js?v=r150';import * as X from './exploration.js';import {palettes,roomThemes,canEquipPalette,buyPalette,ownsPalette,headgearIds,headgearSkin,decorZone,roomDecorCatalog,wearableCategories,wearableSlot} from './customization.js?v=vestuario';import * as TP from './teacher-pack.js';
+const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),body=$('#modal-body');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=esc;const btn=(a,t,id='',cls='')=>`<button type="button" ${a==='close'?'aria-label="Cerrar diálogo"':''} class="${cls}" data-act="${a}" data-id="${attr(id)}">${t}</button>`;const panel=(t,h)=>`<section class="panel"><h2>${t}</h2>${h}</section>`;const tile=(icon,title,desc,action)=>`<div class="tile"><div class="tile-art">${icon}</div><h3>${title}</h3><small>${desc}</small>${action||''}</div>`;const opt=(v,label,sel)=>`<option value="${attr(v)}" ${v===sel?'selected':''}>${esc(label)}</option>`;const subjectOptions=selected=>subjects.map(x=>opt(x,x,selected)).join('');let state,saveBlocked=false;try{state=(await S.load(E.normalize))||E.fresh();}catch{state=E.fresh();saveBlocked=true;}let mini=null,battle=null,trial=null;let missionFilter='current',missionOffset=0;let screen=saveBlocked?'settings':'welcome',welcomeSettings=false,current=null,search='',filter='',favorites=false,toastTimer,homeFact=null,goalShown=false;let shopType='care',shopPage=0,decorFilter='floor',accessoryFilter='hats',teacherSubject='Tecnología';
 let selectedDuelPetId='',duelVisit=0;
 const eligibleDuelPets=()=>state.pets.filter(pet=>!pet.egg&&!pet.reserve&&!pet.hibernating&&!pet.sleep&&pet.needs.health>0);
 const duelPet=()=>{
@@ -378,7 +378,7 @@ function choiceBtn(action,label,id,selected){
 function roomStage(creature){
  const zone=(key,label)=>'<div class="room-display-zone room-display-'+key+'" aria-label="'+label+'">'
   +E.roomDecorations(creature,key).map(id=>byItem(id)).filter(Boolean).map(item=>
-   '<span class="room-display-prop" data-room-prop="'+attr(item.id)+'" role="img" aria-label="'+attr(item.name)+'">'+item.icon+'</span>').join('')+'</div>';
+   '<span class="room-display-prop" data-room-prop="'+attr(item.id)+'" role="img" aria-label="'+attr(item.name)+'">'+roomObjectThumbnail(item.id)+'</span>').join('')+'</div>';
  return '<div class="room-stage">'+zone('ceiling','Decoración de techo')+zone('floor','Decoración de suelo')
   +'<div class="pet spark room-character">'+petArt(creature)+'</div></div>';
 }
@@ -405,8 +405,8 @@ function equipmentBadge(creature,verb='Lo lleva'){
   +'</div><div><small>'+verb+'</small><b>'+esc(creature.name)+'</b></div></div>';
 }
 function accessoryIcon(item){
- const svg=headgearThumbnail(headgearSkin(item.id));
- return svg?'<span class="store-headgear" aria-hidden="true">'+svg+'</span>':item.icon;
+ const svg=item.type==='decor'?roomObjectThumbnail(item.id):item.type==='care'?careItemThumbnail(item.id):headgearThumbnail(headgearSkin(item.id));
+ return svg?'<span class="item-art" aria-hidden="true">'+svg+'</span>':'<span class="item-art" aria-hidden="true">'+roomObjectThumbnail('unmapped')+'</span>';
 }
 function wardrobeControl(item,actionLabel='Equipar'){
  const isDecor=item.type==='decor';
