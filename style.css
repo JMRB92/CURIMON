@@ -213,3 +213,10 @@ dialog.battle-question [data-act="close"]{display:none}
 .room-stage{min-height:clamp(290px,45vw,320px)}
 .room-rug{width:clamp(170px,55%,300px);height:clamp(58px,16vw,82px);bottom:4px}
 @media(max-width:360px){.room-stage{min-height:290px}.room-rug{width:52%;height:62px;bottom:4px}}
+
+/* R169: separa visualmente la escena del nombre y deja la alfombra a la altura de los pies. */
+.room-stage{min-height:clamp(340px,48vw,360px)}
+.room-stage .room-character{translate:0 8px}
+.room-rug{bottom:4px}
+.pet-title,.xp-line{position:relative;z-index:4}
+@media(max-width:360px){.room-stage{min-height:340px}.room-stage .room-character{translate:0 28px}.room-rug{bottom:4px}}
