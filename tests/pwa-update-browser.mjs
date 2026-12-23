@@ -21,7 +21,7 @@ const legacyWorker=[
  "self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));",
  "self.addEventListener('fetch',event=>{",
  " const url=new URL(event.request.url);",
- " if(url.pathname.endsWith('/js/art.js')&&url.searchParams.get('v')==='vestuario'){",
+ " if(url.pathname.endsWith('/js/art.js')&&url.searchParams.get('v')==='wearables-r164'){",
  "  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)));",
  " }",
  "});"
