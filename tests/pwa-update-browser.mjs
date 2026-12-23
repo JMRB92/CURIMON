@@ -61,7 +61,17 @@ try{
  const stale=await page.evaluate(async url=>await (await fetch(url)).text(),oldArtUrl);
  assert.match(stale,/STALE_ART_FROM_PREVIOUS_INSTALL/,'la instalación antigua debe servir el arte obsoleto antes de actualizar');
  upgraded=true;
- await page.evaluate(()=>window.__registration.update());
+ await page.evaluate(()=>{
+  window.__oldController=navigator.serviceWorker.controller;
+  return window.__registration.update();
+ });
+ await page.waitForFunction(()=>{
+  const registration=window.__registration;
+  return Boolean(navigator.serviceWorker.controller&&
+   navigator.serviceWorker.controller!==window.__oldController&&
+   registration.active===navigator.serviceWorker.controller&&
+   registration.active.state==='activated');
+ },{timeout:30000});
  await page.waitForFunction(async()=>{
   const keys=await caches.keys();
   return keys.includes('curimon-local-bank-v2.0.4-wearables-r164')&&!keys.includes('curimon-local-bank-v2.0.4-shop-r163');
