@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
@@ -133,6 +133,9 @@ try{
  assert.ok(roomGeometry.rugUnderPet,'La alfombra debe quedar debajo de los pies del Curimon');
  assert.ok(roomGeometry.plantAtFloor&&roomGeometry.plantOnSide,'La planta debe apoyar en el suelo y quedar a un lado');
  assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>node.textContent.trim().length>0)),false,'La habitación no debe mostrar emojis como decoración');
+ const visualDir=resolve(root,'artifacts/room-decor-visual');await mkdir(visualDir,{recursive:true});
+ for(const width of [320,390,720]){await page.setViewportSize({width,height:850});await page.locator('.hero').screenshot({path:resolve(visualDir,'room-'+width+'.png')});}
+ await page.setViewportSize({width:320,height:680});
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
  await page.getByRole('button',{name:'Cambiar el fondo y ver la decoración'}).click();
