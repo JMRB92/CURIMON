@@ -226,3 +226,7 @@ dialog.battle-question [data-act="close"]{display:none}
 .room-stage .room-character{translate:0 20px}
 .room-rug{bottom:4px}
 @media(max-width:360px){.room-stage{height:400px;min-height:400px}.room-stage .room-character{translate:0 50px}}
+
+/* R171: recorta el SVG de la alfombra a su caja; evita que invada el texto inferior. */
+.room-rug{overflow:hidden;isolation:isolate}
+.room-rug svg{overflow:hidden!important}
