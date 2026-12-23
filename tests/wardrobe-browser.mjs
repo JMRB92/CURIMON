@@ -6,11 +6,12 @@ import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
 import {items} from '../js/catalog.js';
 import {headgearThumbnail,roomObjectThumbnail,careItemThumbnail} from '../js/art.js';
-import {headgearSkin} from '../js/customization.js';
+import {headgearSkin,roomDecorCatalog,decorZone} from '../js/customization.js';
 
 const decorItems=items.filter(item=>item.type==='decor');
 const clothingItems=items.filter(item=>item.type==='clothes');
 const careItems=items.filter(item=>item.type==='care');
+for(const item of decorItems){assert.ok(roomDecorCatalog[decorZone(item.id)]?.includes(item.id),'Cada complemento debe estar clasificado en la tienda: '+item.id);}
 for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);assert.ok(!svg.includes('M22 30H108V82H22Z'),'Cada objeto de habitación debe tener ilustración propia y no el dibujo genérico: '+item.id);}
 for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
 for(const item of careItems){const svg=careItemThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada artículo de cuidado debe tener ilustración SVG: '+item.id);}
