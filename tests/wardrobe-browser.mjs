@@ -157,7 +157,8 @@ try{
    const category=mobile.getByRole('button',{name:tab,exact:true});await category.click();
    assert.equal(await category.getAttribute('aria-pressed'),'true');
    const target=mobile.locator('.tile').filter({has:mobile.getByRole('heading',{name:title,exact:true})});
-   assert.equal(await target.locator('.tile-art svg').count(),1);
+   const itemSvgCount=await target.locator('svg').count();
+   assert.equal(itemSvgCount,1,'Miniatura SVG ausente en '+title+'; HTML del elemento: '+(await target.innerHTML()).slice(0,900));
    await target.getByRole('button',{name:'Equipar',exact:true}).click();
    await mobile.getByRole('button',{name:'Confirmar',exact:true}).click();
    await mobile.locator('#nav [data-id="creature"]').click();
