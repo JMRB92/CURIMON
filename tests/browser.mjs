@@ -262,3 +262,5 @@ await context.close();
 await import('./wardrobe-browser.mjs');
 
 await import('./release-preview-browser.mjs');
+
+await import('./pwa-update-browser.mjs');
