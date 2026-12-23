@@ -22,7 +22,7 @@ for(const [id,name,icon] of clothing){
  if(!svg.includes('data-wearable="'+id+'"'))continue;
  items.push({id,name,svg});
 }
-if(!items.length)throw new Error('No se encontraron accesorios rediseñados en el catálogo.');
+if(items.length<20)throw new Error('Cobertura incompleta: se esperaban al menos 20 accesorios rediseñados y se encontraron '+items.length+'.');
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({deviceScaleFactor:1});
