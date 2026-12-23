@@ -80,6 +80,53 @@ export function headgearThumbnail(id){
  if(!Object.hasOwn(headgearShapes,id))return '';
  return '<svg viewBox="17 -8 166 100" focusable="false" aria-hidden="true">'+headgearShapes[id]+'</svg>';
 }
+const wearableSvg = {
+ bow:'<path d="M98 119Q72 96 65 111Q61 128 96 128L100 122L104 128Q139 128 135 111Q128 96 102 119Z" fill="#ed78a8" stroke="#873d68" stroke-width="3"/><circle cx="100" cy="122" r="7" fill="#ffd46c" stroke="#873d68" stroke-width="2"/>',
+ scarf:'<path d="M57 115Q100 128 143 115L139 132Q100 146 61 132Z" fill="#e36b76" stroke="#8f3948" stroke-width="3"/><path d="M119 128L133 128L130 158L113 155Z" fill="#e36b76" stroke="#8f3948" stroke-width="3"/><path d="M65 124Q100 135 137 124" fill="none" stroke="#ffd1a2" stroke-width="3"/>',
+ backpack:'<path d="M39 91Q29 88 27 101L24 133Q23 145 38 146L55 142L57 101Q54 91 39 91Z M161 91Q171 88 173 101L176 133Q177 145 162 146L145 142L143 101Q146 91 161 91Z" fill="#bd7652" stroke="#70412f" stroke-width="3"/><path d="M42 100Q48 92 59 99L64 139L49 143Z M158 100Q152 92 141 99L136 139L151 143Z" fill="none" stroke="#f1c18b" stroke-width="5"/><rect x="73" y="119" width="54" height="34" rx="10" fill="#d88b5d" stroke="#70412f" stroke-width="3"/><path d="M83 125h34m-17-6v15" stroke="#f8d7a4" stroke-width="3" stroke-linecap="round"/>',
+ schoolbag:'<path d="M39 91Q29 88 27 101L24 133Q23 145 38 146L55 142L57 101Q54 91 39 91Z M161 91Q171 88 173 101L176 133Q177 145 162 146L145 142L143 101Q146 91 161 91Z" fill="#6688c7" stroke="#344b7e" stroke-width="3"/><path d="M42 100Q48 92 59 99L64 139L49 143Z M158 100Q152 92 141 99L136 139L151 143Z" fill="none" stroke="#c6dcff" stroke-width="5"/><rect x="73" y="119" width="54" height="34" rx="10" fill="#85a6e2" stroke="#344b7e" stroke-width="3"/><path d="M83 125h34m-17-6v15" stroke="#e8f1ff" stroke-width="3" stroke-linecap="round"/>',
+ flower:'<g transform="translate(145 91)"><path d="M0 0Q-9 13-4 22" fill="none" stroke="#438d59" stroke-width="3"/><ellipse cx="-8" cy="14" rx="7" ry="3" transform="rotate(-28 -8 14)" fill="#71b96b"/><g fill="#f3a5c5" stroke="#a94f82" stroke-width="1.5"><ellipse cy="-9" rx="5" ry="9"/><ellipse cy="-9" rx="5" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="5" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="5" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="5" ry="9" transform="rotate(288)"/></g><circle r="5" fill="#ffd56c" stroke="#a97832" stroke-width="1.5"/></g>',
+ star:'<path d="M145 79L151 91L164 93L154 102L156 115L145 109L134 115L136 102L126 93L139 91Z" fill="#ffd36c" stroke="#9d6b25" stroke-width="3" stroke-linejoin="round"/><circle cx="145" cy="98" r="3" fill="#fff2b0"/>',
+ leaf:'<path d="M139 108Q132 78 164 77Q168 105 139 108Z" fill="#7cc47a" stroke="#397e4d" stroke-width="3"/><path d="M137 111Q149 95 160 83M147 100l-1-11m-2 17 10-1" fill="none" stroke="#e1f4bd" stroke-width="2"/>',
+ wizard:'<path d="M65 67L91 7Q96-3 102 8L139 67Z" fill="#6545a6" stroke="#38245f" stroke-width="4" stroke-linejoin="round"/><path d="M79 53L96 15M109 20L126 54" stroke="#c9a8f4" stroke-width="4" stroke-linecap="round"/><path d="M62 64Q100 56 140 64L145 75Q100 85 57 75Z" fill="#8d69c9" stroke="#38245f" stroke-width="4"/><path d="M101 32l4 7 8 1-6 5 1 8-7-4-7 4 1-8-6-5 8-1Z" fill="#ffe18b"/>',
+ graduate:'<path d="M54 43L100 18L146 43L100 68Z" fill="#34334d" stroke="#1f2035" stroke-width="3" stroke-linejoin="round"/><path d="M74 54V69Q100 84 126 69V54" fill="#4d4b69" stroke="#1f2035" stroke-width="3"/><path d="M144 43V72" stroke="#d7a94d" stroke-width="3"/><circle cx="144" cy="75" r="5" fill="#f3ca69"/>',
+ ribbon:'<path d="M86 111Q100 120 114 111L109 135L100 129L91 135Z" fill="#e7b94f" stroke="#926b26" stroke-width="3"/><circle cx="100" cy="108" r="13" fill="#f5d477" stroke="#926b26" stroke-width="3"/><path d="M94 108l4 4 8-9" fill="none" stroke="#fff4c2" stroke-width="3"/>',
+ sports:'<path d="M62 111Q100 120 138 111L132 150Q100 161 68 150Z" fill="#5b9edb" stroke="#285b8c" stroke-width="3"/><path d="M82 116L100 129L118 116M100 129V151" fill="none" stroke="#e7f5ff" stroke-width="4"/><path d="M88 136h24" stroke="#f5cf68" stroke-width="4"/>',
+ kimono:'<path d="M66 109L85 101L100 119L115 101L134 109L143 151Q100 164 57 151Z" fill="#d989aa" stroke="#793e65" stroke-width="3"/><path d="M85 102L100 119L115 102L109 151H91Z" fill="#fff0d9" stroke="#793e65" stroke-width="2"/><path d="M70 130Q100 140 130 130" fill="none" stroke="#f5d16f" stroke-width="8"/><path d="M100 124v29" stroke="#b65d86" stroke-width="2"/>',
+ coat:'<path d="M70 107L86 101L100 115L114 101L130 107L140 153Q100 165 60 153Z" fill="#7194b8" stroke="#344f70" stroke-width="3"/><path d="M86 102L100 115L114 102L107 157H93Z" fill="#dce8f4" stroke="#344f70" stroke-width="2"/><path d="M100 119v32m-6-21h3m6 11h3" stroke="#f6d47b" stroke-width="3"/>',
+ dress:'<path d="M82 105L100 116L118 105L126 126L150 157Q100 171 50 157L74 126Z" fill="#d979a1" stroke="#813d62" stroke-width="3"/><path d="M100 117V158M64 151Q100 161 136 151" fill="none" stroke="#ffd6e5" stroke-width="3"/><path d="M90 128h20" stroke="#f5c96a" stroke-width="4"/>',
+ shirt:'<path d="M73 105L88 100L100 113L112 100L127 105L141 133L124 141L119 128L119 157H81V128L76 141L59 133Z" fill="#f0eee5" stroke="#68768b" stroke-width="3"/><path d="M88 101L100 113L112 101L106 124L100 132L94 124Z" fill="#6c8ec6" stroke="#68768b" stroke-width="2"/><path d="M100 132v22m-4-12h8" stroke="#9aa7ba" stroke-width="2"/>',
+ boots:'<path d="M57 137Q73 136 81 143L78 155Q70 161 47 157Q39 153 46 145Z M119 143Q127 136 143 137L154 145Q161 153 153 157Q130 161 122 155Z" fill="#9b6849" stroke="#563b2c" stroke-width="3"/><path d="M49 151h28m47 0h28" stroke="#f0d2a3" stroke-width="3"/><path d="M57 140v9m8-9v9m64-9v9m8-9v9" stroke="#e8c18d" stroke-width="2"/>',
+ sneakers:'<path d="M54 141Q69 136 81 145L84 153Q70 162 45 156Q39 152 54 141Z M119 145Q131 136 146 141L155 156Q130 162 116 153Z" fill="#f3f1e9" stroke="#5b6676" stroke-width="3"/><path d="M48 154h34m35 0h34M61 145l12 6m54-6-12 6" stroke="#64a6d9" stroke-width="3" stroke-linecap="round"/>',
+ mask:'<path d="M58 91Q100 77 142 91L136 112Q100 131 64 112Z" fill="#a96ac1" stroke="#633b7a" stroke-width="3"/><path d="M64 95l-13-4m85 4 13-4M75 102h50m-43 7h36" stroke="#f3d9ff" stroke-width="2.5" stroke-linecap="round"/>',
+ butterfly:'<path d="M100 111Q83 87 69 96Q59 108 88 119Q72 136 88 140Q100 137 100 119Q100 137 112 140Q128 136 112 119Q141 108 131 96Q117 87 100 111Z" fill="#8ec9e9" stroke="#426f9a" stroke-width="2.5"/><path d="M100 108v31m-2-29-7-7m9 7 7-7" stroke="#426f9a" stroke-width="2.5" stroke-linecap="round"/><circle cx="83" cy="105" r="4" fill="#f6d47b"/><circle cx="117" cy="105" r="4" fill="#f6d47b"/>',
+ rainbow:'<path d="M64 128A36 36 0 0 1 136 128M72 128A28 28 0 0 1 128 128M80 128A20 20 0 0 1 120 128" fill="none" stroke="#e77a82" stroke-width="7"/><path d="M72 128A28 28 0 0 1 128 128" fill="none" stroke="#f3c75e" stroke-width="6"/><path d="M80 128A20 20 0 0 1 120 128" fill="none" stroke="#78b8d7" stroke-width="6"/>',
+ moon:'<path d="M112 92Q84 88 83 113Q86 139 113 133Q93 119 112 92Z" fill="#f5d36e" stroke="#9d792e" stroke-width="3"/><circle cx="120" cy="101" r="2" fill="#fff1b7"/>',
+ sun:'<g transform="translate(145 105)" stroke="#a16b26" stroke-width="2.5"><circle r="13" fill="#ffd36b"/><path d="M0-23V-17M0 17V23M-23 0H-17M17 0H23M-16-16l5 5m22 22 5 5m0-32-5 5m-22 22-5 5" stroke-linecap="round"/></g>',
+ planet:'<g transform="translate(145 105)"><ellipse rx="23" ry="8" fill="none" stroke="#c58b58" stroke-width="5" transform="rotate(-25)"/><circle r="13" fill="#8db7d9" stroke="#496e91" stroke-width="3"/><path d="M-7-4q8-7 14 0m-15 9q8-5 15 0" fill="none" stroke="#d9efff" stroke-width="2"/></g>',
+ gem:'<path d="M100 99L119 111L113 136H87L81 111Z" fill="#75cce4" stroke="#357c9c" stroke-width="3"/><path d="M81 111h38l-19 25Zm19-12 8 12-8 25-8-25Z" fill="none" stroke="#e6fbff" stroke-width="2.5"/>',
+ music:'<path d="M95 94v31q-15-5-17 7-1 10 11 8 10-2 10-13V105l21-5v21q-15-5-17 7-1 10 11 8 10-2 10-13V87Z" fill="#8d6ac1" stroke="#4e3b79" stroke-width="3" stroke-linejoin="round"/><path d="M100 100l21-5" stroke="#f4d98d" stroke-width="3"/>',
+ science:'<path d="M91 91h18m-14 0v18l-17 27q-4 8 7 8h30q11 0 7-8l-17-27V91" fill="#8cc7d8" fill-opacity=".85" stroke="#426f86" stroke-width="3" stroke-linejoin="round"/><path d="M84 128q16-7 32 0m-25-10h18" stroke="#effcff" stroke-width="3"/>',
+ compassBadge:'<circle cx="145" cy="112" r="18" fill="#e6c16c" stroke="#8b672b" stroke-width="3"/><path d="M145 96L151 112L145 128L139 112Z" fill="#4f8eb5" stroke="#fff0bf" stroke-width="2"/><path d="M145 96v32" stroke="#8b672b" stroke-width="1.5"/>',
+ artBadge:'<path d="M145 91Q124 89 126 111Q127 132 147 130Q164 129 162 112Q159 92 145 91Z" fill="#e8b0d2" stroke="#8b4e79" stroke-width="3"/><path d="M139 102q-5-6-8 0t8 5m13-5q-5-6-8 0t8 5m-11 9q-5-6-8 0t8 5" fill="#e3a84f" stroke="#8b4e79" stroke-width="1.5"/>',
+ natureBadge:'<path d="M145 131Q119 105 146 87Q170 103 145 131Z" fill="#83c47b" stroke="#447c49" stroke-width="3"/><path d="M145 130l1-32m0 18 11-11" stroke="#e4f4c9" stroke-width="2.5"/>',
+ bookBadge:'<path d="M126 94Q137 89 145 97Q153 89 164 94V128Q153 123 145 132Q137 123 126 128Z" fill="#e9d39a" stroke="#826c42" stroke-width="3"/><path d="M145 97v35m-13-28h8m-8 7h8m13-7h7m-7 7h7" stroke="#a58a55" stroke-width="2"/>',
+ heart:'<path d="M100 130Q68 109 78 94Q88 80 100 96Q112 80 122 94Q132 109 100 130Z" fill="#ec8da5" stroke="#9b4862" stroke-width="3"/><path d="M87 96q4-5 9 0" fill="none" stroke="#ffd9e2" stroke-width="3" stroke-linecap="round"/>',
+ snow:'<path d="M100 89v42m-18-32 36 22m0-22-36 22M100 89l-6 7m6-7 6 7m-24 32 9-1m-9 1 3-8m33 8-9-1m9 1-3-8m-15 10-6-7m6 7 6-7" fill="none" stroke="#8dcde8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+ clover:'<g fill="#83bd78" stroke="#477b48" stroke-width="2.5"><circle cx="91" cy="105" r="10"/><circle cx="109" cy="105" r="10"/><circle cx="91" cy="123" r="10"/><circle cx="109" cy="123" r="10"/></g><path d="M100 123q4 15 14 17" fill="none" stroke="#477b48" stroke-width="3"/>',
+ sailor:'<path d="M145 91V129M132 100h26M135 100v17q10 13 20 0v-17" fill="none" stroke="#537d9e" stroke-width="4" stroke-linecap="round"/><path d="M145 91q-12-8-12 3 0 8 12 8 12 0 12-8 0-11-12-3Z" fill="#d7edf7" stroke="#537d9e" stroke-width="2.5"/>',
+ lightning:'<path d="M106 87L83 116H99L91 139L119 105H103Z" fill="#ffd45c" stroke="#9d7028" stroke-width="3" stroke-linejoin="round"/>',
+ medal:'<path d="M88 91L99 112L89 128L79 105Z M112 91L101 112L111 128L121 105Z" fill="#6b91ce" stroke="#3b5682" stroke-width="2.5"/><circle cx="100" cy="119" r="15" fill="#f1c65d" stroke="#986d26" stroke-width="3"/><path d="M100 108l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff0b0"/>'
+};
+function renderWearable(id,p,f,l) {
+ const art=wearableSvg[id];
+ if(!art)return '';
+ const zone=['boots','sneakers'].includes(id)?'feet':
+   ['backpack','schoolbag'].includes(id)?'back':
+   ['scarf','sports','kimono','coat','dress','shirt'].includes(id)?'body':
+   'ornament';
+ return '<g aria-hidden="true" data-wearable="'+id+'" data-wearable-zone="'+zone+'">'+art+'</g>';
+}
 function renderHeadgear(id,p,f,l,icon,overShell=false){
  if(p.egg)return '';
  const fit=fitHead(p,f,l);
@@ -87,39 +134,42 @@ function renderHeadgear(id,p,f,l,icon,overShell=false){
   const zone=['helmet','bike-helmet'].includes(id)?'shell':id==='headphones'||Object.hasOwn(audioStyles,id)?'ears':'eyes';
   return '<g aria-hidden="true" data-headgear="'+id+'" data-fit-zone="'+zone+'">'+facePiece(id,fit)+'</g>';
  }
- if(!Object.hasOwn(headgearShapes,id)){
-  if(!icon)return '';
-  // Only catalog symbols reach this decorative SVG; never inject arbitrary HTML.
-  const glyph=icon.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const [x,y,size]=['boots','sneakers'].includes(id)?[100,151,35]:
-   ['backpack','schoolbag'].includes(id)?[100-fit.side+4,128,40]:
-   ['bow','flower','star','leaf'].includes(id)?[100+fit.side*.48,fit.top+12,29]:
-   ['wizard','graduate'].includes(id)?[100,fit.top-8,43]:
-   ['sports','kimono','coat','dress','shirt'].includes(id)?[100,133,48]:
-   ['scarf','ribbon','medal','gem'].includes(id)?[100,128,34]:[127,133,23];
-  return `<text aria-hidden="true" data-accessory="fitted" x="${x}" y="${y-(overShell&&['wizard','graduate','bow','flower','leaf','star'].includes(id)?10:0)}" font-size="${size}" text-anchor="middle" dominant-baseline="central">${glyph}</text>`;
+ if(Object.hasOwn(headgearShapes,id)){
+  const y=fit.top+2;
+  const sx=l>=81?1.09:l>=41?1.05:1;
+  return '<g aria-hidden="true" data-headgear="'+id+'" transform="translate(100 '+(Math.max(-13,Math.min(11,y-63))-(overShell?10:0))+') scale('+sx+' 1) translate(-100 0)">'+headgearShapes[id]+'</g>';
  }
- const y=fit.top+2;
- const sx=l>=81?1.09:l>=41?1.05:1;
- return '<g aria-hidden="true" data-headgear="'+id+'" transform="translate(100 '+(Math.max(-13,Math.min(11,y-63))-(overShell?10:0))+') scale('+sx+' 1) translate(-100 0)">'+headgearShapes[id]+'</g>';
+ if(['wizard','graduate','bow','flower','star','leaf'].includes(id)){
+  const [x,y,size]=['wizard','graduate'].includes(id)?[100,fit.top-8,43]:[100+fit.side*.48,fit.top+12,29];
+  const glyph=String(icon||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return glyph?'<text aria-hidden="true" x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central">'+glyph+'</text>':'';
+ }
+ return renderWearable(id,p,f,l);
 }
-
 function outfitLayer(id){
+ if(['backpack','schoolbag'].includes(id))return -1;
  if(['helmet','bike-helmet'].includes(id))return 1;
  if(id==='headphones'||Object.hasOwn(audioStyles,id))return 2;
+ if(['scarf','sports','kimono','coat','dress','shirt'].includes(id))return 3;
  if(id==='sunglasses'||id==='mask'||Object.hasOwn(glassesStyles,id))return 4;
- return Object.hasOwn(headgearShapes,id)||['wizard','graduate','bow','flower','star','leaf'].includes(id)?3:0;
+ return Object.hasOwn(headgearShapes,id)||Object.hasOwn(wearableSvg,id)?3:0;
 }
 export function creatureArt(p,f,l,stage,accessory='',headgearId='',outfit){
  const selected=Array.isArray(outfit)?[...outfit]:[{id:headgearId,icon:accessory}];
  const shell=selected.some(item=>outfitLayer(item.id)===1);
- const hat=selected.sort((a,b)=>outfitLayer(a.id)-outfitLayer(b.id))
+ const ordered=[...selected].sort((a,b)=>outfitLayer(a.id)-outfitLayer(b.id));
+ const backpackLayer=ordered.filter(item=>['backpack','schoolbag'].includes(item.id))
+  .map(({id})=>{
+   const art=wearableSvg[id];
+   return art?'<g aria-hidden="true" data-wearable="'+id+'" data-wearable-zone="back">'+art+'</g>':'';
+  }).join('');
+ const hat=ordered.filter(item=>!['backpack','schoolbag'].includes(item.id))
   .map(({id,icon})=>renderHeadgear(id,p,f,l,icon,shell&&outfitLayer(id)===3)).join('');
  const c=f.color,e=f.accent;const substitute=s=>s.replaceAll('COLOR',c).replaceAll('EDGE',e);const mood=(p.sleep||p.hibernating)?'sleep':Math.min(...Object.values(p.needs||{}))<35?'sad':'happy';const branchColors={Ciencia:'#567cda',Tecnología:'#329ca6',Arte:'#c56ab4',Naturaleza:'#65a85e',Exploración:'#d49b43',Humanidades:'#9d72be',Deporte:'#e18957',Generalista:'#d6a649'};const branchColor=branchColors[p.branch]||'#f7cb63';const branchShapes={Ciencia:'<path d="M37 106 18 80 36 42 57 78Z M163 106 182 80 164 42 143 78Z" fill="#9db9fb"/>',Tecnología:'<path d="M21 88H52V145H29L13 127Z M179 88H148V145H171L187 127Z" fill="#8acbd1" stroke="#286c7a" stroke-width="3"/>',Arte:'<path d="M48 120Q-1 116 10 54Q40 29 62 76M152 120Q201 116 190 54Q160 29 138 76" fill="#e6a3d8" stroke="#a9539a" stroke-width="3"/>',Humanidades:'<path d="M46 69 14 43 23 115 56 141M154 69 186 43 177 115 144 141" fill="#c6a9ec" stroke="#7557a8" stroke-width="3"/>',Naturaleza:'<path d="M48 128Q-4 107 15 38Q68 57 48 128M152 128Q204 107 185 38Q132 57 152 128" fill="#8dcb84" stroke="#4b9061" stroke-width="3"/>',Exploración:'<path d="M46 118 4 88 17 51 58 79M154 118 196 88 183 51 142 79" fill="#e8b86c"/>',Deporte:'<path d="M48 112 7 125 23 77 48 88M152 112 193 125 177 77 152 88" fill="#f2a574" stroke="#a95335" stroke-width="3"/>',Generalista:'<path d="M48 122 10 82 40 56 59 86M152 122 190 82 160 56 141 86" fill="#f3d37e"/>'};const routeBody=l>=41?(branchShapes[p.branch]||branchShapes.Generalista):'';
 const armor = evolvedArmor(f.id, l, c, e, branchColor);
 const branchMark=l>=21?`<g><circle cx="100" cy="132" r="15" fill="${branchColor}" stroke="white" stroke-width="2"/><path d="M100 121l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="white"/></g>`:'';const aura=l>=41?'<path d="M28 140 Q6 85 43 40 M172 140 Q194 85 157 40" stroke="'+branchColor+'" stroke-width="5" fill="none" opacity=".65" stroke-linecap="round"/>':'';const sigils={Ciencia:'✦',Tecnología:'⚙',Arte:'♫',Humanidades:'✒',Deporte:'⚡',Generalista:'✧',Naturaleza:'❋'};const glyph=l>=41?'<text x="100" y="137" text-anchor="middle" font-size="20" fill="white">'+(sigils[p.branch]||'✧')+'</text>':'';const face=mood==='sleep'?'<path d="M63 99q11 11 22 0M115 99q11 11 22 0" stroke="#263e38" stroke-width="4" fill="none" stroke-linecap="round"/>':l>=41
   ? '<path d="M62 88l25 7q-2 17-13 17T62 88m51 7 25-7q1 24-12 24-11 0-13-17" fill="#263e38"/><circle cx="74" cy="97" r="3" fill="white"/><circle cx="126" cy="97" r="3" fill="white"/>'
-  : '<ellipse cx="74" cy="96" rx="10" ry="14" fill="#263e38"/><ellipse cx="126" cy="96" rx="10" ry="14" fill="#263e38"/><circle cx="71" cy="91" r="4" fill="white"/><circle cx="123" cy="91" r="4" fill="white"/>';const egg=`<path d="M100 12C66 12 38 79 38 108a62 55 0 0 0 124 0C162 79 134 12 100 12Z" fill="${c}" stroke="${e}" stroke-width="4"/><circle cx="72" cy="84" r="11" fill="#fff8"/><circle cx="128" cy="115" r="15" fill="#fff8"/><text x="100" y="112" text-anchor="middle" font-size="34">${f.emoji}</text>${p.cracks>0?'<path d="m94 16 15 27-22 15 12 24" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>1?'<path d="m99 82 25 15-12 26 31 16 M99 82 67 95 59 125" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>2?'<path d="M109 43l25 9 10 21" stroke="#435b50" stroke-width="3" fill="none"/>':''}${p.cracks>3?'<path d="M67 95L45 80 38 62M112 123l-12 28" stroke="#435b50" stroke-width="3" fill="none"/>':''}`;return `<svg viewBox="0 0 200 180" role="img" aria-label="${p.egg?'Huevo':stage}"><ellipse cx="100" cy="163" rx="60" ry="9" fill="#284c4433"/>${p.egg?egg:`<g class="sprite-body ${mood}">${aura}${routeBody}${armor.back}${anatomy(speciesFor(p)?.shape,c,e)}${substitute(shapes[f.id]||shapes.mystery)}${familyBody(f.id,[55,62,48,66,51][speciesFor(p)?.shape||0]+(l>=81?12:l>=61?9:l>=41?7:l>=21?5:0),[46,40,52,43,50][speciesFor(p)?.shape||0],c,e)}${speciesPattern(speciesFor(p)?.shape||0,e)}<ellipse cx="100" cy="130" rx="32" ry="23" fill="#ffffff70"/><ellipse cx="62" cy="151" rx="20" ry="10" fill="${e}"/><ellipse cx="138" cy="151" rx="20" ry="10" fill="${e}"/>${armor.front}${face}${familyFace(f.id,e)}<ellipse cx="55" cy="114" rx="9" ry="4" fill="#f2a4ad"/><ellipse cx="145" cy="114" rx="9" ry="4" fill="#f2a4ad"/><path d="${mood==='sad'?'M91 120q9 -12 18 0':'M91 114q9 12 18 0'}" stroke="#263e38" fill="none" stroke-width="3" stroke-linecap="round"/>${l>=21?'<path d="M100 57l5 8 9 2-7 6 1 9-8-4-8 4 1-9-7-6 9-2Z" fill="#ffe09a"/>':''}${branchMark}${glyph}${individualMark(p,c,e,l)}${hat}</g>`}</svg>`;}
+  : '<ellipse cx="74" cy="96" rx="10" ry="14" fill="#263e38"/><ellipse cx="126" cy="96" rx="10" ry="14" fill="#263e38"/><circle cx="71" cy="91" r="4" fill="white"/><circle cx="123" cy="91" r="4" fill="white"/>';const egg=`<path d="M100 12C66 12 38 79 38 108a62 55 0 0 0 124 0C162 79 134 12 100 12Z" fill="${c}" stroke="${e}" stroke-width="4"/><circle cx="72" cy="84" r="11" fill="#fff8"/><circle cx="128" cy="115" r="15" fill="#fff8"/><text x="100" y="112" text-anchor="middle" font-size="34">${f.emoji}</text>${p.cracks>0?'<path d="m94 16 15 27-22 15 12 24" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>1?'<path d="m99 82 25 15-12 26 31 16 M99 82 67 95 59 125" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>2?'<path d="M109 43l25 9 10 21" stroke="#435b50" stroke-width="3" fill="none"/>':''}${p.cracks>3?'<path d="M67 95L45 80 38 62M112 123l-12 28" stroke="#435b50" stroke-width="3" fill="none"/>':''}`;return `<svg viewBox="0 0 200 180" role="img" aria-label="${p.egg?'Huevo':stage}"><ellipse cx="100" cy="163" rx="60" ry="9" fill="#284c4433"/>${p.egg?'':backpackLayer}${p.egg?egg:`<g class="sprite-body ${mood}">${aura}${routeBody}${armor.back}${anatomy(speciesFor(p)?.shape,c,e)}${substitute(shapes[f.id]||shapes.mystery)}${familyBody(f.id,[55,62,48,66,51][speciesFor(p)?.shape||0]+(l>=81?12:l>=61?9:l>=41?7:l>=21?5:0),[46,40,52,43,50][speciesFor(p)?.shape||0],c,e)}${speciesPattern(speciesFor(p)?.shape||0,e)}<ellipse cx="100" cy="130" rx="32" ry="23" fill="#ffffff70"/><ellipse cx="62" cy="151" rx="20" ry="10" fill="${e}"/><ellipse cx="138" cy="151" rx="20" ry="10" fill="${e}"/>${armor.front}${face}${familyFace(f.id,e)}<ellipse cx="55" cy="114" rx="9" ry="4" fill="#f2a4ad"/><ellipse cx="145" cy="114" rx="9" ry="4" fill="#f2a4ad"/><path d="${mood==='sad'?'M91 120q9 -12 18 0':'M91 114q9 12 18 0'}" stroke="#263e38" fill="none" stroke-width="3" stroke-linecap="round"/>${l>=21?'<path d="M100 57l5 8 9 2-7 6 1 9-8-4-8 4 1-9-7-6 9-2Z" fill="#ffe09a"/>':''}${branchMark}${glyph}${individualMark(p,c,e,l)}${hat}</g>`}</svg>`;}
 
 // Mirrored silhouette details complement the existing anatomy and family colors.
 const shoulderShapes = {

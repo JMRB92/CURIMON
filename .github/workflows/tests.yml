@@ -28,3 +28,12 @@ jobs:
       - run: node tests/browser.mjs
       - run: node tests/wardrobe-browser.mjs
       - run: node tests/release-preview-browser.mjs
+      - name: Capture redesigned wearables at 320, 390 and 720 px
+        run: node tests/wearables-visual.mjs
+      - name: Upload wearable visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: curimon-wearables-visual-${{ github.sha }}
+          path: artifacts/wearables-visual/
+          if-no-files-found: error
+          retention-days: 14
