@@ -9,7 +9,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webm
 const oldCache='curimon-local-bank-v2.0.5-objects-r165';
 const newCache='curimon-local-bank-v2.0.6-artfit-r166';
 const oldArtUrl='./js/art.js?v=wearables-r164';
-const newArtUrl='./js/art.js?v=objects-r165';
+const newArtUrl='./js/art.js?v=artfit-r166';
 const legacyWorker=[
  "const CACHE='"+oldCache+"';",
  "self.addEventListener('install',event=>event.waitUntil(",
