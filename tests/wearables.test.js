@@ -19,7 +19,7 @@ test('cada complemento no protegido tiene un SVG propio y visible',()=>{
  for(const id of ids){
   const svg=outfit(id);
   assert.match(svg,new RegExp('data-wearable="'+id+'"'),id+' debe renderizar su SVG propio');
-  assert.match(svg,/<(path|rect|circle|ellipse|g)\\b/,id+' debe contener geometría SVG');
+  assert.match(svg,/<(path|rect|circle|ellipse|g)\b/,id+' debe contener geometría SVG');
   assert.doesNotMatch(svg,/<text[^>]*data-accessory=/,id+' no debe recurrir al emoji genérico');
  }
 });
