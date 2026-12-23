@@ -75,7 +75,7 @@ export const audioStyles={
 export const wearableSlot=id=>hatItems.has(id)?'hats':
  Object.hasOwn(glassesStyles,id)||['sunglasses','mask'].includes(id)?'eyes':
  Object.hasOwn(audioStyles,id)||['helmet','headphones'].includes(id)?'audio':'other';
-export const headgearSkin=id=>id==='beanie'?'wool-beanie':id==='crown'?'royal-crown':id;
+export const headgearSkin=id=>({beanie:'wool-beanie',crown:'royal-crown',hat:'cowboy-hat',glasses:'sunglasses'}[id]||id);
 clothing.push(
   ['ibex-horns','Cuernos de cabra montesa','🐐',45],
   ['wc-plunger','Desatascador de WC','🪠',25],
