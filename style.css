@@ -286,8 +286,8 @@ dialog.battle-question [data-act="close"]{display:none}
   width:min(180px,58vw);
   height:150px;
   margin:0;
-  transform:translate(-50%,-50%);
-  translate:none;
+  transform:none;
+  translate:-50% -50%;
   z-index:3;
 }
 .room-stage .room-character svg{
