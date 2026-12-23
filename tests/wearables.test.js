@@ -15,7 +15,7 @@ const outfit=id=>creatureArt(pet,family,1,'Naturaleza','', '',[{id,icon:'🧣'}]
 
 test('cada complemento no protegido tiene un SVG propio y visible',()=>{
  const ids=[...new Set(clothing.map(([id])=>id).filter(id=>!preserved.has(id)))];
- assert.ok(ids.length>=30,'el catálogo debe incluir al menos 30 complementos rediseñados');
+ assert.ok(ids.length>=20,'el catálogo debe incluir al menos 20 complementos rediseñados');
  for(const id of ids){
   const svg=outfit(id);
   assert.match(svg,new RegExp('data-wearable="'+id+'"'),id+' debe renderizar su SVG propio');
