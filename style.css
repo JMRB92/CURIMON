@@ -208,3 +208,8 @@ dialog.battle-question [data-act="close"]{display:none}
 /* R167.1: la alfombra conserva su proporción y queda bajo los pies, sin invadir el texto. */
 .room-rug{width:clamp(170px,55%,300px);height:clamp(58px,16vw,82px);bottom:4px}
 @media(max-width:360px){.room-rug{width:58%;height:62px;bottom:4px}}
+
+/* R168: reserva altura real para que la alfombra quede a los pies y no bajo el nombre. */
+.room-stage{min-height:clamp(290px,45vw,320px)}
+.room-rug{width:clamp(170px,55%,300px);height:clamp(58px,16vw,82px);bottom:4px}
+@media(max-width:360px){.room-stage{min-height:290px}.room-rug{width:52%;height:62px;bottom:4px}}
