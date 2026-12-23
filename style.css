@@ -230,3 +230,7 @@ dialog.battle-question [data-act="close"]{display:none}
 /* R171: recorta el SVG de la alfombra a su caja; evita que invada el texto inferior. */
 .room-rug{overflow:hidden;isolation:isolate}
 .room-rug svg{overflow:hidden!important}
+
+/* R173: alfombra más ancha y visible también en móviles compactos. */
+.room-rug{width:clamp(190px,70%,330px);height:clamp(68px,18vw,84px)}
+@media(max-width:360px){.room-rug{width:70%;height:72px}}
