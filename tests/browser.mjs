@@ -32,7 +32,7 @@ await page.getByRole('button',{name:'Nueva aventura sin cuenta',exact:true}).wai
 
 const versionFooter = page.locator('#game-version');
 await page.getByText('7 jugadores registrados',{exact:true}).waitFor();
-assert.match(await versionFooter.innerText(),/^Versión 2\.012 7 jugadores registrados$/);
+assert.match(await versionFooter.innerText(),/^Versión 2\.013 7 jugadores registrados$/);
 assert.ok(await versionFooter.isVisible());
 
 await page.waitForFunction(()=>document.querySelector('.welcome-landscape')?.naturalWidth>0);
