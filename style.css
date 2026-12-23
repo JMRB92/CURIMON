@@ -220,3 +220,9 @@ dialog.battle-question [data-act="close"]{display:none}
 .room-rug{bottom:4px}
 .pet-title,.xp-line{position:relative;z-index:4}
 @media(max-width:360px){.room-stage{min-height:340px}.room-stage .room-character{translate:0 28px}.room-rug{bottom:4px}}
+
+/* R170: escenario de altura fija suficiente para separar suelo y ficha de la criatura. */
+.room-stage{height:400px;min-height:400px}
+.room-stage .room-character{translate:0 20px}
+.room-rug{bottom:4px}
+@media(max-width:360px){.room-stage{height:400px;min-height:400px}.room-stage .room-character{translate:0 50px}}
