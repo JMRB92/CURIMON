@@ -5,7 +5,7 @@ import {clothing,glassesStyles,audioStyles} from '../js/customization.js';
 
 const preserved=new Set([
  'cap','helmet','beanie','party','ibex-horns','wc-plunger','crown','cowboy-hat',
- 'french-beret','bucket-hat','explorer-hat','sunglasses','round-glasses',
+ 'french-beret','bucket-hat','explorer-hat','wizard','graduate','bow','flower','star','leaf','sunglasses','round-glasses',
  'study-glasses','rose-glasses','ski-goggles','headphones','gaming-headphones',
  'sport-headphones','wireless-earbuds','bike-helmet','mask'
 ]);
