@@ -149,7 +149,6 @@ try{
   const plant=document.querySelector('[data-room-prop="potted-plant"]').getBoundingClientRect();
   return {rugCenter:Math.abs((rug.left+rug.right)/2-(stage.left+stage.right)/2),rugUnderPet:rug.top>pet.top+pet.height*.55&&rug.top<stage.bottom-45&&rug.bottom>pet.bottom-35,rugClearOfTitle:rug.bottom<=title.top,plantAtFloor:plant.bottom>stage.bottom-12,plantOnSide:plant.left>stage.left+stage.width*.55};
  });
- console.log('Room geometry R177:',JSON.stringify(roomGeometry));
  assert.ok(roomGeometry.rugCenter<3,'La alfombra debe quedar centrada');
  assert.ok(roomGeometry.rugUnderPet,'La alfombra debe quedar debajo de los pies del Curimon');
  assert.ok(roomGeometry.rugClearOfTitle,'La alfombra no debe invadir el nombre ni los datos del Curimon');
