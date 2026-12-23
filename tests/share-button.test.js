@@ -24,10 +24,10 @@ test('compartir utiliza Web Share y dispone de alternativas sin exponer datos de
 });
 
 test('la versión de caché PWA incluye los recursos actualizados', () => {
-  assert.match(html, /style\.css\?v=room-stage-r170/);
-  assert.match(html, /js\/app\.js\?v=room-stage-r170/);
-  assert.match(sw, /curimon-local-bank-v2\.0\.10-room-stage-r170/);
-  assert.match(sw, /\.\/js\/app\.js\?v=room-stage-r170/);
-  assert.match(sw, /\.\/js\/art\.js\?v=room-stage-r170/);
-  assert.match(sw, /\.\/style\.css\?v=room-stage-r170/);
+  assert.match(html, /style\.css\?v=room-floor-r171/);
+  assert.match(html, /js\/app\.js\?v=room-floor-r171/);
+  assert.match(sw, /curimon-local-bank-v2\.0\.11-room-floor-r171/);
+  assert.match(sw, /\.\/js\/app\.js\?v=room-floor-r171/);
+  assert.match(sw, /\.\/js\/art\.js\?v=room-floor-r171/);
+  assert.match(sw, /\.\/style\.css\?v=room-floor-r171/);
 });
