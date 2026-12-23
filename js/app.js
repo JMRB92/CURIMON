@@ -9,7 +9,7 @@ import * as M from './mastery.js';
 import * as B from './battle.js';
 import * as R from './evolution.js';
 import {species,speciesFor} from './species.js';
-import {VERSION,subjects,courses,families,stages,needs,actions,items,worlds,games,missions} from './catalog.js?v=vestuario';import {content,gameContent} from './content.js';import * as E from './engine.js?v=vestuario';import * as S from './storage.js';import {creatureArt,headgearThumbnail,roomObjectThumbnail,careItemThumbnail} from './art.js?v=artfit-r166';import * as MG from './minigames.js?v=r150';import * as X from './exploration.js';import {palettes,roomThemes,canEquipPalette,buyPalette,ownsPalette,headgearIds,headgearSkin,decorZone,roomDecorCatalog,wearableCategories,wearableSlot} from './customization.js?v=vestuario';import * as TP from './teacher-pack.js';
+import {VERSION,subjects,courses,families,stages,needs,actions,items,worlds,games,missions} from './catalog.js?v=vestuario';import {content,gameContent} from './content.js';import * as E from './engine.js?v=vestuario';import * as S from './storage.js';import {creatureArt,headgearThumbnail,roomObjectThumbnail,careItemThumbnail} from './art.js?v=room-rug-r167';import * as MG from './minigames.js?v=r150';import * as X from './exploration.js';import {palettes,roomThemes,canEquipPalette,buyPalette,ownsPalette,headgearIds,headgearSkin,decorZone,roomDecorCatalog,wearableCategories,wearableSlot} from './customization.js?v=vestuario';import * as TP from './teacher-pack.js';
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),body=$('#modal-body');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=esc;const btn=(a,t,id='',cls='')=>`<button type="button" ${a==='close'?'aria-label="Cerrar diálogo"':''} class="${cls}" data-act="${a}" data-id="${attr(id)}">${t}</button>`;const panel=(t,h)=>`<section class="panel"><h2>${t}</h2>${h}</section>`;const tile=(icon,title,desc,action)=>`<div class="tile"><div class="tile-art">${icon}</div><h3>${title}</h3><small>${desc}</small>${action||''}</div>`;const opt=(v,label,sel)=>`<option value="${attr(v)}" ${v===sel?'selected':''}>${esc(label)}</option>`;const subjectOptions=selected=>subjects.map(x=>opt(x,x,selected)).join('');let state,saveBlocked=false;try{state=(await S.load(E.normalize))||E.fresh();}catch{state=E.fresh();saveBlocked=true;}let mini=null,battle=null,trial=null;let missionFilter='current',missionOffset=0;let screen=saveBlocked?'settings':'welcome',welcomeSettings=false,current=null,search='',filter='',favorites=false,toastTimer,homeFact=null,goalShown=false;let shopType='care',shopPage=0,decorFilter='floor',accessoryFilter='hats',teacherSubject='Tecnología';
 let selectedDuelPetId='',duelVisit=0;
 const eligibleDuelPets=()=>state.pets.filter(pet=>!pet.egg&&!pet.reserve&&!pet.hibernating&&!pet.sleep&&pet.needs.health>0);
@@ -376,10 +376,14 @@ function choiceBtn(action,label,id,selected){
  return btn(action,label,id,selected?'primary is-selected':'soft').replace('<button ','<button aria-pressed="'+Boolean(selected)+'" ');
 }
 function roomStage(creature){
- const zone=(key,label)=>'<div class="room-display-zone room-display-'+key+'" aria-label="'+label+'">'
-  +E.roomDecorations(creature,key).map(id=>byItem(id)).filter(Boolean).map(item=>
-   '<span class="room-display-prop" data-room-prop="'+attr(item.id)+'" role="img" aria-label="'+attr(item.name)+'">'+roomObjectThumbnail(item.id)+'</span>').join('')+'</div>';
- return '<div class="room-stage">'+zone('ceiling','Decoración de techo')+zone('floor','Decoración de suelo')
+ const floorItems=E.roomDecorations(creature,'floor').map(byItem).filter(Boolean);
+ const rug=floorItems.find(item=>item.id==='rug');
+ const floorProps=floorItems.filter(item=>item.id!=='rug');
+ const zone=(key,label,items)=>'<div class="room-display-zone room-display-'+key+'" data-prop-count="'+items.length+'" aria-label="'+label+'">'
+  +items.map(item=>'<span class="room-display-prop" data-room-prop="'+attr(item.id)+'" role="img" aria-label="'+attr(item.name)+'">'+roomObjectThumbnail(item.id)+'</span>').join('')+'</div>';
+ return '<div class="room-stage">'+zone('ceiling','Decoración de techo',E.roomDecorations(creature,'ceiling').map(byItem).filter(Boolean))
+  +(rug?'<div class="room-rug" data-room-prop="rug" role="img" aria-label="Alfombra bajo el Curimon">'+roomObjectThumbnail('rug')+'</div>':'')
+  +zone('floor','Decoración de suelo',floorProps)
   +'<div class="pet spark room-character">'+petArt(creature)+'</div></div>';
 }
 const inventoryCategories=[['care','Cuidados'],['clothes','Complementos'],['decor','Habitación'],['colors','Colores']];
