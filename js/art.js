@@ -128,7 +128,7 @@ const wearableSvg = {
 // Room objects are original vector illustrations, not emoji glyphs.
 // Every furniture ID maps to a recognisable, scalable drawing.
 const roomObjectKinds={
- 'potted-plant':'plant','cactus':'cactus','bonsai':'bonsai','palm':'palm','herb':'plant',
+ 'plant':'plant','lamp':'bulb','potted-plant':'plant','cactus':'cactus','bonsai':'bonsai','palm':'palm','herb':'plant',
  'flowers':'flowers','sunflower':'sunflower','rug':'rug','cushion':'cushion','bed':'bed',
  'books':'bookshelf','book':'book','desk':'desk','chest':'chest','basket':'basket',
  'birdhouse':'birdhouse','clock':'clock','hourglass':'hourglass','telescope':'telescope',
