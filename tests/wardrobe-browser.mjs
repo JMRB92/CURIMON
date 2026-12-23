@@ -14,6 +14,8 @@ const careItems=items.filter(item=>item.type==='care');
 for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);}
 for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
 for(const item of careItems){const svg=careItemThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada artículo de cuidado debe tener ilustración SVG: '+item.id);}
+for(const id of ['ibex-horns','wizard','graduate','bow','flower','star','leaf']){const svg=headgearThumbnail(id);assert.ok(svg.includes('viewBox=')&&!svg.includes('<text'),'La miniatura debe ser ilustración vectorial, no emoji: '+id);}
+for(const id of ['potted-plant','ceiling-bulb','rug','moonlamp','aquarium','robotFig']){const svg=roomObjectThumbnail(id);assert.ok(svg.includes('scale(1.32)'),'El adorno debe usar escala legible: '+id);}
 const root=resolve(import.meta.dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{

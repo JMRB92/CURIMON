@@ -170,3 +170,8 @@ dialog.battle-question [data-act="close"]{display:none}
 .room-display-ceiling .room-display-prop::before{content:'';position:absolute;top:-12px;height:13px;left:50%;border-left:2px solid #536a60;opacity:.72}
 .room-display-floor .room-display-prop{background:radial-gradient(ellipse at 50% 91%,#29423934 7%,transparent 55%)}
 @media(max-width:360px){.tile-art{min-height:74px}.tile-art .item-art{height:74px}.tile-art .item-art svg,.tile-art .object-svg{height:70px}.room-display-prop{width:clamp(54px,15vw,72px);height:58px}}
+
+/* R166: ilustraciones de habitación y accesorios con escala legible en móvil. */
+.room-display-prop svg{transform:scale(1.08);transform-origin:center center}
+.tile-art .object-svg{transform:scale(1.12);transform-origin:center center}
+.pet svg{overflow:visible}

@@ -81,7 +81,13 @@ export function headgearThumbnail(id){
  if(Object.hasOwn(wearableSvg,id)){
   const box=['boots','sneakers'].includes(id)?'30 125 140 48':
    ['backpack','schoolbag'].includes(id)?'15 82 170 82':
-   ['scarf','sports','kimono','coat','dress','shirt'].includes(id)?'35 92 130 78':'85 68 100 100';
+   ['scarf','sports','kimono','coat','dress','shirt'].includes(id)?'35 92 130 78':
+   id==='wizard'?'45 -8 110 100':
+   id==='graduate'?'35 8 130 90':
+   id==='bow'?'45 95 110 65':
+   ['flower','star','leaf','ribbon'].includes(id)?'110 65 70 80':
+   ['butterfly','rainbow','moon','sun','planet','gem','music','science','compassBadge','artBadge','natureBadge','bookBadge','heart','snow','clover','sailor','lightning','medal'].includes(id)?'110 65 70 90':
+   id==='mask'?'35 75 130 70':'30 0 140 180';
   return '<svg viewBox="'+box+'" focusable="false" aria-hidden="true">'+wearableSvg[id]+'</svg>';
  }
  return '<svg viewBox="0 0 200 180" focusable="false" aria-hidden="true"><path d="M66 54L88 43L100 56L112 43L134 54L151 91L128 101L119 85V151H81V85L72 101L49 91Z" fill="#83b9cf" stroke="#416a82" stroke-width="5" stroke-linejoin="round"/><path d="M100 59l7 13 14 2-10 10 2 14-13-7-13 7 2-14-10-10 14-2Z" fill="#ffe18b"/></svg>';
@@ -195,7 +201,7 @@ const roomObjectShapes={
 };
 export function roomObjectThumbnail(id){
  const art=roomObjectShapes[roomObjectKinds[id]]||'<path d="M22 30H108V82H22Z" fill="#c78e5b" stroke="#754a2d" stroke-width="4"/><path d="M32 30V82m66-52V82M22 47H108" stroke="#f0c58e" stroke-width="3"/><rect x="58" y="48" width="15" height="19" rx="3" fill="#f3d36e" stroke="#8d632b" stroke-width="2"/>';
- return '<svg class="object-svg" viewBox="0 0 130 95" focusable="false" aria-hidden="true">'+art+'</svg>';
+ return '<svg class="object-svg" viewBox="0 0 130 95" focusable="false" aria-hidden="true" overflow="visible"><g transform="translate(65 47.5) scale(1.32) translate(-65 -47.5)">'+art+'</g></svg>';
 }
 const careKinds={
  apple:'fruit',pear:'fruit',banana:'fruit',berry:'fruit',
@@ -250,9 +256,10 @@ function renderHeadgear(id,p,f,l,icon,overShell=false){
   return '<g aria-hidden="true" data-headgear="'+id+'" transform="translate(100 '+(Math.max(-13,Math.min(11,y-63))-(overShell?10:0))+') scale('+sx+' 1) translate(-100 0)">'+headgearShapes[id]+'</g>';
  }
  if(['wizard','graduate','bow','flower','star','leaf'].includes(id)){
-  const [x,y,size]=['wizard','graduate'].includes(id)?[100,fit.top-8,43]:[100+fit.side*.48,fit.top+12,29];
-  const glyph=String(icon||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  return glyph?'<text aria-hidden="true" x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central">'+glyph+'</text>':'';
+  const source=wearableSvg[id];
+  if(!source)return '';
+  const transform=id==='wizard'?'translate(0 10)':id==='graduate'?'translate(0 -5)':id==='bow'?'translate(28 -49)':id==='flower'?'translate(-17 -20)':id==='star'?'translate(-17 -27)':'translate(-11 -37)';
+  return '<g aria-hidden="true" data-headgear="'+id+'" class="illustrated-headgear" transform="'+transform+'">'+source+'</g>';
  }
  return renderWearable(id,p,f,l);
 }
@@ -279,7 +286,7 @@ export function creatureArt(p,f,l,stage,accessory='',headgearId='',outfit){
 const armor = evolvedArmor(f.id, l, c, e, branchColor);
 const branchMark=l>=21?`<g><circle cx="100" cy="132" r="15" fill="${branchColor}" stroke="white" stroke-width="2"/><path d="M100 121l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="white"/></g>`:'';const aura=l>=41?'<path d="M28 140 Q6 85 43 40 M172 140 Q194 85 157 40" stroke="'+branchColor+'" stroke-width="5" fill="none" opacity=".65" stroke-linecap="round"/>':'';const sigils={Ciencia:'✦',Tecnología:'⚙',Arte:'♫',Humanidades:'✒',Deporte:'⚡',Generalista:'✧',Naturaleza:'❋'};const glyph=l>=41?'<text x="100" y="137" text-anchor="middle" font-size="20" fill="white">'+(sigils[p.branch]||'✧')+'</text>':'';const face=mood==='sleep'?'<path d="M63 99q11 11 22 0M115 99q11 11 22 0" stroke="#263e38" stroke-width="4" fill="none" stroke-linecap="round"/>':l>=41
   ? '<path d="M62 88l25 7q-2 17-13 17T62 88m51 7 25-7q1 24-12 24-11 0-13-17" fill="#263e38"/><circle cx="74" cy="97" r="3" fill="white"/><circle cx="126" cy="97" r="3" fill="white"/>'
-  : '<ellipse cx="74" cy="96" rx="10" ry="14" fill="#263e38"/><ellipse cx="126" cy="96" rx="10" ry="14" fill="#263e38"/><circle cx="71" cy="91" r="4" fill="white"/><circle cx="123" cy="91" r="4" fill="white"/>';const egg=`<path d="M100 12C66 12 38 79 38 108a62 55 0 0 0 124 0C162 79 134 12 100 12Z" fill="${c}" stroke="${e}" stroke-width="4"/><circle cx="72" cy="84" r="11" fill="#fff8"/><circle cx="128" cy="115" r="15" fill="#fff8"/><text x="100" y="112" text-anchor="middle" font-size="34">${f.emoji}</text>${p.cracks>0?'<path d="m94 16 15 27-22 15 12 24" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>1?'<path d="m99 82 25 15-12 26 31 16 M99 82 67 95 59 125" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>2?'<path d="M109 43l25 9 10 21" stroke="#435b50" stroke-width="3" fill="none"/>':''}${p.cracks>3?'<path d="M67 95L45 80 38 62M112 123l-12 28" stroke="#435b50" stroke-width="3" fill="none"/>':''}`;return `<svg viewBox="0 0 200 180" role="img" aria-label="${p.egg?'Huevo':stage}"><ellipse cx="100" cy="163" rx="60" ry="9" fill="#284c4433"/>${p.egg?'':backpackLayer}${p.egg?egg:`<g class="sprite-body ${mood}">${aura}${routeBody}${armor.back}${anatomy(speciesFor(p)?.shape,c,e)}${substitute(shapes[f.id]||shapes.mystery)}${familyBody(f.id,[55,62,48,66,51][speciesFor(p)?.shape||0]+(l>=81?12:l>=61?9:l>=41?7:l>=21?5:0),[46,40,52,43,50][speciesFor(p)?.shape||0],c,e)}${speciesPattern(speciesFor(p)?.shape||0,e)}<ellipse cx="100" cy="130" rx="32" ry="23" fill="#ffffff70"/><ellipse cx="62" cy="151" rx="20" ry="10" fill="${e}"/><ellipse cx="138" cy="151" rx="20" ry="10" fill="${e}"/>${armor.front}${face}${familyFace(f.id,e)}<ellipse cx="55" cy="114" rx="9" ry="4" fill="#f2a4ad"/><ellipse cx="145" cy="114" rx="9" ry="4" fill="#f2a4ad"/><path d="${mood==='sad'?'M91 120q9 -12 18 0':'M91 114q9 12 18 0'}" stroke="#263e38" fill="none" stroke-width="3" stroke-linecap="round"/>${l>=21?'<path d="M100 57l5 8 9 2-7 6 1 9-8-4-8 4 1-9-7-6 9-2Z" fill="#ffe09a"/>':''}${branchMark}${glyph}${individualMark(p,c,e,l)}${hat}</g>`}</svg>`;}
+  : '<ellipse cx="74" cy="96" rx="10" ry="14" fill="#263e38"/><ellipse cx="126" cy="96" rx="10" ry="14" fill="#263e38"/><circle cx="71" cy="91" r="4" fill="white"/><circle cx="123" cy="91" r="4" fill="white"/>';const egg=`<path d="M100 12C66 12 38 79 38 108a62 55 0 0 0 124 0C162 79 134 12 100 12Z" fill="${c}" stroke="${e}" stroke-width="4"/><circle cx="72" cy="84" r="11" fill="#fff8"/><circle cx="128" cy="115" r="15" fill="#fff8"/><text x="100" y="112" text-anchor="middle" font-size="34">${f.emoji}</text>${p.cracks>0?'<path d="m94 16 15 27-22 15 12 24" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>1?'<path d="m99 82 25 15-12 26 31 16 M99 82 67 95 59 125" stroke="#435b50" stroke-width="4" fill="none"/>':''}${p.cracks>2?'<path d="M109 43l25 9 10 21" stroke="#435b50" stroke-width="3" fill="none"/>':''}${p.cracks>3?'<path d="M67 95L45 80 38 62M112 123l-12 28" stroke="#435b50" stroke-width="3" fill="none"/>':''}`;return `<svg viewBox="0 -18 200 198" overflow="visible" role="img" aria-label="${p.egg?'Huevo':stage}"><ellipse cx="100" cy="163" rx="60" ry="9" fill="#284c4433"/>${p.egg?'':backpackLayer}${p.egg?egg:`<g class="sprite-body ${mood}">${aura}${routeBody}${armor.back}${anatomy(speciesFor(p)?.shape,c,e)}${substitute(shapes[f.id]||shapes.mystery)}${familyBody(f.id,[55,62,48,66,51][speciesFor(p)?.shape||0]+(l>=81?12:l>=61?9:l>=41?7:l>=21?5:0),[46,40,52,43,50][speciesFor(p)?.shape||0],c,e)}${speciesPattern(speciesFor(p)?.shape||0,e)}<ellipse cx="100" cy="130" rx="32" ry="23" fill="#ffffff70"/><ellipse cx="62" cy="151" rx="20" ry="10" fill="${e}"/><ellipse cx="138" cy="151" rx="20" ry="10" fill="${e}"/>${armor.front}${face}${familyFace(f.id,e)}<ellipse cx="55" cy="114" rx="9" ry="4" fill="#f2a4ad"/><ellipse cx="145" cy="114" rx="9" ry="4" fill="#f2a4ad"/><path d="${mood==='sad'?'M91 120q9 -12 18 0':'M91 114q9 12 18 0'}" stroke="#263e38" fill="none" stroke-width="3" stroke-linecap="round"/>${l>=21?'<path d="M100 57l5 8 9 2-7 6 1 9-8-4-8 4 1-9-7-6 9-2Z" fill="#ffe09a"/>':''}${branchMark}${glyph}${individualMark(p,c,e,l)}${hat}</g>`}</svg>`;}
 
 // Mirrored silhouette details complement the existing anatomy and family colors.
 const shoulderShapes = {

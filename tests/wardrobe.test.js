@@ -88,3 +88,14 @@ test('hay cuatro gafas y cuatro cascos o auriculares nuevos, todos con dibujo pr
   assert.ok(pictures.every(x=>x.startsWith('<svg')));
  }
 });
+
+test('los cuernos y adornos de cabeza se mantienen dentro del lienzo y usan ilustración vectorial',()=>{
+ const {a}=setup(),family=families.find(x=>x.id===a.family);
+ const horns=creatureArt(a,family,1,'Cría','','ibex-horns');
+ assert.match(horns,/viewBox="0 -18 200 198"/);
+ assert.ok(horns.includes('data-headgear="ibex-horns"'));
+ for(const id of ['wizard','graduate','bow','flower','star','leaf']){
+  const svg=creatureArt(a,family,1,'Cría','',id);
+  assert.ok(svg.includes('data-headgear="'+id+'"'),'Ilustración vectorial ausente: '+id);
+ }
+});
