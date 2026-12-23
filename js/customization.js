@@ -58,7 +58,7 @@ export const roomDecorCatalog={
 const ceilingIds=new Set(roomDecorCatalog.ceiling);
 export const decorZone=id=>ceilingIds.has(id)?'ceiling':'floor';
 export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party','french-beret','bucket-hat','explorer-hat'];
-export const wearableCategories=[['hats','Gorros'],['eyes','Gafas'],['audio','Cascos y auriculares'],['other','Otros']];
+export const wearableCategories=[['hats','Gorros'],['eyes','Gafas'],['audio','Cascos y auriculares'],['clothing','Ropa y adornos'],['bags','Mochilas y bolsas']];
 const hatItems=new Set([...headgearIds,'wizard','graduate','bow','flower','star','leaf']);
 export const glassesStyles={
  'round-glasses':['#6a4330','#d3ad69','#f8eab9','round'],
@@ -72,9 +72,11 @@ export const audioStyles={
  'wireless-earbuds':['#39516b','#b0d4ea','#f5fbff','buds'],
  'bike-helmet':['#294866','#61aadd','#b9efff','bike']
 };
+const bagItems=new Set(['backpack','schoolbag']);
 export const wearableSlot=id=>hatItems.has(id)?'hats':
  Object.hasOwn(glassesStyles,id)||['sunglasses','mask'].includes(id)?'eyes':
- Object.hasOwn(audioStyles,id)||['helmet','headphones'].includes(id)?'audio':'other';
+ Object.hasOwn(audioStyles,id)||['helmet','headphones'].includes(id)?'audio':
+ bagItems.has(id)?'bags':'clothing';
 export const headgearSkin=id=>({beanie:'wool-beanie',crown:'royal-crown',hat:'cowboy-hat',glasses:'sunglasses'}[id]||id);
 clothing.push(
   ['ibex-horns','Cuernos de cabra montesa','🐐',45],
