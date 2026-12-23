@@ -197,6 +197,37 @@ export function roomObjectThumbnail(id){
  const art=roomObjectShapes[roomObjectKinds[id]]||'<path d="M22 30H108V82H22Z" fill="#c78e5b" stroke="#754a2d" stroke-width="4"/><path d="M32 30V82m66-52V82M22 47H108" stroke="#f0c58e" stroke-width="3"/><rect x="58" y="48" width="15" height="19" rx="3" fill="#f3d36e" stroke="#8d632b" stroke-width="2"/>';
  return '<svg class="object-svg" viewBox="0 0 130 95" focusable="false" aria-hidden="true">'+art+'</svg>';
 }
+const careKinds={
+ apple:'fruit',pear:'fruit',banana:'fruit',berry:'fruit',
+ sandwich:'meal',meal:'meal',soup:'soup',rice:'meal',
+ water:'drink',waterjug:'drink',waterJug:'drink',glasswater:'drink',milk:'drink',
+ toy:'ball',kiteToy:'kite',puzzleToy:'puzzle',playSet:'blocks',bubble:'bubbles',
+ soap:'soap',towel:'towel',sponge:'sponge',shortNap:'rest',nap:'rest',deepRest:'moon',
+ bandage:'bandage',medicine:'bottle',potion:'potion'
+};
+const careShapes={
+ fruit:'<path d="M66 31Q38 16 28 41Q19 70 48 82Q69 90 83 74Q111 49 88 30Q77 21 66 31Z" fill="#e66f67" stroke="#98423e" stroke-width="4"/><path d="M66 31Q64 17 75 9" fill="none" stroke="#79543a" stroke-width="5"/><path d="M70 18Q88 5 99 19Q86 31 70 24Z" fill="#6fb879" stroke="#39794b" stroke-width="3"/><path d="M40 43q-5 15 3 23" fill="none" stroke="#ffd8b6" stroke-width="4" stroke-linecap="round"/>',
+ meal:'<path d="M20 38Q67 18 114 38L105 78Q67 91 29 78Z" fill="#e6d3a6" stroke="#8d7145" stroke-width="4"/><path d="M28 42Q67 27 106 42" fill="none" stroke="#fff1ce" stroke-width="4"/><path d="M42 53q12-15 24 0t25 0" fill="none" stroke="#7ab46c" stroke-width="6"/><circle cx="49" cy="64" r="6" fill="#d9785f"/><circle cx="82" cy="65" r="6" fill="#e6b64e"/>',
+ soup:'<path d="M24 43H108Q104 80 66 82Q28 80 24 43Z" fill="#e5a65f" stroke="#8b5835" stroke-width="4"/><path d="M21 43Q66 27 111 43" fill="none" stroke="#fff0cf" stroke-width="5"/><path d="M45 42q-10-12 0-22m22 22q-10-12 0-22m22 22q-10-12 0-22" fill="none" stroke="#9eaaa5" stroke-width="3" stroke-linecap="round"/>',
+ drink:'<path d="M39 17H94L87 82H47Z" fill="#a8dceb" fill-opacity=".85" stroke="#4d8197" stroke-width="4"/><path d="M43 52Q66 44 90 52L87 79H47Z" fill="#66b9df"/><path d="M48 22h37" stroke="#fff" stroke-width="4"/><circle cx="59" cy="61" r="3" fill="#fff"/><circle cx="75" cy="69" r="3" fill="#fff"/>',
+ ball:'<circle cx="67" cy="49" r="34" fill="#ed8b72" stroke="#98503e" stroke-width="4"/><path d="M42 24Q70 46 92 20M34 59Q68 39 100 69M61 16Q44 51 71 82" fill="none" stroke="#fff1d2" stroke-width="4"/>',
+ kite:'<path d="M67 8L105 45L67 83L29 45Z" fill="#7abbdc" stroke="#466c91" stroke-width="4"/><path d="M67 8V83M29 45H105" stroke="#fff0c8" stroke-width="3"/><path d="M67 83q-15 12 0 19t0 19" fill="none" stroke="#9a5c70" stroke-width="3"/>',
+ puzzle:'<path d="M24 22H53Q50 9 66 9Q82 9 79 22H110V52Q97 49 97 64Q97 79 110 76V85H75Q78 70 64 70Q50 70 53 85H24Z" fill="#e9b65f" stroke="#93682f" stroke-width="4"/><path d="M66 23V69M25 53H108" stroke="#fff1ca" stroke-width="3"/>',
+ blocks:'<rect x="23" y="48" width="36" height="34" rx="5" fill="#e88a84" stroke="#934d4a" stroke-width="3"/><rect x="62" y="30" width="42" height="52" rx="5" fill="#75b9d1" stroke="#416c83" stroke-width="3"/><path d="M32 48V35H50V48m23-18V17H91V30" fill="#f1ca69" stroke="#936d30" stroke-width="3"/>',
+ bubbles:'<circle cx="42" cy="62" r="17" fill="#b9e8ef" fill-opacity=".7" stroke="#6daebe" stroke-width="3"/><circle cx="77" cy="34" r="22" fill="#d7eff4" fill-opacity=".65" stroke="#80bdca" stroke-width="3"/><circle cx="99" cy="68" r="11" fill="#c7e9f1" fill-opacity=".7" stroke="#80bdca" stroke-width="3"/><path d="M69 21l6-5m-38 39 5-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+ soap:'<rect x="27" y="30" width="78" height="52" rx="19" fill="#9dd8df" stroke="#4c8c96" stroke-width="4"/><path d="M45 30Q45 18 57 18H76Q87 18 87 30" fill="#b5e9ec" stroke="#4c8c96" stroke-width="3"/><path d="M48 53h37" stroke="#e9ffff" stroke-width="4" stroke-linecap="round"/>',
+ towel:'<path d="M31 17H103V81H31Z" fill="#83b9d4" stroke="#466f89" stroke-width="4"/><path d="M41 17V81m13-64V81m13-64V81m13-64V81m13-64V81" stroke="#d8eff7" stroke-width="3"/><path d="M31 30H103M31 68H103" stroke="#466f89" stroke-width="2"/>',
+ sponge:'<rect x="25" y="27" width="83" height="54" rx="15" fill="#f0d26c" stroke="#9b7b2c" stroke-width="4"/><g fill="#c19d42"><circle cx="44" cy="44" r="3"/><circle cx="68" cy="39" r="3"/><circle cx="89" cy="52" r="3"/><circle cx="52" cy="67" r="3"/><circle cx="82" cy="70" r="3"/></g>',
+ rest:'<path d="M25 54Q67 28 109 54V79H25Z" fill="#8eb8d8" stroke="#496b8a" stroke-width="4"/><path d="M32 50Q47 27 66 49Q84 27 102 50" fill="#fff0d6" stroke="#9a8061" stroke-width="3"/><path d="M35 79v9m64-9v9" stroke="#70513a" stroke-width="5"/>',
+ moon:'<path d="M83 13Q36 17 39 54Q43 88 80 82Q51 61 83 13Z" fill="#f2d579" stroke="#a27c36" stroke-width="4"/><path d="M91 22l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#a8c9df"/>',
+ bandage:'<g transform="rotate(-35 67 48)"><rect x="24" y="30" width="86" height="36" rx="17" fill="#f2d6a5" stroke="#a9895e" stroke-width="4"/><rect x="53" y="30" width="28" height="36" rx="5" fill="#fff0d3" stroke="#c4a77b" stroke-width="2"/><circle cx="67" cy="48" r="5" fill="#e9b2a6"/></g>',
+ bottle:'<path d="M51 13H83V27L94 39V82H40V39L51 27Z" fill="#a4d5ba" stroke="#4c8066" stroke-width="4"/><rect x="53" y="7" width="28" height="10" rx="3" fill="#6b9b7e"/><path d="M48 54H86" stroke="#e8fff1" stroke-width="4"/><path d="M67 43v22m-10-11h20" stroke="#fff" stroke-width="3"/>',
+ potion:'<path d="M53 13H82V31L101 66Q108 82 90 84H43Q25 82 33 66L53 31Z" fill="#b59add" fill-opacity=".85" stroke="#70558e" stroke-width="4"/><path d="M38 65Q66 56 96 65L102 79H31Z" fill="#83c6d5"/><circle cx="52" cy="69" r="4" fill="#fff"/><circle cx="80" cy="74" r="3" fill="#fff"/>'
+};
+export function careItemThumbnail(id){
+ const art=careShapes[careKinds[id]]||careShapes.bottle;
+ return '<svg class="object-svg" viewBox="0 0 130 95" focusable="false" aria-hidden="true">'+art+'</svg>';
+}
 function renderWearable(id,p,f,l) {
  const art=wearableSvg[id];
  if(!art)return '';
