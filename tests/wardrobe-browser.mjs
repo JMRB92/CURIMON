@@ -11,7 +11,7 @@ import {headgearSkin} from '../js/customization.js';
 const decorItems=items.filter(item=>item.type==='decor');
 const clothingItems=items.filter(item=>item.type==='clothes');
 const careItems=items.filter(item=>item.type==='care');
-for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);}
+for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);assert.ok(!svg.includes('M22 30H108V82H22Z'),'Cada objeto de habitación debe tener ilustración propia y no el dibujo genérico: '+item.id);}
 for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
 for(const item of careItems){const svg=careItemThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada artículo de cuidado debe tener ilustración SVG: '+item.id);}
 for(const id of ['ibex-horns','wizard','graduate','bow','flower','star','leaf']){const svg=headgearThumbnail(id);assert.ok(svg.includes('viewBox=')&&!svg.includes('<text'),'La miniatura debe ser ilustración vectorial, no emoji: '+id);}
@@ -112,10 +112,26 @@ try{
  const lamp=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Bombilla colgante',exact:true})});
  await lamp.getByRole('button',{name:'Colocar',exact:true}).click();
  await page.getByRole('button',{name:'Confirmar',exact:true}).click();
+ await page.getByRole('button',{name:'Suelo',exact:true}).click();
+ const rug=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Alfombra',exact:true})});
+ await rug.getByRole('button',{name:'Colocar',exact:true}).click();
+ await page.locator('#wearable-pet').selectOption({label:'Curimon uno · 1/2 ocupados'});
+ await page.getByRole('button',{name:'Confirmar',exact:true}).click();
  await page.locator('#nav [data-id="creature"]').click();
  await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"]').waitFor();
  assert.ok(await page.locator('.room-display-floor [data-room-prop="potted-plant"] svg').isVisible());
  assert.ok(await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"] svg').isVisible());
+ assert.ok(await page.locator('.room-rug[data-room-prop="rug"] svg').isVisible(),'La alfombra debe representarse como base de la habitación');
+ const roomGeometry=await page.evaluate(()=>{
+  const stage=document.querySelector('.room-stage').getBoundingClientRect();
+  const pet=document.querySelector('.room-character').getBoundingClientRect();
+  const rug=document.querySelector('.room-rug').getBoundingClientRect();
+  const plant=document.querySelector('[data-room-prop="potted-plant"]').getBoundingClientRect();
+  return {rugCenter:Math.abs((rug.left+rug.right)/2-(stage.left+stage.right)/2),rugUnderPet:rug.top<pet.bottom&&rug.bottom>pet.bottom-35,plantAtFloor:plant.bottom>stage.bottom-12,plantOnSide:plant.left>stage.left+stage.width*.55};
+ });
+ assert.ok(roomGeometry.rugCenter<3,'La alfombra debe quedar centrada');
+ assert.ok(roomGeometry.rugUnderPet,'La alfombra debe quedar debajo de los pies del Curimon');
+ assert.ok(roomGeometry.plantAtFloor&&roomGeometry.plantOnSide,'La planta debe apoyar en el suelo y quedar a un lado');
  assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>node.textContent.trim().length>0)),false,'La habitación no debe mostrar emojis como decoración');
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
