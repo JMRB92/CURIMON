@@ -84,7 +84,7 @@ export function headgearThumbnail(id){
    ['scarf','sports','kimono','coat','dress','shirt'].includes(id)?'35 92 130 78':'85 68 100 100';
   return '<svg viewBox="'+box+'" focusable="false" aria-hidden="true">'+wearableSvg[id]+'</svg>';
  }
- return '';
+ return '<svg viewBox="0 0 200 180" focusable="false" aria-hidden="true"><path d="M66 54L88 43L100 56L112 43L134 54L151 91L128 101L119 85V151H81V85L72 101L49 91Z" fill="#83b9cf" stroke="#416a82" stroke-width="5" stroke-linejoin="round"/><path d="M100 59l7 13 14 2-10 10 2 14-13-7-13 7 2-14-10-10 14-2Z" fill="#ffe18b"/></svg>';
 }
 const wearableSvg = {
  bow:'<path d="M98 119Q72 96 65 111Q61 128 96 128L100 122L104 128Q139 128 135 111Q128 96 102 119Z" fill="#ed78a8" stroke="#873d68" stroke-width="3"/><circle cx="100" cy="122" r="7" fill="#ffd46c" stroke="#873d68" stroke-width="2"/>',
@@ -194,8 +194,7 @@ const roomObjectShapes={
  balloon:'<path d="M67 10Q24 10 31 51Q35 73 67 76Q99 73 103 51Q110 10 67 10Z" fill="#e78b9d" stroke="#9b4e60" stroke-width="4"/><path d="M60 76l7 8 7-8" fill="#9b4e60"/><path d="M67 84v6" stroke="#9b4e60" stroke-width="2"/><path d="M47 26q-9 13-3 25" stroke="#ffdce2" stroke-width="4" fill="none" stroke-linecap="round"/>'
 };
 export function roomObjectThumbnail(id){
- const art=roomObjectShapes[roomObjectKinds[id]]||'';
- if(!art)return '';
+ const art=roomObjectShapes[roomObjectKinds[id]]||'<path d="M22 30H108V82H22Z" fill="#c78e5b" stroke="#754a2d" stroke-width="4"/><path d="M32 30V82m66-52V82M22 47H108" stroke="#f0c58e" stroke-width="3"/><rect x="58" y="48" width="15" height="19" rx="3" fill="#f3d36e" stroke="#8d632b" stroke-width="2"/>';
  return '<svg class="object-svg" viewBox="0 0 130 95" focusable="false" aria-hidden="true">'+art+'</svg>';
 }
 function renderWearable(id,p,f,l) {
