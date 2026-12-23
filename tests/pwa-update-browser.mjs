@@ -25,7 +25,7 @@ const legacyWorker=[
  "  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)));",
  " }",
  "});"
-].join('\\n');
+].join('\n');
 let upgraded=false;
 const server=createServer(async(req,res)=>{
  try{
