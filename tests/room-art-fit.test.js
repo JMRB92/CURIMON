@@ -21,7 +21,7 @@ test('la habitación limita altura, tamaño de adornos y SVG a sus contenedores'
   assert.match(fit,/overflow:hidden/);
   assert.match(fit,/width:clamp\(44px,13vw,58px\)/);
   assert.match(fit,/width:82%/);
-  assert.match(fit,/room-character[\s\S]*?translate:none/);
+  assert.match(fit,/room-character[\s\S]*?translate:-50% -50%/);
 });
 
 test('las miniaturas de tienda y mochila no desbordan su caja',()=>{
