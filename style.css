@@ -204,3 +204,7 @@ dialog.battle-question [data-act="close"]{display:none}
  .room-display-floor .room-display-prop{width:60px;height:66px}
  .room-display-ceiling .room-display-prop{width:60px;height:60px}
 }
+
+/* R167.1: la alfombra conserva su proporción y queda bajo los pies, sin invadir el texto. */
+.room-rug{width:clamp(170px,55%,300px);height:clamp(58px,16vw,82px);bottom:4px}
+@media(max-width:360px){.room-rug{width:58%;height:62px;bottom:4px}}
