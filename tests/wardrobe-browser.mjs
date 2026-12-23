@@ -5,13 +5,15 @@ import {resolve,extname,sep} from 'node:path';
 import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
 import {items} from '../js/catalog.js';
-import {headgearThumbnail,roomObjectThumbnail} from '../js/art.js';
+import {headgearThumbnail,roomObjectThumbnail,careItemThumbnail} from '../js/art.js';
 import {headgearSkin} from '../js/customization.js';
 
 const decorItems=items.filter(item=>item.type==='decor');
 const clothingItems=items.filter(item=>item.type==='clothes');
+const careItems=items.filter(item=>item.type==='care');
 for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);}
 for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
+for(const item of careItems){const svg=careItemThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada artículo de cuidado debe tener ilustración SVG: '+item.id);}
 const root=resolve(import.meta.dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{
