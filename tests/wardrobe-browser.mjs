@@ -10,8 +10,8 @@ import {headgearSkin} from '../js/customization.js';
 
 const decorItems=items.filter(item=>item.type==='decor');
 const clothingItems=items.filter(item=>item.type==='clothes');
-for(const item of decorItems)assert.match(roomObjectThumbnail(item.id),/<svg[\\s\\S]*<\\/svg>/,'Cada objeto de habitación debe tener ilustración SVG: '+item.id);
-for(const item of clothingItems)assert.match(headgearThumbnail(headgearSkin(item.id)),/<svg[\\s\\S]*<\\/svg>/,'Cada complemento debe tener ilustración SVG: '+item.id);
+for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);}
+for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
 const root=resolve(import.meta.dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{
