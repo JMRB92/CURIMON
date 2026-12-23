@@ -114,7 +114,7 @@ try{
  await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"]').waitFor();
  assert.ok(await page.locator('.room-display-floor [data-room-prop="potted-plant"] svg').isVisible());
  assert.ok(await page.locator('.room-display-ceiling [data-room-prop="ceiling-bulb"] svg').isVisible());
- assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>/[^\\x00-\\x7F]/.test(node.textContent))),false,'La habitación no debe mostrar emojis como decoración');
+ assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>node.textContent.trim().length>0)),false,'La habitación no debe mostrar emojis como decoración');
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
  await page.getByRole('button',{name:'Cambiar el fondo y ver la decoración'}).click();
