@@ -25,8 +25,14 @@ test('cada complemento no protegido tiene un SVG propio y visible',()=>{
 });
 
 test('mochilas quedan detrás del cuerpo y prendas sobre el cuerpo',()=>{
- const backpack=outfit('backpack');
- assert.ok(backpack.indexOf('data-wearable="backpack"')<backpack.indexOf('class="sprite-body"'));
+ for(const id of ['backpack','schoolbag']){
+  const svg=outfit(id);
+  const wearable=svg.indexOf('data-wearable="'+id+'"');
+  const body=svg.indexOf('class="sprite-body');
+  assert.notEqual(wearable,-1,id+' debe renderizar la mochila');
+  assert.notEqual(body,-1,'debe existir el cuerpo de la criatura');
+  assert.ok(wearable<body,id+' debe quedar antes del cuerpo, en la capa trasera');
+ }
  for(const id of ['scarf','sports','kimono','coat','dress','shirt']){
   const svg=outfit(id);
   assert.ok(svg.indexOf('class="sprite-body"')<svg.indexOf('data-wearable="'+id+'"'),id+' debe quedar sobre el cuerpo');
