@@ -263,3 +263,6 @@ dialog.battle-question [data-act="close"]{display:none}
  .companion-grid{gap:7px}
  .companion-grid .companion-card{grid-template-rows:108px auto auto auto;padding:8px 5px}
 }
+
+/* Una sola criatura mantiene el centrado visual de la vista original. */
+.companion-grid:has(.companion-card:only-child){grid-template-columns:minmax(0,min(100%,320px));justify-content:center}
