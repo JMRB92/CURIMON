@@ -59,7 +59,7 @@ const ceilingIds=new Set(roomDecorCatalog.ceiling);
 export const decorZone=id=>ceilingIds.has(id)?'ceiling':'floor';
 export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party','french-beret','bucket-hat','explorer-hat'];
 export const wearableCategories=[['hats','Gorros'],['eyes','Gafas'],['audio','Cascos y auriculares'],['clothing','Ropa y adornos'],['bags','Mochilas y bolsas']];
-const hatItems=new Set([...headgearIds,'hat','crown','wizard','graduate']);
+const hatItems=new Set([...headgearIds,'hat','crown','wizard','graduate','helmet','bike-helmet']);
 export const glassesStyles={
  'round-glasses':['#6a4330','#d3ad69','#f8eab9','round'],
  'study-glasses':['#27395e','#668ac7','#d8ebff','square'],
@@ -70,12 +70,12 @@ export const audioStyles={
  'gaming-headphones':['#30224c','#734ab5','#e08cff','gaming'],
  'sport-headphones':['#183b41','#38a399','#a4edc8','sport'],
  'wireless-earbuds':['#39516b','#b0d4ea','#f5fbff','buds'],
- 'bike-helmet':['#294866','#61aadd','#b9efff','bike']
+ 'wireless-earbuds':['#39516b','#b0d4ea','#f5fbff','buds']
 };
 const bagItems=new Set(['backpack','schoolbag']);
 export const wearableSlot=id=>hatItems.has(id)?'hats':
  Object.hasOwn(glassesStyles,id)||['glasses','sunglasses','mask'].includes(id)?'eyes':
- Object.hasOwn(audioStyles,id)||['helmet','headphones'].includes(id)?'audio':
+ Object.hasOwn(audioStyles,id)||id==='headphones'?'audio':
  bagItems.has(id)?'bags':clothing.some(([itemId])=>itemId===id)?'clothing':null;
 export const headgearSkin=id=>({beanie:'wool-beanie',crown:'royal-crown',hat:'cowboy-hat',glasses:'sunglasses'}[id]||id);
 clothing.push(
