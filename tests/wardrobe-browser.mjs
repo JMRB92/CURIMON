@@ -14,6 +14,9 @@ const careItems=items.filter(item=>item.type==='care');
 for(const item of decorItems){assert.ok(roomDecorCatalog[decorZone(item.id)]?.includes(item.id),'Cada complemento debe estar clasificado en la tienda: '+item.id);}
 for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);assert.ok(!svg.includes('M22 30H108V82H22Z'),'Cada objeto de habitación debe tener ilustración propia y no el dibujo genérico: '+item.id);}
 for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
+assert.equal(headgearSkin('hat'),'cowboy-hat','El sombrero clásico debe usar una ilustración de sombrero');
+assert.equal(headgearSkin('glasses'),'sunglasses','Las gafas clásicas deben usar una ilustración de gafas');
+for(const id of ['hat','glasses']){const svg=headgearThumbnail(headgearSkin(id));assert.ok(svg.startsWith('<svg')&&!svg.includes('M66 54L88 43'),'Los complementos clásicos no pueden sustituirse por una camiseta genérica: '+id);}
 for(const item of careItems){const svg=careItemThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada artículo de cuidado debe tener ilustración SVG: '+item.id);}
 for(const id of ['ibex-horns','wizard','graduate','bow','flower','star','leaf']){const svg=headgearThumbnail(id);assert.ok(svg.includes('viewBox=')&&!svg.includes('<text'),'La miniatura debe ser ilustración vectorial, no emoji: '+id);}
 for(const id of ['potted-plant','ceiling-bulb','moonlamp','aquarium','robotFig']){const svg=roomObjectThumbnail(id);assert.ok(svg.includes('scale(1.32)'),'El adorno debe usar escala legible: '+id);}
@@ -42,6 +45,20 @@ try{
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto('http://127.0.0.1:'+server.address().port+'/');
  await page.getByRole('button',{name:'Continuar aventura',exact:true}).click();
+ const companionVisualDir=resolve(root,'artifacts/room-decor-visual');await mkdir(companionVisualDir,{recursive:true});
+ for(const width of [320,390,720]){
+  await page.setViewportSize({width,height:760});await page.waitForTimeout(120);
+  const geometry=await page.evaluate(()=>{
+   const grid=document.querySelector('.companion-grid'),cards=[...document.querySelectorAll('.companion-card')],next=grid?.nextElementSibling;
+   return {count:cards.length,gridBottom:grid?.getBoundingClientRect().bottom,nextTop:next?.getBoundingClientRect().top,
+    pets:cards.map(card=>{const pet=card.querySelector('.pet'),svg=pet?.querySelector('svg'),s=getComputedStyle(pet);return {cardBottom:card.getBoundingClientRect().bottom,petBottom:pet.getBoundingClientRect().bottom,overflow:s.overflow,svgHeight:svg?.getBoundingClientRect().height,petHeight:pet?.getBoundingClientRect().height};})};
+  });
+  assert.equal(geometry.count,2,'Deben mostrarse las dos criaturas de la partida');
+  assert.ok(geometry.pets.every(x=>x.overflow==='hidden'&&x.svgHeight<=x.petHeight+1&&x.petBottom<=x.cardBottom+1),'Cada criatura debe quedar contenida en su tarjeta a '+width+' px: '+JSON.stringify(geometry));
+  assert.ok(geometry.nextTop>=geometry.gridBottom-1,'Los botones de conseguir huevo y gestionar criaturas deben quedar debajo de las tarjetas a '+width+' px');
+  await page.locator('.companion-grid').screenshot({path:resolve(companionVisualDir,'companions-'+width+'.png')});
+ }
+ await page.setViewportSize({width:320,height:680});
  await page.locator('#nav [data-id="shop"]').click();
  const nav=page.locator('#nav button');
  assert.equal(await nav.count(),5);
