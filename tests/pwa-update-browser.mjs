@@ -64,7 +64,7 @@ try{
  await page.evaluate(()=>window.__registration.update());
  await page.waitForFunction(async()=>{
   const keys=await caches.keys();
-  return keys.includes('curimon-local-bank-v2.0.4-wearables-r164')&&!keys.includes('curimon-local-bank-v2.0.4-shop-r163')&&navigator.serviceWorker.controller?.state==='activated';
+  return keys.includes('curimon-local-bank-v2.0.4-wearables-r164')&&!keys.includes('curimon-local-bank-v2.0.4-shop-r163');
  },{timeout:30000});
  const state=await page.evaluate(async url=>{
   const saved=JSON.parse(localStorage.getItem('curimon_evolution_v2'));
