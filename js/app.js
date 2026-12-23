@@ -410,7 +410,7 @@ function equipmentBadge(creature,verb='Lo lleva'){
 }
 function accessoryIcon(item){
  const svg=item.type==='decor'?roomObjectThumbnail(item.id):item.type==='care'?careItemThumbnail(item.id):headgearThumbnail(headgearSkin(item.id));
- return svg?'<span class="item-art" aria-hidden="true">'+svg+'</span>':'<span class="item-art" aria-hidden="true">'+roomObjectThumbnail('unmapped')+'</span>';
+ return svg?'<span class="item-art" aria-hidden="true">'+svg+'</span>':'<span class="item-art item-art-missing" role="img" aria-label="Ilustración pendiente">Ilustración pendiente</span>';
 }
 function wardrobeControl(item,actionLabel='Equipar'){
  const isDecor=item.type==='decor';
