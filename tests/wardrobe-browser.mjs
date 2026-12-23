@@ -16,7 +16,8 @@ for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(s
 for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
 for(const item of careItems){const svg=careItemThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada artículo de cuidado debe tener ilustración SVG: '+item.id);}
 for(const id of ['ibex-horns','wizard','graduate','bow','flower','star','leaf']){const svg=headgearThumbnail(id);assert.ok(svg.includes('viewBox=')&&!svg.includes('<text'),'La miniatura debe ser ilustración vectorial, no emoji: '+id);}
-for(const id of ['potted-plant','ceiling-bulb','rug','moonlamp','aquarium','robotFig']){const svg=roomObjectThumbnail(id);assert.ok(svg.includes('scale(1.32)'),'El adorno debe usar escala legible: '+id);}
+for(const id of ['potted-plant','ceiling-bulb','moonlamp','aquarium','robotFig']){const svg=roomObjectThumbnail(id);assert.ok(svg.includes('scale(1.32)'),'El adorno debe usar escala legible: '+id);}
+assert.ok(roomObjectThumbnail('rug').includes('scale(1)'),'La alfombra debe conservar su proporción horizontal sin ampliación excesiva');
 const root=resolve(import.meta.dirname,'..');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{try{
@@ -135,7 +136,7 @@ try{
  assert.ok(roomGeometry.plantAtFloor&&roomGeometry.plantOnSide,'La planta debe apoyar en el suelo y quedar a un lado');
  assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>node.textContent.trim().length>0)),false,'La habitación no debe mostrar emojis como decoración');
  const visualDir=resolve(root,'artifacts/room-decor-visual');await mkdir(visualDir,{recursive:true});
- for(const width of [320,390,720]){await page.setViewportSize({width,height:850});await page.locator('.hero').screenshot({path:resolve(visualDir,'room-'+width+'.png')});}
+ for(const width of [320,390,720]){await page.setViewportSize({width,height:850});await page.waitForTimeout(400);await page.locator('.hero').screenshot({path:resolve(visualDir,'room-'+width+'.png')});}
  await page.setViewportSize({width:320,height:680});
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
