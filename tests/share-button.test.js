@@ -26,7 +26,7 @@ test('compartir utiliza Web Share y dispone de alternativas sin exponer datos de
 test('la versión de caché PWA incluye los recursos actualizados', () => {
   assert.match(html, /style\.css\?v=artfit-r166/);
   assert.match(html, /js\/app\.js\?v=artfit-r166/);
-  assert.match(sw, /curimon-local-bank-v2\.0\.5-artfit-r166/);
+  assert.match(sw, /curimon-local-bank-v2\.0\.6-artfit-r166/);
   assert.match(sw, /\.\/js\/app\.js\?v=artfit-r166/);
   assert.match(sw, /\.\/js\/art\.js\?v=artfit-r166/);
   assert.match(sw, /\.\/style\.css\?v=artfit-r166/);
