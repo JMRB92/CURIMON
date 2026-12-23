@@ -138,7 +138,12 @@ try{
  assert.ok(roomGeometry.plantAtFloor&&roomGeometry.plantOnSide,'La planta debe apoyar en el suelo y quedar a un lado');
  assert.equal(await page.locator('.room-display-prop').evaluateAll(nodes=>nodes.some(node=>node.textContent.trim().length>0)),false,'La habitación no debe mostrar emojis como decoración');
  const visualDir=resolve(root,'artifacts/room-decor-visual');await mkdir(visualDir,{recursive:true});
- for(const width of [320,390,720]){await page.setViewportSize({width,height:850});await page.waitForTimeout(400);await page.locator('.hero').screenshot({path:resolve(visualDir,'room-'+width+'.png')});}
+ for(const width of [320,390,720]){
+  await page.setViewportSize({width,height:850});await page.waitForTimeout(400);
+  const clear=await page.evaluate(()=>{const rug=document.querySelector('.room-rug').getBoundingClientRect();const title=document.querySelector('.pet-title').getBoundingClientRect();return rug.bottom<=title.top;});
+  assert.ok(clear,'La alfombra no debe invadir el nombre a '+width+' px');
+  await page.locator('.hero').screenshot({path:resolve(visualDir,'room-'+width+'.png')});
+ }
  await page.setViewportSize({width:320,height:680});
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
