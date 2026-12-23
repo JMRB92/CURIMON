@@ -70,7 +70,6 @@ export const audioStyles={
  'gaming-headphones':['#30224c','#734ab5','#e08cff','gaming'],
  'sport-headphones':['#183b41','#38a399','#a4edc8','sport'],
  'wireless-earbuds':['#39516b','#b0d4ea','#f5fbff','buds'],
- 'wireless-earbuds':['#39516b','#b0d4ea','#f5fbff','buds']
 };
 const bagItems=new Set(['backpack','schoolbag']);
 export const wearableSlot=id=>hatItems.has(id)?'hats':
