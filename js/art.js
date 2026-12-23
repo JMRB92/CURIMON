@@ -201,9 +201,9 @@ const roomObjectShapes={
 };
 export function roomObjectThumbnail(id){
  const art=roomObjectShapes[roomObjectKinds[id]]||'<path d="M22 30H108V82H22Z" fill="#c78e5b" stroke="#754a2d" stroke-width="4"/><path d="M32 30V82m66-52V82M22 47H108" stroke="#f0c58e" stroke-width="3"/><rect x="58" y="48" width="15" height="19" rx="3" fill="#f3d36e" stroke="#8d632b" stroke-width="2"/>';
- const scale=id==='rug'?1:1.32;
+ const scale=1;
  const aspect=id==='rug'?' preserveAspectRatio="none"':'';
- return '<svg class="object-svg" viewBox="0 0 130 95"'+aspect+' focusable="false" aria-hidden="true" overflow="visible"><g transform="translate(65 47.5) scale('+scale+') translate(-65 -47.5)">'+art+'</g></svg>';
+ return '<svg class="object-svg" viewBox="0 0 130 95"'+aspect+' focusable="false" aria-hidden="true" overflow="hidden"><g transform="translate(65 47.5) scale('+scale+') translate(-65 -47.5)">'+art+'</g></svg>';
 }
 const careKinds={
  apple:'fruit',pear:'fruit',banana:'fruit',berry:'fruit',
