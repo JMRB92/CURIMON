@@ -28,6 +28,7 @@ jobs:
       - run: node tests/browser.mjs
       - run: node tests/wardrobe-browser.mjs
       - run: node tests/release-preview-browser.mjs
+      - run: node tests/pwa-update-browser.mjs
       - name: Capture redesigned wearables at 320, 390 and 720 px
         run: node tests/wearables-visual.mjs
       - name: Upload wearable visual review
