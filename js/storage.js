@@ -13,7 +13,7 @@ let queue=Promise.resolve();
 
 function assertStorageScope(){
   if(typeof location==='undefined')return;
-  if(location.hostname==='jmrb92.github.io'&&!/^\\/CURIMON(?:\\/|$)/.test(location.pathname)){
+  if(location.hostname==='jmrb92.github.io'&&location.pathname!=='/CURIMON'&&!location.pathname.startsWith('/CURIMON/')){
     throw Error('CURIMON ha bloqueado el almacenamiento: la ruta no corresponde a esta aplicación.');
   }
 }
