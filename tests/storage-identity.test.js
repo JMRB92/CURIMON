@@ -39,6 +39,7 @@ test('writes require a validated load and matching database identity',()=>{
 
 test('no destructive storage operations are introduced',()=>{
   for(const operation of ['indexedDB.deleteDatabase','localStorage.clear','localStorage.removeItem','.clear()'])assert.ok(!storage.includes(operation));
+  assert.ok(!sw.includes('caches.delete('));
 });
 
 test('visible version and PWA cache are advanced together',()=>{
