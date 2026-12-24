@@ -1,4 +1,4 @@
-import {decorZone,wearableSlot} from './customization.js?v=wardrobe-categories-r180';
+import {decorZone,wearableSlot} from './customization.js?v=curimon-room-objects-r181';
 import {displayArea} from './academy.js';
 import {INCUBATION_TARGET,incubationQuestions} from './incubation.js';
 import * as G from './goals.js';
@@ -70,14 +70,14 @@ export function placeDecor(s,id,petId){
  if(owner)return owner===creature;
  const currentZone=roomDecorations(creature,decorZone(id));
  if(currentZone.length>=2)return false;
- creature.roomItems=[...roomDecorations(creature,'ceiling'),...roomDecorations(creature,'floor'),id];
+ creature.roomItems=[...roomDecorations(creature,'ceiling'),...roomDecorations(creature,'wall'),...roomDecorations(creature,'floor'),id];
  creature.decor=creature.roomItems[0]||null;
  return true;
 }
 export function removeDecor(s,id){
  const owner=decorOwner(s,id);
  if(!owner)return false;
- owner.roomItems=[...roomDecorations(owner,'ceiling'),...roomDecorations(owner,'floor')].filter(x=>x!==id);
+ owner.roomItems=['ceiling','wall','floor'].flatMap(zone=>roomDecorations(owner,zone)).filter(x=>x!==id);
  owner.decor=owner.roomItems[0]||null;
  return true;
 }
@@ -87,7 +87,7 @@ function reconcileDecor(s){
  for(const id of ids)if(Object.hasOwn(s.inventory,id))s.inventory[id]=s.inventory[id]>0?1:0;
  for(const creature of [...(first?[first]:[]),...s.pets.filter(pet=>pet!==first)]){
   const before=Array.isArray(creature.roomItems)?creature.roomItems:(creature.decor?[creature.decor]:[]);
-  const next=[];const counts={ceiling:0,floor:0};
+  const next=[];const counts={ceiling:0,wall:0,floor:0};
   if(!creature.egg)for(const id of before){
    const zone=decorZone(id);
    if(!ids.has(id)||!(s.inventory[id]>0)||used.has(id)||counts[zone]>=2)continue;
