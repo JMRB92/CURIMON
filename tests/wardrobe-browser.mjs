@@ -6,14 +6,14 @@ import assert from 'node:assert/strict';
 import * as E from '../js/engine.js';
 import {items} from '../js/catalog.js';
 import {headgearThumbnail,roomObjectThumbnail,careItemThumbnail} from '../js/art.js';
-import {headgearSkin,roomDecorCatalog,decorZone} from '../js/customization.js';
+import {headgearSkin,roomDecorCatalog,decorZone,wearableSlot} from '../js/customization.js';
 
 const decorItems=items.filter(item=>item.type==='decor');
 const clothingItems=items.filter(item=>item.type==='clothes');
 const careItems=items.filter(item=>item.type==='care');
 for(const item of decorItems){assert.ok(roomDecorCatalog[decorZone(item.id)]?.includes(item.id),'Cada complemento debe estar clasificado en la tienda: '+item.id);}
 for(const item of decorItems){const svg=roomObjectThumbnail(item.id);assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada objeto de habitación debe tener ilustración SVG: '+item.id);assert.ok(!svg.includes('M22 30H108V82H22Z'),'Cada objeto de habitación debe tener ilustración propia y no el dibujo genérico: '+item.id);}
-for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);}
+for(const item of clothingItems){const svg=headgearThumbnail(headgearSkin(item.id));assert.ok(svg.startsWith('<svg')&&svg.endsWith('</svg>'),'Cada complemento debe tener ilustración SVG: '+item.id);assert.ok(['hats','eyes','audio','clothing','bags'].includes(wearableSlot(item.id)),'Accesorio sin categoría válida: '+item.id);}
 assert.equal(headgearSkin('hat'),'cowboy-hat','El sombrero clásico debe usar una ilustración de sombrero');
 assert.equal(headgearSkin('glasses'),'sunglasses','Las gafas clásicas deben usar una ilustración de gafas');
 for(const id of ['hat','glasses']){const svg=headgearThumbnail(headgearSkin(id));assert.ok(svg.startsWith('<svg')&&!svg.includes('M66 54L88 43'),'Los complementos clásicos no pueden sustituirse por una camiseta genérica: '+id);}
@@ -66,24 +66,24 @@ try{
  await page.getByRole('heading',{name:'Tienda y mochila',exact:true}).waitFor();
  await page.getByRole('button',{name:'Complementos',exact:true}).click();
  await page.getByRole('button',{name:'Gafas',exact:true}).click();
- for(const name of ['Gafas redondas','Gafas de estudio','Gafas de corazón','Gafas de nieve','Gafas de sol'])assert.ok(await page.getByRole('heading',{name,exact:true}).isVisible());
+ for(const name of ['Gafas','Gafas redondas','Gafas de estudio','Gafas de corazón','Gafas de nieve','Gafas de sol'])assert.ok(await page.getByRole('heading',{name,exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'El filtro Gafas no debe mostrar gorros');
  await page.getByRole('button',{name:'Gorros',exact:true}).click();
- assert.ok(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).isVisible());
+ for(const name of ['Gorro de lana','Gorra','Sombrero','Corona','Casco','Casco de ciclismo'])assert.ok(await page.getByRole('heading',{name,exact:true}).isVisible(),'Gorros debe incluir '+name);
  assert.equal(await page.getByRole('heading',{name:'Gafas redondas',exact:true}).count(),0,'El filtro Gorros no debe mostrar gafas');
  await page.getByRole('button',{name:'Cascos y auriculares',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Auriculares gamer',exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Gafas redondas',exact:true}).count(),0,'El filtro de audio no debe mostrar gafas');
  await page.getByRole('button',{name:'Ropa y adornos',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Bufanda',exact:true}).isVisible());
- assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'Ropa y adornos no debe duplicar gorros');
+ for(const name of ['Gafas','Sombrero','Corona','Gorra','Gorro de lana','Casco','Casco de ciclismo'])assert.equal(await page.getByRole('heading',{name,exact:true}).count(),0,'Ropa y adornos no debe incluir '+name);
  await page.getByRole('button',{name:'Mochilas y bolsas',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Mochila',exact:true}).isVisible());
  assert.ok(await page.getByRole('heading',{name:'Cartera escolar',exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Gorra',exact:true}).count(),0,'Mochilas y bolsas no debe mezclar gorros');
  assert.equal(await page.getByRole('button',{name:'Otros',exact:true}).count(),0,'La categoría Otros debe desaparecer');
  await page.getByRole('button',{name:'Gorros',exact:true}).click();
- const headgear=['Gorro de lana','Gorra','Cuernos de cabra montesa','Desatascador de WC','Corona','Gorro de cowboy','Gorrito de cumpleaños','Boina','Sombrero de pescador','Sombrero de explorador'];
+ const headgear=['Gorro de lana','Gorra','Casco','Casco de ciclismo','Cuernos de cabra montesa','Desatascador de WC','Corona','Gorro de cowboy','Gorrito de cumpleaños','Boina','Sombrero de pescador','Sombrero de explorador'];
  for(const h of headgear)assert.ok(await page.getByRole('heading',{name:h,exact:true}).isVisible());
  const tile=page.locator('.tile').filter({has:page.getByRole('heading',{name:'Desatascador de WC',exact:true})});
  await tile.getByRole('button',{name:'Comprar',exact:true}).click();
@@ -180,7 +180,7 @@ try{
   const fitted=await browser.newContext({viewport:{width:360,height:720}});
   const profile=E.fresh();E.setSchedule(profile,'daily');
   const bit=E.addEgg(profile,'tech','tech-0');Object.assign(bit,{egg:false,name:'Bit',clothes:'headphones'});
-  for(const id of ['headphones','sunglasses','helmet','mask','beanie','rose-glasses','gaming-headphones'])profile.inventory[id]=1;
+  for(const id of ['headphones','sunglasses','helmet','bike-helmet','mask','beanie','rose-glasses','gaming-headphones'])profile.inventory[id]=1;
   const key=preview?'curimon2_preview_evolution_v2':'curimon_evolution_v2';
   await fitted.addInitScript(({key,profile})=>{
    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(profile));
@@ -201,7 +201,7 @@ try{
   for(const [id,title,zone,tab] of [
    ['beanie','Gorro de lana',null,'Gorros'],['sunglasses','Gafas de sol','eyes','Gafas'],
    ['rose-glasses','Gafas de corazón','eyes','Gafas'],['gaming-headphones','Auriculares gamer','ears','Cascos y auriculares'],
-   ['helmet','Casco','shell','Cascos y auriculares'],['mask','Máscara de carnaval','eyes','Gafas']]){
+   ['helmet','Casco',null,'Gorros'],['bike-helmet','Casco de ciclismo',null,'Gorros'],['mask','Máscara de carnaval','eyes','Gafas']]){
    await mobile.locator('#nav [data-id="shop"]').click();
    await mobile.getByRole('button',{name:'Mochila',exact:true}).click();
    await mobile.getByRole('button',{name:'Complementos',exact:true}).click();
@@ -214,7 +214,8 @@ try{
    await mobile.getByRole('button',{name:'Confirmar',exact:true}).click();
    await mobile.locator('#nav [data-id="creature"]').click();
    assert.equal(await piece(id==='beanie'?'wool-beanie':id).getAttribute('data-fit-zone'),zone);
-   assert.ok(await piece('wool-beanie').isVisible());
+   if(id==='beanie')assert.ok(await piece('wool-beanie').isVisible());
+   if(id==='helmet'||id==='bike-helmet')assert.ok(await piece(id).isVisible());
    if(id==='sunglasses')assert.ok(await piece('headphones').isVisible());
    if(id==='rose-glasses')assert.equal(await piece('sunglasses').count(),0);
    if(id==='gaming-headphones'){

@@ -66,25 +66,25 @@ test('un gorro, unas gafas y unos auriculares se conservan juntos al guardar y c
   assert.equal(E.equipWearable(s,id,b.id),false);
  }
  s=E.normalize(JSON.parse(JSON.stringify(s)));a=s.pets.find(x=>x.id===a.id);
- assert.deepEqual(E.equippedWearables(a),['cap','ski-goggles','bike-helmet']);
+ assert.deepEqual(E.equippedWearables(a),['gaming-headphones','ski-goggles','bike-helmet']);
  assert.equal(E.wearableOwner(s,'round-glasses'),null);
  assert.equal(s.inventory['round-glasses'],1);
  assert.ok(E.equipWearable(s,'round-glasses',b.id));
  const family=families.find(x=>x.id===a.family);
  const rendered=creatureArt(a,family,1,'Cría','','',E.equippedWearables(a).map(id=>({id:headgearSkin(id)})));
- for(const id of ['cap','ski-goggles','bike-helmet'])assert.ok(rendered.includes('data-headgear="'+id+'"'));
+ for(const id of ['gaming-headphones','ski-goggles','bike-helmet'])assert.ok(rendered.includes('data-headgear="'+id+'"'));
  assert.ok(E.unequipWearable(s,'ski-goggles'));
- assert.deepEqual(E.equippedWearables(a),['cap','bike-helmet']);
+ assert.deepEqual(E.equippedWearables(a),['gaming-headphones','bike-helmet']);
 });
-test('hay cuatro gafas y cuatro cascos o auriculares nuevos, todos con dibujo propio',()=>{
+test('hay cuatro gafas y tres opciones de audio, todas con dibujo propio',()=>{
  for(const [styles,slot] of [[glassesStyles,'eyes'],[audioStyles,'audio']]){
-  assert.equal(Object.keys(styles).length,4);
+  assert.equal(Object.keys(styles).length,slot==='eyes'?4:3);
   const pictures=Object.keys(styles).map(id=>{
    assert.equal(items.filter(x=>x.id===id&&x.type==='clothes').length,1);
    assert.equal(wearableSlot(id),slot);
    return headgearThumbnail(id);
   });
-  assert.equal(new Set(pictures).size,4);
+  assert.equal(new Set(pictures).size,Object.keys(styles).length);
   assert.ok(pictures.every(x=>x.startsWith('<svg')));
  }
 });
@@ -98,4 +98,20 @@ test('los cuernos y adornos de cabeza se mantienen dentro del lienzo y usan ilus
   const svg=creatureArt(a,family,1,'Cría','',id);
   assert.ok(svg.includes('data-headgear="'+id+'"'),'Ilustración vectorial ausente: '+id);
  }
+});
+
+test('todo el inventario de ropa tiene una categoría única y los artículos clásicos están bien clasificados',()=>{
+ const clothes=items.filter(item=>item.type==='clothes');
+ assert.ok(clothes.length>0);
+ for(const item of clothes){
+  const slot=wearableSlot(item.id);
+  assert.ok(['hats','eyes','audio','clothing','bags'].includes(slot),'Accesorio sin categoría válida: '+item.id);
+  assert.equal(clothes.filter(other=>other.id===item.id).length,1,'El artículo debe aparecer una sola vez en el catálogo: '+item.id);
+ }
+ for(const id of ['hat','crown','cap','beanie','wizard','graduate','party','ibex-horns','wc-plunger','cowboy-hat','french-beret','bucket-hat','explorer-hat'])assert.equal(wearableSlot(id),'hats',id);
+ for(const id of ['glasses','sunglasses','round-glasses','study-glasses','rose-glasses','ski-goggles','mask'])assert.equal(wearableSlot(id),'eyes',id);
+ for(const id of ['headphones','gaming-headphones','sport-headphones','wireless-earbuds'])assert.equal(wearableSlot(id),'audio',id);
+ for(const id of ['helmet','bike-helmet'])assert.equal(wearableSlot(id),'hats',id);
+ for(const id of ['backpack','schoolbag'])assert.equal(wearableSlot(id),'bags',id);
+ for(const id of ['bow','flower','star','leaf','scarf','sports','kimono','coat','dress','shirt','boots','sneakers','ribbon','medal','butterfly','rainbow','moon','sun','planet','gem','music','science','compassBadge','artBadge','natureBadge','bookBadge','heart','snow','clover','sailor','lightning'])assert.equal(wearableSlot(id),'clothing',id);
 });

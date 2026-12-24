@@ -1,4 +1,4 @@
-import {decorZone,wearableSlot} from './customization.js?v=vestuario';
+import {decorZone,wearableSlot} from './customization.js?v=wardrobe-categories-r180';
 import {displayArea} from './academy.js';
 import {INCUBATION_TARGET,incubationQuestions} from './incubation.js';
 import * as G from './goals.js';
