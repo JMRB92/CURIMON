@@ -9,6 +9,7 @@ let db;
 let lastRevision=0;
 let recovery=[];
 let readyForWrites=false;
+let recoveryBlocked=false;
 let queue=Promise.resolve();
 
 function assertStorageScope(){
@@ -23,14 +24,16 @@ export function newest(a,b){return valid(a)&&valid(b)?stamp(a)>=stamp(b)?a:b:val
 export function recoveryData(){return recovery;}
 export function selectValidated(a,b,validate=v=>v){
   recovery=[a,b].filter(v=>v!=null).sort((x,y)=>stamp(y)-stamp(x));
-  const invalid=recovery.find(v=>!valid(v));
-  if(invalid)throw Error('Se ha encontrado un guardado local con identidad o estructura desconocida. No se sobrescribirá; exporta o recupera los datos antes de continuar.');
+  recoveryBlocked=false;
   for(const candidate of recovery){
+    if(!valid(candidate)){recoveryBlocked=true;continue;}
     try{
       const result=validate(JSON.parse(JSON.stringify(candidate)));
       if(result){lastRevision=stamp(candidate);return result;}
-    }catch(error){throw Error('No se ha podido validar un guardado existente. Se conserva sin modificar: '+(error?.message||'estructura no válida'));}
+      recoveryBlocked=true;
+    }catch{recoveryBlocked=true;}
   }
+  if(recovery.length)throw Error('Hay guardados existentes que no se han podido validar. Se conservan sin modificar; exporta las copias antes de continuar.');
   return null;
 }
 function transactionDone(tx){
@@ -120,6 +123,7 @@ export async function load(validate){
   db=opened?.connection||null;
   const stored=opened?.stored??null;
   const selected=selectValidated(stored,fallback,validate);
+  if(recoveryBlocked)throw Error('Se encontró una copia incompatible o no validada. Se bloquean los guardados para evitar sobrescribirla.');
   readyForWrites=true;
   return selected;
 }
