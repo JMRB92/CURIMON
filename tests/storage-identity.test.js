@@ -7,7 +7,7 @@ const catalog=readFileSync(new URL('../js/catalog.js',import.meta.url),'utf8');
 const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
 
 test('CURIMON checks application identity before accepting IndexedDB',()=>{
-  assert.match(storage,/const APP_ID='CURIMON'/);
+  assert.ok(storage.includes("location.pathname!=='/CURIMON'")&&storage.includes("startsWith('/CURIMON/')"));
   assert.match(storage,/__curimon_storage_identity__/);
   assert.match(storage,/identity\.app!==APP_ID/);
   assert.match(storage,/identity\.database!==KEY/);
