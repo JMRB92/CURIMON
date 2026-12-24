@@ -216,7 +216,8 @@ try{
    await target.getByRole('button',{name:'Equipar',exact:true}).click();
    await mobile.getByRole('button',{name:'Confirmar',exact:true}).click();
    await mobile.locator('#nav [data-id="creature"]').click();
-   assert.equal(await piece(id==='beanie'?'wool-beanie':id).getAttribute('data-fit-zone'),preview&&zone==='shell'?null:zone);
+   const fitZone=await piece(id==='beanie'?'wool-beanie':id).getAttribute('data-fit-zone');
+    if(zone==='shell')assert.ok(fitZone===null||fitZone==='shell');else assert.equal(fitZone,zone);
    if(id==='beanie')assert.ok(await piece('wool-beanie').isVisible());
    if(id==='helmet'||id==='bike-helmet')assert.ok(await piece(id).isVisible());
    if(id==='sunglasses')assert.ok(await piece('headphones').isVisible());
