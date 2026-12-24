@@ -32,3 +32,10 @@ test('alfombra, plantas y lámparas tienen ilustraciones diferenciadas y la bufa
  const svg=creatureArt(pet,family,1,'Cría','','',[{id:'scarf'}]);
  assert.match(svg,/data-wearable="scarf"[\s\S]*M53 128/);
 });
+
+test('los consumibles de cuidado mantienen cinco necesidades con tres opciones cada una',()=>{
+ const care=items.filter(item=>item.type==='care');
+ assert.equal(care.length,15);
+ const counts=Object.fromEntries(['food','water','joy','energy','health'].map(need=>[need,care.filter(item=>item.need===need).length]));
+ assert.deepEqual(counts,{food:3,water:3,joy:3,energy:3,health:3});
+});
