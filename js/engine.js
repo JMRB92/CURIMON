@@ -1,10 +1,10 @@
-import {decorZone,wearableSlot} from './customization.js?v=wardrobe-categories-r180';
+import {decorZone,wearableSlot} from './customization.js?v=curimon-room-objects-r182';
 import {displayArea} from './academy.js';
 import {INCUBATION_TARGET,incubationQuestions} from './incubation.js';
 import * as G from './goals.js';
 import * as M from './mastery.js';
 import * as R from './evolution.js';
-import {speciesFor,species} from './species.js';import {families,needs,items,stages,worlds,missions,subjects,courses,affinityMap,games} from './catalog.js?v=vestuario';import {content} from './content.js';
+import {speciesFor,species} from './species.js';import {families,needs,items,stages,worlds,missions,subjects,courses,affinityMap,games} from './catalog.js?v=curimon-room-objects-r182';import {content} from './content.js';
 export const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clamp=n=>Math.min(100,Math.max(0,Number(n)||0));export const freshNeeds=()=>Object.fromEntries(Object.keys(needs).map(k=>[k,100]));
 export const fresh=()=>({schema:2,progressionVersion:2,profile:{name:'',course:'Cultura general',subjects:[],difficulty:1},settings:{mode:'daily',configured:false,paused:false,pending:null,days:[0,6],start:0,end:24,minutes:10},coins:0,pets:[],active:null,inventory:{},discoveries:{},learning:{},claimed:[],stats:{cares:0,games:0,worldVisits:0,hatched:0,discoveries:0},visited:[],teacher:{groups:[],questions:[],assignments:[],completed:[]},last:Date.now(),sessionSeconds:0,day:new Date().toDateString()});
@@ -70,14 +70,14 @@ export function placeDecor(s,id,petId){
  if(owner)return owner===creature;
  const currentZone=roomDecorations(creature,decorZone(id));
  if(currentZone.length>=2)return false;
- creature.roomItems=[...roomDecorations(creature,'ceiling'),...roomDecorations(creature,'floor'),id];
+ creature.roomItems=[...roomDecorations(creature,'ceiling'),...roomDecorations(creature,'wall'),...roomDecorations(creature,'floor'),id];
  creature.decor=creature.roomItems[0]||null;
  return true;
 }
 export function removeDecor(s,id){
  const owner=decorOwner(s,id);
  if(!owner)return false;
- owner.roomItems=[...roomDecorations(owner,'ceiling'),...roomDecorations(owner,'floor')].filter(x=>x!==id);
+ owner.roomItems=['ceiling','wall','floor'].flatMap(zone=>roomDecorations(owner,zone)).filter(x=>x!==id);
  owner.decor=owner.roomItems[0]||null;
  return true;
 }
@@ -87,7 +87,7 @@ function reconcileDecor(s){
  for(const id of ids)if(Object.hasOwn(s.inventory,id))s.inventory[id]=s.inventory[id]>0?1:0;
  for(const creature of [...(first?[first]:[]),...s.pets.filter(pet=>pet!==first)]){
   const before=Array.isArray(creature.roomItems)?creature.roomItems:(creature.decor?[creature.decor]:[]);
-  const next=[];const counts={ceiling:0,floor:0};
+  const next=[];const counts={ceiling:0,wall:0,floor:0};
   if(!creature.egg)for(const id of before){
    const zone=decorZone(id);
    if(!ids.has(id)||!(s.inventory[id]>0)||used.has(id)||counts[zone]>=2)continue;

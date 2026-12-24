@@ -47,18 +47,15 @@ export const roomDecorCatalog={
   'potted-plant','rug','cushion','chest','books','aquarium','globe','telescope','basket','robotFig',
   'plant','cactus','bonsai','palm','herb','flowers','sunflower','bed','desk','book',
   'piano','violin','guitar','drum','microscope','flask','rocketFig','trainFig','shell',
-  'globeSnow','trophy','abacus','puzzle','camera','compass','hourglass','umbrella'
+  'globeSnow','trophy','abacus','puzzle','camera','compass','hourglass','umbrella','lamp','moonlamp'
  ],
- ceiling:[
-  'ceiling-bulb','moonlamp','lantern','ceiling-stars','ceiling-cloud','ceiling-garland',
-  'kite','ceiling-planets','ceiling-windchime','ceiling-paperball','lamp','clock',
-  'picture','painting','map','birdhouse'
- ]
+ wall:['clock','picture','painting','map','birdhouse','kite'],
+ ceiling:['ceiling-bulb','lantern','ceiling-stars','ceiling-cloud','ceiling-garland','ceiling-planets','ceiling-windchime','ceiling-paperball']
 };
-const ceilingIds=new Set(roomDecorCatalog.ceiling);
-export const decorZone=id=>ceilingIds.has(id)?'ceiling':'floor';
+const decorZones=new Map(Object.entries(roomDecorCatalog).flatMap(([zone,ids])=>ids.map(id=>[id,zone])));
+export const decorZone=id=>decorZones.get(id)||'floor';
 export const headgearIds=['beanie','cap','ibex-horns','wc-plunger','crown','cowboy-hat','party','french-beret','bucket-hat','explorer-hat'];
-export const wearableCategories=[['hats','Gorros'],['eyes','Gafas'],['audio','Cascos y auriculares'],['clothing','Ropa y adornos'],['bags','Mochilas y bolsas']];
+export const wearableCategories=[['hats','Gorros'],['eyes','Gafas y máscaras'],['audio','Cascos y auriculares'],['clothing','Ropa'],['ornaments','Broches y adornos'],['bags','Mochilas y bolsas']];
 const hatItems=new Set([...headgearIds,'hat','crown','wizard','graduate','helmet','bike-helmet']);
 export const glassesStyles={
  'round-glasses':['#6a4330','#d3ad69','#f8eab9','round'],
@@ -72,10 +69,12 @@ export const audioStyles={
  'wireless-earbuds':['#39516b','#b0d4ea','#f5fbff','buds'],
 };
 const bagItems=new Set(['backpack','schoolbag']);
+const clothingItems=new Set(['scarf','sports','kimono','coat','dress','shirt','boots','sneakers']);
+const ornamentItems=new Set(['bow','ribbon','flower','star','leaf','butterfly','rainbow','moon','sun','planet','gem','music','science','compassBadge','artBadge','natureBadge','bookBadge','heart','snow','clover','sailor','lightning','medal']);
 export const wearableSlot=id=>hatItems.has(id)?'hats':
  Object.hasOwn(glassesStyles,id)||['glasses','sunglasses','mask'].includes(id)?'eyes':
  Object.hasOwn(audioStyles,id)||id==='headphones'?'audio':
- bagItems.has(id)?'bags':clothing.some(([itemId])=>itemId===id)?'clothing':null;
+ bagItems.has(id)?'bags':clothingItems.has(id)?'clothing':ornamentItems.has(id)?'ornaments':null;
 export const headgearSkin=id=>({beanie:'wool-beanie',crown:'royal-crown',hat:'cowboy-hat',glasses:'sunglasses'}[id]||id);
 clothing.push(
   ['ibex-horns','Cuernos de cabra montesa','🐐',45],
