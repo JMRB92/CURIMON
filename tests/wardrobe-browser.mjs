@@ -204,7 +204,7 @@ try{
   for(const [id,title,zone,tab] of [
    ['beanie','Gorro de lana',null,'Gorros'],['sunglasses','Gafas de sol','eyes','Gafas y máscaras'],
    ['rose-glasses','Gafas de corazón','eyes','Gafas y máscaras'],['gaming-headphones','Auriculares gamer','ears','Cascos y auriculares'],
-   ['helmet','Casco',null,'Gorros'],['bike-helmet','Casco de ciclismo',null,'Gorros'],['mask','Máscara de carnaval','eyes','Gafas y máscaras']]){
+   ['helmet','Casco','shell','Gorros'],['bike-helmet','Casco de ciclismo','shell','Gorros'],['mask','Máscara de carnaval','eyes','Gafas y máscaras']]){
    await mobile.locator('#nav [data-id="shop"]').click();
    await mobile.getByRole('button',{name:'Mochila',exact:true}).click();
    await mobile.getByRole('button',{name:'Complementos',exact:true}).click();
