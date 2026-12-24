@@ -1,4 +1,4 @@
-import {decorZone,wearableSlot} from './customization.js?v=curimon-room-objects-r181';
+import {decorZone,wearableSlot} from './customization.js?v=curimon-room-objects-r182';
 import {displayArea} from './academy.js';
 import {INCUBATION_TARGET,incubationQuestions} from './incubation.js';
 import * as G from './goals.js';
