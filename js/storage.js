@@ -113,6 +113,7 @@ export async function load(validate){
   assertStorageScope();
   recovery=[];
   const fallback=local();
+  if(fallback!==null)recovery=[fallback];
   if(!globalThis.indexedDB){
     const selected=selectValidated(null,fallback,validate);
     identityVerified=true;
