@@ -129,11 +129,26 @@ export async function load(validate){
 }
 export function save(state){
   assertStorageScope();
-  if(!readyForWrites) return Promise.reject(Error('Guardado bloqueado: CURIMON no ha validado primero su almacenamiento.'));
+  if(!readyForWrites)return Promise.reject(Error('Guardado bloqueado: CURIMON no ha validado primero su almacenamiento.'));
   const copy=JSON.parse(JSON.stringify(state));
   if(!valid(copy))return Promise.reject(Error('Guardado rechazado: el estado no pertenece al esquema de CURIMON.'));
   copy.saveRevision=lastRevision=Math.max(Date.now(),lastRevision+1,stamp(copy)+1);
   queue=queue.catch(()=>{}).then(async()=>{
+    if(db){
+      // Check ownership before touching the local mirror. The write transaction repeats
+      // the check to guard against a database change between the two transactions.
+      const check=db.transaction('save','readonly');
+      const markerRequest=check.objectStore('save').get(IDENTITY_KEY);
+      await transactionDone(check);
+      const marker=markerRequest.result;
+      if(!marker||marker.app!==APP_ID||marker.environment!==ENVIRONMENT||marker.database!==KEY){
+        throw Error('La base de datos ya no pertenece a CURIMON. No se ha modificado la copia local.');
+      }
+    }
+    // localStorage is a recovery mirror. If the primary write later fails, this newer
+    // valid copy remains available; load will compare revisions instead of losing it.
+    let mirrorError=null;
+    try{localStorage.setItem(KEY,JSON.stringify(copy));}catch(error){mirrorError=error;}
     if(db){
       const tx=db.transaction('save','readwrite');
       const store=tx.objectStore('save');
@@ -144,10 +159,9 @@ export function save(state){
         store.put(copy,'game');
       };
       await transactionDone(tx);
+    }else if(mirrorError){
+      throw Error('No se pudo guardar en el dispositivo.');
     }
-    // Update the local mirror only after the primary database accepted the write.
-    try{localStorage.setItem(KEY,JSON.stringify(copy));}
-    catch(error){if(!db)throw Error('No se pudo guardar en el dispositivo: '+(error?.message||'error local'));}
   });
   return queue;
 }
