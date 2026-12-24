@@ -66,19 +66,19 @@ test('un gorro, unas gafas y unos auriculares se conservan juntos al guardar y c
   assert.equal(E.equipWearable(s,id,b.id),false);
  }
  s=E.normalize(JSON.parse(JSON.stringify(s)));a=s.pets.find(x=>x.id===a.id);
- assert.deepEqual(E.equippedWearables(a),['cap','ski-goggles','bike-helmet']);
+ assert.deepEqual(E.equippedWearables(a),['gaming-headphones','ski-goggles','bike-helmet']);
  assert.equal(E.wearableOwner(s,'round-glasses'),null);
  assert.equal(s.inventory['round-glasses'],1);
  assert.ok(E.equipWearable(s,'round-glasses',b.id));
  const family=families.find(x=>x.id===a.family);
  const rendered=creatureArt(a,family,1,'Cría','','',E.equippedWearables(a).map(id=>({id:headgearSkin(id)})));
- for(const id of ['cap','ski-goggles','bike-helmet'])assert.ok(rendered.includes('data-headgear="'+id+'"'));
+ for(const id of ['gaming-headphones','ski-goggles','bike-helmet'])assert.ok(rendered.includes('data-headgear="'+id+'"'));
  assert.ok(E.unequipWearable(s,'ski-goggles'));
- assert.deepEqual(E.equippedWearables(a),['cap','bike-helmet']);
+ assert.deepEqual(E.equippedWearables(a),['gaming-headphones','bike-helmet']);
 });
-test('hay cuatro gafas y cuatro cascos o auriculares nuevos, todos con dibujo propio',()=>{
+test('hay cuatro gafas y tres opciones de audio, todas con dibujo propio',()=>{
  for(const [styles,slot] of [[glassesStyles,'eyes'],[audioStyles,'audio']]){
-  assert.equal(Object.keys(styles).length,4);
+  assert.equal(Object.keys(styles).length,slot==='eyes'?4:3);
   const pictures=Object.keys(styles).map(id=>{
    assert.equal(items.filter(x=>x.id===id&&x.type==='clothes').length,1);
    assert.equal(wearableSlot(id),slot);
