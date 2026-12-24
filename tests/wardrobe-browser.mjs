@@ -180,7 +180,7 @@ try{
   const fitted=await browser.newContext({viewport:{width:360,height:720}});
   const profile=E.fresh();E.setSchedule(profile,'daily');
   const bit=E.addEgg(profile,'tech','tech-0');Object.assign(bit,{egg:false,name:'Bit',clothes:'headphones'});
-  for(const id of ['headphones','sunglasses','helmet','mask','beanie','rose-glasses','gaming-headphones'])profile.inventory[id]=1;
+  for(const id of ['headphones','sunglasses','helmet','bike-helmet','mask','beanie','rose-glasses','gaming-headphones'])profile.inventory[id]=1;
   const key=preview?'curimon2_preview_evolution_v2':'curimon_evolution_v2';
   await fitted.addInitScript(({key,profile})=>{
    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(profile));
