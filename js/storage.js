@@ -130,9 +130,6 @@ export function save(state){
   if(!valid(copy))return Promise.reject(Error('Guardado rechazado: el estado no pertenece al esquema de CURIMON.'));
   copy.saveRevision=lastRevision=Math.max(Date.now(),lastRevision+1,stamp(copy)+1);
   queue=queue.catch(()=>{}).then(async()=>{
-    // Preserve a recoverable mirror before attempting the primary write.
-    let mirrorError=null;
-    try{localStorage.setItem(KEY,JSON.stringify(copy));}catch(error){mirrorError=error;}
     if(db){
       const tx=db.transaction('save','readwrite');
       const store=tx.objectStore('save');
@@ -143,9 +140,10 @@ export function save(state){
         store.put(copy,'game');
       };
       await transactionDone(tx);
-      return;
     }
-    if(mirrorError)throw Error('No se pudo guardar en IndexedDB ni en la copia local.');
+    // Update the local mirror only after the primary database accepted the write.
+    try{localStorage.setItem(KEY,JSON.stringify(copy));}
+    catch(error){if(!db)throw Error('No se pudo guardar en el dispositivo: '+(error?.message||'error local'));}
   });
   return queue;
 }
