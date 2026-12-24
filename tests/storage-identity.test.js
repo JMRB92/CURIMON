@@ -28,7 +28,7 @@ test('IndexedDB open errors cannot silently fall back to an older mirror',()=>{
 });
 
 test('writes require a validated load and matching database identity',()=>{
-  assert.ok(storage.includes('if(!readyForWrites)'));
+  assert.ok(storage.includes('if(!readyForWrites||!identityVerified)'));
   assert.ok(storage.includes('if(!valid(copy))'));
   assert.ok(storage.includes('marker.app!==APP_ID'));
   const save=storage.slice(storage.indexOf('export function save'),storage.indexOf('export function download'));
