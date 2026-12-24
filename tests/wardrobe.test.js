@@ -105,7 +105,7 @@ test('todo el inventario de ropa tiene una categoría única y los artículos cl
  assert.ok(clothes.length>0);
  for(const item of clothes){
   const slot=wearableSlot(item.id);
-  assert.ok(['hats','eyes','audio','clothing','bags'].includes(slot),'Accesorio sin categoría válida: '+item.id);
+  assert.ok(['hats','eyes','audio','clothing','ornaments','bags'].includes(slot),'Accesorio sin categoría válida: '+item.id);
   assert.equal(clothes.filter(other=>other.id===item.id).length,1,'El artículo debe aparecer una sola vez en el catálogo: '+item.id);
  }
  for(const id of ['hat','crown','cap','beanie','wizard','graduate','party','ibex-horns','wc-plunger','cowboy-hat','french-beret','bucket-hat','explorer-hat'])assert.equal(wearableSlot(id),'hats',id);
@@ -113,5 +113,6 @@ test('todo el inventario de ropa tiene una categoría única y los artículos cl
  for(const id of ['headphones','gaming-headphones','sport-headphones','wireless-earbuds'])assert.equal(wearableSlot(id),'audio',id);
  for(const id of ['helmet','bike-helmet'])assert.equal(wearableSlot(id),'hats',id);
  for(const id of ['backpack','schoolbag'])assert.equal(wearableSlot(id),'bags',id);
- for(const id of ['bow','flower','star','leaf','scarf','sports','kimono','coat','dress','shirt','boots','sneakers','ribbon','medal','butterfly','rainbow','moon','sun','planet','gem','music','science','compassBadge','artBadge','natureBadge','bookBadge','heart','snow','clover','sailor','lightning'])assert.equal(wearableSlot(id),'clothing',id);
+ for(const id of ['scarf','sports','kimono','coat','dress','shirt','boots','sneakers'])assert.equal(wearableSlot(id),'clothing',id);
+ for(const id of ['bow','flower','star','leaf','ribbon','medal','butterfly','rainbow','moon','sun','planet','gem','music','science','compassBadge','artBadge','natureBadge','bookBadge','heart','snow','clover','sailor','lightning'])assert.equal(wearableSlot(id),'ornaments',id);
 });
