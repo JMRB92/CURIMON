@@ -1,9 +1,9 @@
 import {advancedGames} from './advanced-games.js';
 import {schoolYears,careRules} from './evolution.js';
 import {extraGames} from './extra-games.js';
-import {furniture,clothing} from './customization.js?v=curimon-room-objects-r181';
+import {furniture,clothing} from './customization.js?v=curimon-room-objects-r182';
 // Catálogos de arranque. IDs estables: no renombrar al ampliar contenidos.
-export const VERSION='2.0.21';
+export const VERSION='2.0.22';
 export const subjects=['Matemáticas','Lengua','Inglés','Geografía','Historia','Biología','Geología','Física','Química','Tecnología','Digitalización','Inteligencia artificial','Educación Física','Música','Educación Plástica','Economía','Filosofía','Latín','Griego','Artes escénicas','Cultura general'];
 export const courses=[...schoolYears,'Cultura general'];
 export const families=[
