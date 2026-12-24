@@ -214,7 +214,8 @@ try{
    await mobile.getByRole('button',{name:'Confirmar',exact:true}).click();
    await mobile.locator('#nav [data-id="creature"]').click();
    assert.equal(await piece(id==='beanie'?'wool-beanie':id).getAttribute('data-fit-zone'),zone);
-   if(id==='beanie')assert.ok(await piece('wool-beanie').isVisible());\n   if(id==='helmet'||id==='bike-helmet')assert.ok(await piece(id).isVisible());
+   if(id==='beanie')assert.ok(await piece('wool-beanie').isVisible());
+   if(id==='helmet'||id==='bike-helmet')assert.ok(await piece(id).isVisible());
    if(id==='sunglasses')assert.ok(await piece('headphones').isVisible());
    if(id==='rose-glasses')assert.equal(await piece('sunglasses').count(),0);
    if(id==='gaming-headphones'){
