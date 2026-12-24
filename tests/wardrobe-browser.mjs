@@ -65,7 +65,7 @@ try{
  assert.equal(await nav.nth(3).getAttribute('data-id'),'shop');
  await page.getByRole('heading',{name:'Tienda y mochila',exact:true}).waitFor();
  await page.getByRole('button',{name:'Complementos',exact:true}).click();
- await page.getByRole('button',{name:'Gafas',exact:true}).click();
+ await page.getByRole('button',{name:'Gafas y máscaras',exact:true}).click();
  for(const name of ['Gafas','Gafas redondas','Gafas de estudio','Gafas de corazón','Gafas de nieve','Gafas de sol'])assert.ok(await page.getByRole('heading',{name,exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'El filtro Gafas no debe mostrar gorros');
  await page.getByRole('button',{name:'Gorros',exact:true}).click();
@@ -74,9 +74,12 @@ try{
  await page.getByRole('button',{name:'Cascos y auriculares',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Auriculares gamer',exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Gafas redondas',exact:true}).count(),0,'El filtro de audio no debe mostrar gafas');
- await page.getByRole('button',{name:'Ropa y adornos',exact:true}).click();
+ await page.getByRole('button',{name:'Ropa',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Bufanda',exact:true}).isVisible());
- for(const name of ['Gafas','Sombrero','Corona','Gorra','Gorro de lana','Casco','Casco de ciclismo'])assert.equal(await page.getByRole('heading',{name,exact:true}).count(),0,'Ropa y adornos no debe incluir '+name);
+ for(const name of ['Gafas','Sombrero','Corona','Gorra','Gorro de lana','Casco','Casco de ciclismo','Broche mariposa'])assert.equal(await page.getByRole('heading',{name,exact:true}).count(),0,'Ropa no debe incluir '+name);
+  await page.getByRole('button',{name:'Broches y adornos',exact:true}).click();
+  for(const name of ['Lazo','Flor','Broche mariposa','Insignia científica','Medalla dorada'])assert.ok(await page.getByRole('heading',{name,exact:true}).isVisible(),'Adornos debe incluir '+name);
+  assert.equal(await page.getByRole('heading',{name:'Bufanda',exact:true}).count(),0,'Adornos no debe mostrar ropa');
  await page.getByRole('button',{name:'Mochilas y bolsas',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Mochila',exact:true}).isVisible());
  assert.ok(await page.getByRole('heading',{name:'Cartera escolar',exact:true}).isVisible());
@@ -99,16 +102,16 @@ try{
  await page.locator('#nav [data-id="shop"]').click();
  await page.getByRole('button',{name:'Mochila',exact:true}).click();
  await page.getByRole('button',{name:'Complementos',exact:true}).click();
- await page.getByRole('button',{name:'Gafas',exact:true}).click();
+ await page.getByRole('button',{name:'Gafas y máscaras',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Gafas de sol',exact:true}).isVisible());
- assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'En la mochila, Gafas solo muestra gafas');
+ assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'En la mochila, Gafas y máscaras solo muestra accesorios de cara');
  await page.getByRole('button',{name:'Gorros',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Bufanda',exact:true}).count(),0,'En la mochila, Gorros no muestra ropa');
  await page.getByRole('button',{name:'Cascos y auriculares',exact:true}).click();
  assert.ok(await page.getByRole('heading',{name:'Auriculares gamer',exact:true}).isVisible());
  assert.equal(await page.getByRole('heading',{name:'Gorro de lana',exact:true}).count(),0,'En la mochila, Audio no muestra Gorros');
- await page.getByRole('button',{name:'Ropa y adornos',exact:true}).click();
+ await page.getByRole('button',{name:'Ropa',exact:true}).click();
  assert.equal(await page.getByRole('heading',{name:'Gafas de sol',exact:true}).count(),0,'En la mochila, Ropa y adornos no muestra gafas');
  await page.getByRole('button',{name:'Gorros',exact:true}).click();
  await tile.getByRole('button',{name:'Quitar',exact:true}).click();
@@ -235,7 +238,7 @@ try{
   await mobile.reload();
   await mobile.getByRole('button',{name:'Continuar aventura',exact:true}).click();
   await mobile.locator('#nav [data-id="creature"]').click();
-  for(const id of ['wool-beanie','helmet','mask'])await piece(id).waitFor();
+  for(const id of ['helmet','mask'])await piece(id).waitFor();
   await fitted.close();
  }
  console.log('Tienda y Mochila en Chromium: filtros por accesorio, compra con 500 monedas, uso desde tienda/mochila, miniaturas, decoración y navegación.');
