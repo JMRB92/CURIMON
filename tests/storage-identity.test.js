@@ -31,7 +31,9 @@ test('writes require a validated load and matching database identity',()=>{
   assert.ok(storage.includes('if(!readyForWrites)'));
   assert.ok(storage.includes('if(!valid(copy))'));
   assert.ok(storage.includes('marker.app!==APP_ID'));
-  assert.ok(storage.indexOf('await transactionDone(check)')<storage.indexOf('localStorage.setItem(KEY'));
+  const save=storage.slice(storage.indexOf('export function save'),storage.indexOf('export function download'));
+  assert.ok(save.includes('!identityVerified'));
+  assert.ok(save.indexOf('localStorage.setItem(KEY')<save.indexOf('await transactionDone(tx)'));
   assert.ok(storage.includes('if(recoveryBlocked)throw Error'));
 });
 
