@@ -154,7 +154,7 @@ try{
   const rug=document.querySelector('.room-rug').getBoundingClientRect();
   const title=document.querySelector('.pet-title').getBoundingClientRect();
   const plant=document.querySelector('[data-room-prop="potted-plant"]').getBoundingClientRect();
-  return {rugCenter:Math.abs((rug.left+rug.right)/2-(stage.left+stage.right)/2),rugUnderPet:rug.top>pet.top+pet.height*.55&&rug.top<pet.bottom+8&&rug.bottom>=pet.bottom-12&&rug.bottom<=pet.bottom+20,rugClearOfTitle:rug.bottom<=title.top,plantAtFloor:plant.bottom>stage.bottom-12,plantOnSide:plant.left>stage.left+stage.width*.55};
+  return {rugCenter:Math.abs((rug.left+rug.right)/2-(stage.left+stage.right)/2),rugUnderPet:rug.top>pet.top+pet.height*.55&&rug.top<pet.bottom+8&&rug.bottom>=pet.bottom-12&&rug.bottom<=pet.bottom+20&&rug.height<=60,rugClearOfTitle:rug.bottom<=title.top,plantAtFloor:plant.bottom>stage.bottom-12,plantOnSide:plant.left>stage.left+stage.width*.55};
  });
  assert.ok(roomGeometry.rugCenter<3,'La alfombra debe quedar centrada');
  assert.ok(roomGeometry.rugUnderPet,'La alfombra debe quedar debajo de los pies del Curimon');
