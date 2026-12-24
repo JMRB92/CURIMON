@@ -84,7 +84,7 @@ test('hay cuatro gafas y tres opciones de audio, todas con dibujo propio',()=>{
    assert.equal(wearableSlot(id),slot);
    return headgearThumbnail(id);
   });
-  assert.equal(new Set(pictures).size,4);
+  assert.equal(new Set(pictures).size,Object.keys(styles).length);
   assert.ok(pictures.every(x=>x.startsWith('<svg')));
  }
 });
