@@ -110,7 +110,8 @@ test('todo el inventario de ropa tiene una categoría única y los artículos cl
  }
  for(const id of ['hat','crown','cap','beanie','wizard','graduate','party','ibex-horns','wc-plunger','cowboy-hat','french-beret','bucket-hat','explorer-hat'])assert.equal(wearableSlot(id),'hats',id);
  for(const id of ['glasses','sunglasses','round-glasses','study-glasses','rose-glasses','ski-goggles','mask'])assert.equal(wearableSlot(id),'eyes',id);
- for(const id of ['headphones','gaming-headphones','sport-headphones','wireless-earbuds'])assert.equal(wearableSlot(id),'audio',id);\n for(const id of ['helmet','bike-helmet'])assert.equal(wearableSlot(id),'hats',id);
+ for(const id of ['headphones','gaming-headphones','sport-headphones','wireless-earbuds'])assert.equal(wearableSlot(id),'audio',id);
+ for(const id of ['helmet','bike-helmet'])assert.equal(wearableSlot(id),'hats',id);
  for(const id of ['backpack','schoolbag'])assert.equal(wearableSlot(id),'bags',id);
  for(const id of ['bow','flower','star','leaf','scarf','sports','kimono','coat','dress','shirt','boots','sneakers','ribbon','medal','butterfly','rainbow','moon','sun','planet','gem','music','science','compassBadge','artBadge','natureBadge','bookBadge','heart','snow','clover','sailor','lightning'])assert.equal(wearableSlot(id),'clothing',id);
 });
