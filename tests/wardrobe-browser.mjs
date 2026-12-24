@@ -238,7 +238,7 @@ try{
   await mobile.reload();
   await mobile.getByRole('button',{name:'Continuar aventura',exact:true}).click();
   await mobile.locator('#nav [data-id="creature"]').click();
-  for(const id of ['helmet','mask'])await piece(id).waitFor();
+  for(const id of ['bike-helmet','mask'])await piece(id).waitFor();
   await fitted.close();
  }
  console.log('Tienda y Mochila en Chromium: filtros por accesorio, compra con 500 monedas, uso desde tienda/mochila, miniaturas, decoración y navegación.');
