@@ -208,7 +208,7 @@ try{
    await mobile.locator('#nav [data-id="shop"]').click();
    await mobile.getByRole('button',{name:'Mochila',exact:true}).click();
    await mobile.getByRole('button',{name:'Complementos',exact:true}).click();
-   const category=mobile.getByRole('button',{name:tab,exact:true});await category.click();
+   const category=mobile.getByRole('button',{name:preview&&tab==='Gafas y máscaras'?'Gafas':tab,exact:true});await category.click();
    assert.equal(await category.getAttribute('aria-pressed'),'true');
    const target=mobile.locator('.tile').filter({has:mobile.getByRole('heading',{name:title,exact:true})});
    const itemSvgCount=await target.locator('svg').count();
