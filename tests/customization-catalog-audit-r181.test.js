@@ -26,7 +26,7 @@ test('cada accesorio de ropa tiene una única categoría visible',()=>{
 test('alfombra, plantas y lámparas tienen ilustraciones diferenciadas y la bufanda queda bajo la cara',()=>{
  assert.notEqual(roomObjectThumbnail('plant'),roomObjectThumbnail('potted-plant'));
  assert.notEqual(roomObjectThumbnail('lamp'),roomObjectThumbnail('ceiling-bulb'));
- assert.match(roomObjectThumbnail('rug'),/ellipse cx="65" cy="52"/);
+ assert.match(roomObjectThumbnail('rug'),/M5 25Q65 10/);
  const pet={egg:false,family:'nature',species:'nature-0',needs:{},level:1};
  const family=families.find(x=>x.id==='nature');
  const svg=creatureArt(pet,family,1,'Cría','','',[{id:'scarf'}]);
